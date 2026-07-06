@@ -8,7 +8,9 @@ use App\Services\DashboardOverviewService;
 use App\Services\DashboardStatDetailsService;
 use App\Services\DashboardStatsService;
 use App\Services\ProfileCompletionService;
+use App\Services\ProfilePhotoService;
 use App\Support\LocationOptions;
+use App\Support\ProfileCompletionFormState;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -23,7 +25,7 @@ class DashboardController extends Controller
         private readonly DashboardHomeService $home,
     ) {}
 
-    public function index(Request $request, ProfileCompletionService $profileCompletion): View
+    public function index(Request $request, ProfileCompletionService $profileCompletion, ProfilePhotoService $profilePhotos): View
     {
         $user = $request->user();
         $user->loadMissing([
@@ -40,6 +42,11 @@ class DashboardController extends Controller
             'home' => $this->home->forUser($user),
             'activity' => $this->activity->panelsFor($user),
             'profileCompletion' => $profileCompletion->snapshot($user),
+            'profileCompletionForm' => ProfileCompletionFormState::forUser($user),
+            'profileCompletionPhotoPreview' => $profilePhotos->hasStagedPreview($user)
+                ? $profilePhotos->stagedPreviewUrl($user)
+                : $user->profilePhotoUrl(),
+            'hasStagedProfilePhoto' => $profilePhotos->hasStagedPreview($user),
             'locationOptions' => LocationOptions::forPortal(),
             'forceProfileCompletionModal' => (bool) $request->session()->pull('show_profile_completion_modal', false),
         ]);

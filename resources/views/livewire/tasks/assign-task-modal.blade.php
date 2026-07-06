@@ -76,61 +76,51 @@
                             <label for="assign-task-category" class="text-sm font-semibold text-[#0B1F3A]">Category</label>
                             <select
                                 id="assign-task-category"
-                                wire:model.live="taskCategoryId"
+                                wire:model.live="taskCategorySelection"
                                 class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                             >
                                 <option value="">Select category</option>
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
                                 @endforeach
+                                <option value="{{ \App\Livewire\Dashboard\MyTasksModal::CREATE_ONE }}">Create one</option>
                             </select>
-                            @error('taskCategoryId') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                            @if ($taskCategorySelection === \App\Livewire\Dashboard\MyTasksModal::CREATE_ONE)
+                                <input
+                                    type="text"
+                                    wire:model="newCategoryName"
+                                    placeholder="New category name"
+                                    class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                                >
+                            @endif
+                            @error('taskCategorySelection') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                            @error('newCategoryName') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
 
-                        <div
-                            class="relative"
-                            x-data
-                            x-on:click.outside="$wire.set('taskPickerOpen', false)"
-                        >
-                            <label for="assign-task-template" class="text-sm font-semibold text-[#0B1F3A]">Task</label>
-                            <input
+                        <div>
+                            <label for="assign-task-template" class="text-sm font-semibold text-[#0B1F3A]">Task template</label>
+                            <select
                                 id="assign-task-template"
-                                type="search"
-                                wire:model.live.debounce.300ms="taskSearch"
-                                wire:focus="openTaskPicker"
-                                autocomplete="off"
-                                placeholder="{{ $taskCategoryId ? 'Search tasks by name (min. 3 characters)' : 'Select a category first' }}"
-                                @disabled(! $taskCategoryId)
+                                wire:model.live="taskTemplateSelection"
+                                @disabled(! $taskCategorySelection)
                                 class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A] disabled:cursor-not-allowed disabled:bg-slate-100"
                             >
-                            @if ($taskCategoryId && strlen(trim($taskSearch)) > 0 && strlen(trim($taskSearch)) < 3)
-                                <p class="mt-1 text-xs text-slate-500">Type at least 3 characters to search tasks.</p>
+                                <option value="">{{ $taskCategorySelection ? 'Select task template' : 'Select a category first' }}</option>
+                                @foreach ($libraryTasks as $libraryTask)
+                                    <option value="{{ $libraryTask->id }}">{{ $libraryTask->title }}</option>
+                                @endforeach
+                                <option value="{{ \App\Livewire\Dashboard\MyTasksModal::CREATE_ONE }}">Create one</option>
+                            </select>
+                            @if ($taskTemplateSelection === \App\Livewire\Dashboard\MyTasksModal::CREATE_ONE)
+                                <input
+                                    type="text"
+                                    wire:model="newTaskTemplateTitle"
+                                    placeholder="New task title"
+                                    class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                                >
                             @endif
-                            @if ($taskPickerOpen && $taskCategoryId && strlen(trim($taskSearch)) >= 3)
-                                @if ($taskOptions->isNotEmpty())
-                                    <ul
-                                        class="absolute z-20 mt-1 max-h-52 w-full overflow-y-auto rounded-lg border border-slate-300 bg-white py-1 shadow-lg"
-                                        role="listbox"
-                                    >
-                                        @foreach ($taskOptions as $libraryTask)
-                                            <li role="option" wire:key="assign-task-template-{{ $libraryTask->id }}">
-                                                <button
-                                                    type="button"
-                                                    wire:click="selectTask({{ $libraryTask->id }})"
-                                                    class="flex w-full px-3 py-2 text-left text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]"
-                                                >
-                                                    {{ $libraryTask->title }}
-                                                </button>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                @else
-                                    <p class="mt-1 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-500">
-                                        No matching tasks found in this category.
-                                    </p>
-                                @endif
-                            @endif
-                            @error('taskId') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                            @error('taskTemplateSelection') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                            @error('newTaskTemplateTitle') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
                     </div>
 
@@ -183,29 +173,73 @@
                             @error('dueDate') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
 
-                        <div>
+                        <div
+                            class="relative"
+                            x-data
+                            x-on:click.outside="$wire.set('relatedPersonPickerOpen', false)"
+                        >
                             <label for="assign-task-related-person" class="text-sm font-semibold text-[#0B1F3A]">Related person</label>
                             <input
                                 id="assign-task-related-person"
-                                type="text"
-                                wire:model="relatedPerson"
-                                placeholder="Prospect, client, or member name"
+                                type="search"
+                                wire:model.live.debounce.300ms="relatedPersonSearch"
+                                wire:focus="openRelatedPersonPicker"
+                                autocomplete="off"
+                                placeholder="Search prospect, client, or member"
                                 class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                             >
+                            @if ($relatedPersonPickerOpen && strlen(trim($relatedPersonSearch)) >= 3)
+                                @if ($relatedPersonOptions->isNotEmpty())
+                                    <ul
+                                        class="absolute z-20 mt-1 max-h-52 w-full overflow-y-auto rounded-lg border border-slate-300 bg-white py-1 shadow-lg"
+                                        role="listbox"
+                                    >
+                                        @foreach ($relatedPersonOptions as $person)
+                                            <li role="option" wire:key="assign-task-related-person-{{ $person->key }}">
+                                                <button
+                                                    type="button"
+                                                    wire:click="selectRelatedPerson(@js($person->label))"
+                                                    class="flex w-full flex-col px-3 py-2 text-left text-sm text-[#0B1F3A] hover:bg-[#FFF9EA]"
+                                                >
+                                                    <span class="font-semibold">{{ $person->label }}</span>
+                                                    <span class="text-xs text-slate-500">{{ $person->subtitle }}@if ($person->meta) · {{ $person->meta }}@endif</span>
+                                                </button>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    <p class="mt-1 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-500">
+                                        No matching people found.
+                                    </p>
+                                @endif
+                            @endif
                             @error('relatedPerson') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
                     </div>
 
                     <div>
                         <label for="assign-task-related-module" class="text-sm font-semibold text-[#0B1F3A]">Related module</label>
-                        <input
+                        <select
                             id="assign-task-related-module"
-                            type="text"
-                            wire:model="relatedModule"
-                            placeholder="e.g. Prospects, Training, FNA"
+                            wire:model.live="relatedModuleSelection"
                             class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                         >
-                        @error('relatedModule') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                            <option value="">Select module</option>
+                            @foreach ($relatedModules as $module)
+                                <option value="{{ $module }}">{{ $module }}</option>
+                            @endforeach
+                            <option value="{{ \App\Livewire\Dashboard\MyTasksModal::MODULE_OTHER }}">Other</option>
+                        </select>
+                        @if ($relatedModuleSelection === \App\Livewire\Dashboard\MyTasksModal::MODULE_OTHER)
+                            <input
+                                type="text"
+                                wire:model="relatedModuleOther"
+                                placeholder="Custom module name"
+                                class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                            >
+                        @endif
+                        @error('relatedModuleSelection') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                        @error('relatedModuleOther') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
 
                     <div>

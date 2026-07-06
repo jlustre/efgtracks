@@ -67,8 +67,8 @@
                     {{ $label }}
                     @if ($key === 'annual-premium')
                         <span class="ml-1 rounded-full bg-[#C8A24A]/20 px-2 py-0.5 text-xs text-[#8A6A1F]">${{ number_format($memberTabs['annualPremiumTotal']) }}</span>
-                    @elseif ($key === 'licenses' && ($user->profile?->insurance_licenses ?? []) !== [])
-                        <span class="ml-1 rounded-full bg-[#C8A24A]/20 px-2 py-0.5 text-xs text-[#8A6A1F]">{{ count($user->profile->insurance_licenses) }}</span>
+                    @elseif ($key === 'licenses' && ($user->profile?->is_licensed_life_insurance ?? false))
+                        <span class="ml-1 rounded-full bg-[#C8A24A]/20 px-2 py-0.5 text-xs text-[#8A6A1F]">{{ count($user->profile->insurance_licenses ?? []) }}</span>
                     @endif
                 </button>
             @endforeach

@@ -6,6 +6,7 @@ use App\Models\Prospect;
 use App\Models\ProspectAccessLog;
 use App\Models\ProspectShare;
 use App\Models\ProspectSharePermission;
+use App\Services\Prospects\CrmGovernanceService;
 use App\Services\Prospects\ProspectShareService;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Url;
@@ -76,7 +77,7 @@ class ProspectPermissions extends Component
         $this->bulkPreset = 'private';
     }
 
-    public function render(): View
+    public function render(CrmGovernanceService $governance): View
     {
         $user = auth()->user();
 
@@ -126,6 +127,7 @@ class ProspectPermissions extends Component
                 ->orderBy('sort_order')
                 ->get(['id', 'name', 'key']),
             'visibilityPresets' => config('prospects.visibility_presets', []),
+            'governanceReport' => $governance->reportFor($user),
         ]);
     }
 }

@@ -78,7 +78,8 @@ function syncActiveLinkFromUrl(nav) {
             if (target.origin !== current.origin) {
                 active = false;
             } else if (link.dataset.activeStrict === 'true') {
-                active = target.pathname.replace(/\/$/, '') === current.pathname.replace(/\/$/, '');
+                active = target.pathname.replace(/\/$/, '') === current.pathname.replace(/\/$/, '')
+                    && target.search === current.search;
             } else {
                 const targetPath = target.pathname.replace(/\/$/, '') || '/';
                 const currentPath = current.pathname.replace(/\/$/, '') || '/';

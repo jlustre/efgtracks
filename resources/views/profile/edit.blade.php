@@ -154,6 +154,7 @@
             @include('profile.partials.invitation-history-modal', [
                 'invitationHistory' => $invitationHistory,
                 'invitationEmails' => $invitationEmails,
+                'highlightInvitationId' => request()->integer('invitation_id') ?: null,
             ])
         @endif
     </div>

@@ -46,11 +46,11 @@ class EmailTemplateSeeder extends Seeder
             'body' => '<p class="isSelectedEnd">Hello {{ cfm_name }},</p>
                 <p class="isSelectedEnd">You have been selected to serve as the Certified Field Mentor (CFM) for a new associate entering the Field Apprenticeship Program (FAP) within {{ app_name }}.</p>
                 <h3>New Trainee Information</h3>
-                <p class="isSelectedEnd"><strong>Member Name</strong>: {{ member_name }}<br><strong>Sponsored By</strong>: {{ sponsor_name }}<strong><br>Member Email:</strong> {{ member_email }}<br><strong>Profile Link</strong>: {{ base_url }}/team/member/{{ member_id }}/profile</p>
+                <p class="isSelectedEnd"><strong>Member Name</strong>: {{ member_name }}<br><strong>Sponsored By</strong>: {{ sponsor_name }}<strong><br>Member Email:</strong> {{ member_email }}<br><strong>Profile Link</strong>: <a href="{{ base_url }}/team/member/{{ member_id }}/profile" target="_blank" rel="noopener">View {{ member_name }}&rsquo;s profile</a></p>
                 <h3>Action Required</h3>
                 <p class="isSelectedEnd">Please review and confirm this mentorship assignment so the associate\'s onboarding, training, and field development activities can begin.</p>
                 <p class="isSelectedEnd">Confirm Assignment:</p>
-                <p class="isSelectedEnd">{{ confirmation_url }}</p>
+                <p class="isSelectedEnd"><a href="{{ confirmation_url }}" target="_blank" rel="noopener">Confirm this mentorship assignment</a></p>
                 <h3>Your Role as a Certified Field Mentor</h3>
                 <p class="isSelectedEnd">As a CFM, you play a vital role in helping new associates:</p>
                 <ul data-spread="false">
@@ -62,7 +62,7 @@ class EmailTemplateSeeder extends Seeder
                 </ul>
                 <h3>Review Pending Assignments</h3>
                 <p class="isSelectedEnd">You may also access your CFM Dashboard to review this and any other pending mentorship assignments:</p>
-                <p class="isSelectedEnd">{{ cfm_portal_url }}</p>
+                <p class="isSelectedEnd"><a href="{{ base_url }}{{ cfm_portal_url }}" target="_blank" rel="noopener">Open CFM Dashboard</a></p>
                 <p class="isSelectedEnd">Thank you for your leadership, commitment, and willingness to invest in the success of our newest associates.</p>
                 <p class="isSelectedEnd">Together, we build stronger leaders, stronger teams, and a stronger organization.</p>
                 <p class="isSelectedEnd">Best regards,</p>

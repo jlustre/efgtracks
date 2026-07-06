@@ -2,13 +2,13 @@
 
 namespace App\Services\Prospects;
 
+use App\Events\Prospects\ProspectStageChanged;
 use App\Models\PipelineStage;
 use App\Models\Prospect;
 use App\Models\ProspectActivity;
+use App\Models\ProspectCommunication;
 use App\Models\ProspectFunnel;
 use App\Models\ProspectFunnelStage;
-use App\Events\Prospects\ProspectStageChanged;
-use App\Models\ProspectCommunication;
 use App\Models\ProspectNote;
 use App\Models\ProspectStageHistory;
 use App\Models\User;
@@ -18,6 +18,11 @@ use Illuminate\Support\Facades\DB;
 
 class ProspectFunnelService
 {
+    public function __construct(
+        private readonly CrmAutomationService $automations,
+        private readonly ProspectTimelineService $timeline,
+    ) {}
+
     /**
      * @param  array<string, mixed>  $attributes
      */
@@ -149,7 +154,79 @@ class ProspectFunnelService
             }
         }
 
+        $this->automations->handleActivityLogged($activity->fresh(['prospect', 'user']));
+
         return $activity->fresh();
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    public function updateActivity(Prospect $prospect, User $actor, ProspectActivity $activity, array $attributes): ProspectActivity
+    {
+        abort_unless($activity->prospect_id === $prospect->id, 404);
+
+        $metadata = is_array($activity->metadata) ? $activity->metadata : [];
+
+        if (filled($attributes['subject'] ?? null)) {
+            $metadata['subject'] = $attributes['subject'];
+        } else {
+            unset($metadata['subject']);
+        }
+
+        $activity->update([
+            'activity_type' => $attributes['activity_type'],
+            'occurred_at' => $attributes['occurred_at'] ?? $activity->occurred_at,
+            'duration_minutes' => $attributes['duration_minutes'] ?? null,
+            'outcome' => $attributes['outcome'] ?? null,
+            'notes' => $attributes['notes'] ?? null,
+            'next_action' => $attributes['next_action'] ?? null,
+            'next_follow_up_at' => $attributes['next_follow_up_at'] ?? null,
+            'metadata' => $metadata !== [] ? $metadata : null,
+        ]);
+
+        if (filled($attributes['pipeline_stage_id'] ?? null)) {
+            $stageId = (int) $attributes['pipeline_stage_id'];
+
+            if ($stageId !== (int) $prospect->pipeline_stage_id) {
+                $stageLabel = $this->stageLabelForFunnel($prospect->prospect_funnel_id, $stageId);
+                $activity->update([
+                    'metadata' => array_merge($activity->metadata ?? [], [
+                        'pipeline_stage_id' => $stageId,
+                        'pipeline_stage_name' => $stageLabel,
+                    ]),
+                ]);
+
+                $this->updateProspect($prospect->fresh(), $actor, [
+                    'pipeline_stage_id' => $stageId,
+                ], 'activity_log');
+            }
+        }
+
+        $prospect->refresh();
+
+        $updates = [];
+
+        if ($activity->occurred_at && (
+            ! $prospect->last_contacted_at
+            || $activity->occurred_at->greaterThan($prospect->last_contacted_at)
+        )) {
+            $updates['last_contacted_at'] = $activity->occurred_at;
+        }
+
+        if ($activity->next_follow_up_at) {
+            $updates['next_follow_up_at'] = $activity->next_follow_up_at;
+        }
+
+        if ($activity->occurred_at) {
+            $updates['last_activity_at'] = $activity->occurred_at;
+        }
+
+        if ($updates !== []) {
+            $prospect->update($updates);
+        }
+
+        return $activity->fresh(['user']);
     }
 
     /**
@@ -176,6 +253,8 @@ class ProspectFunnelService
             'next_follow_up_at' => $communication->next_follow_up_at ?? $prospect->next_follow_up_at,
         ]);
 
+        $this->automations->handleCommunicationLogged($communication->fresh(['prospect', 'user']));
+
         return $communication;
     }
 
@@ -198,63 +277,7 @@ class ProspectFunnelService
      */
     public function timelineFor(Prospect $prospect): array
     {
-        $items = collect();
-
-        $prospect->loadMissing(['stageHistory.changedBy', 'stageHistory.fromStage', 'stageHistory.toStage']);
-
-        foreach ($prospect->stageHistory as $history) {
-            $from = $history->fromStage?->name ?? 'None';
-            $to = $history->toStage?->name ?? 'None';
-            $items->push([
-                'type' => 'stage',
-                'label' => 'Stage change',
-                'body' => "{$from} → {$to}",
-                'actor' => $history->changedBy?->name ?? 'System',
-                'occurred_at' => $history->created_at,
-            ]);
-        }
-
-        foreach ($prospect->activities()->with('user')->latest('occurred_at')->limit(50)->get() as $activity) {
-            $items->push([
-                'type' => 'activity',
-                'label' => str($activity->activity_type)->replace('_', ' ')->title()->toString(),
-                'body' => trim(($activity->outcome ? $activity->outcome.' — ' : '').($activity->notes ?? '')),
-                'actor' => $activity->user?->name ?? 'Unknown',
-                'occurred_at' => $activity->occurred_at,
-            ]);
-        }
-
-        foreach ($prospect->notes()->with('user')->latest()->limit(50)->get() as $note) {
-            $items->push([
-                'type' => 'note',
-                'label' => $note->is_private ? 'Private note' : 'Note',
-                'body' => $note->note,
-                'actor' => $note->user?->name ?? 'Unknown',
-                'occurred_at' => $note->created_at,
-            ]);
-        }
-
-        foreach ($prospect->communications()->with(['user', 'type'])->latest('contacted_at')->limit(50)->get() as $communication) {
-            $typeName = $communication->type?->name ?? 'Communication';
-            $direction = str($communication->direction)->title()->toString();
-            $duration = $communication->duration_minutes ? " ({$communication->duration_minutes} min)" : '';
-            $items->push([
-                'type' => 'communication',
-                'label' => "{$typeName} · {$direction}{$duration}",
-                'body' => trim(($communication->outcome ? $communication->outcome.' — ' : '').($communication->notes ?? '')),
-                'actor' => $communication->user?->name ?? 'Unknown',
-                'occurred_at' => $communication->contacted_at,
-            ]);
-        }
-
-        return $items
-            ->sortByDesc(fn (array $item) => $item['occurred_at'])
-            ->values()
-            ->map(fn (array $item): array => [
-                ...$item,
-                'occurred_at' => $item['occurred_at']->timezone(config('app.timezone'))->format('M j, Y g:i A'),
-            ])
-            ->all();
+        return $this->timeline->forProspect($prospect);
     }
 
     public function funnelsForSelect(): Collection
@@ -366,6 +389,64 @@ class ProspectFunnelService
                 ...$stage,
                 'prospect_count' => (int) ($counts[$stage['id']] ?? 0),
             ]);
+    }
+
+    /**
+     * @return Collection<int, array{key: string, label: string, color: string, stages: Collection<int, object>}>
+     */
+    public function pipelineSummaryGroupedFor(User $user, ?int $funnelId = null): Collection
+    {
+        $funnelId = $funnelId ?? $this->primaryFunnelIdFor($user);
+        $funnelKey = ProspectFunnel::query()->whereKey($funnelId)->value('key') ?? 'insurance';
+        $summary = $this->pipelineSummaryFor($user, $funnelId);
+        $groupDefinitions = config("crm-funnels.pipeline_summary_groups.{$funnelKey}", []);
+
+        $slugToGroupKey = [];
+        foreach ($groupDefinitions as $definition) {
+            foreach ($definition['slugs'] as $slug) {
+                $slugToGroupKey[$slug] = $definition['key'];
+            }
+        }
+
+        $groups = collect($groupDefinitions)->mapWithKeys(function (array $definition): array {
+            return [
+                $definition['key'] => [
+                    'key' => $definition['key'],
+                    'label' => $definition['label'],
+                    'color' => $definition['color'] ?? 'slate',
+                    'stages' => collect(),
+                ],
+            ];
+        });
+
+        $otherStages = collect();
+
+        foreach ($summary as $stage) {
+            $groupKey = $slugToGroupKey[$stage->slug ?? ''] ?? null;
+
+            if ($groupKey && $groups->has($groupKey)) {
+                $group = $groups->get($groupKey);
+                $group['stages']->push($stage);
+                $groups->put($groupKey, $group);
+            } else {
+                $otherStages->push($stage);
+            }
+        }
+
+        $result = $groups
+            ->values()
+            ->filter(fn (array $group): bool => $group['stages']->isNotEmpty());
+
+        if ($otherStages->isNotEmpty()) {
+            $result->push([
+                'key' => 'other',
+                'label' => 'Other Stages',
+                'color' => 'slate',
+                'stages' => $otherStages,
+            ]);
+        }
+
+        return $result;
     }
 
     public function resolveFunnel(string $funnelType, ?int $funnelId = null): ProspectFunnel

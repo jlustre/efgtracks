@@ -11,7 +11,7 @@ use Livewire\Component;
 
 class ProspectActivityLogSummary extends Component
 {
-    public string $grouping = 'daily';
+    public string $grouping = 'monthly';
 
     public string $startDate = '';
 

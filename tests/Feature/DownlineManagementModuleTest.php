@@ -350,6 +350,46 @@ class DownlineManagementModuleTest extends TestCase
             ->assertSee('Make this member the top card');
     }
 
+    public function test_my_directs_page_lists_only_direct_recruits_with_search_filter_and_pagination(): void
+    {
+        $this->seed([
+            RankSeeder::class,
+            RolePermissionSeeder::class,
+            TeamSeeder::class,
+            DownlineManagementSeeder::class,
+        ]);
+
+        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner->forceFill(['email_verified_at' => now()])->save();
+        $direct = User::where('sponsor_id', $owner->id)->firstOrFail();
+        $indirect = User::where('sponsor_id', $direct->id)->firstOrFail();
+
+        $this->actingAs($owner)
+            ->get(route('team.directs'))
+            ->assertOk()
+            ->assertSee('My Directs', false)
+            ->assertSee('Search &amp; Filter', false)
+            ->assertSee('Total Directs', false)
+            ->assertSee('View profile details', false)
+            ->assertSee($direct->name, false)
+            ->assertDontSee($indirect->name, false);
+
+        $this->actingAs($owner)
+            ->get(route('team.directs', ['search' => $direct->name]))
+            ->assertOk()
+            ->assertSee($direct->name, false);
+
+        $this->actingAs($owner)
+            ->get(route('team.directs', ['search' => 'no-such-direct-xyz']))
+            ->assertOk()
+            ->assertSee('No direct members found', false);
+
+        $this->actingAs($owner)
+            ->get(route('team.directs'))
+            ->assertOk()
+            ->assertSee(route('team.member.profile', $direct), false);
+    }
+
     public function test_downline_export_requires_export_permission(): void
     {
         $this->seed([

@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Support\LocationOptions;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class UpdateProfileInsuranceLicensesRequest extends FormRequest
@@ -17,7 +18,13 @@ class UpdateProfileInsuranceLicensesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'insurance_licenses' => ['nullable', 'array'],
+            'is_licensed_life_insurance' => ['nullable', 'boolean'],
+            'insurance_licenses' => [
+                Rule::requiredIf(fn (): bool => $this->boolean('is_licensed_life_insurance')),
+                'nullable',
+                'array',
+                'min:1',
+            ],
             'insurance_licenses.*' => ['string', 'max:120'],
         ];
     }
@@ -41,9 +48,18 @@ class UpdateProfileInsuranceLicensesRequest extends FormRequest
      */
     public function normalizedInsuranceLicenses(): array
     {
+        if (! $this->boolean('is_licensed_life_insurance')) {
+            return [];
+        }
+
         return LocationOptions::normalizeLicensedJurisdictionKeys(
             $this->input('insurance_licenses', [])
         );
+    }
+
+    public function isLicensedLifeInsurance(): bool
+    {
+        return $this->boolean('is_licensed_life_insurance');
     }
 
     protected function failedValidation(Validator $validator): void

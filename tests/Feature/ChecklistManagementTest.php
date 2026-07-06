@@ -62,6 +62,51 @@ class ChecklistManagementTest extends TestCase
             ->assertDontSee('Complete Member Profile');
     }
 
+    public function test_admin_checklist_page_shows_quick_type_filter_buttons_with_persistent_results(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $this->seed(ChecklistTypeSeeder::class);
+        $this->seed(ChecklistSeeder::class);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+
+        $onboardingTypeId = ChecklistType::query()->where('code', 'onboarding')->value('id');
+        $fapTypeId = ChecklistType::query()->where('code', 'fap')->value('id');
+
+        $this->actingAs($admin)
+            ->get(route('admin.management.resource.index', 'checklists'))
+            ->assertOk()
+            ->assertSee('Checklist Type', false)
+            ->assertSee('Onboarding', false)
+            ->assertSee('FAP', false)
+            ->assertSee('CFM Mentoring', false)
+            ->assertSee('CFM Training', false);
+
+        $this->actingAs($admin)
+            ->get(route('admin.management.resource.index', ['checklists', 'checklist_type' => $onboardingTypeId]))
+            ->assertOk()
+            ->assertSee('aria-pressed="true"', false)
+            ->assertSee('Complete Member Profile')
+            ->assertDontSee('Pass Licensing Exam');
+
+        $this->actingAs($admin)
+            ->get(route('admin.management.resource.index', [
+                'checklists',
+                'checklist_type' => $onboardingTypeId,
+                'search' => 'Profile',
+            ]))
+            ->assertOk()
+            ->assertSee('Complete Member Profile')
+            ->assertSee('checklist_type='.$onboardingTypeId, false);
+
+        $this->actingAs($admin)
+            ->get(route('admin.management.resource.index', ['checklists', 'checklist_type' => $fapTypeId]))
+            ->assertOk()
+            ->assertSee('aria-pressed="true"', false)
+            ->assertDontSee('Complete Member Profile');
+    }
+
     public function test_admin_can_update_checklist_seeder_from_list(): void
     {
         $this->seed(RolePermissionSeeder::class);

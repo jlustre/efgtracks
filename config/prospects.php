@@ -17,10 +17,20 @@ return [
     ],
 
     'funnel_types' => [
-        'insurance' => 'Insurance Prospect',
-        'recruiting' => 'Recruiting Prospect',
-        'both' => 'Insurance & Recruiting',
+        'insurance' => 'Sales',
+        'recruiting' => 'Recruiting',
+        'both' => 'Both',
     ],
+
+    'pipeline_labels' => [
+        'insurance' => 'Sales',
+        'recruiting' => 'Recruiting',
+        'both' => 'Both',
+    ],
+
+    'sales_funnel_types' => ['insurance', 'both'],
+
+    'recruiting_funnel_types' => ['recruiting', 'both'],
 
     'fna_statuses' => [
         'not_started' => 'Not Started',
@@ -75,12 +85,16 @@ return [
             'followup_type' => 'underwriting_check',
             'priority' => 'high',
             'offset_days' => 3,
+            'create_task' => true,
+            'task_title' => 'Confirm underwriting documents',
             'notes' => 'Confirm underwriting documents received.',
         ],
         'presentation-completed' => [
             'followup_type' => 'post_presentation',
             'priority' => 'high',
             'offset_days' => 2,
+            'create_task' => true,
+            'task_title' => 'Schedule post-presentation follow-up',
             'notes' => 'Schedule follow-up after presentation.',
         ],
     ],
@@ -254,6 +268,35 @@ return [
             'message' => 'A scheduled follow-up is overdue — act today.',
             'suggested_action' => 'act_today',
             'suggested_due_offset_days' => 0,
+        ],
+    ],
+
+    'ai_scoring' => [
+        'interest_level' => [
+            'hot' => 30,
+            'warm' => 18,
+            'cold' => 6,
+        ],
+        'priority' => [
+            'urgent' => 18,
+            'high' => 15,
+            'medium' => 8,
+            'low' => 3,
+        ],
+        'recency' => [
+            'contacted_3d' => 15,
+            'contacted_7d' => 8,
+            'stale_14d_penalty' => -10,
+        ],
+        'calendar' => [
+            'upcoming_meeting' => 8,
+            'completed_meeting' => 10,
+            'no_show_penalty' => -12,
+        ],
+        'recruiting_traits' => [
+            'business_minded' => 15,
+            'employed_full_time' => 8,
+            'legal_resident' => 8,
         ],
     ],
 

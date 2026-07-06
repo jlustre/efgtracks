@@ -5,7 +5,7 @@
     <div class="flex gap-2 overflow-x-auto p-3">
         @foreach ([
             ['Recruiting Pipeline', route('team.recruiting.index'), true],
-            ['Pipeline Board', route('team.prospects.pipeline'), true],
+            ['Sales Pipeline', route('team.prospects.pipeline'), true],
             ['Follow-Ups', route('team.prospects.follow-ups'), true],
             ['Appointments', route('team.prospects.appointments'), true],
             ['Analytics', route('team.prospects.analytics'), true],

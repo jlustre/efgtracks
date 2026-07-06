@@ -52,6 +52,19 @@ class TaskCategorySeeder extends Seeder
           ],
           3 => 
           [
+            'name' => 'Onboarding',
+            'slug' => 'onboarding',
+            'description' => 'Day 1 scheduling and new-member onboarding checklist steps.',
+            'action_route' => 'onboarding.index',
+            'action_url' => NULL,
+            'action_label' => 'Open My Onboarding',
+            'icon' => 'onboarding',
+            'accent_class' => 'bg-blue-50 text-blue-700 border-blue-100',
+            'sort_order' => 35,
+            'is_active' => true,
+          ],
+          4 => 
+          [
             'name' => 'Training',
             'slug' => 'training',
             'description' => 'Courses, lessons, certifications, and academy progress.',
@@ -63,7 +76,7 @@ class TaskCategorySeeder extends Seeder
             'sort_order' => 40,
             'is_active' => true,
           ],
-          4 => 
+          5 => 
           [
             'name' => 'CFM Mentorship',
             'slug' => 'cfm-mentorship',
@@ -76,7 +89,7 @@ class TaskCategorySeeder extends Seeder
             'sort_order' => 50,
             'is_active' => true,
           ],
-          5 => 
+          6 => 
           [
             'name' => 'Field Apprenticeship',
             'slug' => 'field-apprenticeship',
@@ -89,7 +102,7 @@ class TaskCategorySeeder extends Seeder
             'sort_order' => 60,
             'is_active' => true,
           ],
-          6 => 
+          7 => 
           [
             'name' => 'Rank Advancement',
             'slug' => 'rank-advancement',
@@ -102,7 +115,7 @@ class TaskCategorySeeder extends Seeder
             'sort_order' => 70,
             'is_active' => true,
           ],
-          7 => 
+          8 => 
           [
             'name' => 'Team Meeting',
             'slug' => 'team-meeting',
@@ -115,7 +128,7 @@ class TaskCategorySeeder extends Seeder
             'sort_order' => 80,
             'is_active' => true,
           ],
-          8 => 
+          9 => 
           [
             'name' => 'Resource Review',
             'slug' => 'resource-review',
@@ -128,7 +141,7 @@ class TaskCategorySeeder extends Seeder
             'sort_order' => 90,
             'is_active' => true,
           ],
-          9 => 
+          10 => 
           [
             'name' => 'Personal',
             'slug' => 'personal',
@@ -141,7 +154,20 @@ class TaskCategorySeeder extends Seeder
             'sort_order' => 100,
             'is_active' => true,
           ],
-          10 => 
+          11 => 
+          [
+            'name' => 'Assign a CFM',
+            'slug' => 'assign-a-cfm',
+            'description' => 'Match new members with Certified Field Mentors.',
+            'action_route' => 'team.cfms',
+            'action_url' => NULL,
+            'action_label' => 'Assign CFM',
+            'icon' => 'mentor',
+            'accent_class' => 'bg-indigo-50 text-indigo-700 border-indigo-100',
+            'sort_order' => 45,
+            'is_active' => true,
+          ],
+          12 => 
           [
             'name' => 'Admin',
             'slug' => 'admin',

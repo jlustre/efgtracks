@@ -2,6 +2,7 @@
 
 namespace App\Livewire\CfmEffectiveness;
 
+use App\Models\CfmEffectiveness\CfmAoEvaluation;
 use App\Models\User;
 use App\Services\CfmEffectiveness\CfmAoEvaluationService;
 use Carbon\Carbon;
@@ -75,6 +76,12 @@ class AoEvaluationCenter extends Component
         return view('livewire.cfm-effectiveness.ao-evaluation-center', [
             'cfms' => $cfms,
             'categories' => config('cfm-effectiveness.ao_scorecard_categories', []),
+            'recentEvaluations' => CfmAoEvaluation::query()
+                ->with(['cfm', 'evaluator'])
+                ->where('status', 'submitted')
+                ->latest('submitted_at')
+                ->limit(12)
+                ->get(),
         ]);
     }
 }

@@ -20,7 +20,7 @@
             <button type="button" @click="activeView = 'team'" class="inline-flex items-center gap-1.5 rounded-md border border-[#C8A24A]/50 px-3.5 py-2 text-sm font-medium text-[#C8A24A] transition hover:bg-[#C8A24A]/10">
                 Team Tasks
             </button>
-            <button type="button" @click="showNewTask = true" class="inline-flex items-center gap-1.5 rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] shadow-sm transition hover:bg-[#D8B75F]">
+            <button type="button" onclick="Livewire.dispatch('open-my-tasks-modal', { createForm: true })" class="inline-flex items-center gap-1.5 rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] shadow-sm transition hover:bg-[#D8B75F]">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
                 New Task
             </button>

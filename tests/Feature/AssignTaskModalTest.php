@@ -57,13 +57,13 @@ class AssignTaskModalTest extends TestCase
             ->dispatch('open-assign-task-modal')
             ->assertSet('show', true)
             ->call('selectAssignee', $assignee->id)
-            ->set('taskCategoryId', $task->task_category_id)
-            ->call('selectTask', $task->id)
+            ->set('taskCategorySelection', (string) $task->task_category_id)
+            ->set('taskTemplateSelection', (string) $task->id)
             ->set('priority', 'high')
             ->set('status', 'to_do')
             ->set('dueDate', now()->addDay()->toDateString())
             ->set('additionalNotes', 'Please call before noon.')
-            ->set('relatedPerson', 'Alex Rivera')
+            ->call('selectRelatedPerson', 'Alex Rivera')
             ->call('assign')
             ->assertSet('show', false);
 
@@ -112,7 +112,7 @@ class AssignTaskModalTest extends TestCase
             ->assertSee('Alex Searchable');
     }
 
-    public function test_task_search_filters_by_title_after_category_is_selected(): void
+    public function test_task_template_select_lists_category_templates(): void
     {
         $this->seed([
             RolePermissionSeeder::class,
@@ -128,11 +128,32 @@ class AssignTaskModalTest extends TestCase
         Livewire::actingAs($user)
             ->test(AssignTaskModal::class)
             ->dispatch('open-assign-task-modal')
-            ->set('taskCategoryId', $task->task_category_id)
-            ->set('taskSearch', 'Fo')
-            ->assertSet('taskPickerOpen', false)
-            ->set('taskSearch', 'Fol')
-            ->assertSet('taskPickerOpen', true)
-            ->assertSee('Follow up with a prospect');
+            ->set('taskCategorySelection', (string) $task->task_category_id)
+            ->assertSee('Follow up with a prospect')
+            ->assertSee('Create one');
+    }
+
+    public function test_assignee_selection_displays_name_only(): void
+    {
+        $this->seed([
+            RolePermissionSeeder::class,
+            TeamSeeder::class,
+        ]);
+
+        $teamId = (int) DB::table('teams')->value('id');
+
+        $user = User::factory()->create([
+            'team_id' => $teamId,
+            'name' => 'Jordan Assignee',
+            'email' => 'jordan.assignee@example.com',
+        ]);
+        $user->assignRole('member');
+
+        Livewire::actingAs($user)
+            ->test(AssignTaskModal::class)
+            ->dispatch('open-assign-task-modal')
+            ->call('selectAssignee', $user->id)
+            ->assertSet('assigneeSearch', 'Jordan Assignee')
+            ->assertSet('assigneeSearch', fn (string $value): bool => ! str_contains($value, '@'));
     }
 }

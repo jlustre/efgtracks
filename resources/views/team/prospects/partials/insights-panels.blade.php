@@ -65,7 +65,7 @@
     </section>
 
     <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 class="text-base font-semibold text-[#0B1F3A]">Recent communications</h2>
+        <h2 class="text-base font-semibold text-[#0B1F3A]">Communication Timeline</h2>
         <ul class="mt-4 divide-y divide-slate-100">
             @forelse ($recentCommunications as $communication)
                 <li class="py-2.5">
@@ -85,7 +85,7 @@
     <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div class="flex items-center justify-between gap-2">
             <h2 class="text-base font-semibold text-[#0B1F3A]">Shared with me</h2>
-            <a href="{{ route('team.prospects.shared-with-me') }}" class="text-sm font-semibold text-[#8A6A1F] hover:underline">Open</a>
+            <a href="{{ route('team.prospects.screen', 'prospects') }}#shared-with-me" class="text-sm font-semibold text-[#8A6A1F] hover:underline">View all</a>
         </div>
         <ul class="mt-4 divide-y divide-slate-100">
             @forelse ($sharedWithMe as $share)
@@ -105,7 +105,7 @@
 
     <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base font-semibold text-[#0B1F3A]">Import history</h2>
+            <h2 class="text-base font-semibold text-[#0B1F3A]">Import & Duplicates</h2>
             <a href="{{ route('team.prospects.import') }}" class="text-sm font-semibold text-[#8A6A1F] hover:underline">Import</a>
         </div>
         @if ($recentImport)

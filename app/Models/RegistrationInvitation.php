@@ -71,14 +71,21 @@ class RegistrationInvitation extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query
+            ->notUsedForRegistration()
             ->whereNull('revoked_at')
-            ->whereNull('accepted_at')
-            ->whereColumn('uses_count', '<', 'max_uses')
             ->where(function (Builder $query): void {
                 $query
                     ->whereNull('expires_at')
                     ->orWhere('expires_at', '>', now());
             });
+    }
+
+    public function scopeNotUsedForRegistration(Builder $query): Builder
+    {
+        return $query
+            ->whereNull('accepted_at')
+            ->whereNull('accepted_by')
+            ->whereColumn('uses_count', '<', 'max_uses');
     }
 
     public function scopeActiveForEmail(Builder $query, string $email): Builder
@@ -88,13 +95,28 @@ class RegistrationInvitation extends Model
             ->where('email', strtolower($email));
     }
 
+    public function scopePendingEmailFollowUp(Builder $query): Builder
+    {
+        return $query
+            ->active()
+            ->whereNull('last_emailed_at');
+    }
+
     public function isAvailable(): bool
     {
         return $this->revoked_at === null
             && $this->accepted_at === null
+            && $this->accepted_by === null
             && ($this->expires_at === null || $this->expires_at->isFuture())
             && $this->uses_count < $this->max_uses
             && (bool) $this->sponsor?->is_active;
+    }
+
+    public function hasCompletedRegistration(): bool
+    {
+        return $this->accepted_at !== null
+            || $this->accepted_by !== null
+            || $this->uses_count >= $this->max_uses;
     }
 
     public function statusKey(): string

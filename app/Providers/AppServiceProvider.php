@@ -42,6 +42,14 @@ class AppServiceProvider extends ServiceProvider
             \App\Models\MessageCenterAnnouncement::class,
             \App\Policies\AnnouncementPolicy::class,
         );
+        \Illuminate\Support\Facades\Gate::policy(
+            \App\Models\Backup::class,
+            \App\Policies\BackupPolicy::class,
+        );
+        \Illuminate\Support\Facades\Gate::policy(
+            \App\Models\RestoreLog::class,
+            \App\Policies\RestoreLogPolicy::class,
+        );
 
         Event::listen(
             \App\Events\Fna\FnaSubmittedForReview::class,
@@ -114,6 +122,10 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(
             \App\Events\Prospects\ProspectStageChanged::class,
             [\App\Listeners\Prospects\SendProspectStageChangedNotification::class, 'handle'],
+        );
+        Event::listen(
+            \Illuminate\Auth\Events\Verified::class,
+            [\App\Listeners\HandleNewMemberEmailVerified::class, 'handle'],
         );
     }
 }

@@ -39,68 +39,13 @@
             </div>
 
             <div class="overflow-y-auto p-6">
-                @if ($activeTab === 'activity')
-                    <div class="mb-4 flex flex-wrap gap-2">
-                        @foreach ($quickActivityTypes as $type => $label)
-                            <button
-                                type="button"
-                                wire:key="quick-activity-{{ $type }}"
-                                wire:click="setQuickActivity('{{ $type }}')"
-                                @class([
-                                    'rounded-full border px-3 py-1 text-xs font-semibold transition',
-                                    'border-[#C8A24A] bg-[#FFF4CF] text-[#0B1F3A]' => $activity_type === $type,
-                                    'border-slate-200 bg-white text-slate-600 hover:border-[#C8A24A]' => $activity_type !== $type,
-                                ])
-                            >
-                                {{ $label }}
-                            </button>
-                        @endforeach
-                    </div>
-
-                    <form wire:submit="saveActivity" class="grid gap-3 md:grid-cols-2">
-                        <label class="block md:col-span-2">
-                            <span class="text-sm font-semibold text-slate-700">Activity Type</span>
-                            <select wire:model.live="activity_type" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
-                                @foreach ($activityTypes as $value => $label)
-                                    <option value="{{ $value }}">{{ $label }}</option>
-                                @endforeach
-                            </select>
-                        </label>
-                        <label class="block">
-                            <span class="text-sm font-semibold text-slate-700">Date & Time</span>
-                            <input wire:model="activity_occurred_at" type="datetime-local" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
-                            @error('activity_occurred_at') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                        </label>
-                        <label class="block">
-                            <span class="text-sm font-semibold text-slate-700">Pipeline Stage</span>
-                            <select wire:model="pipeline_stage_id" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
-                                @foreach ($stages as $stage)
-                                    <option value="{{ $stage['id'] }}">{{ $stage['label'] }}</option>
-                                @endforeach
-                            </select>
-                            @error('pipeline_stage_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                        </label>
-                        <label class="block">
-                            <span class="text-sm font-semibold text-slate-700">Outcome</span>
-                            <input wire:model="activity_outcome" class="mt-1 block w-full rounded-lg border-slate-300 text-sm" placeholder="Connected, left voicemail…">
-                        </label>
-                        <label class="block md:col-span-2">
-                            <span class="text-sm font-semibold text-slate-700">Notes</span>
-                            <textarea wire:model="activity_notes" rows="3" class="mt-1 block w-full rounded-lg border-slate-300 text-sm"></textarea>
-                        </label>
-                        <label class="block md:col-span-2">
-                            <span class="text-sm font-semibold text-slate-700">Next Action</span>
-                            <input wire:model="activity_next_action" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
-                        </label>
-                        <label class="block md:col-span-2">
-                            <span class="text-sm font-semibold text-slate-700">Next Follow-Up</span>
-                            <input wire:model="activity_next_follow_up_at" type="datetime-local" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
-                        </label>
-                        <div class="flex justify-end gap-2 md:col-span-2">
-                            <button type="button" wire:click="close" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
-                            <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">Save Activity</button>
-                        </div>
-                    </form>
+                @if ($activeTab === 'activity' && $prospectId)
+                    <livewire:prospects.prospect-activity-log-form
+                        :prospect-id="$prospectId"
+                        :initial-activity-type="$initialActivityType"
+                        :embedded="true"
+                        :key="'quick-log-activity-form-'.$prospectId.'-'.$activityFormKey"
+                    />
                 @endif
 
                 @if ($activeTab === 'communication')

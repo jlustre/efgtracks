@@ -6,9 +6,9 @@ use App\Models\Rank;
 use App\Models\User;
 use App\Services\DownlineHierarchyService;
 use App\Support\LocationOptions;
-use Database\Seeders\CountrySeeder;
 use Database\Seeders\ChecklistSeeder;
 use Database\Seeders\ChecklistTypeSeeder;
+use Database\Seeders\CountrySeeder;
 use Database\Seeders\ProfileCompletionFieldSeeder;
 use Database\Seeders\RankSeeder;
 use Database\Seeders\RolePermissionSeeder;
@@ -52,6 +52,7 @@ class DashboardOverviewTest extends TestCase
             ->assertOk()
             ->assertSee('Welcome Message', false)
             ->assertSee('Performance Statistics', false)
+            ->assertSee('Onboarding Progress', false)
             ->assertSee('Goal Progress', false)
             ->assertSee('Licensing Progress', false)
             ->assertSee('FAP Progress', false)
@@ -69,9 +70,10 @@ class DashboardOverviewTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
+            ->assertSee('Onboarding Progress', false)
             ->assertSee('Licensing Progress', false)
             ->assertSee('Notifications', false)
-            ->assertSee('Profile Completion', false);
+            ->assertSee('Progress Trackers', false);
     }
 
     public function test_dashboard_still_renders_team_stat_cards_with_view_buttons(): void

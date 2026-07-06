@@ -130,6 +130,19 @@ class DownlineController extends Controller
         ]);
     }
 
+    public function directs(Request $request): View
+    {
+        $user = $request->user();
+        $query = $this->hierarchy->directRecruitsQuery($user)
+            ->whereIn('users.id', $this->hierarchy->visibleMembersQuery($user)->select('users.id'));
+
+        return view('team.directs', [
+            'stats' => $this->directStats($user),
+            'members' => $this->filteredMembers($request, $query)->paginate(15)->withQueryString(),
+            'filters' => $this->filterOptions($user),
+        ]);
+    }
+
     public function hierarchyTable(Request $request, ?User $user = null): View
     {
         $viewer = $request->user();
@@ -295,7 +308,34 @@ class DownlineController extends Controller
             ->when($request->filled('status'), fn (Builder $query) => $query->where('users.is_active', $request->string('status') === 'active'))
             ->when($request->filled('joined_from'), fn (Builder $query) => $query->whereDate('users.joined_at', '>=', $request->date('joined_from')))
             ->when($request->filled('joined_to'), fn (Builder $query) => $query->whereDate('users.joined_at', '<=', $request->date('joined_to')))
+            ->when($request->filled('mentor'), function (Builder $query) use ($request): void {
+                match ($request->string('mentor')->toString()) {
+                    'assigned' => $query->whereNotNull('users.mentor_id'),
+                    'unassigned' => $query->whereNull('users.mentor_id'),
+                    default => null,
+                };
+            })
             ->orderBy('users.name');
+    }
+
+    /**
+     * @return array{total: int, active: int, licensed: int, cfm_assigned: int, new_this_month: int, with_downline: int}
+     */
+    private function directStats(User $user): array
+    {
+        $directs = $this->hierarchy->directRecruitsQuery($user);
+
+        return [
+            'total' => (clone $directs)->count(),
+            'active' => (clone $directs)->where('users.is_active', true)->count(),
+            'licensed' => (clone $directs)->whereHas('profile', fn (Builder $query) => $query->whereNotNull('license_number'))->count(),
+            'cfm_assigned' => (clone $directs)->whereNotNull('users.mentor_id')->count(),
+            'new_this_month' => (clone $directs)
+                ->whereMonth('users.joined_at', now()->month)
+                ->whereYear('users.joined_at', now()->year)
+                ->count(),
+            'with_downline' => (clone $directs)->has('sponsoredMembers')->count(),
+        ];
     }
 
     private function stats(User $root): array

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -42,6 +43,21 @@ class Prospect extends Model
         return $this->belongsTo(ProspectFunnel::class, 'prospect_funnel_id');
     }
 
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class);
+    }
+
+    public function salesOpportunity(): BelongsTo
+    {
+        return $this->belongsTo(SalesOpportunity::class);
+    }
+
+    public function recruitingOpportunity(): BelongsTo
+    {
+        return $this->belongsTo(RecruitingOpportunity::class);
+    }
+
     public function stageHistory(): HasMany
     {
         return $this->hasMany(ProspectStageHistory::class);
@@ -62,6 +78,29 @@ class Prospect extends Model
         $fullName = trim(trim((string) ($this->first_name ?? '')).' '.trim((string) ($this->last_name ?? '')));
 
         return $fullName !== '' ? $fullName : 'Unnamed Prospect';
+    }
+
+    public function pipelineLabel(): string
+    {
+        return (string) config('prospects.pipeline_labels.'.$this->funnel_type, 'Sales');
+    }
+
+    /**
+     * @param  Builder<Prospect>  $query
+     * @return Builder<Prospect>
+     */
+    public function scopeForSalesPipeline(Builder $query): Builder
+    {
+        return $query->whereIn('funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']));
+    }
+
+    /**
+     * @param  Builder<Prospect>  $query
+     * @return Builder<Prospect>
+     */
+    public function scopeForRecruitingPipeline(Builder $query): Builder
+    {
+        return $query->whereIn('funnel_type', config('prospects.recruiting_funnel_types', ['recruiting', 'both']));
     }
 
     public function fullName(): string
@@ -114,6 +153,11 @@ class Prospect extends Model
         return $this->hasMany(ProspectAppointment::class);
     }
 
+    public function calendarEvents(): HasMany
+    {
+        return $this->hasMany(CalendarEvent::class, 'related_prospect_id');
+    }
+
     public function fnaRecords(): HasMany
     {
         return $this->hasMany(FnaRecord::class);
@@ -147,5 +191,15 @@ class Prospect extends Model
     public function registrationInvitations(): HasMany
     {
         return $this->hasMany(RegistrationInvitation::class);
+    }
+
+    public function referralsMade(): HasMany
+    {
+        return $this->hasMany(ContactReferral::class, 'referrer_prospect_id');
+    }
+
+    public function referralsReceived(): HasMany
+    {
+        return $this->hasMany(ContactReferral::class, 'referred_prospect_id');
     }
 }

@@ -49,9 +49,9 @@
             </div>
         </section>
 
-        <section class="grid gap-4 xl:grid-cols-[17rem_minmax(0,1fr)]">
-            <aside class="{{ $panel }} overflow-hidden">
-                <div class="border-b border-[#516070]/20 bg-[#F6F8FB] px-4 py-3">
+        <section class="grid gap-4 xl:grid-cols-[17rem_minmax(0,1fr)] xl:items-stretch">
+            <aside class="{{ $panel }} flex min-h-0 flex-col overflow-hidden">
+                <div class="shrink-0 border-b border-[#516070]/20 bg-[#F6F8FB] px-4 py-3">
                     <div class="flex items-center justify-between">
                         <div>
                             <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Create</p>
@@ -63,7 +63,8 @@
                     </div>
                 </div>
 
-                <div class="space-y-4 p-4">
+                <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+                    <div class="shrink-0 space-y-4 p-4 pb-0">
                     <div>
                         <div class="mb-2 flex items-center justify-between">
                             <div class="text-sm font-semibold text-[#0B1F3A]">{{ $currentDate->format('F Y') }}</div>
@@ -118,9 +119,35 @@
 
                         <button class="w-full rounded-md bg-[#0B1F3A] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#132B4B]">Apply Filters</button>
                     </form>
+                    </div>
 
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between gap-2">
+                    <div class="flex min-h-0 flex-1 flex-col overflow-hidden px-4 pb-4 pt-4">
+                        @if ($holidayCategories->isNotEmpty())
+                            <div class="mb-4 space-y-2">
+                                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Public Holidays</p>
+                                <div class="space-y-2">
+                                    @foreach ($holidayCategories as $category)
+                                        <label class="flex items-center justify-between rounded-md border border-[#516070]/20 bg-[#F8FAFC] px-3 py-2 text-sm font-medium text-[#0B1F3A]">
+                                            <span class="flex min-w-0 items-center gap-2">
+                                                <input
+                                                    type="checkbox"
+                                                    form="calendar-filter-form"
+                                                    name="category_ids[]"
+                                                    value="{{ $category->id }}"
+                                                    class="rounded border-[#516070] text-[#C8A24A] focus:ring-[#C8A24A]"
+                                                    @checked(in_array($category->id, $selectedCalendarIds, true))
+                                                    x-on:change="$el.form.submit()"
+                                                >
+                                                <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: {{ $category->color }}"></span>
+                                                <span class="truncate">{{ $category->name }}</span>
+                                            </span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+
+                        <div class="mb-2 flex shrink-0 items-center justify-between gap-2">
                             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">My Calendars</p>
                             <button
                                 type="button"
@@ -132,6 +159,8 @@
                                 Add
                             </button>
                         </div>
+
+                        <div class="min-h-0 max-h-60 flex-1 space-y-2 overflow-y-auto pr-1 xl:max-h-none">
                         <form id="calendar-filter-form" method="GET" action="{{ route('calendar.index') }}" class="hidden">
                             <input type="hidden" name="calendars_filter" value="1">
                             <input type="hidden" name="view" value="{{ $viewMode }}">
@@ -198,9 +227,6 @@
                                         >
                                         <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: {{ $category->color }}"></span>
                                         <span class="truncate">{{ $category->name }}</span>
-                                        @if ($category->user_id)
-                                            <span class="rounded-full bg-white px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase text-slate-500">{{ $category->is_public ? 'Public' : 'Private' }}</span>
-                                        @endif
                                     </label>
 
                                     <div class="ml-2 flex items-center gap-1">
@@ -279,13 +305,14 @@
                                 </div>
                             @endforeach
                         </div>
+                        </div>
                     </div>
                 </div>
             </aside>
 
-            <div class="min-w-0 space-y-4">
-            <main class="{{ $panel }} min-w-0 overflow-hidden">
-                <div class="border-b border-[#516070]/20 bg-[#F6F8FB] px-4 py-3">
+            <div class="flex min-w-0 flex-col self-stretch">
+            <main class="{{ $panel }} flex min-h-[32rem] min-w-0 flex-1 flex-col overflow-hidden xl:min-h-[36rem]">
+                <div class="shrink-0 border-b border-[#516070]/20 bg-[#F6F8FB] px-4 py-3">
                     <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">{{ $viewLabels[$viewMode] ?? 'Month' }} View</p>
@@ -313,8 +340,31 @@
                 </div>
 
                 @if ($viewMode === 'agenda')
-                    <div class="divide-y divide-[#516070]/15">
-                        @forelse ($events as $event)
+                    <div class="min-h-0 flex-1 divide-y divide-[#516070]/15 overflow-y-auto">
+                        @forelse ($agendaScheduleBlocks as $block)
+                            <div class="grid gap-3 px-4 py-3 sm:grid-cols-[7rem_minmax(0,1fr)_8rem]" style="background-color: {{ $block['color'] }}12; border-left: 4px solid {{ $block['color'] }};">
+                                <div class="text-sm font-semibold text-[#0B1F3A]">
+                                    {{ $block['range_starts_at']->format('M j') }}
+                                    @if (! $block['range_starts_at']->isSameDay($block['range_ends_at']))
+                                        <div class="text-xs font-medium text-slate-500">through {{ $block['range_ends_at']->format('M j') }}</div>
+                                    @endif
+                                    <div class="text-xs font-medium text-slate-500">{{ $block['time_label'] ?? 'Blocked' }}</div>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $block['label'] ?? 'Blocked' }}</div>
+                                    @if (! empty($block['owner_name']) && ($block['owner_id'] ?? auth()->id()) !== auth()->id())
+                                        <div class="mt-1 text-xs text-slate-500">Shared by {{ $block['owner_name'] }}</div>
+                                    @endif
+                                </div>
+                                <div class="flex items-start justify-end">
+                                    <span class="rounded-full px-2.5 py-1 text-xs font-semibold text-[#0B1F3A]" style="background-color: {{ $block['color'] }}33; border: 1px solid {{ $block['color'] }}">
+                                        Blocked
+                                    </span>
+                                </div>
+                            </div>
+                        @empty
+                        @endforelse
+                        @foreach ($events as $event)
                             <a href="{{ route('calendar.events.show', $event) }}" class="grid gap-3 px-4 py-3 transition hover:shadow-sm sm:grid-cols-[7rem_minmax(0,1fr)_8rem]" style="background-color: {{ $event->display_color }}12; border-left: 4px solid {{ $event->display_color }};">
                                 <div class="text-sm font-semibold text-[#0B1F3A]">
                                     {{ $event->starts_at->format('M j') }}
@@ -330,36 +380,68 @@
                                     </span>
                                 </div>
                             </a>
-                        @empty
+                        @endforeach
+                        @if ($agendaScheduleBlocks->isEmpty() && $events->isEmpty())
                             <div class="px-4 py-10 text-center text-sm text-slate-500">No visible calendar events in this range.</div>
-                        @endforelse
+                        @endif
                     </div>
                 @elseif ($viewMode === 'day')
-                    <div class="overflow-x-auto">
-                        <div class="min-w-[42rem] divide-y divide-[#516070]/15">
+                    <div class="flex min-h-0 flex-1 flex-col overflow-x-auto">
+                        <div class="flex min-h-0 min-w-[42rem] flex-1 flex-col divide-y divide-[#516070]/15">
                             @php
                                 $dayBlocks = collect($ownScheduleBlocksByDate[$currentDate->toDateString()] ?? [])
                                     ->merge(collect($sharedScheduleBlocksByDate[$currentDate->toDateString()] ?? []));
+                                $dayEventSegments = collect($eventSegmentsByDate[$currentDate->toDateString()] ?? []);
+                                $displayedBlockKeys = [];
+                                $displayedEventKeys = [];
                             @endphp
                             @foreach ($hours as $hour)
                                 @php
-                                    $hourEvents = $events->filter(fn ($event) => (int) $event->starts_at->format('G') === $hour);
-                                    $hourBlocks = $dayBlocks->filter(fn ($block) => (int) $block['starts_at']->format('G') === $hour || ((int) $block['starts_at']->format('G') < $hour && (int) $block['ends_at']->format('G') > $hour));
+                                    $hourEvents = $dayEventSegments->filter(function (array $segment) use ($hour, &$displayedEventKeys): bool {
+                                        $key = (string) ($segment['range_key'] ?? $segment['id']);
+
+                                        if (isset($displayedEventKeys[$key])) {
+                                            return false;
+                                        }
+
+                                        $segmentStartHour = (int) $segment['segment_starts_at']->format('G');
+                                        $segmentEndHour = (int) $segment['segment_ends_at']->format('G');
+
+                                        if ($segmentStartHour <= $hour && $segmentEndHour > $hour) {
+                                            $displayedEventKeys[$key] = true;
+
+                                            return true;
+                                        }
+
+                                        return false;
+                                    });
+                                    $hourBlocks = $dayBlocks->filter(function (array $block) use ($hour, &$displayedBlockKeys): bool {
+                                        $key = (string) ($block['range_key'] ?? $block['id']);
+
+                                        if (isset($displayedBlockKeys[$key])) {
+                                            return false;
+                                        }
+
+                                        $blockStartHour = (int) $block['starts_at']->format('G');
+                                        $blockEndHour = (int) $block['ends_at']->format('G');
+
+                                        if ($blockStartHour <= $hour && $blockEndHour > $hour) {
+                                            $displayedBlockKeys[$key] = true;
+
+                                            return true;
+                                        }
+
+                                        return false;
+                                    });
                                 @endphp
-                                <div class="grid grid-cols-[5rem_minmax(0,1fr)]">
-                                    <div class="bg-[#F8FAFC] px-3 py-4 text-xs font-semibold text-slate-500">{{ sprintf('%02d:00', $hour) }}</div>
-                                    <div class="min-h-20 space-y-2 px-3 py-3">
+                                <div class="grid min-h-0 flex-1 grid-cols-[5rem_minmax(0,1fr)]">
+                                    <div class="flex items-start bg-[#F8FAFC] px-3 py-3 text-xs font-semibold text-slate-500">{{ sprintf('%02d:00', $hour) }}</div>
+                                    <div class="min-h-0 space-y-2 overflow-y-auto px-3 py-3">
                                         @foreach ($hourBlocks as $block)
                                             @include('events.partials.schedule-block-chip', ['block' => $block, 'showOwner' => ($block['owner_id'] ?? auth()->id()) !== auth()->id()])
                                         @endforeach
-                                        @foreach ($hourEvents as $event)
-                                            <a href="{{ route('calendar.events.show', $event) }}" class="{{ $eventCard }} block" style="background-color: {{ $event->display_color }}1A; border-color: {{ $event->display_color }};">
-                                                <div class="flex items-center gap-2">
-                                                    <span class="h-2.5 w-2.5 rounded-full" style="background-color: {{ $event->display_color }}"></span>
-                                                    <span class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $event->title }}</span>
-                                                </div>
-                                                <div class="mt-1 text-xs text-slate-500">{{ $event->starts_at->format('g:i A') }}{{ $event->ends_at ? ' - '.$event->ends_at->format('g:i A') : '' }}</div>
-                                            </a>
+                                        @foreach ($hourEvents as $segment)
+                                            @include('events.partials.calendar-event-chip', ['segment' => $segment])
                                         @endforeach
                                     </div>
                                 </div>
@@ -367,9 +449,9 @@
                         </div>
                     </div>
                 @elseif (in_array($viewMode, ['week', 'work-week'], true))
-                    <div class="overflow-x-auto">
-                        <div class="min-w-[52rem]">
-                            <div class="grid border-b border-[#516070]/15" style="grid-template-columns: repeat({{ $weekDays->count() }}, minmax(0, 1fr));">
+                    <div class="flex min-h-0 flex-1 flex-col overflow-x-auto">
+                        <div class="flex min-h-0 min-w-[52rem] flex-1 flex-col">
+                            <div class="grid shrink-0 border-b border-[#516070]/15" style="grid-template-columns: repeat({{ $weekDays->count() }}, minmax(0, 1fr));">
                                 @foreach ($weekDays as $day)
                                     <a href="{{ route('calendar.day', array_merge(request()->query(), ['date' => $day->toDateString()])) }}" class="border-r border-[#516070]/15 bg-[#F8FAFC] px-3 py-3 text-center last:border-r-0">
                                         <div class="text-xs font-bold uppercase text-slate-500">{{ $day->format('D') }}</div>
@@ -377,98 +459,111 @@
                                     </a>
                                 @endforeach
                             </div>
-                            <div class="grid min-h-[34rem]" style="grid-template-columns: repeat({{ $weekDays->count() }}, minmax(0, 1fr));">
-                                @foreach ($weekDays as $day)
-                                    @php
-                                        $dateKey = $day->toDateString();
-                                        $dayBlocks = collect($ownScheduleBlocksByDate[$dateKey] ?? [])
-                                            ->merge(collect($sharedScheduleBlocksByDate[$dateKey] ?? []));
-                                    @endphp
-                                    <div class="space-y-2 border-r border-[#516070]/15 p-2 last:border-r-0">
-                                        @foreach ($dayBlocks as $block)
-                                            @include('events.partials.schedule-block-chip', ['block' => $block, 'compact' => true, 'showOwner' => ($block['owner_id'] ?? auth()->id()) !== auth()->id()])
-                                        @endforeach
-                                        @foreach ($eventsByDate->get($dateKey, collect()) as $event)
-                                            <a href="{{ route('calendar.events.show', $event) }}" class="{{ $eventCard }} block" style="background-color: {{ $event->display_color }}1A; border-color: {{ $event->display_color }};">
-                                                <div class="truncate text-xs font-bold text-[#C8A24A]">{{ $event->is_all_day ? 'All day' : $event->starts_at->format('g:i A') }}</div>
-                                                <div class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $event->title }}</div>
-                                                <div class="mt-1 truncate text-xs text-slate-500">{{ $event->type?->name ?? 'Event' }}</div>
-                                            </a>
+                            <div class="flex min-h-0 flex-1 flex-col overflow-visible">
+                                @foreach ($weekSpanRows as $spanRow)
+                                    <div class="grid shrink-0 overflow-visible" style="grid-template-columns: repeat({{ $weekDays->count() }}, minmax(0, 1fr));">
+                                        @foreach ($weekDays as $day)
+                                            @php
+                                                $spanItem = $spanRow[$day->toDateString()] ?? null;
+                                            @endphp
+                                            <div class="overflow-visible border-r border-[#516070]/15 px-2 py-1 last:border-r-0">
+                                                @include('events.partials.calendar-span-cell', [
+                                                    'item' => $spanItem,
+                                                    'compact' => true,
+                                                    'showOwner' => $spanItem && ($spanItem['payload']['owner_id'] ?? auth()->id()) !== auth()->id(),
+                                                ])
+                                            </div>
                                         @endforeach
                                     </div>
                                 @endforeach
+                                <div class="grid min-h-0 flex-1 overflow-visible" style="grid-template-columns: repeat({{ $weekDays->count() }}, minmax(0, 1fr));">
+                                    @foreach ($weekDays as $day)
+                                        @php
+                                            $dateKey = $day->toDateString();
+                                            $daySingles = collect($weekSinglesByDate[$dateKey] ?? []);
+                                        @endphp
+                                        <div class="flex min-h-0 flex-col gap-1 overflow-visible border-r border-[#516070]/15 p-2 last:border-r-0">
+                                            @foreach ($daySingles as $item)
+                                                @include('events.partials.calendar-span-cell', [
+                                                    'item' => $item,
+                                                    'compact' => true,
+                                                    'showOwner' => ($item['payload']['owner_id'] ?? auth()->id()) !== auth()->id(),
+                                                ])
+                                            @endforeach
+                                        </div>
+                                    @endforeach
+                                </div>
                             </div>
                         </div>
                     </div>
                 @else
-                    <div class="overflow-x-auto">
-                        <div class="min-w-[54rem]">
-                            <div class="grid grid-cols-7 border-b border-[#516070]/15 bg-[#F8FAFC] text-center text-xs font-bold uppercase text-slate-500">
+                    @php
+                        $monthWeekCount = (int) ceil($monthDays->count() / 7);
+                    @endphp
+                    <div class="flex min-h-0 flex-1 flex-col overflow-x-auto">
+                        <div class="flex min-h-0 min-w-[54rem] flex-1 flex-col">
+                            <div class="grid shrink-0 grid-cols-7 border-b border-[#516070]/15 bg-[#F8FAFC] text-center text-xs font-bold uppercase text-slate-500">
                                 @foreach (['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as $dayName)
                                     <div class="border-r border-[#516070]/15 px-3 py-2 last:border-r-0">{{ $dayName }}</div>
                                 @endforeach
                             </div>
-                            <div class="grid grid-cols-7">
-                                @foreach ($monthDays as $day)
-                                    @php
-                                        $dateKey = $day->toDateString();
-                                        $dayBlocks = collect($ownScheduleBlocksByDate[$dateKey] ?? [])
-                                            ->merge(collect($sharedScheduleBlocksByDate[$dateKey] ?? []));
-                                    @endphp
-                                    <div class="min-h-36 border-b border-r border-[#516070]/15 bg-white p-2 last:border-r-0 {{ $day->month === $currentDate->month ? '' : 'bg-slate-50/70' }}">
-                                        <div class="mb-2 flex items-center justify-between">
-                                            <a href="{{ route('calendar.day', array_merge(request()->query(), ['date' => $day->toDateString()])) }}" class="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-[#C8A24A] text-[#0B1F3A]' : 'text-slate-600 hover:bg-[#FFF8E5]' }}">
-                                                {{ $day->day }}
-                                            </a>
-                                            <span class="text-[0.65rem] font-semibold text-slate-400">{{ $eventsByDate->get($dateKey, collect())->count() + $dayBlocks->count() }}</span>
-                                        </div>
-                                        <div class="space-y-1.5">
-                                            @foreach ($dayBlocks->take(2) as $block)
-                                                @include('events.partials.schedule-block-chip', ['block' => $block, 'compact' => true])
-                                            @endforeach
-                                            @foreach ($eventsByDate->get($dateKey, collect())->take($dayBlocks->isEmpty() ? 4 : 2) as $event)
-                                                <a href="{{ route('calendar.events.show', $event) }}" class="block rounded-md border px-2 py-1 text-xs font-semibold text-[#0B1F3A] hover:shadow-sm" style="background-color: {{ $event->display_color }}1A; border-color: {{ $event->display_color }};">
-                                                    <span class="mr-1 inline-block h-2 w-2 rounded-full" style="background-color: {{ $event->display_color }}"></span>
-                                                    {{ $event->is_all_day ? '' : $event->starts_at->format('g:i').' ' }}{{ str($event->title)->limit(26) }}
+                            <div class="grid min-h-0 flex-1 overflow-visible" style="grid-template-rows: repeat({{ $monthWeekCount }}, minmax(0, 1fr)); grid-template-columns: repeat(7, minmax(0, 1fr));">
+                                @foreach ($monthWeekLayouts as $weekLayout)
+                                    @foreach ($weekLayout['days'] as $day)
+                                        @php
+                                            $dateKey = $day->toDateString();
+                                            $daySingles = collect($weekLayout['singlesByDate'][$dateKey] ?? []);
+                                            $daySpanCount = count($weekLayout['spanningRows']);
+                                            $dayItemCount = $daySingles->count() + collect($weekLayout['spanningRows'])
+                                                ->filter(fn (array $row): bool => ($row[$dateKey] ?? null) !== null)
+                                                ->count();
+                                        @endphp
+                                        <div class="flex min-h-0 flex-col overflow-visible border-b border-r border-[#516070]/15 bg-white p-2 last:border-r-0 {{ $day->month === $currentDate->month ? '' : 'bg-slate-50/70' }}">
+                                            <div class="mb-2 flex shrink-0 items-center justify-between">
+                                                <a href="{{ route('calendar.day', array_merge(request()->query(), ['date' => $day->toDateString()])) }}" class="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-[#C8A24A] text-[#0B1F3A]' : 'text-slate-600 hover:bg-[#FFF8E5]' }}">
+                                                    {{ $day->day }}
                                                 </a>
-                                            @endforeach
+                                                <span class="text-[0.65rem] font-semibold text-slate-400">{{ $dayItemCount }}</span>
+                                            </div>
+                                            <div class="min-h-0 flex-1 space-y-1 overflow-visible">
+                                                @foreach ($weekLayout['spanningRows'] as $spanRow)
+                                                    @php
+                                                        $spanItem = $spanRow[$dateKey] ?? null;
+                                                    @endphp
+                                                    @include('events.partials.calendar-span-cell', [
+                                                        'item' => $spanItem,
+                                                        'compact' => true,
+                                                        'showOwner' => $spanItem && ($spanItem['payload']['owner_id'] ?? auth()->id()) !== auth()->id(),
+                                                    ])
+                                                @endforeach
+                                                @foreach ($daySingles->take($daySpanCount === 0 ? 4 : max(1, 4 - $daySpanCount)) as $item)
+                                                    @include('events.partials.calendar-span-cell', [
+                                                        'item' => $item,
+                                                        'compact' => true,
+                                                        'showOwner' => ($item['payload']['owner_id'] ?? auth()->id()) !== auth()->id(),
+                                                    ])
+                                                @endforeach
+                                            </div>
                                         </div>
-                                    </div>
+                                    @endforeach
                                 @endforeach
                             </div>
                         </div>
                     </div>
                 @endif
             </main>
+            </div>
+        </section>
 
-            <aside class="{{ $panel }} overflow-hidden">
-                <div class="border-b border-[#516070]/20 bg-[#F6F8FB] px-4 py-3">
-                    <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Details</p>
-                    <h2 class="text-sm font-semibold text-[#0B1F3A]">Upcoming Events</h2>
-                </div>
-
-                <div class="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    @forelse ($upcomingEvents as $event)
-                        <a href="{{ route('calendar.events.show', $event) }}" class="block rounded-lg border p-3 transition hover:shadow-sm" style="background-color: {{ $event->display_color }}12; border-color: {{ $event->display_color }};">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <div class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $event->title }}</div>
-                                    <div class="mt-1 text-xs font-medium text-slate-500">{{ $event->starts_at->format('M j, g:i A') }}</div>
-                                </div>
-                                <span class="h-3 w-3 shrink-0 rounded-full" style="background-color: {{ $event->display_color }}"></span>
-                            </div>
-                            <div class="mt-2 flex flex-wrap gap-1.5">
-                                <span class="rounded-full bg-white px-2 py-1 text-[0.65rem] font-semibold text-slate-600">{{ $event->type?->name ?? 'Event' }}</span>
-                                <span class="rounded-full bg-white px-2 py-1 text-[0.65rem] font-semibold text-slate-600">{{ str($event->visibility)->headline() }}</span>
-                            </div>
-                        </a>
-                    @empty
-                        <div class="rounded-lg border border-dashed border-[#516070]/30 bg-[#F8FAFC] px-4 py-6 text-sm text-slate-500 sm:col-span-2 lg:col-span-3 xl:col-span-4">
-                            Nothing upcoming yet.
-                        </div>
-                    @endforelse
-                </div>
-            </aside>
+        <section class="grid gap-4 xl:grid-cols-3">
+            <livewire:dashboard.upcoming-phone-calls-panel :compact="true" />
+            <livewire:dashboard.upcoming-appointments-panel :compact="true" />
+            <div class="space-y-4">
+                @include('calendar.partials.tasks-list-panel', [
+                    'panel' => $tasksPanel ?? [],
+                    'compact' => true,
+                ])
+                <livewire:tasks.assigned-by-me-panel :compact="true" :limit="10" panel-id="calendar-assigned-by-me-panel" />
             </div>
         </section>
 

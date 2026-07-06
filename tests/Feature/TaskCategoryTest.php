@@ -262,7 +262,7 @@ class TaskCategoryTest extends TestCase
 
         $this->assertNotNull($task);
         $this->assertSame('Assign a CFM', $task['category']);
-        $this->assertSame('Action Link', $task['action_label']);
+        $this->assertSame('Assign', $task['action_label']);
         $this->assertStringContainsString('/team/cfms', $task['url']);
         $this->assertStringNotContainsString('/admin/users', $task['url']);
     }

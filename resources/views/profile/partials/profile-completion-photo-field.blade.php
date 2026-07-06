@@ -1,11 +1,26 @@
+@php
+    $photoPreviewUrl = $photoPreviewUrl ?? $user->profilePhotoUrl();
+    $photoPersistKey = 'efgtrack:profile-completion-photo:'.$user->id;
+    $profileSavedSuccessfully = session('profile_feedback') && (session('profile_feedback')['type'] ?? '') === 'success';
+@endphp
+
 <div
-    x-data="profilePhotoUpload(@js($user->profilePhotoUrl()), @js($user->initials()))"
+    x-data="profilePhotoUpload(@js($photoPreviewUrl), @js($user->initials()), @js($photoPersistKey))"
+    @if ($profileSavedSuccessfully)
+        x-init="clearPersistedPhoto()"
+    @endif
     class="rounded-lg border border-slate-200 bg-slate-50 p-4"
 >
     <x-input-label for="completion_profile_photo" :value="__('Profile Photo')" />
     <p class="mt-1 text-xs text-slate-500">
         {{ __('Upload a square photo (JPEG, PNG, or WebP, up to 2 MB). It appears in the top bar, your profile header, and team views.') }}
     </p>
+
+    @if ($hasStagedProfilePhoto ?? false)
+        <p class="mt-2 text-xs font-medium text-emerald-700" role="status">
+            {{ __('Your photo is saved and will upload when you save your profile.') }}
+        </p>
+    @endif
 
     <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start">
         <div class="flex flex-col items-center gap-2">
@@ -41,7 +56,7 @@
             <button
                 type="button"
                 class="text-sm font-medium text-slate-600 hover:text-[#0B1F3A]"
-                x-show="$refs.photoInput?.files?.length"
+                x-show="$refs.photoInput?.files?.length || persistedSelection"
                 x-cloak
                 x-on:click="clearPreview()"
             >

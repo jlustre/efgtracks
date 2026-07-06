@@ -41,6 +41,51 @@ class LocationOptions
         ];
     }
 
+    /**
+     * @return array<string, string>
+     */
+    public static function phpTimezoneMap(): array
+    {
+        return [
+            'PST' => 'America/Los_Angeles',
+            'MST' => 'America/Denver',
+            'CST' => 'America/Chicago',
+            'EST' => 'America/New_York',
+            'HST' => 'Pacific/Honolulu',
+            'Halifax Time' => 'America/Halifax',
+            'Canada Pacific Time' => 'America/Vancouver',
+            'Canada Mountain Time' => 'America/Edmonton',
+            'Canada Central Time' => 'America/Winnipeg',
+            'Canada Eastern Time' => 'America/Toronto',
+            'Philippines Time' => 'Asia/Manila',
+            'Mexico Pacific Time' => 'America/Tijuana',
+            'Mexico Mountain Time' => 'America/Chihuahua',
+            'Mexico Central Time' => 'America/Mexico_City',
+            'Mexico Eastern Time' => 'America/Cancun',
+        ];
+    }
+
+    public static function toPhpTimezone(?string $codeOrName, ?string $fallback = null): string
+    {
+        if (! filled($codeOrName)) {
+            return $fallback ?? config('app.timezone', 'UTC');
+        }
+
+        if (isset(self::phpTimezoneMap()[$codeOrName])) {
+            return self::phpTimezoneMap()[$codeOrName];
+        }
+
+        try {
+            new \DateTimeZone($codeOrName);
+
+            return $codeOrName;
+        } catch (\Exception) {
+            // Fall through to fallback.
+        }
+
+        return $fallback ?? config('app.timezone', 'UTC');
+    }
+
     public static function provincesByCountry(): array
     {
         return [
@@ -162,6 +207,32 @@ class LocationOptions
                 'Puerto Rico' => 'Puerto Rico',
             ],
         ];
+    }
+
+    /**
+     * Three-letter country codes for jurisdiction license display (e.g. BC:CAN, CA:USA).
+     *
+     * @return array<string, string>
+     */
+    public static function countryJurisdictionDisplayCodes(): array
+    {
+        return [
+            'Canada' => 'CAN',
+            'United States' => 'USA',
+            'Philippines' => 'PHL',
+            'Mexico' => 'MEX',
+            'Puerto Rico' => 'PRI',
+        ];
+    }
+
+    public static function countryJurisdictionDisplayCode(?string $country): string
+    {
+        if (! filled($country)) {
+            return '';
+        }
+
+        return self::countryJurisdictionDisplayCodes()[$country]
+            ?? strtoupper(substr(preg_replace('/\s+/', '', $country) ?? $country, 0, 3));
     }
 
     /**
@@ -667,10 +738,10 @@ class LocationOptions
     public static function formatJurisdictionLabel(string $country, string $province): string
     {
         if ($country === 'Puerto Rico') {
-            return 'PR';
+            return 'PR:PRI';
         }
 
-        $countryCode = self::countryDisplayCode($country);
+        $countryCode = self::countryJurisdictionDisplayCode($country);
         $provinceCode = self::provinceDisplayCode($country, $province);
 
         if ($provinceCode === '' && $countryCode !== '') {
@@ -681,7 +752,7 @@ class LocationOptions
             return $provinceCode;
         }
 
-        return "{$provinceCode}, {$countryCode}";
+        return "{$provinceCode}:{$countryCode}";
     }
 
     /**

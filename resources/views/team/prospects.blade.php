@@ -10,9 +10,16 @@
 
     <section
         class="space-y-6"
-        x-data="prospectActivitiesModal()"
+        x-data="{ ...prospectActivitiesModal(), ...pipelineStageProspectsModal(), showCreateProspect: false, showQuickAddProspect: false }"
         data-activity-types='@json(config('prospects.activity_types'))'
+        data-outcome-suggestions='@json(config('prospects.contacted_outcomes'))'
     >
+        @if (session('prospect_quick_add_status'))
+            <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
+                {{ session('prospect_quick_add_status') }}
+            </div>
+        @endif
+
         @if (session('prospect_quick_log_status'))
             <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
                 {{ session('prospect_quick_log_status') }}
@@ -28,9 +35,9 @@
         @include('team.prospects.partials.module-shortcuts')
 
         @include('team.partials.prospect-activities-modal')
+        @include('team.partials.pipeline-stage-prospects-modal')
+        @include('prospects.partials.mobile-quick-actions', ['inlineAdd' => true])
     </section>
-
-    @include('prospects.partials.mobile-quick-actions')
 
     <livewire:prospects.log-activity-modal />
     <livewire:prospects.log-communication-modal />

@@ -25,7 +25,7 @@ class DashboardActivityService
     public function panelsFor(User $user): array
     {
         return [
-            'tasks_due_today' => $this->tasksDueTodayPanel($user),
+            'my_tasks' => $this->myTasksPanel($user),
             'upcoming_meetings' => $this->upcomingMeetingsPanel($user),
             'calendar' => $this->calendarPanel($user),
             'notifications' => $this->notificationsPanel($user),
@@ -74,18 +74,19 @@ class DashboardActivityService
     /**
      * @return array<string, mixed>
      */
-    private function tasksDueTodayPanel(User $user): array
+    private function myTasksPanel(User $user): array
     {
-        $preview = $this->tasks->previewDueTodayForDashboard($user, 5);
+        $preview = $this->tasks->previewForDashboard($user, null);
+        $count = (int) ($preview['count'] ?? 0);
 
         return $this->panel(
-            'tasks_due_today',
-            'Tasks Due Today',
-            ($preview['count'] ?? 0).' task'.(($preview['count'] ?? 0) === 1 ? '' : 's').' due today or overdue',
+            'my_tasks',
+            'My Tasks',
+            $count.' incomplete task'.($count === 1 ? '' : 's').' assigned to you',
             'tasks.index',
             $preview['items'],
-            'No tasks due today — you are caught up',
-            (int) ($preview['count'] ?? 0),
+            'No open tasks — you are caught up',
+            $count,
         );
     }
 

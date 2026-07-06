@@ -8,6 +8,7 @@ import orgChartBoard from './org-chart-board';
 import downlineHierarchyTable from './downline-hierarchy-table';
 import profilePhotoUpload from './profile-photo-upload';
 import prospectActivitiesModal from './prospect-activities-modal';
+import pipelineStageProspectsModal from './pipeline-stage-prospects-modal';
 import genealogyTreePan from './genealogy-tree-pan';
 import dashboardStats from './dashboard-stats';
 import prospectKanbanBoard from './prospect-kanban-board';
@@ -16,6 +17,8 @@ import notificationPush from './notification-push';
 import { initSidebarNavigation, refreshSidebarNavigation } from './sidebar-navigation';
 
 window.rebuildProvinceSelectOptions = rebuildProvinceSelectOptions;
+window.prospectActivitiesModal = prospectActivitiesModal;
+window.pipelineStageProspectsModal = pipelineStageProspectsModal;
 
 // Register Alpine data on Livewire's Alpine instance (started by @livewireScripts).
 document.addEventListener('alpine:init', () => {
@@ -26,6 +29,7 @@ document.addEventListener('alpine:init', () => {
     window.Alpine.data('downlineHierarchyTable', downlineHierarchyTable);
     window.Alpine.data('profilePhotoUpload', profilePhotoUpload);
     window.Alpine.data('prospectActivitiesModal', prospectActivitiesModal);
+    window.Alpine.data('pipelineStageProspectsModal', pipelineStageProspectsModal);
     window.Alpine.data('genealogyTreePan', genealogyTreePan);
     window.Alpine.data('dashboardStats', dashboardStats);
     window.Alpine.data('prospectKanbanBoard', prospectKanbanBoard);

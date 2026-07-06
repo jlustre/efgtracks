@@ -171,6 +171,6 @@ class RegisteredUserController extends Controller
 
         return redirect()
             ->route('login')
-            ->with('status', 'Your account was created successfully. Please check your email and verify your address before signing in.');
+            ->with('status', 'Your account was created successfully. Please check your email and click the verification link before signing in.');
     }
 }

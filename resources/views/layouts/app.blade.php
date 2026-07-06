@@ -59,7 +59,13 @@
                     @php
                         $user = auth()->user();
                         $openTaskCount = $user ? app(\App\Http\Controllers\TaskController::class)->openTaskCountFor($user) : 0;
+                        $todaysAgendaSummary = $user
+                            ? app(\App\Services\TodaysAgendaService::class)->summaryFor($user)
+                            : null;
                         $user?->loadMissing(['profile', 'rank']);
+                        $canInviteMembers = $user
+                            ? app(\App\Services\Members\MemberInvitationService::class)->canCreateInvitation($user)
+                            : false;
                     @endphp
 
                     <div class="flex flex-wrap items-center gap-3">
@@ -166,6 +172,36 @@
 
                         <div class="ml-auto flex items-center gap-2 sm:gap-3">
                             @auth
+                                @if ($canInviteMembers)
+                                    <button
+                                        type="button"
+                                        class="hidden items-center gap-1.5 rounded-full border border-[#C8A24A]/60 bg-[#FFF9EA] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A] hover:bg-[#F7E8B8] sm:inline-flex"
+                                        title="Invite a new member"
+                                        onclick="Livewire.dispatch('open-invite-member-modal')"
+                                    >
+                                        <svg class="h-4 w-4 text-[#0F766E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                                            <circle cx="8.5" cy="7" r="4"></circle>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 8v6m3-3h-6"></path>
+                                        </svg>
+                                        Invite Member
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="efg-icon-btn-lg sm:hidden"
+                                        title="Invite a member"
+                                        onclick="Livewire.dispatch('open-invite-member-modal')"
+                                    >
+                                        <span class="sr-only">Invite Member</span>
+                                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                                            <circle cx="8.5" cy="7" r="4"></circle>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 8v6m3-3h-6"></path>
+                                        </svg>
+                                    </button>
+                                @endif
+
                                 <button
                                     type="button"
                                     class="efg-icon-btn-lg"
@@ -181,8 +217,13 @@
                                     </svg>
                                 </button>
 
-                                <a
-                                    href="{{ route('tasks.index') }}"
+                                @if ($todaysAgendaSummary)
+                                    @include('layouts.partials.todays-agenda-button', ['todaysAgendaSummary' => $todaysAgendaSummary])
+                                @endif
+
+                                <button
+                                    type="button"
+                                    onclick="Livewire.dispatch('open-my-tasks-modal')"
                                     class="efg-icon-btn-lg relative"
                                     title="{{ $openTaskCount > 0 ? $openTaskCount.' open tasks' : 'My Tasks' }}"
                                 >
@@ -191,12 +232,8 @@
                                         <path d="M9 11l3 3L22 4"></path>
                                         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
                                     </svg>
-                                    @if ($openTaskCount > 0)
-                                    <span class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0B1F3A] px-1 text-[0.65rem] font-bold text-[#C8A24A]">
-                                        {{ $openTaskCount }}
-                                    </span>
-                                    @endif
-                                </a>
+                                    <livewire:dashboard.open-task-count-badge wire:key="open-task-count-badge" />
+                                </button>
 
                                 <livewire:notifications.notification-bell />
 
@@ -254,6 +291,13 @@
                     <livewire:notifications.critical-alert-banner />
                     <livewire:communication.communication-critical-banner />
                     <livewire:tasks.assign-task-modal />
+                    <livewire:dashboard.my-tasks-modal />
+                    <livewire:dashboard.todays-agenda-modal />
+                    <livewire:dashboard.dashboard-prospects-modal />
+                    <livewire:dashboard.dashboard-log-activity-modal />
+                    <livewire:dashboard.dashboard-schedule-phone-call-modal />
+                    <livewire:members.invite-member-modal />
+                    <livewire:prospects.prospect-quick-log-modal />
                 @endauth
 
                 <main class="flex-1 px-4 py-6 lg:px-8">
@@ -264,5 +308,11 @@
         </div>
 
         @livewireScripts
+
+        @auth
+            @if (session('show_todays_agenda_modal'))
+                <div x-data x-init="$nextTick(() => Livewire.dispatch('open-todays-agenda-modal'))"></div>
+            @endif
+        @endauth
     </body>
 </html>

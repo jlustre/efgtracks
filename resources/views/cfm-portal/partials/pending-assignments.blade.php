@@ -18,12 +18,21 @@
                         </p>
                     </div>
 
-                    <form method="POST" action="{{ route('cfm.portal.assignments.confirm', $row['id']) }}">
-                        @csrf
-                        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F]">
-                            Confirm Assignment
-                        </button>
-                    </form>
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                        <a
+                            href="{{ route('cfm.portal.assignments.review', $row['id']) }}"
+                            class="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        >
+                            Review
+                        </a>
+
+                        <form method="POST" action="{{ route('cfm.portal.assignments.confirm', $row['id']) }}">
+                            @csrf
+                            <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F] sm:w-auto">
+                                Confirm Assignment
+                            </button>
+                        </form>
+                    </div>
                 </div>
             @endforeach
         </div>

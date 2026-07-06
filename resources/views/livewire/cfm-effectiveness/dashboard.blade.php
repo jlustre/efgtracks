@@ -1,4 +1,19 @@
 <div class="space-y-6">
+    @if ($canSelectCfm && $cfmOptions->isNotEmpty())
+        <div class="rounded-xl border border-slate-200 bg-white/90 p-4 shadow-sm">
+            <label for="cfm-effectiveness-select" class="text-sm font-semibold text-[#0B1F3A]">View CFM</label>
+            <select
+                id="cfm-effectiveness-select"
+                wire:model.live="cfmId"
+                class="mt-2 block w-full max-w-md rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+            >
+                @foreach ($cfmOptions as $option)
+                    <option value="{{ $option->id }}">{{ $option->name }}</option>
+                @endforeach
+            </select>
+        </div>
+    @endif
+
     <div class="grid gap-6 xl:grid-cols-3">
         <div class="rounded-xl border border-[#C8A24A]/30 bg-white/90 p-6 shadow-sm backdrop-blur-sm xl:col-span-1">
             <div class="flex items-start gap-4">
@@ -19,7 +34,7 @@
                 <div class="rounded-lg bg-slate-50 px-3 py-2"><dt class="text-slate-500">Active Trainees</dt><dd class="font-semibold text-[#0B1F3A]">{{ $data['cfm']['active_trainees'] }}</dd></div>
                 <div class="rounded-lg bg-slate-50 px-3 py-2"><dt class="text-slate-500">Graduated</dt><dd class="font-semibold text-[#0B1F3A]">{{ $data['cfm']['graduated_trainees'] }}</dd></div>
                 <div class="rounded-lg bg-slate-50 px-3 py-2"><dt class="text-slate-500">Licensed</dt><dd class="font-semibold text-[#0B1F3A]">{{ $data['cfm']['licensed_trainees'] }}</dd></div>
-                <div class="rounded-lg bg-slate-50 px-3 py-2"><dt class="text-slate-500">Current Load</dt><dd class="font-semibold text-[#0B1F3A]">{{ $data['cfm']['current_trainees'] }}</dd></div>
+                <div class="rounded-lg bg-slate-50 px-3 py-2"><dt class="text-slate-500">Promoted</dt><dd class="font-semibold text-[#0B1F3A]">{{ $data['cfm']['promoted_trainees'] }}</dd></div>
             </dl>
         </div>
 
@@ -54,7 +69,7 @@
             ['label' => 'Licensing', 'value' => ($data['objective_metrics']['licensing_completion_rate']['value'] ?? 0).'%', 'theme' => 'cyan'],
             ['label' => 'Response Time', 'value' => $data['objective_metrics']['responsiveness_score']['meta']['band'] ?? '—', 'theme' => 'amber'],
             ['label' => 'Coaching Activity', 'value' => number_format($data['objective_metrics']['coaching_activity_score']['score'] ?? 0, 0), 'theme' => 'violet'],
-            ['label' => 'Trainee Satisfaction', 'value' => ($data['trainee_satisfaction'] ?? '—').($data['trainee_satisfaction'] ? '%' : ''), 'theme' => 'navy'],
+            ['label' => 'Trainee Satisfaction', 'value' => filled($data['trainee_satisfaction'] ?? null) ? $data['trainee_satisfaction'].'%' : '—', 'theme' => 'navy'],
             ['label' => 'Open Coaching Items', 'value' => $data['open_coaching_items'], 'theme' => 'slate'],
             ['label' => 'Upcoming Reviews', 'value' => $data['upcoming_reviews'], 'theme' => 'red'],
         ] as $card)
@@ -81,6 +96,30 @@
         </div>
 
         <div class="space-y-6">
+            @if (($data['feedback_summary']['review_count'] ?? 0) > 0)
+                <div class="rounded-xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm">
+                    <h3 class="text-lg font-semibold text-[#0B1F3A]">Trainee Feedback</h3>
+                    <p class="mt-1 text-sm text-slate-600">
+                        Based on {{ $data['feedback_summary']['review_count'] }} submitted review{{ $data['feedback_summary']['review_count'] === 1 ? '' : 's' }}.
+                    </p>
+                    @if (! empty($data['feedback_summary']['question_averages']))
+                        <div class="mt-4 space-y-3">
+                            @foreach ($data['feedback_summary']['question_averages'] as $question)
+                                <div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="font-medium text-[#0B1F3A]">{{ $question['question'] }}</span>
+                                        <span class="text-slate-600">{{ number_format($question['average'], 1) }}/5</span>
+                                    </div>
+                                    <div class="mt-1 h-2 rounded-full bg-slate-100">
+                                        <div class="h-2 rounded-full bg-[#0B1F3A]" style="width: {{ min(100, ($question['average'] / 5) * 100) }}%"></div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @endif
+
             @if ($data['risks']->isNotEmpty())
                 <div class="rounded-xl border border-red-200 bg-red-50 p-6 shadow-sm">
                     <h3 class="text-lg font-semibold text-red-900">Risk Alerts</h3>

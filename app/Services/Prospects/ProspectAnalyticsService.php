@@ -47,7 +47,8 @@ class ProspectAnalyticsService
     {
         $ownProspects = Prospect::query()
             ->where('owner_id', $user->id)
-            ->whereNull('deleted_at');
+            ->whereNull('deleted_at')
+            ->forSalesPipeline();
 
         $activeProspects = (clone $ownProspects)
             ->where('status', 'active')
@@ -59,12 +60,23 @@ class ProspectAnalyticsService
         return [
             'total' => $activeProspects->count(),
             'hot' => (clone $activeProspects)->where('interest_level', 'hot')->count(),
-            'followups_due' => $this->followupsDueCount($user),
+            'followups_due' => DB::table('prospect_followups')
+                ->join('prospects', 'prospects.id', '=', 'prospect_followups.prospect_id')
+                ->where('prospect_followups.assigned_user_id', $user->id)
+                ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
+                ->whereIn('prospect_followups.status', ['pending', 'overdue'])
+                ->whereDate('prospect_followups.due_at', '<=', now()->toDateString())
+                ->whereNull('prospect_followups.deleted_at')
+                ->whereNull('prospects.deleted_at')
+                ->count(),
             'appointments' => DB::table('prospect_appointments')
-                ->where('owner_id', $user->id)
-                ->where('status', 'scheduled')
-                ->where('scheduled_at', '>=', now())
-                ->whereNull('deleted_at')
+                ->join('prospects', 'prospects.id', '=', 'prospect_appointments.prospect_id')
+                ->where('prospect_appointments.owner_id', $user->id)
+                ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
+                ->where('prospect_appointments.status', 'scheduled')
+                ->where('prospect_appointments.scheduled_at', '>=', now())
+                ->whereNull('prospect_appointments.deleted_at')
+                ->whereNull('prospects.deleted_at')
                 ->count(),
             'shared_with_me' => $this->activeSharesWithUserCount($user),
             'shared_by_me' => DB::table('prospect_shares')
@@ -288,6 +300,205 @@ class ProspectAnalyticsService
             'recruiting' => $recruitingStages,
             'max_count' => $maxCount,
         ];
+    }
+
+    /**
+     * @return array{
+     *     appointment: array<string, int>,
+     *     follow_up_sla: array<string, int>,
+     *     source_conversion: list<array{source: string, prospects: int, converted: int, conversion_rate: int}>,
+     *     team_rollup: list<array{user_id: int, name: string, prospects: int, conversions: int, appointments: int, completed_followups: int}>
+     * }
+     */
+    public function performanceReport(User $user): array
+    {
+        return [
+            'appointment' => $this->appointmentOutcomeReport($user),
+            'follow_up_sla' => $this->followUpSlaReport($user),
+            'source_conversion' => $this->leadSourceConversionReport($user),
+            'team_rollup' => $this->teamRollupReport($user),
+        ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function appointmentOutcomeReport(User $user): array
+    {
+        $rows = DB::table('prospect_appointments')
+            ->leftJoin('calendar_events', 'calendar_events.id', '=', 'prospect_appointments.calendar_event_id')
+            ->where('prospect_appointments.owner_id', $user->id)
+            ->whereNull('prospect_appointments.deleted_at')
+            ->where('prospect_appointments.scheduled_at', '>=', now()->subDays(90))
+            ->selectRaw('prospect_appointments.status, COUNT(*) as total')
+            ->groupBy('prospect_appointments.status')
+            ->pluck('total', 'status');
+
+        $total = (int) $rows->sum();
+        $completed = (int) ($rows['completed'] ?? 0);
+        $cancelled = (int) ($rows['cancelled'] ?? 0);
+        $noShow = (int) ($rows['no_show'] ?? 0);
+        $scheduled = (int) ($rows['scheduled'] ?? 0);
+        $linked = DB::table('prospect_appointments')
+            ->where('owner_id', $user->id)
+            ->whereNotNull('calendar_event_id')
+            ->whereNull('deleted_at')
+            ->where('scheduled_at', '>=', now()->subDays(90))
+            ->count();
+
+        $attendanceBase = $completed + $noShow;
+
+        return [
+            'total' => $total,
+            'scheduled' => $scheduled,
+            'completed' => $completed,
+            'cancelled' => $cancelled,
+            'no_show' => $noShow,
+            'calendar_linked' => (int) $linked,
+            'completion_rate' => $total > 0 ? (int) round(($completed / $total) * 100) : 0,
+            'attendance_rate' => $attendanceBase > 0 ? (int) round(($completed / $attendanceBase) * 100) : 0,
+            'cancellation_rate' => $total > 0 ? (int) round(($cancelled / $total) * 100) : 0,
+        ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function followUpSlaReport(User $user): array
+    {
+        $base = DB::table('prospect_followups')
+            ->where('assigned_user_id', $user->id)
+            ->whereNull('deleted_at')
+            ->where('due_at', '>=', now()->subDays(90));
+
+        $total = (clone $base)->count();
+        $completed = (clone $base)->where('status', 'completed')->count();
+        $onTime = (clone $base)
+            ->where('status', 'completed')
+            ->whereNotNull('completed_at')
+            ->whereColumn('completed_at', '<=', 'due_at')
+            ->count();
+        $late = (clone $base)
+            ->where('status', 'completed')
+            ->whereNotNull('completed_at')
+            ->whereColumn('completed_at', '>', 'due_at')
+            ->count();
+        $overdueOpen = (clone $base)
+            ->whereIn('status', ['pending', 'overdue'])
+            ->where('due_at', '<', now())
+            ->count();
+        $pendingFuture = (clone $base)
+            ->whereIn('status', ['pending', 'overdue'])
+            ->where('due_at', '>=', now())
+            ->count();
+
+        return [
+            'total' => $total,
+            'completed' => $completed,
+            'on_time' => $onTime,
+            'late' => $late,
+            'overdue_open' => $overdueOpen,
+            'pending_future' => $pendingFuture,
+            'on_time_rate' => $completed > 0 ? (int) round(($onTime / $completed) * 100) : 0,
+            'completion_rate' => $total > 0 ? (int) round(($completed / $total) * 100) : 0,
+        ];
+    }
+
+    /**
+     * @return list<array{source: string, prospects: int, converted: int, conversion_rate: int}>
+     */
+    public function leadSourceConversionReport(User $user): array
+    {
+        return DB::table('prospect_sources')
+            ->leftJoin('prospects', function ($join) use ($user): void {
+                $join->on('prospects.prospect_source_id', '=', 'prospect_sources.id')
+                    ->where('prospects.owner_id', '=', $user->id)
+                    ->whereNull('prospects.deleted_at');
+            })
+            ->where('prospect_sources.is_active', true)
+            ->groupBy('prospect_sources.id', 'prospect_sources.name')
+            ->orderByDesc(DB::raw('COUNT(prospects.id)'))
+            ->limit(8)
+            ->get([
+                'prospect_sources.name as source',
+                DB::raw('COUNT(prospects.id) as prospects'),
+                DB::raw('SUM(CASE WHEN prospects.converted_to IS NOT NULL THEN 1 ELSE 0 END) as converted'),
+            ])
+            ->map(function ($row): array {
+                $prospects = (int) $row->prospects;
+                $converted = (int) $row->converted;
+
+                return [
+                    'source' => $row->source,
+                    'prospects' => $prospects,
+                    'converted' => $converted,
+                    'conversion_rate' => $prospects > 0 ? (int) round(($converted / $prospects) * 100) : 0,
+                ];
+            })
+            ->all();
+    }
+
+    /**
+     * @return list<array{user_id: int, name: string, prospects: int, conversions: int, appointments: int, completed_followups: int}>
+     */
+    public function teamRollupReport(User $viewer): array
+    {
+        $memberIds = $this->hierarchy->visibleMembersQuery($viewer)
+            ->pluck('users.id')
+            ->map(fn ($id): int => (int) $id);
+
+        if ($memberIds->isEmpty()) {
+            $memberIds = collect([(int) $viewer->id]);
+        }
+
+        $prospectCounts = DB::table('prospects')
+            ->whereIn('owner_id', $memberIds)
+            ->whereNull('deleted_at')
+            ->groupBy('owner_id')
+            ->select('owner_id', DB::raw('COUNT(*) as total'))
+            ->pluck('total', 'owner_id');
+
+        $conversionCounts = DB::table('prospects')
+            ->whereIn('owner_id', $memberIds)
+            ->whereNotNull('converted_to')
+            ->whereNull('deleted_at')
+            ->groupBy('owner_id')
+            ->select('owner_id', DB::raw('COUNT(*) as total'))
+            ->pluck('total', 'owner_id');
+
+        $appointmentCounts = DB::table('prospect_appointments')
+            ->whereIn('owner_id', $memberIds)
+            ->whereNull('deleted_at')
+            ->where('scheduled_at', '>=', now()->subDays(90))
+            ->groupBy('owner_id')
+            ->select('owner_id', DB::raw('COUNT(*) as total'))
+            ->pluck('total', 'owner_id');
+
+        $followUpCounts = DB::table('prospect_followups')
+            ->whereIn('assigned_user_id', $memberIds)
+            ->where('status', 'completed')
+            ->whereNull('deleted_at')
+            ->where('due_at', '>=', now()->subDays(90))
+            ->groupBy('assigned_user_id')
+            ->select('assigned_user_id', DB::raw('COUNT(*) as total'))
+            ->pluck('total', 'assigned_user_id');
+
+        return User::query()
+            ->whereIn('id', $memberIds)
+            ->orderBy('name')
+            ->get(['id', 'name'])
+            ->map(fn (User $member): array => [
+                'user_id' => (int) $member->id,
+                'name' => $member->name,
+                'prospects' => (int) ($prospectCounts[$member->id] ?? 0),
+                'conversions' => (int) ($conversionCounts[$member->id] ?? 0),
+                'appointments' => (int) ($appointmentCounts[$member->id] ?? 0),
+                'completed_followups' => (int) ($followUpCounts[$member->id] ?? 0),
+            ])
+            ->sortByDesc(fn (array $row): int => $row['prospects'] + $row['appointments'] + $row['completed_followups'])
+            ->take(6)
+            ->values()
+            ->all();
     }
 
     public function refreshGoalActuals(User $user, ?ProspectGoal $goal = null): void

@@ -8,7 +8,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
-                <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Pipeline</a>
+                <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Sales Pipeline</a>
             </div>
         </div>
     </div>

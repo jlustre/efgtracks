@@ -4,11 +4,11 @@ namespace App\Support;
 
 class SystemTaskAssignor
 {
-    public const USER_ID = 999;
+    public const USER_ID = 1;
 
     public const NAME = 'System';
 
-    public const EMAIL = 'system@efgtrack.internal';
+    public const EMAIL = 'system@efgtrack.com';
 
     public static function id(): int
     {

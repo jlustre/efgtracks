@@ -14,27 +14,27 @@
 
             form: {
 
-                name: @js($user->name),
+                name: @js($profileCompletionForm['name'] ?? $user->name),
 
-                email: @js($user->email),
+                email: @js($profileCompletionForm['email'] ?? $user->email),
 
-                phone: @js($user->profile?->phone ?? ''),
+                phone: @js($profileCompletionForm['phone'] ?? ''),
 
-                best_contact_time: @js($user->profile?->best_contact_time ?? ''),
+                best_contact_time: @js($profileCompletionForm['best_contact_time'] ?? ''),
 
-                efg_associate_id: @js($user->profile?->efg_associate_id ?? ''),
+                efg_associate_id: @js($profileCompletionForm['efg_associate_id'] ?? ''),
 
-                efg_invite_link: @js($user->profile?->efg_invite_link ?? ''),
+                efg_invite_link: @js($profileCompletionForm['efg_invite_link'] ?? ''),
 
-                city: @js($user->profile?->city ?? ''),
+                city: @js($profileCompletionForm['city'] ?? ''),
 
-                country_id: @js((string) ($user->profile?->country_id ?? '')),
+                country_id: @js($profileCompletionForm['country_id'] ?? ''),
 
-                state_province_id: @js((string) ($user->profile?->state_province_id ?? '')),
+                state_province_id: @js($profileCompletionForm['state_province_id'] ?? ''),
 
-                timezone_id: @js((string) ($user->profile?->timezone_id ?? '')),
+                timezone_id: @js($profileCompletionForm['timezone_id'] ?? ''),
 
-                bio: @js($user->profile?->bio ?? ''),
+                bio: @js($profileCompletionForm['bio'] ?? ''),
 
             },
 
@@ -96,21 +96,9 @@
 
 
 
-        @include('dashboard.partials.profile-completion-card', [
-
-            'home' => $home ?? [],
-
-            'profileCompletion' => $profileCompletion,
-
-        ])
-
-
+        @include('dashboard.partials.quick-actions', ['home' => $home ?? []])
 
         @include('dashboard.partials.progress-trackers', ['home' => $home ?? []])
-
-
-
-        @include('dashboard.partials.quick-actions', ['home' => $home ?? []])
 
 
 
@@ -252,11 +240,13 @@
 
         'locationOptions' => $locationOptions,
 
-    ])
+        'profileCompletionForm' => $profileCompletionForm,
 
-    <livewire:prospects.prospect-log-activity-picker />
-    <livewire:prospects.prospect-quick-log-modal />
-    <livewire:dashboard.my-tasks-modal />
+        'profileCompletionPhotoPreview' => $profileCompletionPhotoPreview,
+
+        'hasStagedProfilePhoto' => $hasStagedProfilePhoto ?? false,
+
+    ])
 
     </div>
 

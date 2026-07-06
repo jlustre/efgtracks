@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Prospects;
 
+use App\Livewire\Prospects\ProspectActivityLogForm;
 use App\Livewire\Prospects\ProspectQuickLogModal;
 use App\Models\Prospect;
 use App\Models\User;
@@ -46,14 +47,16 @@ class ProspectQuickLogModalTest extends TestCase
             ->test(ProspectQuickLogModal::class)
             ->dispatch('open-prospect-quick-log-modal', prospectId: $prospect->id)
             ->assertSet('show', true)
-            ->assertSet('activity_type', 'phone_call')
+            ->assertSet('initialActivityType', 'phone_call');
+
+        Livewire::actingAs($user)
+            ->test(ProspectActivityLogForm::class, ['prospectId' => (string) $prospect->id, 'embedded' => true])
             ->call('setQuickActivity', 'email')
-            ->assertSet('activity_type', 'email')
-            ->assertSet('activeTab', 'activity')
+            ->assertSet('state.activity_type', 'email')
             ->call('setQuickActivity', 'presentation')
-            ->assertSet('activity_type', 'presentation')
+            ->assertSet('state.activity_type', 'presentation')
             ->call('setQuickActivity', 'follow_up')
-            ->assertSet('activity_type', 'follow_up');
+            ->assertSet('state.activity_type', 'follow_up');
     }
 
     public function test_save_activity_updates_pipeline_stage(): void
@@ -87,9 +90,13 @@ class ProspectQuickLogModalTest extends TestCase
         Livewire::actingAs($user)
             ->test(ProspectQuickLogModal::class)
             ->dispatch('open-prospect-quick-log-modal', prospectId: $prospect->id)
-            ->assertSet('pipeline_stage_id', $newLeadStageId)
-            ->set('pipeline_stage_id', $contactedStageId)
-            ->call('saveActivity')
+            ->assertSet('pipeline_stage_id', $newLeadStageId);
+
+        Livewire::actingAs($user)
+            ->test(ProspectActivityLogForm::class, ['prospectId' => (string) $prospect->id, 'embedded' => true])
+            ->set('state.activity_occurred_at', now()->format('Y-m-d\TH:i'))
+            ->set('state.pipeline_stage_id', $contactedStageId)
+            ->call('save')
             ->assertDispatched('prospect-board-refresh');
 
         $this->assertDatabaseHas('prospects', [

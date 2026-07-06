@@ -4,13 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Checklist;
 use App\Services\ChecklistService;
+use App\Services\NewMemberOnboardingTaskService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class OnboardingController extends Controller
 {
-    public function __construct(private readonly ChecklistService $checklists) {}
+    public function __construct(
+        private readonly ChecklistService $checklists,
+        private readonly NewMemberOnboardingTaskService $onboardingTasks,
+    ) {}
 
     public function index(Request $request): View
     {
@@ -19,16 +23,22 @@ class OnboardingController extends Controller
             'sponsor',
             'mentor',
         ]);
+        $taskUserId = $request->integer('task_user') ?: null;
         $country = $user->profile?->country;
 
         if (! $this->checklists->hasTypeStarted($user, 'onboarding')) {
-            return view('checklists.not-started', $this->checklists->notStartedViewData(
-                $user,
-                $user,
-                'onboarding',
-                'Onboarding',
+            return view('checklists.not-started', array_merge(
+                $this->checklists->notStartedViewData(
+                    $user,
+                    $user,
+                    'onboarding',
+                    'Onboarding',
+                ),
+                ['taskUserId' => $taskUserId],
             ));
         }
+
+        $this->onboardingTasks->completeIfOpen($user, $taskUserId);
 
         $steps = $this->checklists->activeSteps('onboarding', $country);
         $typeStartDate = $this->checklists->typeStartDate($user, 'onboarding');

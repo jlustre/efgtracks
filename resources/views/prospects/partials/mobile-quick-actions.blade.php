@@ -3,6 +3,7 @@
     $phone = $phone ?? null;
     $email = $email ?? null;
     $showDesktop = $showDesktop ?? false;
+    $inlineAdd = $inlineAdd ?? false;
 @endphp
 
 @if ($showDesktop && ($phone || $email))
@@ -33,10 +34,17 @@
 
 <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-[#C8A24A]/40 bg-[#0B1F3A] px-2 py-2 md:hidden">
     <div class="mx-auto flex max-w-lg items-stretch justify-between gap-1">
-        <a href="{{ route('team.prospects.create') }}" class="flex flex-1 flex-col items-center rounded-lg px-1 py-2 text-[10px] font-semibold text-[#C8A24A] hover:bg-white/10">
-            <span class="text-base leading-none">+</span>
-            Add
-        </a>
+        @if ($inlineAdd)
+            <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="flex flex-1 flex-col items-center rounded-lg px-1 py-2 text-[10px] font-semibold text-[#C8A24A] hover:bg-white/10">
+                <span class="text-base leading-none">+</span>
+                Add
+            </button>
+        @else
+            <a href="{{ route('team.prospects.create') }}" class="flex flex-1 flex-col items-center rounded-lg px-1 py-2 text-[10px] font-semibold text-[#C8A24A] hover:bg-white/10">
+                <span class="text-base leading-none">+</span>
+                Add
+            </a>
+        @endif
 
         @if ($prospectId)
             @if ($phone)

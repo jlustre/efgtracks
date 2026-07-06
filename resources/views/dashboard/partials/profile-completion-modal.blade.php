@@ -1,6 +1,7 @@
 @php
     $locationOptions = $locationOptions ?? LocationOptions::forPortal();
-    $currentContactTime = old('best_contact_time', $user->profile?->best_contact_time ?? '');
+    $profileCompletionForm = $profileCompletionForm ?? [];
+    $currentContactTime = $profileCompletionForm['best_contact_time'] ?? old('best_contact_time', $user->profile?->best_contact_time ?? '');
     $contactTimeIsLegacy = filled($currentContactTime) && ! array_key_exists($currentContactTime, $locationOptions['contactTimes']);
 @endphp
 
@@ -132,9 +133,9 @@
 
                     @include('partials.profile-location-selects', [
                         'locationOptions' => $locationOptions,
-                        'countryId' => $user->profile?->country_id,
-                        'stateProvinceId' => $user->profile?->state_province_id,
-                        'timezoneId' => $user->profile?->timezone_id,
+                        'countryId' => $profileCompletionForm['country_id'] ?? $user->profile?->country_id,
+                        'stateProvinceId' => $profileCompletionForm['state_province_id'] ?? $user->profile?->state_province_id,
+                        'timezoneId' => $profileCompletionForm['timezone_id'] ?? $user->profile?->timezone_id,
                         'countryModel' => 'form.country_id',
                         'provinceModel' => 'form.state_province_id',
                         'timezoneModel' => 'form.timezone_id',
@@ -159,7 +160,11 @@
                     <x-input-error class="mt-2" :messages="$errors->get('bio')" />
                 </div>
 
-                @include('profile.partials.profile-completion-photo-field', ['user' => $user])
+                @include('profile.partials.profile-completion-photo-field', [
+                    'user' => $user,
+                    'photoPreviewUrl' => $profileCompletionPhotoPreview ?? $user->profilePhotoUrl(),
+                    'hasStagedProfilePhoto' => $hasStagedProfilePhoto ?? false,
+                ])
 
             </form>
             </div>

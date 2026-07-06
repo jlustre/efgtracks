@@ -30,7 +30,7 @@
                     @endcan
                     <a href="{{ route('team.prospects.records.edit', $prospect) }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Edit</a>
                     <a href="{{ route('team.prospects.records.activity', $prospect) }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Activity</a>
-                    <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Back</a>
+                    <a href="{{ route('team.prospects.screen', 'prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Back To Listing</a>
                 </div>
             </div>
         </div>
@@ -57,6 +57,35 @@
             <div class="rounded-lg border border-slate-300 bg-white p-4 shadow-sm">
                 <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Source</p>
                 <p class="mt-2 text-lg font-semibold text-[#0B1F3A]">{{ $prospect->source?->name ?? 'Not set' }}</p>
+            </div>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+            <a href="{{ route('team.prospects.appointments') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-3 shadow-sm transition hover:border-[#C8A24A]/60">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Next Meeting</p>
+                <p class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $relationshipStats['next_calendar_label'] }}</p>
+                @if ($relationshipStats['next_calendar_title'])
+                    <p class="mt-1 truncate text-xs text-slate-500">{{ $relationshipStats['next_calendar_title'] }}</p>
+                @endif
+            </a>
+            <a href="{{ route('team.prospects.follow-ups') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-3 shadow-sm transition hover:border-[#C8A24A]/60">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Next Follow-Up</p>
+                <p class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $relationshipStats['next_follow_up_label'] }}</p>
+                @if ($relationshipStats['next_follow_up_type'])
+                    <p class="mt-1 truncate text-xs text-slate-500">{{ str($relationshipStats['next_follow_up_type'])->replace('_', ' ')->headline() }}</p>
+                @endif
+            </a>
+            <a href="{{ route('tasks.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-3 shadow-sm transition hover:border-[#C8A24A]/60">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Open Tasks</p>
+                <p class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $relationshipStats['open_tasks'] }}</p>
+            </a>
+            <div class="rounded-lg border border-slate-300 bg-white px-4 py-3 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">FNA Status</p>
+                <p class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $relationshipStats['fna_status'] ? str($relationshipStats['fna_status'])->headline() : 'No FNA yet' }}</p>
+            </div>
+            <div class="rounded-lg border border-slate-300 bg-white px-4 py-3 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Files</p>
+                <p class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $relationshipStats['files_count'] }}</p>
             </div>
         </div>
 

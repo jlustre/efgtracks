@@ -265,12 +265,15 @@ class ProfileTest extends TestCase
             CountrySeeder::class,
             StateProvinceSeeder::class,
             TimezoneSeeder::class,
+            RolePermissionSeeder::class,
         ]);
 
         $user = User::factory()->create();
+        $user->assignRole('member');
 
         $this->actingAs($user)
             ->patch(route('profile.licenses.update'), [
+                'is_licensed_life_insurance' => true,
                 'insurance_licenses' => [
                     'Canada|Ontario',
                     'Canada|British Columbia',
@@ -287,14 +290,17 @@ class ProfileTest extends TestCase
             ['Canada|British Columbia', 'Canada|Ontario', 'United States|California'],
             $user->profile->insurance_licenses
         );
+        $this->assertTrue($user->profile->is_licensed_life_insurance);
 
         $this->actingAs($user)
             ->get(route('profile.edit', ['tab' => 'licenses']))
             ->assertOk()
             ->assertSee('Insurance Licenses', false)
-            ->assertSee('ON, CA', false)
-            ->assertSee('BC, CA', false)
-            ->assertSee('CA, US', false);
+            ->assertSee('I am licensed in Life Insurance', false)
+            ->assertSee('License jurisdictions', false)
+            ->assertSee('ON:CAN', false)
+            ->assertSee('BC:CAN', false)
+            ->assertSee('CA:USA', false);
     }
 
     public function test_cfm_profile_license_save_syncs_cfm_mentor_licensed_jurisdictions(): void
@@ -311,6 +317,7 @@ class ProfileTest extends TestCase
 
         $this->actingAs($user)
             ->patch(route('profile.licenses.update'), [
+                'is_licensed_life_insurance' => true,
                 'insurance_licenses' => [
                     'United States|California',
                 ],
@@ -321,6 +328,32 @@ class ProfileTest extends TestCase
 
         $this->assertSame(['United States|California'], $user->profile->insurance_licenses);
         $this->assertSame(['United States|California'], $user->cfmMentorProfile?->licensed_jurisdictions);
+    }
+
+    public function test_unchecking_life_insurance_license_clears_saved_jurisdictions(): void
+    {
+        $this->seed([
+            CountrySeeder::class,
+            StateProvinceSeeder::class,
+            TimezoneSeeder::class,
+        ]);
+
+        $user = User::factory()->create();
+        $user->profile()->create([
+            'is_licensed_life_insurance' => true,
+            'insurance_licenses' => ['Canada|Ontario'],
+        ]);
+
+        $this->actingAs($user)
+            ->patch(route('profile.licenses.update'), [
+                'is_licensed_life_insurance' => false,
+            ])
+            ->assertSessionHasNoErrors();
+
+        $user->refresh();
+
+        $this->assertFalse($user->profile->is_licensed_life_insurance);
+        $this->assertSame([], $user->profile->insurance_licenses);
     }
 
     public function test_profile_update_shows_validation_errors_on_profile_tab(): void

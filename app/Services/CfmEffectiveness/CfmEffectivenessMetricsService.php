@@ -200,7 +200,7 @@ class CfmEffectivenessMetricsService
         $total = max($scheduled, $completed);
 
         if ($total === 0) {
-            return ['value' => 0, 'score' => 50, 'meta' => ['scheduled' => 0, 'completed' => 0]];
+            return ['value' => 0, 'score' => 0, 'meta' => ['scheduled' => 0, 'completed' => 0]];
         }
 
         $rate = round(($completed / $total) * 100, 2);
@@ -229,7 +229,19 @@ class CfmEffectivenessMetricsService
             ->map(fn (MentorAssignment $a) => Carbon::parse($a->started_at)->diffInHours($a->confirmed_at))
             ->filter(fn ($h) => $h >= 0);
 
-        $avgHours = $hours->isEmpty() ? 48.0 : round($hours->avg(), 2);
+        if ($hours->isEmpty()) {
+            return [
+                'value' => 0,
+                'score' => 0,
+                'meta' => [
+                    'average_hours' => null,
+                    'band' => 'No data',
+                    'samples' => 0,
+                ],
+            ];
+        }
+
+        $avgHours = round($hours->avg(), 2);
         $score = $this->responseTimeScore($avgHours);
 
         return [
@@ -303,7 +315,7 @@ class CfmEffectivenessMetricsService
         $completed = $goals->where('status', 'completed')->count();
 
         if ($total === 0) {
-            return ['value' => 0, 'score' => 50, 'meta' => ['completed' => 0, 'total' => 0]];
+            return ['value' => 0, 'score' => 0, 'meta' => ['completed' => 0, 'total' => 0]];
         }
 
         $rate = round(($completed / $total) * 100, 2);

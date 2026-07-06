@@ -2,6 +2,7 @@
     $trackers = $home['progress'] ?? [];
 
     $themeFor = fn (string $key): array => match ($key) {
+        'onboarding' => ['track' => 'bg-amber-100', 'fill' => 'bg-amber-500', 'accent' => 'text-amber-700'],
         'goals' => ['track' => 'bg-sky-100', 'fill' => 'bg-sky-500', 'accent' => 'text-sky-700'],
         'licensing' => ['track' => 'bg-red-100', 'fill' => 'bg-red-500', 'accent' => 'text-red-700'],
         'fap' => ['track' => 'bg-emerald-100', 'fill' => 'bg-emerald-500', 'accent' => 'text-emerald-700'],
@@ -12,7 +13,7 @@
 
 <section>
     <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Progress Trackers</h2>
-    <div class="grid auto-rows-fr gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         @foreach ($trackers as $tracker)
             @php
                 $theme = $themeFor($tracker['key'] ?? '');

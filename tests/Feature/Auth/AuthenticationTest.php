@@ -11,6 +11,8 @@ use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\StateProvinceSeeder;
 use Database\Seeders\TimezoneSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -154,6 +156,83 @@ class AuthenticationTest extends TestCase
             ->get(route('profile.edit', ['tab' => 'profile']))
             ->assertOk()
             ->assertSee('value="'.$ontarioId.'" selected', false);
+    }
+
+    public function test_profile_completion_modal_keeps_input_on_validation_error(): void
+    {
+        Storage::fake('public');
+
+        $this->seed([
+            RolePermissionSeeder::class,
+            CountrySeeder::class,
+            StateProvinceSeeder::class,
+            TimezoneSeeder::class,
+            ProfileCompletionFieldSeeder::class,
+        ]);
+
+        $user = User::factory()->create([
+            'name' => 'Modal Member',
+            'email' => 'modal@example.com',
+        ]);
+        $user->assignRole('member');
+
+        $photo = UploadedFile::fake()->image('profile.jpg');
+
+        $this->actingAs($user)
+            ->patch(route('profile.update'), [
+                'redirect_to' => 'dashboard',
+                'name' => 'Modal Member',
+                'email' => 'modal@example.com',
+                'phone' => '416-555-0100',
+                'city' => 'Toronto',
+                'country_id' => LocationOptions::resolveCountryId('Canada'),
+                'state_province_id' => LocationOptions::resolveStateProvinceId('Canada', 'Ontario'),
+                'timezone_id' => LocationOptions::resolveTimezoneId('Canada Eastern Time'),
+                'efg_associate_id' => 'EFG-MODAL-1',
+                'efg_invite_link' => 'not-a-valid-url',
+                'photo' => $photo,
+            ])
+            ->assertSessionHasErrors('efg_invite_link')
+            ->assertRedirect(route('dashboard'));
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Complete your profile', false)
+            ->assertSee('416-555-0100', false)
+            ->assertSee('Toronto', false)
+            ->assertSee('EFG-MODAL-1', false)
+            ->assertSee('not-a-valid-url', false);
+
+        $stagedPath = session('profile_completion_staged_photo_path');
+        $this->assertIsString($stagedPath);
+        Storage::disk('public')->assertExists($stagedPath);
+
+        $this->actingAs($user)
+            ->get(route('profile.completion-photo-preview'))
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->patch(route('profile.update'), [
+                'redirect_to' => 'dashboard',
+                'name' => 'Modal Member',
+                'email' => 'modal@example.com',
+                'phone' => '416-555-0100',
+                'city' => 'Toronto',
+                'country_id' => LocationOptions::resolveCountryId('Canada'),
+                'state_province_id' => LocationOptions::resolveStateProvinceId('Canada', 'Ontario'),
+                'timezone_id' => LocationOptions::resolveTimezoneId('Canada Eastern Time'),
+                'efg_associate_id' => 'EFG-MODAL-1',
+                'efg_invite_link' => 'https://experiorfinancial.com/invite/modal-1',
+            ])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('dashboard'));
+
+        $user->refresh()->load('profile');
+
+        $this->assertSame('Toronto', $user->profile->city);
+        $this->assertSame('416-555-0100', $user->profile->phone);
+        $this->assertNotNull($user->profile->profile_photo_path);
     }
 
     public function test_users_can_logout(): void

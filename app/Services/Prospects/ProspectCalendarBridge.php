@@ -2,16 +2,16 @@
 
 namespace App\Services\Prospects;
 
+use App\Models\CalendarCategory;
 use App\Models\CalendarEvent;
 use App\Models\CalendarEventAttendee;
 use App\Models\CalendarEventType;
-use App\Models\CalendarCategory;
 use App\Models\ProspectAppointment;
 use Illuminate\Support\Str;
 
 class ProspectCalendarBridge
 {
-    public function pushAppointment(ProspectAppointment $appt): CalendarEvent
+    public function pushAppointment(ProspectAppointment $appt, ?int $durationMinutes = null): CalendarEvent
     {
         $appt->loadMissing(['prospect', 'type', 'owner', 'assignedHelper']);
 
@@ -20,7 +20,7 @@ class ProspectCalendarBridge
         [$location, $meetingLink] = $this->splitLocationOrLink($appt->location_or_link);
 
         $startsAt = $appt->scheduled_at;
-        $endsAt = $startsAt?->copy()->addHour();
+        $endsAt = $startsAt?->copy()->addMinutes(max(15, $durationMinutes ?? 60));
 
         $payload = [
             'calendar_event_type_id' => $eventType?->id,
@@ -36,6 +36,10 @@ class ProspectCalendarBridge
             'visibility' => 'private',
             'status' => $this->mapAppointmentStatusToEventStatus($appt->status),
             'related_prospect_id' => $appt->prospect_id,
+            'related_contact_id' => $appt->prospect?->contact_id,
+            'related_sales_opportunity_id' => $appt->prospect?->sales_opportunity_id,
+            'related_recruiting_opportunity_id' => $appt->prospect?->recruiting_opportunity_id,
+            'notes' => $this->buildNotes($appt),
         ];
 
         if ($appt->calendar_event_id) {
@@ -46,7 +50,7 @@ class ProspectCalendarBridge
             $appt->update(['calendar_event_id' => $event->id]);
         }
 
-        $this->syncHelperAttendee($event, $appt);
+        $this->syncCrmAttendees($event, $appt);
 
         return $event->fresh(['type', 'category', 'attendees']);
     }
@@ -100,11 +104,19 @@ class ProspectCalendarBridge
 
     private function resolveEventType(ProspectAppointment $appt): ?CalendarEventType
     {
-        $slug = match ($appt->type?->slug) {
-            'financial-needs-analysis' => 'prospect-appointment',
-            'product-presentation', 'career-overview' => 'prospect-appointment',
-            default => 'prospect-appointment',
-        };
+        $funnelType = (string) ($appt->prospect?->funnel_type ?? 'default');
+        $appointmentSlug = (string) ($appt->type?->slug ?? '');
+        $mapped = config("crm-calendar.appointment_type_map.{$appointmentSlug}");
+
+        if (is_array($mapped)) {
+            $slug = $mapped[$funnelType] ?? $mapped['default'] ?? null;
+        } else {
+            $slug = $mapped;
+        }
+
+        $slug ??= config("crm-calendar.default_event_type.{$funnelType}")
+            ?? config('crm-calendar.default_event_type.default')
+            ?? 'prospect-appointment';
 
         return CalendarEventType::query()->where('slug', $slug)->where('is_active', true)->first();
     }
@@ -114,7 +126,7 @@ class ProspectCalendarBridge
         $prospectName = $appt->prospect?->displayName() ?? 'Prospect';
         $typeName = $appt->type?->name ?? 'Appointment';
 
-        return "Prospect Appointment: {$typeName} — {$prospectName}";
+        return "CRM Appointment: {$typeName} - {$prospectName}";
     }
 
     private function buildDescription(ProspectAppointment $appt): ?string
@@ -125,6 +137,24 @@ class ProspectCalendarBridge
         ]);
 
         return $parts !== [] ? implode("\n\n", $parts) : null;
+    }
+
+    private function buildNotes(ProspectAppointment $appt): ?string
+    {
+        $prospect = $appt->prospect;
+
+        if (! $prospect) {
+            return null;
+        }
+
+        return collect([
+            'CRM source: Prospect appointment',
+            'Prospect: '.$prospect->displayName(),
+            'Funnel: '.str($prospect->funnel_type ?? 'insurance')->headline(),
+            $prospect->stage ? 'Stage: '.$prospect->stage->name : null,
+            $prospect->phone ? 'Phone: '.$prospect->phone : null,
+            $prospect->email ? 'Email: '.$prospect->email : null,
+        ])->filter()->implode("\n");
     }
 
     /**
@@ -143,12 +173,23 @@ class ProspectCalendarBridge
         return [trim($locationOrLink), null];
     }
 
-    private function syncHelperAttendee(CalendarEvent $event, ProspectAppointment $appt): void
+    private function syncCrmAttendees(CalendarEvent $event, ProspectAppointment $appt): void
     {
         CalendarEventAttendee::query()
             ->where('calendar_event_id', $event->id)
-            ->where('attendee_type', 'helper')
+            ->whereIn('attendee_type', ['helper', 'prospect'])
             ->delete();
+
+        if ($appt->prospect) {
+            CalendarEventAttendee::create([
+                'calendar_event_id' => $event->id,
+                'prospect_id' => $appt->prospect_id,
+                'name' => $appt->prospect->displayName(),
+                'email' => $appt->prospect->email,
+                'attendee_type' => 'prospect',
+                'rsvp_status' => 'pending',
+            ]);
+        }
 
         if (! $appt->assigned_helper_id) {
             return;

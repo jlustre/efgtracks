@@ -86,6 +86,47 @@ class RecruitingPipelineTest extends TestCase
             ->assertDontSee('Sales Lead', false);
     }
 
+    public function test_dual_pipeline_prospect_appears_on_sales_and_recruiting_pages(): void
+    {
+        $insuranceStageId = DB::table('pipeline_stages')->where('slug', 'new-lead')->value('id');
+        $recruitingStageId = DB::table('pipeline_stages')->where('slug', 'lead-generated')->value('id');
+        $insuranceFunnelId = DB::table('prospect_funnels')->where('key', 'insurance')->value('id');
+        $recruitingFunnelId = DB::table('prospect_funnels')->where('key', 'recruiting')->value('id');
+
+        Prospect::create([
+            'owner_id' => $this->owner->id,
+            'prospect_funnel_id' => $insuranceFunnelId,
+            'pipeline_stage_id' => $insuranceStageId,
+            'funnel_type' => 'both',
+            'first_name' => 'Dual',
+            'last_name' => 'Pipeline',
+            'interest_level' => 'hot',
+            'priority' => 'high',
+            'status' => 'active',
+        ]);
+
+        $this->makeRecruitingProspect([
+            'first_name' => 'Recruit',
+            'last_name' => 'Only',
+            'pipeline_stage_id' => $recruitingStageId,
+            'prospect_funnel_id' => $recruitingFunnelId,
+        ]);
+
+        $this->actingAs($this->owner)
+            ->get(route('team.prospects'))
+            ->assertOk()
+            ->assertSee('Dual Pipeline', false)
+            ->assertSee('Sales', false)
+            ->assertSee('Both', false)
+            ->assertDontSee('Recruit Only', false);
+
+        $this->actingAs($this->owner)
+            ->get(route('team.recruiting.index'))
+            ->assertOk()
+            ->assertSee('Dual Pipeline', false)
+            ->assertSee('Recruit Only', false);
+    }
+
     public function test_recruiting_kanban_move_updates_stage_with_recruiting_source(): void
     {
         $initialStageId = DB::table('pipeline_stages')->where('slug', 'new-lead')->value('id');

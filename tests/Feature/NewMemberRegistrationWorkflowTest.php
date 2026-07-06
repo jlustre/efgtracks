@@ -7,20 +7,28 @@ use App\Mail\TemplatedMail;
 use App\Models\EmailTemplate;
 use App\Models\Notification;
 use App\Models\RegistrationInvitation;
+use App\Models\TaskUser;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\NewMemberOnboardingTaskService;
 use App\Services\NewMemberRegistrationService;
+use App\Services\NewMemberValidatedTaskService;
+use Database\Seeders\ChecklistTypeSeeder;
 use Database\Seeders\CountrySeeder;
 use Database\Seeders\EmailTemplateSeeder;
 use Database\Seeders\NotificationConfigSeeder;
 use Database\Seeders\RankSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\StateProvinceSeeder;
+use Database\Seeders\SystemTaskAssignorSeeder;
+use Database\Seeders\TaskCategorySeeder;
+use Database\Seeders\TaskSeeder;
 use Database\Seeders\TimezoneSeeder;
 use App\Support\LocationOptions;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class NewMemberRegistrationWorkflowTest extends TestCase
@@ -39,6 +47,9 @@ class NewMemberRegistrationWorkflowTest extends TestCase
             RolePermissionSeeder::class,
             EmailTemplateSeeder::class,
             NotificationConfigSeeder::class,
+            SystemTaskAssignorSeeder::class,
+            TaskCategorySeeder::class,
+            TaskSeeder::class,
         ]);
     }
 
@@ -149,6 +160,235 @@ class NewMemberRegistrationWorkflowTest extends TestCase
                 ->where('data->category', 'Mentor Assignment')
                 ->exists()
         );
+    }
+
+    public function test_registration_assigns_onboarding_start_task_to_new_member(): void
+    {
+        [$invitation] = $this->createInvitationContext();
+
+        $this->post('/register', $this->registrationPayload($invitation));
+
+        $member = User::query()->where('email', 'new.recruit@example.com')->firstOrFail();
+
+        $this->assertFalse(
+            TaskUser::query()
+                ->where('assignee_id', $member->id)
+                ->whereHas('task', fn ($query) => $query->where('slug', NewMemberOnboardingTaskService::taskSlug()))
+                ->exists()
+        );
+
+        $this->verifyMemberEmail($member);
+
+        $this->assertDatabaseHas('task_users', [
+            'assignee_id' => $member->id,
+            'priority' => 'high',
+            'status' => 'to_do',
+            'related_module' => 'Onboarding',
+        ]);
+
+        $task = TaskUser::query()
+            ->where('assignee_id', $member->id)
+            ->whereHas('task', fn ($query) => $query->where('slug', NewMemberOnboardingTaskService::taskSlug()))
+            ->first();
+
+        $this->assertNotNull($task);
+        $this->assertSame(NewMemberOnboardingTaskService::taskTitle(), $task->displayTitle());
+
+        $this->assertTrue(
+            Notification::query()
+                ->where('notifiable_id', $member->id)
+                ->where('data->trigger', 'task_assigned')
+                ->exists()
+        );
+
+        $preview = app(\App\Http\Controllers\TaskController::class)->previewForDashboard($member);
+        $this->assertGreaterThanOrEqual(1, $preview['count']);
+        $this->assertTrue(
+            collect($preview['items'])->contains(
+                fn (array $item): bool => str_contains((string) ($item['title'] ?? ''), 'Schedule onboarding start date')
+                    && str_contains((string) ($item['url'] ?? ''), '/onboarding')
+            )
+        );
+    }
+
+    public function test_email_verification_assigns_onboarding_profile_sponsor_and_agency_owner_tasks(): void
+    {
+        $this->seed([
+            ChecklistTypeSeeder::class,
+            \Database\Seeders\ProfileCompletionFieldSeeder::class,
+        ]);
+
+        [$invitation, $sponsor, $agencyOwner] = $this->createInvitationContext(withAgencyOwner: true);
+
+        $this->post('/register', $this->registrationPayload($invitation));
+
+        $member = User::query()->where('email', 'new.recruit@example.com')->firstOrFail();
+
+        $this->verifyMemberEmail($member);
+
+        $this->assertTrue(
+            TaskUser::query()
+                ->where('assignee_id', $member->id)
+                ->whereHas('task', fn ($query) => $query->where('slug', NewMemberOnboardingTaskService::taskSlug()))
+                ->exists()
+        );
+
+        $this->assertTrue(
+            TaskUser::query()
+                ->where('assignee_id', $member->id)
+                ->whereHas('task', fn ($query) => $query->where('slug', NewMemberValidatedTaskService::PROFILE_TASK_SLUG))
+                ->exists()
+        );
+
+        $this->assertTrue(
+            TaskUser::query()
+                ->where('assignee_id', $sponsor->id)
+                ->where('related_person', $member->name)
+                ->whereHas('task', fn ($query) => $query->where('slug', 'welcome-'.$this->slugName($member->name).'-with-a-phone-call'))
+                ->exists()
+        );
+
+        $this->assertTrue(
+            TaskUser::query()
+                ->where('assignee_id', $agencyOwner->id)
+                ->where('related_person', $member->name)
+                ->whereHas('task', fn ($query) => $query->where('slug', 'assign-a-cfm-to-'.$this->slugName($member->name)))
+                ->exists()
+        );
+    }
+
+    public function test_assigning_cfm_completes_agency_owner_task_and_links_to_team_cfms_page(): void
+    {
+        $this->seed([
+            ChecklistTypeSeeder::class,
+            \Database\Seeders\ProfileCompletionFieldSeeder::class,
+        ]);
+
+        [$invitation, $sponsor, $agencyOwner] = $this->createInvitationContext(withAgencyOwner: true);
+
+        $cfm = User::factory()->create([
+            'name' => 'Ontario CFM',
+            'team_id' => $agencyOwner->team_id,
+            'sponsor_id' => $agencyOwner->id,
+        ]);
+        $cfm->assignRole('certified-field-mentor');
+        \App\Models\CfmMentorProfile::query()->create([
+            'user_id' => $cfm->id,
+            'certification_status' => 'certified',
+            'hierarchy_access' => 'my_hierarchy',
+            'max_apprentices' => 6,
+            'licensed_jurisdictions' => ['Canada|Ontario'],
+        ]);
+
+        $this->post('/register', $this->registrationPayload($invitation));
+
+        $member = User::query()->where('email', 'new.recruit@example.com')->firstOrFail();
+        $this->verifyMemberEmail($member);
+
+        $cfmTask = TaskUser::query()
+            ->where('assignee_id', $agencyOwner->id)
+            ->where('related_person', $member->name)
+            ->whereHas('task', fn ($query) => $query->where('slug', 'assign-a-cfm-to-'.$this->slugName($member->name)))
+            ->firstOrFail();
+
+        $this->assertSame('to_do', $cfmTask->status);
+
+        $preview = app(\App\Http\Controllers\TaskController::class)->previewForDashboard($agencyOwner);
+        $previewItem = collect($preview['items'])->first(
+            fn (array $item): bool => str_contains(strtolower($item['title'] ?? ''), 'assign a cfm')
+                && str_contains(strtolower($item['title'] ?? ''), strtolower($member->name))
+        );
+
+        $this->assertNotNull($previewItem);
+        $this->assertStringContainsString('/team/cfms', $previewItem['url']);
+
+        $this->actingAs($agencyOwner)
+            ->postJson(route('team.cfms.assign'), [
+                'associate_id' => $member->id,
+                'cfm_id' => $cfm->id,
+                'reason' => 'New member onboarding',
+            ])
+            ->assertOk()
+            ->assertJsonPath('status', 'pending');
+
+        $cfmTask->refresh();
+        $this->assertSame('completed', $cfmTask->status);
+        $this->assertSame(100, $cfmTask->progress);
+    }
+
+    public function test_starting_onboarding_completes_schedule_start_date_task(): void
+    {
+        $this->seed([
+            ChecklistTypeSeeder::class,
+        ]);
+
+        [$invitation] = $this->createInvitationContext();
+
+        $this->post('/register', $this->registrationPayload($invitation));
+
+        $member = User::query()->where('email', 'new.recruit@example.com')->firstOrFail();
+        $this->verifyMemberEmail($member);
+
+        $task = TaskUser::query()
+            ->where('assignee_id', $member->id)
+            ->where('status', 'to_do')
+            ->firstOrFail();
+
+        $this->actingAs($member->fresh())
+            ->post(route('checklists.type.start', 'onboarding'), [
+                'started_at' => now()->addWeek()->toDateString(),
+                'task_user' => $task->id,
+            ])
+            ->assertRedirect(route('onboarding.index'));
+
+        $this->assertDatabaseHas('task_users', [
+            'id' => $task->id,
+            'assignee_id' => $member->id,
+            'status' => 'completed',
+            'progress' => 100,
+        ]);
+    }
+
+    public function test_opening_onboarding_after_start_completes_stale_schedule_start_task(): void
+    {
+        $this->seed([
+            ChecklistTypeSeeder::class,
+        ]);
+
+        [$invitation] = $this->createInvitationContext();
+
+        $this->post('/register', $this->registrationPayload($invitation));
+
+        $member = User::query()->where('email', 'new.recruit@example.com')->firstOrFail();
+        $this->verifyMemberEmail($member);
+
+        $this->actingAs($member->fresh())
+            ->post(route('checklists.type.start', 'onboarding'), [
+                'started_at' => now()->addWeek()->toDateString(),
+            ])
+            ->assertRedirect(route('onboarding.index'));
+
+        $task = TaskUser::query()->create(\App\Support\TaskUserAttributes::forSystemTask(
+            \App\Services\NewMemberOnboardingTaskService::CATEGORY,
+            \App\Services\NewMemberOnboardingTaskService::taskTitle(),
+            [
+                'assignee_id' => $member->id,
+                'priority' => 'high',
+                'status' => 'to_do',
+                'related_module' => 'Onboarding',
+                'due_date' => now()->addDay()->toDateString(),
+            ],
+            \App\Services\NewMemberOnboardingTaskService::TASK_DESCRIPTION,
+            'high',
+        ));
+
+        app(\App\Services\NewMemberOnboardingTaskService::class)->completeIfOpen($member, $task->id);
+
+        $this->assertDatabaseHas('task_users', [
+            'id' => $task->id,
+            'status' => 'completed',
+            'progress' => 100,
+        ]);
     }
 
     public function test_registration_persists_notifications_for_dashboard_and_topbar(): void
@@ -359,5 +599,22 @@ class NewMemberRegistrationWorkflowTest extends TestCase
             'password' => 'password',
             'password_confirmation' => 'password',
         ];
+    }
+
+    private function verifyMemberEmail(User $member): void
+    {
+        $verificationUrl = URL::temporarySignedRoute(
+            'verification.verify',
+            now()->addHour(),
+            ['id' => $member->id, 'hash' => sha1($member->email)]
+        );
+
+        $this->get($verificationUrl)
+            ->assertRedirect(route('login', absolute: false));
+    }
+
+    private function slugName(string $name): string
+    {
+        return str($name)->slug()->toString();
     }
 }

@@ -25,7 +25,7 @@ class ProspectProfileTabs extends Component
         $this->authorize('view', $prospect);
 
         $tab = request()->query('tab', $initialTab);
-        if (in_array($tab, ['timeline', 'activities', 'communications', 'notes', 'fna'], true)) {
+        if (in_array($tab, ['timeline', 'activities', 'communications', 'calendar', 'notes', 'fna'], true)) {
             $this->activeTab = $tab;
         }
     }
@@ -96,6 +96,7 @@ class ProspectProfileTabs extends Component
             'notes' => $this->prospect->notes()->with('user')->latest()->limit(50)->get(),
             'activities' => $this->prospect->activities()->with('user')->latest('occurred_at')->limit(50)->get(),
             'communications' => $this->prospect->communications()->with(['user', 'type'])->latest('contacted_at')->limit(50)->get(),
+            'calendarEvents' => $this->prospect->calendarEvents()->with(['type', 'category'])->orderByDesc('starts_at')->limit(20)->get(),
             'activityTypes' => config('prospects.activity_types'),
             'canAddNotes' => auth()->user()->can('create', [ProspectNote::class, $this->prospect]),
             'canLogActivities' => auth()->user()->can('update', $this->prospect),

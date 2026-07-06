@@ -3,6 +3,7 @@
 
     $useLivewire = $useLivewire ?? true;
     $includeStatus = $includeStatus ?? false;
+    $compact = $compact ?? false;
     $fc = 'mt-0.5 block w-full rounded-md border-slate-300 bg-white px-2.5 py-1.5 text-sm shadow-sm';
     $lc = 'text-xs font-semibold text-slate-600';
 
@@ -29,17 +30,26 @@
     $genders = config('prospects.genders', []);
     $maritalStatuses = config('prospects.marital_statuses', []);
     $traitOptions = config('prospects.qualification_traits', []);
-    $fg = 'grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+    $fg = $compact
+        ? 'grid grid-cols-1 gap-1.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6'
+        : 'grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+    $sectionsWrapper = $compact ? 'grid grid-cols-1 gap-2 xl:grid-cols-2' : 'space-y-2.5';
     $full = 'col-span-full';
+    $wide = $compact ? 'md:col-span-2' : '';
+    $addressWide = $compact ? 'col-span-full xl:col-span-3 2xl:col-span-4' : $full;
+    $notesWide = $compact ? 'col-span-full lg:col-span-2 xl:col-span-3 2xl:col-span-4' : $full;
+    $traitsGrid = $compact
+        ? 'grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8'
+        : 'grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
 @endphp
 
 @if (! $useLivewire)
     <input type="hidden" name="prospect_funnel_id" value="{{ old('prospect_funnel_id', $prospectFunnelId ?? '') }}">
 @endif
 
-<div class="space-y-2.5">
-        <x-prospects.form-section title="Pipeline & Source" description="Funnel, stage, and lead origin.">
-            <label class="block {{ $full }}">
+<div class="{{ $sectionsWrapper }}">
+        <x-prospects.form-section title="Pipeline & Source" description="Funnel, stage, and lead origin." :compact="$compact">
+            <label class="block">
                 <span class="{{ $lc }}">Funnel Type</span>
                 @if ($useLivewire)
                     <select wire:model.live="funnel_type" class="{{ $fc }}">
@@ -115,7 +125,7 @@
             </label>
         </x-prospects.form-section>
 
-        <x-prospects.form-section title="Contact & Qualification" description="Reachability and personal qualifying details.">
+        <x-prospects.form-section title="Contact & Qualification" description="Reachability and personal qualifying details." :compact="$compact" class="xl:col-span-2">
             <label class="block">
                 <span class="{{ $lc }}">First Name</span>
                 @if ($useLivewire)
@@ -145,7 +155,7 @@
                 @endif
             </label>
 
-            <label class="block {{ $full }}">
+            <label class="block {{ $wide }}">
                 <span class="{{ $lc }}">Email</span>
                 @if ($useLivewire)
                     <input wire:model="email" type="email" class="{{ $fc }}">
@@ -241,7 +251,7 @@
                 @endif
             </label>
 
-            <label class="block {{ $full }}">
+            <label class="block {{ $wide }}">
                 <span class="{{ $lc }}">Employer / Business</span>
                 @if ($useLivewire)
                     <input wire:model="employer_business" class="{{ $fc }}">
@@ -253,8 +263,8 @@
             </label>
         </x-prospects.form-section>
 
-        <x-prospects.form-section title="Address">
-            <label class="block {{ $full }}">
+        <x-prospects.form-section title="Address" :compact="$compact">
+            <label class="block {{ $addressWide }}">
                 <span class="{{ $lc }}">Street Address</span>
                 @if ($useLivewire)
                     <input wire:model="address_line_1" class="{{ $fc }}">
@@ -300,7 +310,7 @@
             </label>
         </x-prospects.form-section>
 
-        <x-prospects.form-section title="Scoring & Follow-Up" description="Priority and pipeline momentum.">
+        <x-prospects.form-section title="Scoring & Follow-Up" description="Priority and pipeline momentum." :compact="$compact">
             @if ($includeStatus || ! $useLivewire)
                 <label class="block">
                     <span class="{{ $lc }}">Status</span>
@@ -389,10 +399,10 @@
                 @endif
             </label>
 
-            <label class="block {{ $full }}">
+            <label class="block {{ $notesWide }}">
                 <span class="{{ $lc }}">Follow-Up Notes</span>
                 @if ($useLivewire)
-                    <textarea wire:model="follow_up_notes" rows="3" class="{{ $fc }}" placeholder="Agenda, talking points, or context for the next touchpoint."></textarea>
+                    <textarea wire:model="follow_up_notes" rows="{{ $compact ? 2 : 3 }}" class="{{ $fc }}" placeholder="Agenda, talking points, or context for the next touchpoint."></textarea>
                     @error('follow_up_notes') <p class="mt-0.5 text-[11px] text-red-600">{{ $message }}</p> @enderror
                 @else
                     <textarea name="follow_up_notes" rows="3" class="{{ $fc }}" placeholder="Agenda, talking points, or context for the next touchpoint.">{{ $selected('follow_up_notes') }}</textarea>
@@ -401,7 +411,7 @@
             </label>
         </x-prospects.form-section>
 
-        <x-prospects.form-section title="Spouse & Dependents" description="Household qualifying details." innerClass="space-y-2">
+        <x-prospects.form-section title="Spouse & Dependents" description="Household qualifying details." :compact="$compact" innerClass="space-y-2">
             <div class="{{ $fg }}">
                 <label class="block">
                     <span class="{{ $lc }}">Spouse Name</span>
@@ -514,7 +524,7 @@
             </div>
         </x-prospects.form-section>
 
-        <x-prospects.form-section title="Qualification Traits" description="Check all that apply.">
+        <x-prospects.form-section title="Qualification Traits" description="Check all that apply." :compact="$compact" class="xl:col-span-2" :innerClass="$traitsGrid">
             @foreach ($traitOptions as $key => $label)
                 <label class="flex items-center gap-2 rounded border border-slate-100 bg-slate-50/50 px-2 py-1.5 text-xs text-[#0B1F3A]">
                     @if ($useLivewire)
@@ -533,10 +543,10 @@
             @endif
         </x-prospects.form-section>
 
-        <x-prospects.form-section title="Qualification Notes" description="Income, goals, objections, timeline.">
-            <label class="block {{ $full }}">
+        <x-prospects.form-section title="Qualification Notes" description="Income, goals, objections, timeline." :compact="$compact" class="xl:col-span-2">
+            <label class="block {{ $notesWide }}">
                 @if ($useLivewire)
-                    <textarea wire:model="qualification_notes" rows="3" class="{{ $fc }}"></textarea>
+                    <textarea wire:model="qualification_notes" rows="{{ $compact ? 2 : 3 }}" class="{{ $fc }}"></textarea>
                     @error('qualification_notes') <p class="mt-0.5 text-[11px] text-red-600">{{ $message }}</p> @enderror
                 @else
                     <textarea name="qualification_notes" rows="3" class="{{ $fc }}">{{ $selected('qualification_notes') }}</textarea>

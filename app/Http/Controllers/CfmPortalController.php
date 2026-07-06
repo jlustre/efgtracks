@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UpdateCfmPortalCalendarSharingRequest;
 use App\Http\Requests\UpdateCfmPortalProfileRequest;
 use App\Services\CalendarShareService;
+use App\Services\CfmAssignmentConfirmationTaskService;
 use App\Services\CfmAssignmentWorkflowService;
 use App\Services\CfmPortal\CfmProgressReportService;
 use App\Services\CfmPortal\CfmRosterExportService;
@@ -21,6 +22,7 @@ class CfmPortalController extends Controller
         private readonly CfmPortalService $cfmPortal,
         private readonly CalendarShareService $calendarShare,
         private readonly CfmAssignmentWorkflowService $assignmentWorkflow,
+        private readonly CfmAssignmentConfirmationTaskService $confirmationTasks,
     ) {}
 
     public function index(Request $request): View
@@ -77,6 +79,32 @@ class CfmPortalController extends Controller
                 'type' => 'success',
                 'message' => $assignment->apprentice->name.' is now your active trainee. Send your first welcome email from the trainee list.',
             ]);
+    }
+
+    public function reviewAssignment(Request $request, \App\Models\MentorAssignment $assignment): View|RedirectResponse
+    {
+        $assignment->loadMissing(['mentor', 'apprentice.sponsor', 'assignedBy', 'apprentice.profile', 'apprentice.rank']);
+        $user = $request->user();
+
+        if ($assignment->status !== 'pending') {
+            $this->confirmationTasks->completeForAssignment($assignment);
+
+            return redirect()
+                ->route('cfm.portal')
+                ->with('profile_feedback', [
+                    'type' => 'info',
+                    'message' => 'This trainee assignment has already been processed.',
+                ]);
+        }
+
+        if ($assignment->mentor_id !== $user->id && ! $user->hasAnyRole(['super-admin', 'admin'])) {
+            abort(403);
+        }
+
+        return view('cfm-portal.review-assignment', [
+            'assignment' => $assignment,
+            'member' => $assignment->apprentice,
+        ]);
     }
 
     public function sendFirstContact(Request $request, \App\Models\MentorAssignment $assignment): RedirectResponse

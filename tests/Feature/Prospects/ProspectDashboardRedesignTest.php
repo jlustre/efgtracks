@@ -21,12 +21,13 @@ class ProspectDashboardRedesignTest extends TestCase
             ->get(route('team.prospects'))
             ->assertOk()
             ->assertSee('Prospect Management', false)
-            ->assertSee('Prospect directory', false)
+            ->assertSee('All Prospects', false)
             ->assertSee('Quick navigation', false)
             ->assertSee('Kanban Test Hot', false)
             ->assertSee('Overdue Followup Frank', false)
+            ->assertSee('Create Prospect', false)
             ->assertSee(route('team.prospects.pipeline'), false)
-            ->assertSee(route('team.prospects.create'), false)
+            ->assertDontSee(route('team.prospects.create'), false)
             ->assertSee(route('team.prospects.analytics'), false);
     }
 

@@ -143,8 +143,8 @@ class CfmPortalPageTest extends TestCase
             ->get(route('cfm.portal'))
             ->assertOk()
             ->assertSee('Licensed jurisdictions', false)
-            ->assertSee('ON, CA', false)
-            ->assertSee('BC, CA', false);
+            ->assertSee('ON:CAN', false)
+            ->assertSee('BC:CAN', false);
     }
 
     public function test_cfm_profile_update_shows_validation_errors_in_modal(): void

@@ -3,7 +3,7 @@
 return [
     'funnel_key' => 'recruiting',
 
-    'candidate_funnel_types' => ['recruiting'],
+    'candidate_funnel_types' => ['recruiting', 'both'],
 
     'journey_stages' => [
         'registered' => 'Registered',

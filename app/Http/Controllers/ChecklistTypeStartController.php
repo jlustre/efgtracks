@@ -42,6 +42,7 @@ class ChecklistTypeStartController extends Controller
     {
         $validated = $request->validate([
             'started_at' => ['required', 'date'],
+            'task_user' => ['nullable', 'integer', 'exists:task_users,id'],
         ]);
 
         try {
@@ -50,6 +51,7 @@ class ChecklistTypeStartController extends Controller
                 $typeCode,
                 $request->user(),
                 $validated['started_at'],
+                isset($validated['task_user']) ? (int) $validated['task_user'] : null,
             );
         } catch (ValidationException $exception) {
             return back()

@@ -13,7 +13,7 @@
 
     <div class="border-b border-slate-200 px-4 py-3">
         <div class="flex flex-wrap gap-2">
-            @foreach (['timeline' => 'Timeline', 'activities' => 'Activities', 'communications' => 'Calls & Comms', 'notes' => 'Notes', 'fna' => 'FNA'] as $tab => $label)
+            @foreach (['timeline' => 'Timeline', 'activities' => 'Activities', 'communications' => 'Calls & Comms', 'calendar' => 'Calendar', 'notes' => 'Notes', 'fna' => 'FNA'] as $tab => $label)
                 <button
                     type="button"
                     wire:click="$set('activeTab', '{{ $tab }}')"
@@ -187,6 +187,34 @@
                                 Log first communication
                             </button>
                         @endif
+                    </div>
+                @endforelse
+            </div>
+        @endif
+
+        @if ($activeTab === 'calendar')
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <p class="text-sm text-slate-600">{{ $calendarEvents->count() }} linked calendar {{ str('event')->plural($calendarEvents->count()) }}</p>
+                <a href="{{ route('team.prospects.appointments') }}" class="rounded-lg bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white">
+                    Schedule Appointment
+                </a>
+            </div>
+
+            <div class="space-y-3">
+                @forelse ($calendarEvents as $event)
+                    <a href="{{ route('calendar.events.show', $event) }}" class="block rounded-lg border border-slate-200 bg-white px-4 py-4 shadow-sm transition hover:border-[#C8A24A]/60">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <p class="font-semibold text-[#0B1F3A]">{{ $event->title }}</p>
+                                <p class="mt-1 text-xs text-slate-500">{{ $event->type?->name ?? 'Calendar Event' }} - {{ str($event->status)->headline() }}</p>
+                            </div>
+                            <time class="text-xs font-semibold text-slate-600">{{ $event->starts_at?->format('M j, Y g:i A') }}</time>
+                        </div>
+                    </a>
+                @empty
+                    <div class="rounded-lg border border-dashed border-slate-300 bg-white/70 px-6 py-10 text-center">
+                        <p class="text-sm font-semibold text-[#0B1F3A]">No linked calendar events yet</p>
+                        <p class="mt-1 text-sm text-slate-500">Scheduled CRM appointments will appear here automatically.</p>
                     </div>
                 @endforelse
             </div>

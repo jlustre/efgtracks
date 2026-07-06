@@ -1,12 +1,19 @@
 <div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="text-sm text-slate-600">Unified history of activities, calls, notes, and stage changes.</p>
+        <p class="text-sm text-slate-600">Unified history of CRM activity, meetings, tasks, FNA, files, and stage movement.</p>
         <select wire:model.live="filter" class="rounded-lg border-slate-300 text-sm">
             <option value="all">All events</option>
             <option value="activity">Activities</option>
             <option value="communication">Calls & communications</option>
             <option value="note">Notes</option>
             <option value="stage">Stage changes</option>
+            <option value="calendar">Calendar events</option>
+            <option value="appointment">Appointments</option>
+            <option value="followup">Follow-ups</option>
+            <option value="task">Tasks</option>
+            <option value="fna">FNA</option>
+            <option value="conversion">Conversions</option>
+            <option value="file">Files</option>
         </select>
     </div>
 
@@ -16,12 +23,26 @@
             'communication' => 'bg-emerald-100 text-emerald-800',
             'note' => 'bg-amber-100 text-amber-800',
             'stage' => 'bg-violet-100 text-violet-800',
+            'calendar' => 'bg-cyan-100 text-cyan-800',
+            'appointment' => 'bg-sky-100 text-sky-800',
+            'followup' => 'bg-lime-100 text-lime-800',
+            'task' => 'bg-slate-100 text-slate-700',
+            'fna' => 'bg-indigo-100 text-indigo-800',
+            'conversion' => 'bg-rose-100 text-rose-800',
+            'file' => 'bg-stone-100 text-stone-800',
         ];
         $typeLabels = [
             'activity' => 'Activity',
             'communication' => 'Communication',
             'note' => 'Note',
             'stage' => 'Stage',
+            'calendar' => 'Calendar',
+            'appointment' => 'Appointment',
+            'followup' => 'Follow-Up',
+            'task' => 'Task',
+            'fna' => 'FNA',
+            'conversion' => 'Conversion',
+            'file' => 'File',
         ];
     @endphp
 
@@ -39,7 +60,17 @@
             @if ($item['body'])
                 <p class="mt-2 text-sm text-slate-700">{{ $item['body'] }}</p>
             @endif
-            <p class="mt-1 text-xs text-slate-500">By {{ $item['actor'] }}</p>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <p>By {{ $item['actor'] }}</p>
+                <div class="flex items-center gap-2">
+                    @if (! empty($item['meta']))
+                        <span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-600">{{ $item['meta'] }}</span>
+                    @endif
+                    @if (! empty($item['url']))
+                        <a href="{{ $item['url'] }}" class="font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">Open</a>
+                    @endif
+                </div>
+            </div>
         </article>
     @empty
         <div class="rounded-lg border border-dashed border-slate-300 bg-white/70 px-6 py-10 text-center">

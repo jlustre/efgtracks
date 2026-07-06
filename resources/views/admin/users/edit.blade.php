@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="mx-auto max-w-5xl space-y-6">
+    <div class="mx-auto max-w-6xl space-y-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
@@ -65,6 +65,9 @@
                     'ranks' => $ranks,
                     'teams' => $teams,
                     'sponsors' => $sponsors,
+                    'mentors' => $mentors,
+                    'locationOptions' => $locationOptions,
+                    'profile' => $managedUser->profile,
                 ])
 
                 <div class="mt-6 flex items-center justify-end gap-3">

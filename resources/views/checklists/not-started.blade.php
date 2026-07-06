@@ -28,6 +28,9 @@
                         class="rounded-md border border-[#C8A24A]/40 bg-[#FFF9EA] p-4"
                     >
                         @csrf
+                        @if (! empty($taskUserId))
+                            <input type="hidden" name="task_user" value="{{ $taskUserId }}">
+                        @endif
                         <p class="font-semibold text-[#0B1F3A]">Start checklist schedule</p>
                         <p class="mt-1 text-slate-600">
                             @if ($isSelfStart ?? false)

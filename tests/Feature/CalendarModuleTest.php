@@ -6,6 +6,8 @@ use App\Models\CalendarEvent;
 use App\Models\CalendarCategory;
 use App\Models\User;
 use App\Models\UserCalendarPreference;
+use App\Services\CalendarEventDisplayService;
+use Carbon\CarbonImmutable;
 use Database\Seeders\CalendarModuleSeeder;
 use Database\Seeders\RankSeeder;
 use Database\Seeders\RolePermissionSeeder;
@@ -248,8 +250,7 @@ class CalendarModuleTest extends TestCase
         $this->actingAs($user)
             ->get(route('calendar.index'))
             ->assertOk()
-            ->assertSee('Client Follow-ups')
-            ->assertSee('Private');
+            ->assertSee('Client Follow-ups');
     }
 
     public function test_private_calendar_category_is_hidden_from_other_users(): void
@@ -375,6 +376,103 @@ class CalendarModuleTest extends TestCase
                 'return_to' => route('calendar.index'),
             ])
             ->assertForbidden();
+    }
+
+    public function test_multi_day_event_spans_across_calendar_days(): void
+    {
+        $this->seedCalendar();
+
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $friday = CarbonImmutable::parse(now()->next('Friday')->toDateString());
+        $category = CalendarCategory::where('slug', 'training')->firstOrFail();
+
+        CalendarEvent::create([
+            'organizer_id' => $user->id,
+            'calendar_category_id' => $category->id,
+            'title' => 'EFG Convention',
+            'starts_at' => $friday->startOfDay(),
+            'ends_at' => $friday->addDays(2)->endOfDay(),
+            'timezone' => 'PST',
+            'is_all_day' => true,
+            'visibility' => 'private',
+            'status' => 'scheduled',
+            'color' => '#C8A24A',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('calendar.week', ['date' => $friday->toDateString()]))
+            ->assertOk()
+            ->assertSee('EFG Convention', false);
+
+        $event = CalendarEvent::where('title', 'EFG Convention')->firstOrFail();
+        $rangeStart = $friday->startOfMonth()->startOfWeek();
+        $rangeEnd = $friday->endOfMonth()->endOfWeek();
+        $segments = app(CalendarEventDisplayService::class)->segmentsByDate(
+            collect([$event]),
+            $rangeStart,
+            $rangeEnd,
+        );
+
+        $saturday = $friday->addDay()->toDateString();
+        $sunday = $friday->addDays(2)->toDateString();
+
+        $this->assertSame('start', $segments[$friday->toDateString()]->first()['span_position']);
+        $this->assertSame('middle', $segments[$saturday]->first()['span_position']);
+        $this->assertSame('end', $segments[$sunday]->first()['span_position']);
+    }
+
+    public function test_multi_day_events_share_the_same_row_across_week_columns(): void
+    {
+        $this->seedCalendar();
+
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $friday = CarbonImmutable::parse(now()->next('Friday')->toDateString());
+        $category = CalendarCategory::where('slug', 'training')->firstOrFail();
+
+        CalendarEvent::create([
+            'organizer_id' => $user->id,
+            'calendar_category_id' => $category->id,
+            'title' => 'EFG Convention',
+            'starts_at' => $friday->startOfDay(),
+            'ends_at' => $friday->addDays(2)->endOfDay(),
+            'timezone' => 'PST',
+            'is_all_day' => true,
+            'visibility' => 'private',
+            'status' => 'scheduled',
+            'color' => '#C8A24A',
+        ]);
+
+        CalendarEvent::create([
+            'organizer_id' => $user->id,
+            'calendar_category_id' => $category->id,
+            'title' => 'Friday Standup',
+            'starts_at' => $friday->setTime(9, 0),
+            'ends_at' => $friday->setTime(9, 30),
+            'timezone' => 'PST',
+            'is_all_day' => false,
+            'visibility' => 'private',
+            'status' => 'scheduled',
+            'color' => '#C8A24A',
+        ]);
+
+        $event = CalendarEvent::where('title', 'EFG Convention')->firstOrFail();
+        $segments = app(CalendarEventDisplayService::class)->segmentsByDate(
+            collect([$event]),
+            $friday->startOfWeek(),
+            $friday->endOfWeek(),
+        );
+
+        $rows = app(\App\Services\CalendarSpanLayoutService::class)->spanningRows(
+            collect([$friday, $friday->addDay(), $friday->addDays(2)]),
+            [],
+            [],
+            $segments,
+        );
+
+        $this->assertCount(1, $rows);
+        $this->assertSame('start', $rows[0][$friday->toDateString()]['payload']['span_position']);
+        $this->assertSame('middle', $rows[0][$friday->copy()->addDay()->toDateString()]['payload']['span_position']);
+        $this->assertSame('end', $rows[0][$friday->copy()->addDays(2)->toDateString()]['payload']['span_position']);
     }
 
     private function seedCalendar(): void

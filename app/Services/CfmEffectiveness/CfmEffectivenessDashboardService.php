@@ -8,6 +8,7 @@ use App\Models\CfmEffectiveness\CfmRecognitionAward;
 use App\Models\CfmEffectiveness\CfmReview;
 use App\Models\MentorAssignment;
 use App\Models\User;
+use App\Models\UserRankProgress;
 use App\Services\CfmManagementService;
 use App\Support\MemberDisplayName;
 use Carbon\Carbon;
@@ -80,6 +81,26 @@ class CfmEffectivenessDashboardService
     public function leaderboardFor(string $metricKey = 'overall_effectiveness', ?Carbon $periodStart = null): Collection
     {
         $periodStart ??= now()->startOfMonth();
+        $periodEnd = $periodStart->copy()->endOfMonth();
+
+        $persisted = CfmLeaderboard::query()
+            ->where('metric_key', $metricKey)
+            ->whereDate('period_start', $periodStart->toDateString())
+            ->whereDate('period_end', $periodEnd->toDateString())
+            ->with('cfm.profile')
+            ->orderBy('rank_position')
+            ->limit(20)
+            ->get();
+
+        if ($persisted->isNotEmpty()) {
+            return $persisted->map(fn (CfmLeaderboard $row): array => [
+                'cfm_id' => $row->cfm_id,
+                'name' => MemberDisplayName::for($row->cfm),
+                'photo_url' => $row->cfm?->profilePhotoUrl(),
+                'score' => (float) $row->score,
+                'rank' => $row->rank_position,
+            ]);
+        }
 
         $cfms = User::role('certified-field-mentor')->get();
 
@@ -140,7 +161,7 @@ class CfmEffectivenessDashboardService
      */
     private function cfmProfileCard(User $cfm, array $profile): array
     {
-        $assignments = MentorAssignment::query()->where('mentor_id', $cfm->id);
+        $outcomes = $this->traineeOutcomeCounts($cfm);
 
         return [
             'id' => $cfm->id,
@@ -151,8 +172,35 @@ class CfmEffectivenessDashboardService
             'current_trainees' => (int) ($profile['activeApprentices'] ?? 0),
             'active_trainees' => (int) ($profile['activeApprentices'] ?? 0),
             'graduated_trainees' => (int) ($profile['completedApprentices'] ?? 0),
-            'licensed_trainees' => $assignments->clone()->where('status', 'completed')->count(),
-            'promoted_trainees' => 0,
+            'licensed_trainees' => $outcomes['licensed_trainees'],
+            'promoted_trainees' => $outcomes['promoted_trainees'],
+        ];
+    }
+
+    /**
+     * @return array{licensed_trainees: int, promoted_trainees: int}
+     */
+    private function traineeOutcomeCounts(User $cfm): array
+    {
+        $metrics = $this->metrics->calculateFor($cfm);
+
+        $traineeIds = MentorAssignment::query()
+            ->where('mentor_id', $cfm->id)
+            ->pluck('apprentice_id')
+            ->unique()
+            ->values();
+
+        $promotedTrainees = $traineeIds->isEmpty()
+            ? 0
+            : UserRankProgress::query()
+                ->whereIn('user_id', $traineeIds)
+                ->whereIn('status', config('rank-advancement.completed_statuses', ['completed']))
+                ->distinct()
+                ->count('user_id');
+
+        return [
+            'licensed_trainees' => (int) ($metrics['licensing_completion_rate']['meta']['licensed'] ?? 0),
+            'promoted_trainees' => $promotedTrainees,
         ];
     }
 }

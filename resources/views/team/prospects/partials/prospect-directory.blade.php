@@ -1,16 +1,71 @@
+@php
+    $directoryRoute = $directoryRoute ?? route('team.prospects');
+@endphp
+
 <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
     <div class="border-b border-slate-100 px-5 py-4">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Prospect directory</h2>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">All Prospects</h2>
                 <p class="mt-1 text-sm text-slate-600">{{ $allProspects->total() }} total · search, filter, and manage your CRM records</p>
             </div>
-            <a href="{{ route('team.prospects.create') }}" class="inline-flex items-center justify-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]">
-                Add prospect
-            </a>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+                @can('create', \App\Models\Prospect::class)
+                    <button
+                        type="button"
+                        x-on:click="showCreateProspect = false; showQuickAddProspect = true; $nextTick(() => $refs.prospectQuickAddPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))"
+                        class="inline-flex items-center justify-center rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100"
+                    >
+                        Quick Add
+                    </button>
+                    <button
+                        type="button"
+                        x-on:click="showQuickAddProspect = false; showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))"
+                        class="inline-flex items-center justify-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]"
+                    >
+                        Add prospect
+                    </button>
+                @endcan
+                @can('import prospects')
+                    <a
+                        href="{{ route('team.prospects.import') }}"
+                        class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
+                    >
+                        Import CSV
+                    </a>
+                    <a
+                        href="{{ route('team.prospects.import-template') }}"
+                        class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
+                    >
+                        Download template
+                    </a>
+                @endcan
+            </div>
         </div>
 
-        <form method="GET" action="{{ route('team.prospects') }}" class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-6">
+        @can('create', \App\Models\Prospect::class)
+            <div
+                x-cloak
+                x-show="showQuickAddProspect"
+                x-ref="prospectQuickAddPanel"
+                x-transition
+                class="mt-4 rounded-lg border border-emerald-300/60 bg-emerald-50/40 p-2 sm:p-2.5"
+            >
+                <livewire:prospects.prospect-create :embedded="true" :quick="true" />
+            </div>
+
+            <div
+                x-cloak
+                x-show="showCreateProspect"
+                x-ref="prospectCreatePanel"
+                x-transition
+                class="mt-4 rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA]/30 p-2 sm:p-2.5"
+            >
+                <livewire:prospects.prospect-create :embedded="true" />
+            </div>
+        @endcan
+
+        <form method="GET" action="{{ $directoryRoute }}" class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-6">
             <label class="block xl:col-span-2">
                 <span class="sr-only">Search prospects</span>
                 <input
@@ -57,11 +112,31 @@
                     @endforeach
                 </select>
             </label>
+            <label class="block">
+                <span class="sr-only">Priority</span>
+                <select name="prospect_priority" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                    <option value="">All priorities</option>
+                    @foreach (['low', 'medium', 'high', 'urgent'] as $priority)
+                        <option value="{{ $priority }}" @selected(request('prospect_priority') === $priority)>{{ str($priority)->title() }}</option>
+                    @endforeach
+                </select>
+            </label>
+            <label class="block">
+                <span class="sr-only">Pipeline</span>
+                <select name="prospect_funnel" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                    <option value="">All pipelines</option>
+                    @foreach (config('prospects.pipeline_labels', []) as $key => $label)
+                        @if (in_array($key, config('prospects.sales_funnel_types', []), true))
+                            <option value="{{ $key }}" @selected(request('prospect_funnel') === $key)>{{ $label }}</option>
+                        @endif
+                    @endforeach
+                </select>
+            </label>
             <div class="flex gap-2 xl:col-span-6">
                 <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]">
                     Apply filters
                 </button>
-                <a href="{{ route('team.prospects') }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#C8A24A] hover:bg-[#FFF9EA]">
+                <a href="{{ $directoryRoute }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#C8A24A] hover:bg-[#FFF9EA]">
                     Reset
                 </a>
             </div>
@@ -73,6 +148,7 @@
             <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500">
                 <tr>
                     <th class="px-4 py-3">Prospect</th>
+                    <th class="px-4 py-3">Pipeline</th>
                     <th class="px-4 py-3">Contact</th>
                     <th class="px-4 py-3">Stage</th>
                     <th class="px-4 py-3">Interest</th>
@@ -88,6 +164,9 @@
                                 {{ $prospect->first_name }} {{ $prospect->last_name }}
                             </a>
                             <p class="text-xs text-slate-500">{{ $prospect->city ?? 'City not set' }} · {{ str($prospect->status)->title() }}</p>
+                        </td>
+                        <td class="px-4 py-3">
+                            @include('prospects.partials.pipeline-badge', ['prospect' => $prospect])
                         </td>
                         <td class="px-4 py-3 text-slate-600">
                             <div>{{ $prospect->email ?? '—' }}</div>
@@ -105,32 +184,44 @@
                         <td class="px-4 py-3 text-slate-600">{{ $prospect->next_follow_up_at?->format('M j, g:i A') ?? 'Not scheduled' }}</td>
                         <td class="px-4 py-3">
                             <div class="flex justify-end gap-1">
-                                <a href="{{ route('team.prospects.records.show', $prospect) }}" title="View" class="rounded p-1 text-sky-600 hover:bg-sky-50 hover:text-sky-700">
-                                    <span class="sr-only">View</span>
+                                <a href="{{ route('team.prospects.records.show', $prospect) }}" title="View" aria-label="View prospect" class="group relative rounded p-1 text-sky-600 hover:bg-sky-50 hover:text-sky-700">
+                                    <span class="sr-only">View prospect</span>
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <span class="pointer-events-none absolute bottom-full right-0 z-10 mb-1 hidden whitespace-nowrap rounded bg-slate-950 px-2 py-1 text-xs font-semibold text-white shadow group-hover:block">View</span>
                                 </a>
-                                <button type="button" title="Log activity" class="rounded p-1 text-[#8A6A1F] hover:bg-[#FFF9EA] hover:text-[#0B1F3A]" x-on:click="openFor({ id: @js($prospect->id), name: @js(trim($prospect->first_name.' '.$prospect->last_name)) })">
-                                    <span class="sr-only">Activities</span>
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-                                </button>
-                                <a href="{{ route('team.prospects.records.edit', $prospect) }}" title="Edit" class="rounded p-1 text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700">
-                                    <span class="sr-only">Edit</span>
+                                <a href="{{ route('team.prospects.records.edit', $prospect) }}" title="Edit" aria-label="Edit prospect" class="group relative rounded p-1 text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700">
+                                    <span class="sr-only">Edit prospect</span>
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                    <span class="pointer-events-none absolute bottom-full right-0 z-10 mb-1 hidden whitespace-nowrap rounded bg-slate-950 px-2 py-1 text-xs font-semibold text-white shadow group-hover:block">Edit</span>
                                 </a>
-                                <form method="POST" action="{{ route('team.prospects.records.archive', $prospect) }}" onsubmit="return confirm('Archive this prospect?')">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" title="Archive" class="rounded p-1 text-violet-600 hover:bg-violet-50 hover:text-violet-700">
-                                        <span class="sr-only">Archive</span>
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>
-                                    </button>
-                                </form>
+                                @if ($prospect->is_archived || $prospect->status === 'archived')
+                                    <form method="POST" action="{{ route('team.prospects.records.restore', $prospect) }}" onsubmit="return confirm('Restore this prospect?')">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" title="Restore" aria-label="Restore prospect" class="group relative rounded p-1 text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700">
+                                            <span class="sr-only">Restore prospect</span>
+                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/><path d="M21 21H3"/></svg>
+                                            <span class="pointer-events-none absolute bottom-full right-0 z-10 mb-1 hidden whitespace-nowrap rounded bg-slate-950 px-2 py-1 text-xs font-semibold text-white shadow group-hover:block">Restore</span>
+                                        </button>
+                                    </form>
+                                @else
+                                    <form method="POST" action="{{ route('team.prospects.records.archive', $prospect) }}" onsubmit="return confirm('Archive this prospect?')">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" title="Archive" aria-label="Archive prospect" class="group relative rounded p-1 text-violet-600 hover:bg-violet-50 hover:text-violet-700">
+                                            <span class="sr-only">Archive prospect</span>
+                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>
+                                            <span class="pointer-events-none absolute bottom-full right-0 z-10 mb-1 hidden whitespace-nowrap rounded bg-slate-950 px-2 py-1 text-xs font-semibold text-white shadow group-hover:block">Archive</span>
+                                        </button>
+                                    </form>
+                                @endif
                                 <form method="POST" action="{{ route('team.prospects.records.destroy', $prospect) }}" onsubmit="return confirm('Permanently delete this prospect?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" title="Delete" class="rounded p-1 text-red-600 hover:bg-red-50 hover:text-red-700">
-                                        <span class="sr-only">Delete</span>
+                                    <button type="submit" title="Delete" aria-label="Delete prospect" class="group relative rounded p-1 text-red-600 hover:bg-red-50 hover:text-red-700">
+                                        <span class="sr-only">Delete prospect</span>
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+                                        <span class="pointer-events-none absolute bottom-full right-0 z-10 mb-1 hidden whitespace-nowrap rounded bg-slate-950 px-2 py-1 text-xs font-semibold text-white shadow group-hover:block">Delete</span>
                                     </button>
                                 </form>
                             </div>
@@ -138,9 +229,11 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-10 text-center text-sm text-slate-500">
+                        <td colspan="7" class="px-4 py-10 text-center text-sm text-slate-500">
                             No prospects match your filters.
-                            <a href="{{ route('team.prospects.create') }}" class="ml-1 font-semibold text-[#8A6A1F] hover:underline">Add your first prospect</a>
+                            @can('create', \App\Models\Prospect::class)
+                                <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="ml-1 font-semibold text-[#8A6A1F] hover:underline">Add your first prospect</button>
+                            @endcan
                         </td>
                     </tr>
                 @endforelse

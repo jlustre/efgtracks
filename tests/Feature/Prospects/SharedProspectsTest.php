@@ -64,6 +64,7 @@ class SharedProspectsTest extends TestCase
         ]);
 
         $this->actingAs($sharedUser)
+            ->followingRedirects()
             ->get(route('team.prospects.shared-with-me'))
             ->assertOk()
             ->assertSee('Shared With Me')
@@ -97,6 +98,7 @@ class SharedProspectsTest extends TestCase
         ]);
 
         $this->actingAs($owner)
+            ->followingRedirects()
             ->get(route('team.prospects.shared-by-me'))
             ->assertOk()
             ->assertSee('Shared By Me')

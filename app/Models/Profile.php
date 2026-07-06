@@ -23,6 +23,7 @@ class Profile extends Model
         'timezone_id',
         'best_contact_time',
         'license_number',
+        'is_licensed_life_insurance',
         'insurance_licenses',
         'efg_associate_id',
         'efg_invite_link',
@@ -40,6 +41,7 @@ class Profile extends Model
             'timezone_id' => 'integer',
             'recruited_at' => 'date',
             'is_efg_active_associate' => 'boolean',
+            'is_licensed_life_insurance' => 'boolean',
             'insurance_licenses' => 'array',
         ];
     }
@@ -79,6 +81,11 @@ class Profile extends Model
         return Attribute::get(fn (): ?string => $this->timezoneRecord?->code ?? $this->timezoneRecord?->name);
     }
 
+    protected function phpTimezone(): Attribute
+    {
+        return Attribute::get(fn (): string => LocationOptions::toPhpTimezone($this->timezone));
+    }
+
     /**
      * @return list<string>
      */
@@ -89,7 +96,12 @@ class Profile extends Model
 
     public function hasInsuranceLicenses(): bool
     {
-        return ($this->insurance_licenses ?? []) !== [];
+        return $this->isLicensedLifeInsurance() && ($this->insurance_licenses ?? []) !== [];
+    }
+
+    public function isLicensedLifeInsurance(): bool
+    {
+        return (bool) $this->is_licensed_life_insurance;
     }
 
     public function fill(array $attributes)

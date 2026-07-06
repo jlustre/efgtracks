@@ -68,7 +68,7 @@ class CfmManagementPageTest extends TestCase
             ->assertOk()
             ->assertSee('Licensed jurisdictions', false)
             ->assertSee('MB, CA', false)
-            ->assertSee('CA, US', false);
+            ->assertSee('CA:USA', false);
     }
 
     public function test_payload_includes_computed_recommendations_for_seeded_fap_associate(): void

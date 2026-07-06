@@ -17,22 +17,18 @@ use Illuminate\Validation\ValidationException;
 
 class ChecklistService
 {
-    /** @var array<string, int|null> */
-    private array $typeIdCache = [];
-
     public function __construct(
         private readonly ChecklistNotificationDispatcher $checklistNotifications,
+        private readonly NewMemberOnboardingTaskService $onboardingTasks,
     ) {}
 
     public function typeId(string $code): ?int
     {
-        if (! array_key_exists($code, $this->typeIdCache)) {
-            $this->typeIdCache[$code] = ChecklistType::query()
-                ->where('code', $code)
-                ->value('id');
-        }
+        $id = ChecklistType::query()
+            ->where('code', $code)
+            ->value('id');
 
-        return $this->typeIdCache[$code];
+        return $id !== null ? (int) $id : null;
     }
 
     public function defaultStartDateForUser(User $user): CarbonInterface
@@ -160,6 +156,7 @@ class ChecklistService
         string $typeCode,
         User $startedBy,
         ?string $startedAt = null,
+        ?int $taskUserId = null,
     ): UserChecklistTypeStart {
         if (! $this->canStartChecklistTypesFor($startedBy, $member)) {
             throw ValidationException::withMessages([
@@ -193,6 +190,10 @@ class ChecklistService
 
         if ($type) {
             $this->checklistNotifications->typeStarted($member, $type, $startedBy);
+        }
+
+        if ($typeCode === 'onboarding') {
+            $this->onboardingTasks->completeIfOpen($member, $taskUserId);
         }
 
         return $start;

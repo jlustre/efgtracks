@@ -49,6 +49,21 @@ class CalendarEvent extends Model
         return $this->belongsTo(Prospect::class, 'related_prospect_id');
     }
 
+    public function relatedContact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class, 'related_contact_id');
+    }
+
+    public function relatedSalesOpportunity(): BelongsTo
+    {
+        return $this->belongsTo(SalesOpportunity::class, 'related_sales_opportunity_id');
+    }
+
+    public function relatedRecruitingOpportunity(): BelongsTo
+    {
+        return $this->belongsTo(RecruitingOpportunity::class, 'related_recruiting_opportunity_id');
+    }
+
     public function relatedFna(): BelongsTo
     {
         return $this->belongsTo(FnaRecord::class, 'related_fna_id');

@@ -103,7 +103,10 @@
                 />
             @endforeach
         @elseif (count($items) > 0)
-            <ul class="space-y-2">
+            <ul @class([
+                'space-y-2',
+                'max-h-80 overflow-y-auto pr-1' => $key === 'my_tasks',
+            ])>
                 @foreach ($items as $item)
                     <li @class([
                         'rounded-md border px-3 py-2.5 transition',

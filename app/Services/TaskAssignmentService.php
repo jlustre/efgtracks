@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Prospect;
 use App\Models\Task;
 use App\Models\TaskUser;
 use App\Models\User;
@@ -66,8 +67,162 @@ class TaskAssignmentService
     }
 
     /**
-     * @return Collection<int, Task>
+     * @return Collection<int, object{key: string, label: string, subtitle: string, meta: ?string}>
      */
+    public function searchRelatedPeopleFor(User $viewer, string $query, int $limit = 20): Collection
+    {
+        $needle = trim($query);
+
+        if (strlen($needle) < self::SEARCH_MIN_LENGTH) {
+            return collect();
+        }
+
+        $like = '%'.$needle.'%';
+
+        $prospects = Prospect::query()
+            ->whereNull('deleted_at')
+            ->where(function (Builder $builder) use ($viewer): void {
+                $builder->where('owner_id', $viewer->id)
+                    ->orWhereHas('shares', function (Builder $shareQuery) use ($viewer): void {
+                        $shareQuery->where('shared_with', $viewer->id)
+                            ->where('status', 'active')
+                            ->whereNull('revoked_at')
+                            ->where(function (Builder $expiresQuery): void {
+                                $expiresQuery->whereNull('expires_at')
+                                    ->orWhere('expires_at', '>', now());
+                            });
+                    });
+            })
+            ->where(function (Builder $builder) use ($like): void {
+                $builder->where('first_name', 'like', $like)
+                    ->orWhere('last_name', 'like', $like)
+                    ->orWhere('preferred_name', 'like', $like)
+                    ->orWhere('email', 'like', $like)
+                    ->orWhere('phone', 'like', $like);
+            })
+            ->orderByDesc('updated_at')
+            ->limit($limit)
+            ->get(['id', 'first_name', 'last_name', 'preferred_name', 'email', 'phone', 'is_client']);
+
+        $members = $this->assignableUsersQuery($viewer)
+            ->where(function (Builder $builder) use ($like): void {
+                $builder->where('name', 'like', $like)
+                    ->orWhere('email', 'like', $like);
+            })
+            ->limit($limit)
+            ->get(['id', 'name', 'email']);
+
+        $prospectResults = $prospects->map(fn (Prospect $prospect): object => (object) [
+            'key' => 'prospect:'.$prospect->id,
+            'label' => $prospect->displayName(),
+            'subtitle' => $prospect->is_client ? 'Client' : 'Prospect',
+            'meta' => $prospect->email ?? $prospect->phone,
+        ])->all();
+
+        $memberResults = $members->map(fn (User $member): object => (object) [
+            'key' => 'member:'.$member->id,
+            'label' => $member->name,
+            'subtitle' => 'Member',
+            'meta' => $member->email,
+        ])->all();
+
+        return collect($prospectResults)
+            ->merge($memberResults)
+            ->take($limit)
+            ->values();
+    }
+
+    public function resolveProspectForPersonKey(User $viewer, string $key): ?Prospect
+    {
+        if (str_starts_with($key, 'prospect:')) {
+            $prospect = Prospect::query()->find(substr($key, 9));
+
+            if (! $prospect || ! $viewer->can('view', $prospect)) {
+                return null;
+            }
+
+            return $prospect;
+        }
+
+        if (! str_starts_with($key, 'member:')) {
+            return null;
+        }
+
+        $member = User::query()->find((int) substr($key, 7));
+
+        if (! $member || ! filled($member->email)) {
+            return null;
+        }
+
+        $prospect = Prospect::query()
+            ->whereNull('deleted_at')
+            ->where('email', $member->email)
+            ->where(function (Builder $builder) use ($viewer): void {
+                $builder->where('owner_id', $viewer->id)
+                    ->orWhereHas('shares', function (Builder $shareQuery) use ($viewer): void {
+                        $shareQuery->where('shared_with', $viewer->id)
+                            ->where('status', 'active')
+                            ->whereNull('revoked_at')
+                            ->where(function (Builder $expiresQuery): void {
+                                $expiresQuery->whereNull('expires_at')
+                                    ->orWhere('expires_at', '>', now());
+                            });
+                    });
+            })
+            ->orderByDesc('updated_at')
+            ->first();
+
+        if (! $prospect || ! $viewer->can('view', $prospect)) {
+            return null;
+        }
+
+        return $prospect;
+    }
+
+    /**
+     * @return array{person_type: string, prospect_id: ?int, related_user_id: ?int, contact_name: string, contact_phone: ?string, contact_email: ?string}|null
+     */
+    public function resolvePersonForPhoneCall(User $viewer, string $key): ?array
+    {
+        if (str_starts_with($key, 'prospect:')) {
+            $prospect = Prospect::query()
+                ->whereNull('deleted_at')
+                ->find(substr($key, 9));
+
+            if (! $prospect || ! $viewer->can('view', $prospect)) {
+                return null;
+            }
+
+            return [
+                'person_type' => $prospect->is_client ? 'client' : 'prospect',
+                'prospect_id' => $prospect->id,
+                'related_user_id' => null,
+                'contact_name' => $prospect->displayName(),
+                'contact_phone' => $prospect->phone,
+                'contact_email' => $prospect->email,
+            ];
+        }
+
+        if (! str_starts_with($key, 'member:')) {
+            return null;
+        }
+
+        $member = User::query()->with('profile')->find((int) substr($key, 7));
+
+        if (! $member) {
+            return null;
+        }
+
+        return [
+            'person_type' => 'team_member',
+            'prospect_id' => null,
+            'related_user_id' => $member->id,
+            'contact_name' => $member->name,
+            'contact_phone' => $member->profile?->phone,
+            'contact_email' => $member->email,
+        ];
+    }
+
     public function searchLibraryTasksForCategory(?int $categoryId, string $query, int $limit = 20): Collection
     {
         if (! $categoryId) {

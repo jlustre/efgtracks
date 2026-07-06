@@ -19,12 +19,13 @@
                 @include('tasks.partials.management.calendar')
                 @include('tasks.partials.management.team')
                 @include('tasks.partials.management.ai-panel')
+
+                <livewire:tasks.assigned-by-me-panel />
             </div>
 
             @include('tasks.partials.management.sidebar')
         </div>
 
         @include('tasks.partials.management.mobile-drawer')
-        @include('tasks.partials.management.new-task-modal')
     </section>
 </x-app-layout>

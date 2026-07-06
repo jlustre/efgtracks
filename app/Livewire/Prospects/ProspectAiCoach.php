@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Prospects;
 
+use App\Models\Prospect;
 use App\Services\Prospects\ProspectAiCoachService;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
@@ -10,7 +11,7 @@ class ProspectAiCoach extends Component
 {
     public function mount(): void
     {
-        $this->authorize('viewAny', \App\Models\Prospect::class);
+        $this->authorize('viewAny', Prospect::class);
     }
 
     public function render(ProspectAiCoachService $coach): View
@@ -25,6 +26,7 @@ class ProspectAiCoach extends Component
             'groupedRecommendations' => $grouped,
             'stalledProspects' => $data['stalled_prospects'],
             'highValueOpportunities' => $data['high_value_opportunities'],
+            'scoredProspects' => $data['scored_prospects'],
             'totalCount' => count($data['recommendations']),
         ]);
     }

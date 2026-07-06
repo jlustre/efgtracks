@@ -46,3 +46,35 @@
         <button type="submit" class="rounded-lg bg-[#C8A24A] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]">Submit Evaluation</button>
     </div>
 </form>
+
+@if ($recentEvaluations->isNotEmpty())
+    <div class="rounded-xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm">
+        <h3 class="text-lg font-semibold text-[#0B1F3A]">Recent Evaluations</h3>
+        <div class="mt-4 overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <tr>
+                        <th class="px-3 py-2">CFM</th>
+                        <th class="px-3 py-2">Period</th>
+                        <th class="px-3 py-2">Score</th>
+                        <th class="px-3 py-2">Evaluator</th>
+                        <th class="px-3 py-2">Submitted</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @foreach ($recentEvaluations as $evaluation)
+                        <tr>
+                            <td class="px-3 py-2 font-medium text-[#0B1F3A]">{{ $evaluation->cfm?->name ?? '—' }}</td>
+                            <td class="px-3 py-2 text-slate-600">
+                                {{ $evaluation->period_start?->format('M j, Y') }} – {{ $evaluation->period_end?->format('M j, Y') }}
+                            </td>
+                            <td class="px-3 py-2 text-slate-600">{{ number_format((float) $evaluation->overall_score, 1) }}/5</td>
+                            <td class="px-3 py-2 text-slate-600">{{ $evaluation->evaluator?->name ?? '—' }}</td>
+                            <td class="px-3 py-2 text-slate-600">{{ $evaluation->submitted_at?->format('M j, Y') ?? '—' }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endif

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\RegistrationInvitation;
 use App\Models\TaskSuggestion;
 use App\Models\TaskUser;
 use App\Models\User;
@@ -24,7 +25,7 @@ class TaskController extends Controller
 
     public function openTaskCountFor(User $user): int
     {
-        return $this->workflowTasksFor($user)->count();
+        return $this->workflowTasksFor($user)->count() + $this->storedTasksFor($user)->count();
     }
 
     /**
@@ -35,7 +36,11 @@ class TaskController extends Controller
         $workflowItems = $this->workflowTasksFor($user)
             ->map(fn (array $task): array => $this->mapWorkflowTaskForModal($task));
 
+        $storedItems = $this->storedTasksFor($user)
+            ->map(fn (TaskUser $task): array => $this->mapTaskUserForModal($task));
+
         $items = $workflowItems
+            ->merge($storedItems)
             ->sortBy([
                 ['priority_order', 'asc'],
                 ['sort_date', 'asc'],
@@ -50,14 +55,9 @@ class TaskController extends Controller
         ];
     }
 
-    public function previewForDashboard(User $user, int $limit = 5): array
+    public function previewForDashboard(User $user, ?int $limit = 5): array
     {
         $workflowTasks = $this->workflowTasksFor($user)
-            ->sortBy([
-                ['priority_order', 'asc'],
-                ['created_at', 'asc'],
-            ])
-            ->take($limit)
             ->map(fn (array $task): array => [
                 'title' => $task['title'],
                 'subtitle' => $task['subtitle'] ?? $task['type'] ?? null,
@@ -65,26 +65,52 @@ class TaskController extends Controller
                 'url' => $task['action_url'] ?? route('tasks.index'),
                 'badge' => $task['priority'] ?? null,
                 'highlight' => ($task['priority'] ?? '') === 'High',
+                'priority_order' => $task['priority_order'] ?? $this->priorityOrder($task['priority'] ?? 'Normal'),
+                'sort_date' => $task['created_at'] ?? null,
+            ]);
+
+        $storedTasks = $this->storedTasksFor($user)
+            ->map(function (TaskUser $task): array {
+                $mapped = $this->mapTaskUserForModal($task);
+
+                return [
+                    'title' => $mapped['title'],
+                    'subtitle' => $mapped['category'] ?? 'Task',
+                    'meta' => $mapped['meta'],
+                    'url' => $mapped['url'] ?? route('onboarding.index'),
+                    'badge' => $mapped['badge'],
+                    'highlight' => $mapped['highlight'],
+                    'priority_order' => $mapped['priority_order'],
+                    'sort_date' => $mapped['sort_date'],
+                ];
+            });
+
+        $sorted = $workflowTasks
+            ->merge($storedTasks)
+            ->sortBy([
+                ['priority_order', 'asc'],
+                ['sort_date', 'asc'],
             ])
             ->values();
 
+        $items = ($limit === null ? $sorted : $sorted->take($limit))
+            ->map(fn (array $task): array => collect($task)->except(['priority_order', 'sort_date'])->all())
+            ->values()
+            ->all();
+
         return [
             'count' => $this->openTaskCountFor($user),
-            'items' => $workflowTasks->values()->all(),
+            'items' => $items,
         ];
     }
 
     /**
      * @return array{count: int, items: list<array{title: string, subtitle: string|null, meta: string|null, url: string|null, badge: string|null, highlight: bool}>}
      */
-    public function previewDueTodayForDashboard(User $user, int $limit = 5): array
+    public function previewDueTodayForDashboard(User $user, ?int $limit = 5): array
     {
         $workflowTasks = $this->workflowTasksFor($user)
             ->filter(fn (array $task): bool => $this->isDueToday($task))
-            ->sortBy([
-                ['priority_order', 'asc'],
-                ['created_at', 'asc'],
-            ])
             ->map(fn (array $task): array => [
                 'title' => $task['title'],
                 'subtitle' => $task['subtitle'] ?? $task['type'] ?? null,
@@ -92,13 +118,42 @@ class TaskController extends Controller
                 'url' => $task['action_url'] ?? route('tasks.index'),
                 'badge' => $task['priority'] ?? 'Today',
                 'highlight' => ($task['priority'] ?? '') === 'High',
+                'priority_order' => $task['priority_order'] ?? $this->priorityOrder($task['priority'] ?? 'Normal'),
+                'sort_date' => $task['created_at'] ?? null,
+            ]);
+
+        $storedTasks = $this->storedTasksFor($user)
+            ->filter(fn (TaskUser $task): bool => $task->due_date?->isToday() ?? false)
+            ->map(function (TaskUser $task): array {
+                $mapped = $this->mapTaskUserForModal($task);
+
+                return [
+                    'title' => $mapped['title'],
+                    'subtitle' => $mapped['category'] ?? 'Task',
+                    'meta' => 'Due today',
+                    'url' => $mapped['url'] ?? route('onboarding.index'),
+                    'badge' => $mapped['badge'],
+                    'highlight' => $mapped['highlight'],
+                    'priority_order' => $mapped['priority_order'],
+                    'sort_date' => $mapped['sort_date'],
+                ];
+            });
+
+        $combined = $workflowTasks
+            ->merge($storedTasks)
+            ->sortBy([
+                ['priority_order', 'asc'],
+                ['sort_date', 'asc'],
             ])
             ->values();
 
-        $items = $workflowTasks->take($limit)->values()->all();
+        $items = $combined->when(
+            $limit !== null,
+            fn ($collection) => $collection->take($limit),
+        )->values()->all();
 
         return [
-            'count' => $workflowTasks->count(),
+            'count' => $combined->count(),
             'items' => $items,
         ];
     }
@@ -110,6 +165,11 @@ class TaskController extends Controller
         $cfmAssignmentTasks = $this->cfmAssignmentTasksFor($user);
         $emailTasks = $this->emailTasksFor($user);
         $promotionTasks = $this->promotionTasksFor($user);
+        $storedTaskUsers = $this->storedTasksFor($user)->loadMissing([
+            'assignee',
+            'checklistItems',
+            'comments.author',
+        ]);
         $today = now();
 
         $allTasks = collect()
@@ -124,12 +184,14 @@ class TaskController extends Controller
             ->values();
 
         $stats = [
-            'total' => $allTasks->count(),
+            'total' => $allTasks->count() + $storedTaskUsers->count(),
             'confirmations' => $confirmationTasks->count(),
             'cfm_assignments' => $cfmAssignmentTasks->count(),
             'emails' => $emailTasks->count(),
             'promotions' => $promotionTasks->count(),
-            'high_priority' => $allTasks->where('priority', 'High')->count(),
+            'assigned' => $storedTaskUsers->count(),
+            'high_priority' => $allTasks->where('priority', 'High')->count()
+                + $storedTaskUsers->whereIn('priority', ['high', 'urgent'])->count(),
         ];
 
         $groupedTasks = [
@@ -143,7 +205,12 @@ class TaskController extends Controller
             ->map(fn (array $task): array => $this->formatTaskForUi($task, $user))
             ->values();
 
+        $uiStoredTasks = $storedTaskUsers
+            ->map(fn (TaskUser $task): array => $this->formatStoredTaskForUi($task))
+            ->values();
+
         $uiTasks = $uiWorkflowTasks
+            ->merge($uiStoredTasks)
             ->sortBy([
                 fn (array $task) => match ($task['priority']) {
                     'Urgent' => 1,
@@ -194,11 +261,12 @@ class TaskController extends Controller
                 'teamMembers' => $this->teamMembersFromGroupedTasks($groupedTasks),
                 'stats' => [
                     'total' => $stats['total'],
-                    'dueToday' => $allTasks->filter(fn (array $task): bool => $this->isDueToday($task))->count(),
+                    'dueToday' => $allTasks->filter(fn (array $task): bool => $this->isDueToday($task))->count()
+                        + $storedTaskUsers->filter(fn (TaskUser $task): bool => $task->due_date?->isToday() ?? false)->count(),
                     'overdue' => $overdueCount,
                     'completedWeek' => 0,
                     'highPriority' => $stats['high_priority'],
-                    'assignedToMe' => $allTasks->count(),
+                    'assignedToMe' => $stats['total'],
                 ],
                 'categories' => $this->taskCategories->activeNames(),
                 'taskCategories' => $this->taskCategories->activeCategories()
@@ -277,7 +345,14 @@ class TaskController extends Controller
 
     private function storedTasksFor(User $user): Collection
     {
-        return collect();
+        return TaskUser::query()
+            ->with(['assignor', 'task', 'taskCategory'])
+            ->where('assignee_id', $user->id)
+            ->whereNotIn('status', ['completed', 'cancelled'])
+            ->orderByRaw("case when status = 'overdue' then 0 else 1 end")
+            ->orderBy('due_date')
+            ->orderBy('created_at')
+            ->get();
     }
 
     private function formatStoredTaskForUi(TaskUser $task): array
@@ -285,14 +360,21 @@ class TaskController extends Controller
         $assignee = $task->assignee;
         $assigneeName = $assignee?->name ?? 'Unassigned';
         $categoryName = $task->categoryName() ?? 'Admin';
+        $actionLink = $this->actionLinkForTaskUser($task, $categoryName);
         $tone = match ($categoryName) {
             'Licensing' => 'bg-amber-500',
             'CFM Mentorship' => 'bg-violet-500',
             'Prospect Follow-Up' => 'bg-sky-500',
             'Rank Advancement' => 'bg-purple-500',
             'Field Apprenticeship' => 'bg-blue-500',
+            'Onboarding' => 'bg-blue-500',
             default => 'bg-emerald-500',
         };
+
+        $status = $task->displayStatus();
+        if ($task->status === 'overdue' || ($task->due_date && $task->due_date->isPast() && ! in_array($task->status, ['completed', 'cancelled'], true))) {
+            $status = 'Overdue';
+        }
 
         return [
             'id' => 'task-'.$task->id,
@@ -301,7 +383,7 @@ class TaskController extends Controller
             'title' => $task->displayTitle(),
             'desc' => $task->displayBody(),
             'priority' => $task->displayPriority(),
-            'status' => $task->displayStatus(),
+            'status' => $status,
             'category' => $categoryName,
             'assignee' => $assigneeName,
             'initials' => $this->initialsFor($assigneeName),
@@ -313,8 +395,8 @@ class TaskController extends Controller
             'module' => $task->related_module ?? 'Team',
             'related' => $task->related_person ?? '—',
             'createdBy' => $task->displayAssignorName(),
-            'actionUrl' => null,
-            'actionLabel' => 'Open',
+            'actionUrl' => $actionLink['url'],
+            'actionLabel' => $actionLink['action_label'] ?? 'Open',
             'reviewUrl' => null,
             'type' => 'Task',
             'memberEmail' => null,
@@ -409,7 +491,7 @@ class TaskController extends Controller
 
         return match ($task['type']) {
             'CFM Assignment' => 'Assign a CFM',
-            'Email Follow-Up' => 'Prospect Follow-Up',
+            'Email Follow-Up' => 'Member Invitations',
             'Promotion Review' => 'Rank Advancement',
             'Confirmation' => match (true) {
                 str_contains($meta, 'licensing') => 'Licensing',
@@ -428,7 +510,7 @@ class TaskController extends Controller
 
         return match ($task['type']) {
             'CFM Assignment' => 'Team',
-            'Email Follow-Up' => 'Prospects',
+            'Email Follow-Up' => 'Profile',
             'Promotion Review' => 'Rank Advancement',
             'Confirmation' => match (true) {
                 str_contains($meta, 'licensing') => 'Licensing',
@@ -563,6 +645,7 @@ class TaskController extends Controller
             ->with(['profile', 'sponsor'])
             ->whereHas('roles', fn ($query) => $query->whereIn('name', ['member', 'new-recruit', 'associate']))
             ->whereNull('mentor_id')
+            ->whereDoesntHave('apprenticeshipAssignments', fn ($query) => $query->whereIn('status', ['pending', 'active']))
             ->where('id', '!=', $user->id)
             ->where('is_active', true)
             ->whereNull('deleted_at')
@@ -595,7 +678,7 @@ class TaskController extends Controller
                 'created_at' => $member->joined_at ?? $member->created_at,
                 'age' => ($member->joined_at ?? $member->created_at)?->diffForHumans() ?? 'Recently',
                 'action_label' => 'Assign',
-                'action_url' => route('admin.users.edit', $member),
+                'action_url' => route('team.cfms'),
                 'tone' => 'bg-indigo-500',
             ])
             ->values();
@@ -603,31 +686,34 @@ class TaskController extends Controller
 
     private function emailTasksFor(User $user): Collection
     {
-        return DB::table('registration_invitations')
+        return RegistrationInvitation::query()
             ->where('sponsor_id', $user->id)
-            ->whereNull('accepted_at')
-            ->whereNull('accepted_by')
-            ->whereNull('revoked_at')
-            ->whereNull('deleted_at')
-            ->whereNull('last_emailed_at')
+            ->pendingEmailFollowUp()
             ->orderBy('created_at')
             ->limit(10)
             ->get()
-            ->map(fn (object $invitation): array => [
+            ->map(fn (RegistrationInvitation $invitation): array => [
                 'id' => 'email-'.$invitation->id,
                 'type' => 'Email Follow-Up',
                 'title' => 'Send invitation email',
-                'subtitle' => $invitation->email ? 'Invitation for '.$invitation->email.' has not been emailed yet.' : 'Invitation link has not been emailed yet.',
+                'subtitle' => $invitation->email
+                    ? 'Invitation for '.$invitation->email.' has not been emailed yet.'
+                    : 'Invitation link has not been emailed yet.',
                 'member_name' => $invitation->email ?: 'Prospective member',
                 'member_email' => $invitation->email,
                 'meta' => 'Invitation - Code '.$invitation->code,
-                'description' => 'Send the invitation email from your profile invitation panel.',
+                'description' => $invitation->email
+                    ? 'Enter the recipient email below and send the registration link to '.$invitation->email.'.'
+                    : 'Enter the recipient email below and send this registration link to your recruit.',
                 'priority' => $this->priorityFromAge($invitation->created_at),
                 'priority_order' => $this->priorityOrder($this->priorityFromAge($invitation->created_at)),
                 'created_at' => $invitation->created_at,
                 'age' => $invitation->created_at ? Carbon::parse($invitation->created_at)->diffForHumans() : 'Recently',
-                'action_label' => 'Open Profile',
-                'action_url' => route('profile.edit'),
+                'invitation_id' => (int) $invitation->id,
+                'action_label' => 'Send invitation email',
+                'action_event' => 'open-invite-member-modal',
+                'action_event_params' => ['invitationId' => (int) $invitation->id],
+                'action_url' => null,
                 'tone' => 'bg-sky-500',
             ])
             ->values();
@@ -864,23 +950,60 @@ class TaskController extends Controller
     {
         $priority = $task['priority'] ?? 'Normal';
         $categoryName = $this->categoryForTask($task);
-        $actionLink = $this->categoryActionLinkForModal($categoryName);
+        $actionLink = $this->workflowActionLinkFor($task);
         $category = $this->taskCategories->findByName($categoryName);
 
         return [
+            'id' => null,
             'title' => $task['title'],
             'subtitle' => $task['subtitle'] ?? $task['type'] ?? null,
             'category' => $categoryName,
-            'category_accent' => $category?->accent_class,
+            'category_accent' => $category?->accent_class ?? match ($categoryName) {
+                'Member Invitations' => 'bg-amber-50 text-amber-900 border-amber-200',
+                default => 'bg-slate-100 text-slate-700 border-slate-200',
+            },
             'meta' => $task['age'] ?? null,
+            'source' => 'System workflow',
+            'notes' => trim((string) ($task['description'] ?? '')) ?: null,
             'url' => $actionLink['url'],
             'action_label' => $actionLink['action_label'],
+            'action_event' => $task['action_event'] ?? null,
+            'action_event_params' => $task['action_event_params'] ?? [],
+            'invitation_id' => $task['invitation_id'] ?? null,
             'badge' => $priority,
             'highlight' => $priority === 'High',
             'type' => $task['type'] ?? 'Task',
+            'status' => 'open',
+            'completable' => false,
             'priority_order' => $task['priority_order'] ?? $this->priorityOrder($priority),
             'sort_date' => isset($task['created_at']) ? (string) $task['created_at'] : null,
         ];
+    }
+
+    /**
+     * @return array{url: string|null, action_label: string|null}
+     */
+    private function workflowActionLinkFor(array $task): array
+    {
+        if (filled($task['action_url'] ?? null)) {
+            return [
+                'url' => $task['action_url'],
+                'action_label' => $task['action_label'] ?? 'Open',
+            ];
+        }
+
+        if (filled($task['action_event'] ?? null)) {
+            return [
+                'url' => null,
+                'action_label' => $task['action_label'] ?? 'Open',
+            ];
+        }
+
+        if (($task['type'] ?? null) === 'CFM Assignment') {
+            return $this->cfmAssignmentActionLink();
+        }
+
+        return $this->categoryActionLinkForModal($this->categoryForTask($task));
     }
 
     /**
@@ -901,9 +1024,10 @@ class TaskController extends Controller
         }
 
         $category = $task->taskCategory;
-        $actionLink = $this->categoryActionLinkForModal($category?->name);
+        $actionLink = $this->actionLinkForTaskUser($task, $category?->name);
 
         return [
+            'id' => $task->id,
             'title' => $task->displayTitle(),
             'subtitle' => $category?->description,
             'category' => $category?->name,
@@ -911,11 +1035,15 @@ class TaskController extends Controller
             'meta' => $task->status === 'overdue'
                 ? 'Overdue · '.($task->due_date?->format('M j, Y') ?? 'No due date')
                 : ($task->due_date?->format('M j, Y') ?? 'No due date'),
+            'source' => 'Assigned by '.$task->displayAssignorName(),
+            'notes' => $task->displayNotes(),
             'url' => $actionLink['url'],
             'action_label' => $actionLink['action_label'],
             'badge' => $task->status === 'overdue' ? 'Overdue' : $task->displayPriority(),
             'highlight' => $task->status === 'overdue' || in_array($task->priority, ['urgent', 'high'], true),
             'type' => 'Task',
+            'status' => $task->status,
+            'completable' => true,
             'priority_order' => $priorityOrder,
             'sort_date' => $task->due_date?->toDateString() ?? $task->created_at?->toDateTimeString(),
         ];
@@ -924,8 +1052,105 @@ class TaskController extends Controller
     /**
      * @return array{url: string|null, action_label: string|null}
      */
+    private function actionLinkForTaskUser(TaskUser $task, ?string $categoryName): array
+    {
+        if (\Illuminate\Support\Facades\Route::has('onboarding.index')
+            && ($task->related_module === 'Onboarding' || $categoryName === 'Onboarding')) {
+            return [
+                'url' => route('onboarding.index', ['task_user' => $task->id]),
+                'action_label' => 'Open My Onboarding',
+            ];
+        }
+
+        if ($categoryName === 'Assign a CFM' || $this->isCfmAssignmentTaskTitle($task->displayTitle())) {
+            return $this->cfmAssignmentActionLink();
+        }
+
+        if ($this->isCfmAssignmentConfirmationTask($task, $categoryName)) {
+            return $this->cfmAssignmentConfirmationActionLink($task);
+        }
+
+        return $this->categoryActionLinkForModal($categoryName);
+    }
+
+    private function isCfmAssignmentConfirmationTask(TaskUser $task, ?string $categoryName): bool
+    {
+        if ($task->related_module === \App\Services\CfmAssignmentConfirmationTaskService::RELATED_MODULE) {
+            return true;
+        }
+
+        return app(\App\Services\CfmAssignmentConfirmationTaskService::class)
+            ->isConfirmationTaskTitle($task->displayTitle());
+    }
+
+    /**
+     * @return array{url: string|null, action_label: string|null}
+     */
+    private function cfmAssignmentConfirmationActionLink(TaskUser $task): array
+    {
+        $assignmentId = app(\App\Services\CfmAssignmentConfirmationTaskService::class)
+            ->mentorAssignmentIdFromTask($task);
+
+        if ($assignmentId && \Illuminate\Support\Facades\Route::has('cfm.portal.assignments.review')) {
+            return [
+                'url' => route('cfm.portal.assignments.review', $assignmentId),
+                'action_label' => 'Confirm',
+            ];
+        }
+
+        return $this->cfmPortalActionLink();
+    }
+
+    /**
+     * @return array{url: string|null, action_label: string|null}
+     */
+    private function cfmPortalActionLink(): array
+    {
+        if (! \Illuminate\Support\Facades\Route::has('cfm.portal')) {
+            return [
+                'url' => null,
+                'action_label' => null,
+            ];
+        }
+
+        return [
+            'url' => route('cfm.portal'),
+            'action_label' => 'Open CFM Portal',
+        ];
+    }
+
+    private function isCfmAssignmentTaskTitle(string $title): bool
+    {
+        return str_starts_with(strtolower($title), 'assign a cfm to ');
+    }
+
+    /**
+     * @return array{url: string|null, action_label: string|null}
+     */
+    private function cfmAssignmentActionLink(): array
+    {
+        if (! \Illuminate\Support\Facades\Route::has('team.cfms')) {
+            return [
+                'url' => null,
+                'action_label' => null,
+            ];
+        }
+
+        return [
+            'url' => route('team.cfms'),
+            'action_label' => 'Assign',
+        ];
+    }
+
+    /**
+     * @return array{url: string|null, action_label: string|null}
+     */
     private function categoryActionLinkForModal(?string $categoryName): array
     {
+        if ($categoryName === 'Assign a CFM') {
+            return $this->cfmAssignmentActionLink();
+        }
+
         $categoryAction = $this->taskCategories->actionForName($categoryName);
 
         if (! filled($categoryAction['url'] ?? null)) {
@@ -937,7 +1162,7 @@ class TaskController extends Controller
 
         return [
             'url' => $categoryAction['url'],
-            'action_label' => 'Action Link',
+            'action_label' => $categoryAction['label'] ?? 'Action Link',
         ];
     }
 }

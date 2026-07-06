@@ -5,6 +5,10 @@
         'insurance_licenses',
         $user->profile?->insurance_licenses ?? []
     );
+    $isLicensedLifeInsurance = old(
+        'is_licensed_life_insurance',
+        $user->profile?->is_licensed_life_insurance ?? ($user->profile?->insurance_licenses ?? []) !== []
+    );
     $licenseLabels = \App\Support\LocationOptions::labelsForJurisdictionKeys(
         is_array($selectedLicenses) ? $selectedLicenses : []
     );
@@ -17,13 +21,13 @@
             <h2 class="text-lg font-semibold text-[#0B1F3A]">Insurance Licenses</h2>
             <p class="mt-1 max-w-2xl text-sm text-slate-600">
                 @if ($isOwnProfile)
-                    Select every country and state or province where you hold an active life insurance license.
+                    Tell us whether you hold a life insurance license and, if so, which jurisdictions apply.
                 @else
-                    Jurisdictions where {{ $user->name }} is licensed to sell life insurance.
+                    Life insurance licensing details for {{ $user->name }}.
                 @endif
             </p>
         </div>
-        @if ($isOwnProfile && $licenseLabels !== [])
+        @if ($isOwnProfile && $isLicensedLifeInsurance && $licenseLabels !== [])
             <span class="rounded-full bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#8A6A1F]">
                 {{ count($licenseLabels) }} {{ str('license')->plural(count($licenseLabels)) }}
             </span>
@@ -41,10 +45,13 @@
             </p>
             <p class="mt-1">{{ $licensesFeedback['message'] }}</p>
         </div>
-    @elseif ($errors->has('insurance_licenses') || $errors->has('insurance_licenses.*'))
+    @elseif ($errors->has('insurance_licenses') || $errors->has('insurance_licenses.*') || $errors->has('is_licensed_life_insurance'))
         <div id="member-licenses-feedback" class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
             <p class="font-semibold text-red-900">Could not save licenses</p>
             <ul class="mt-2 list-disc list-inside space-y-1">
+                @foreach ($errors->get('is_licensed_life_insurance') as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
                 @foreach ($errors->get('insurance_licenses') as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -56,21 +63,52 @@
     @endif
 
     @if ($isOwnProfile)
-        <form method="post" action="{{ route('profile.licenses.update') }}" class="space-y-6" @submit="licensesSaving = true">
+        <form
+            method="post"
+            action="{{ route('profile.licenses.update') }}"
+            class="space-y-6"
+            x-data="{ licensedLifeInsurance: @js((bool) $isLicensedLifeInsurance) }"
+            @submit="licensesSaving = true"
+        >
             @csrf
             @method('patch')
 
-            @include('cfm.partials.licensed-jurisdictions-picker', [
-                'locationOptions' => $locationOptions,
-                'selectedKeys' => is_array($selectedLicenses) ? $selectedLicenses : [],
-                'inputName' => 'insurance_licenses',
-                'title' => 'Licensed jurisdictions',
-                'description' => 'Check each state or province where you are licensed. You can select multiple regions across different countries.',
-                'sectionClass' => 'rounded-lg border border-slate-200 bg-slate-50/80 p-4',
-                'labelClass' => 'text-sm font-semibold text-[#0B1F3A]',
-            ])
+            <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+                <label class="flex cursor-pointer items-start gap-3">
+                    <input
+                        type="checkbox"
+                        name="is_licensed_life_insurance"
+                        value="1"
+                        class="mt-1 rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]"
+                        x-model="licensedLifeInsurance"
+                        @checked($isLicensedLifeInsurance)
+                    >
+                    <span>
+                        <span class="text-sm font-semibold text-[#0B1F3A]">I am licensed in Life Insurance</span>
+                        <span class="mt-1 block text-xs text-slate-500">
+                            Check this if you hold an active life insurance license in one or more jurisdictions.
+                        </span>
+                    </span>
+                </label>
+                @error('is_licensed_life_insurance')
+                    <p class="mt-2 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-            @if ($licenseLabels !== [])
+            <div x-show="licensedLifeInsurance" x-cloak>
+                @include('cfm.partials.licensed-jurisdictions-picker', [
+                    'locationOptions' => $locationOptions,
+                    'selectedKeys' => is_array($selectedLicenses) ? $selectedLicenses : [],
+                    'inputName' => 'insurance_licenses',
+                    'title' => 'License jurisdictions',
+                    'description' => 'Expand each country to select the states or provinces where you are licensed. You can choose multiple regions.',
+                    'sectionClass' => 'rounded-lg border border-slate-200 bg-slate-50/80 p-4',
+                    'labelClass' => 'text-sm font-semibold text-[#0B1F3A]',
+                    'collapsibleCountries' => true,
+                ])
+            </div>
+
+            @if ($isLicensedLifeInsurance && $licenseLabels !== [])
                 <div class="rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA]/60 px-4 py-3">
                     <p class="text-xs font-semibold uppercase tracking-wide text-[#8A6A1F]">Currently saved</p>
                     <div class="mt-2 flex flex-wrap gap-2">
@@ -93,15 +131,27 @@
             </div>
         </form>
     @else
-        @if ($licenseLabels === [])
-            <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-600">
-                No insurance licenses recorded for this member.
+        <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Licensed in Life Insurance</p>
+            <p class="mt-1 text-sm font-semibold text-[#0B1F3A]">
+                {{ ($user->profile?->is_licensed_life_insurance ?? false) ? 'Yes' : 'No' }}
+            </p>
+        </div>
+
+        @if ($user->profile?->is_licensed_life_insurance && $licenseLabels !== [])
+            <div class="mt-4">
+                <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">License jurisdictions</p>
+                <div class="flex flex-wrap gap-2">
+                    @foreach ($licenseLabels as $label)
+                        <span class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-[#0B1F3A] shadow-sm">{{ $label }}</span>
+                    @endforeach
+                </div>
             </div>
-        @else
-            <div class="flex flex-wrap gap-2">
-                @foreach ($licenseLabels as $label)
-                    <span class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-[#0B1F3A] shadow-sm">{{ $label }}</span>
-                @endforeach
+        @elseif ($user->profile?->is_licensed_life_insurance)
+            <p class="mt-4 text-sm text-slate-600">No jurisdictions recorded yet.</p>
+        @elseif ($licenseLabels === [])
+            <div class="mt-4 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-600">
+                No life insurance license recorded for this member.
             </div>
         @endif
     @endif

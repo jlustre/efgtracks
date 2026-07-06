@@ -6,6 +6,7 @@
         'revoked' => 'bg-slate-200 text-slate-700',
         'used' => 'bg-slate-200 text-slate-700',
     ];
+    $highlightInvitationId = $highlightInvitationId ?? null;
 @endphp
 
 <template x-teleport="body">
@@ -49,7 +50,21 @@
                     $emailPreview = $invitationEmails->get($invitation->id);
                     $statusKey = $invitation->statusKey();
                 @endphp
-                <div x-data="{ mailOpen: false, copied: false, link: @js($invitation->invitationUrl()) }" class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <div
+                    x-data="{
+                        mailOpen: @js($highlightInvitationId === $invitation->id && $invitation->isAvailable()),
+                        copied: false,
+                        link: @js($invitation->invitationUrl()),
+                    }"
+                    @class([
+                        'rounded-lg border bg-slate-50 p-3',
+                        'border-[#C8A24A] ring-2 ring-[#C8A24A]/30' => $highlightInvitationId === $invitation->id,
+                        'border-slate-200' => $highlightInvitationId !== $invitation->id,
+                    ])
+                    @if ($highlightInvitationId === $invitation->id)
+                        x-init="$nextTick(() => $el.scrollIntoView({ block: 'center', behavior: 'smooth' }))"
+                    @endif
+                >
                     <div class="flex items-center justify-between gap-2">
                         <span class="truncate font-mono text-xs font-semibold text-[#0B1F3A]">{{ $invitation->code }}</span>
                         <span class="shrink-0 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold {{ $statusClasses[$statusKey] ?? $statusClasses['used'] }}">

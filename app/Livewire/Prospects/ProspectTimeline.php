@@ -14,8 +14,24 @@ class ProspectTimeline extends Component
 
     public string $filter = 'all';
 
-    /** @var list<array{type: string, label: string, body: string, actor: string, occurred_at: string}> */
+    /** @var list<array<string, mixed>> */
     public array $timeline = [];
+
+    /** @var list<string> */
+    public array $filters = [
+        'all',
+        'activity',
+        'communication',
+        'note',
+        'stage',
+        'calendar',
+        'appointment',
+        'followup',
+        'task',
+        'fna',
+        'conversion',
+        'file',
+    ];
 
     public function mount(Prospect $prospect, ProspectFunnelService $funnels): void
     {
@@ -38,6 +54,10 @@ class ProspectTimeline extends Component
     private function loadTimeline(ProspectFunnelService $funnels): void
     {
         $items = $funnels->timelineFor($this->prospect->fresh());
+
+        if (! in_array($this->filter, $this->filters, true)) {
+            $this->filter = 'all';
+        }
 
         if ($this->filter !== 'all') {
             $items = array_values(array_filter($items, fn (array $item): bool => $item['type'] === $this->filter));

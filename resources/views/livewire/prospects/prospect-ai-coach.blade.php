@@ -28,6 +28,37 @@
         ];
     @endphp
 
+    <section class="rounded-lg border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
+        <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Phase 7 Intelligence</p>
+                <h2 class="mt-1 text-lg font-semibold text-[#0B1F3A]">Lead Scoring & Forecasting</h2>
+                <p class="mt-1 text-sm text-slate-600">Explainable scores based on funnel stage, activity, calendar commitments, and follow-up risk.</p>
+            </div>
+        </div>
+        <div class="mt-5 grid gap-3 lg:grid-cols-4">
+            @forelse ($scoredProspects as $score)
+                <a href="{{ route('team.prospects.records.show', $score['prospect_id']) }}" class="rounded-lg border border-slate-200 bg-slate-50 p-4 transition hover:border-[#C8A24A]/60">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $score['prospect_name'] }}</p>
+                            <p class="mt-1 text-xs capitalize text-slate-500">{{ $score['confidence'] }} confidence</p>
+                        </div>
+                        <span class="rounded-full bg-[#FFF4CF] px-2 py-1 text-xs font-bold text-[#8A6A1F]">{{ $score['lead_score'] }}</span>
+                    </div>
+                    @if ($score['recruiting_probability'] > 0)
+                        <p class="mt-3 text-xs font-semibold text-slate-600">Recruiting probability: {{ $score['recruiting_probability'] }}%</p>
+                    @endif
+                    @if (! empty($score['reasons']))
+                        <p class="mt-2 text-xs text-slate-500">{{ $score['reasons'][0] }}</p>
+                    @endif
+                </a>
+            @empty
+                <p class="text-sm text-slate-500">No active prospects available for scoring yet.</p>
+            @endforelse
+        </div>
+    </section>
+
     @forelse ($groupedRecommendations as $priority => $items)
         <section class="rounded-lg border border-slate-400 bg-white p-6 shadow-sm">
             <h2 class="text-lg font-semibold capitalize text-[#0B1F3A]">{{ $priority }} priority</h2>
@@ -40,6 +71,7 @@
                                     {{ $item['prospect_name'] }}
                                 </a>
                                 <p class="mt-1 text-sm text-slate-600">{{ $item['message'] }}</p>
+                                <p class="mt-1 text-xs text-slate-500">Lead score: {{ $item['score'] }}/100</p>
                                 @if ($item['suggested_due'])
                                     <p class="mt-1 text-xs text-slate-500">Suggested by {{ \Illuminate\Support\Carbon::parse($item['suggested_due'])->format('M j, g:i A') }}</p>
                                 @endif

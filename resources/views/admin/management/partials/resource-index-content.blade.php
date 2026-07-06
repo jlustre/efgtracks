@@ -120,6 +120,15 @@
             <button class="shrink-0 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-[#13345f]">Filter</button>
         </form>
 
+        @if ($resource === 'checklists')
+            @include('admin.management.partials.checklist-type-tabs', [
+                'filters' => $filters,
+                'checklistTypes' => $checklistTypes,
+                'checklistTypeQuickFilters' => $checklistTypeQuickFilters ?? null,
+                'embedded' => $embedded ?? false,
+            ])
+        @endif
+
         @if ($resource === 'resources')
             <div @class([
                 'overflow-hidden rounded-lg border border-[#C8A24A]/30 bg-white shadow-sm',

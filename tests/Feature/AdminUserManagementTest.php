@@ -6,14 +6,47 @@ use App\Models\Rank;
 use App\Models\RegistrationInvitation;
 use App\Models\Team;
 use App\Models\User;
+use App\Support\LocationOptions;
+use Database\Seeders\CountrySeeder;
 use Database\Seeders\RankSeeder;
 use Database\Seeders\RolePermissionSeeder;
+use Database\Seeders\StateProvinceSeeder;
+use Database\Seeders\TimezoneSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AdminUserManagementTest extends TestCase
 {
     use RefreshDatabase;
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function locationPayload(): array
+    {
+        return LocationOptions::profileLocationIds('Canada', 'Ontario', 'Canada Eastern Time');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function profilePayload(): array
+    {
+        return [
+            'phone' => '416-555-0100',
+            'city' => 'Toronto',
+            'best_contact_time' => 'Morning (8am – 12pm)',
+            'bio' => 'Focused on recruiting and mentorship.',
+            'license_number' => 'LIC-12345',
+            'efg_associate_id' => 'EFG-ADMIN-001',
+            'efg_invite_link' => 'https://experiorfinancial.com/invite/admin-test',
+            'is_efg_active_associate' => '1',
+            'recruited_at' => '2026-01-15',
+            'is_licensed_life_insurance' => '1',
+            'insurance_licenses' => [LocationOptions::jurisdictionKey('Canada', 'Ontario')],
+            ...$this->locationPayload(),
+        ];
+    }
 
     public function test_super_admin_can_create_user_with_role_rank_team_status_and_sponsor(): void
     {
@@ -165,5 +198,123 @@ class AdminUserManagementTest extends TestCase
             ->actingAs($teamLeader)
             ->get(route('admin.users.create'))
             ->assertForbidden();
+    }
+
+    public function test_admin_edit_form_includes_profile_sections(): void
+    {
+        $this->seed([RankSeeder::class, RolePermissionSeeder::class, CountrySeeder::class, StateProvinceSeeder::class, TimezoneSeeder::class]);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('super-admin');
+
+        $managedUser = User::factory()->create();
+        $managedUser->assignRole('member');
+        $managedUser->profile()->create([
+            'phone' => '905-555-0100',
+            'city' => 'Hamilton',
+            ...$this->locationPayload(),
+        ]);
+
+        $this
+            ->actingAs($admin)
+            ->get(route('admin.users.edit', $managedUser))
+            ->assertOk()
+            ->assertSee('Contact & Location', false)
+            ->assertSee('EFG Details', false)
+            ->assertSee('Insurance Licenses', false)
+            ->assertSee('CFM / Mentor', false)
+            ->assertSee('905-555-0100', false)
+            ->assertSee('Hamilton', false);
+    }
+
+    public function test_super_admin_can_create_user_with_profile_fields(): void
+    {
+        $this->seed([RankSeeder::class, RolePermissionSeeder::class, CountrySeeder::class, StateProvinceSeeder::class, TimezoneSeeder::class]);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('super-admin');
+
+        $mentor = User::factory()->create();
+
+        $response = $this
+            ->actingAs($admin)
+            ->post(route('admin.users.store'), [
+                'name' => 'Profile Managed User',
+                'email' => 'profile-managed@example.com',
+                'password' => 'Password123!',
+                'password_confirmation' => 'Password123!',
+                'role' => 'member',
+                'rank_id' => null,
+                'team_id' => null,
+                'sponsor_id' => null,
+                'mentor_id' => $mentor->id,
+                'is_active' => '1',
+                'joined_at' => '2026-05-31',
+                ...$this->profilePayload(),
+            ]);
+
+        $managedUser = User::where('email', 'profile-managed@example.com')->firstOrFail();
+        $profile = $managedUser->profile;
+
+        $response->assertRedirect(route('admin.users.edit', $managedUser));
+        $this->assertSame($mentor->id, $managedUser->mentor_id);
+        $this->assertNotNull($profile);
+        $this->assertSame('416-555-0100', $profile->phone);
+        $this->assertSame('Toronto', $profile->city);
+        $this->assertSame('Morning (8am – 12pm)', $profile->best_contact_time);
+        $this->assertSame('Focused on recruiting and mentorship.', $profile->bio);
+        $this->assertSame('LIC-12345', $profile->license_number);
+        $this->assertSame('EFG-ADMIN-001', $profile->efg_associate_id);
+        $this->assertSame('https://experiorfinancial.com/invite/admin-test', $profile->efg_invite_link);
+        $this->assertTrue($profile->is_efg_active_associate);
+        $this->assertSame('2026-01-15', $profile->recruited_at->format('Y-m-d'));
+        $this->assertTrue($profile->is_licensed_life_insurance);
+        $this->assertSame([LocationOptions::jurisdictionKey('Canada', 'Ontario')], $profile->insurance_licenses);
+        $this->assertSame($this->locationPayload()['country_id'], $profile->country_id);
+        $this->assertSame($this->locationPayload()['state_province_id'], $profile->state_province_id);
+        $this->assertSame($this->locationPayload()['timezone_id'], $profile->timezone_id);
+    }
+
+    public function test_agency_owner_can_update_user_profile_fields(): void
+    {
+        $this->seed([RankSeeder::class, RolePermissionSeeder::class, CountrySeeder::class, StateProvinceSeeder::class, TimezoneSeeder::class]);
+
+        $agencyOwner = User::factory()->create();
+        $agencyOwner->assignRole('agency-owner');
+
+        $managedUser = User::factory()->create();
+        $managedUser->assignRole('member');
+        $managedUser->profile()->create(['efg_associate_id' => 'EFG-OLD']);
+
+        $mentor = User::factory()->create();
+
+        $response = $this
+            ->actingAs($agencyOwner)
+            ->patch(route('admin.users.update', $managedUser), [
+                'name' => $managedUser->name,
+                'email' => $managedUser->email,
+                'password' => '',
+                'password_confirmation' => '',
+                'role' => 'member',
+                'rank_id' => null,
+                'team_id' => null,
+                'sponsor_id' => null,
+                'mentor_id' => $mentor->id,
+                'is_active' => '1',
+                'joined_at' => now()->format('Y-m-d'),
+                ...$this->profilePayload(),
+            ]);
+
+        $response->assertRedirect(route('admin.users.edit', $managedUser));
+
+        $managedUser->refresh();
+        $profile = $managedUser->profile;
+
+        $this->assertSame($mentor->id, $managedUser->mentor_id);
+        $this->assertSame('416-555-0100', $profile->phone);
+        $this->assertSame('Toronto', $profile->city);
+        $this->assertSame('EFG-ADMIN-001', $profile->efg_associate_id);
+        $this->assertTrue($profile->is_licensed_life_insurance);
+        $this->assertSame([LocationOptions::jurisdictionKey('Canada', 'Ontario')], $profile->insurance_licenses);
     }
 }

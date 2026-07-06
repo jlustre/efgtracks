@@ -12,6 +12,8 @@ class SharedWithMeProspects extends Component
 {
     use WithPagination;
 
+    public bool $embedded = false;
+
     public function mount(): void
     {
         $this->authorize('viewAny', Prospect::class);
@@ -37,6 +39,7 @@ class SharedWithMeProspects extends Component
 
         return view('livewire.prospects.shared-with-me-prospects', [
             'shares' => $shares,
+            'embedded' => $this->embedded,
         ]);
     }
 }

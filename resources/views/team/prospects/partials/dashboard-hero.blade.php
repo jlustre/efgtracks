@@ -8,9 +8,11 @@
             </p>
         </div>
         <div class="flex flex-wrap gap-2">
-            <a href="{{ route('team.prospects.create') }}" class="inline-flex items-center justify-center rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] shadow-sm transition hover:bg-[#D8B85F]">
-                Add Prospect
-            </a>
+            @can('create', \App\Models\Prospect::class)
+                <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="inline-flex items-center justify-center rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] shadow-sm transition hover:bg-[#D8B85F]">
+                    Add Prospect
+                </button>
+            @endcan
             @can('import prospects')
                 <a href="{{ route('team.prospects.import') }}" class="inline-flex items-center justify-center rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10">
                     Import CSV
@@ -30,8 +32,8 @@
             ['label' => 'Hot Prospects', 'value' => $stats['hot'], 'theme' => 'red', 'subtitle' => 'High-priority leads', 'href' => route('team.prospects', ['prospect_interest' => 'hot'])],
             ['label' => 'Follow-Ups Due', 'value' => $stats['followups_due'], 'theme' => 'amber', 'subtitle' => 'Need action today', 'href' => route('team.prospects.follow-ups')],
             ['label' => 'Appointments', 'value' => $stats['appointments'], 'theme' => 'cyan', 'subtitle' => 'Scheduled meetings', 'href' => route('team.prospects.appointments')],
-            ['label' => 'Shared With Me', 'value' => $stats['shared_with_me'], 'theme' => 'violet', 'subtitle' => 'Prospects from others', 'href' => route('team.prospects.shared-with-me')],
-            ['label' => 'Shared By Me', 'value' => $stats['shared_by_me'], 'theme' => 'navy', 'subtitle' => 'Shared with team', 'href' => route('team.prospects.shared-by-me')],
+            ['label' => 'Shared With Me', 'value' => $stats['shared_with_me'], 'theme' => 'violet', 'subtitle' => 'Prospects from others', 'href' => route('team.prospects.screen', 'prospects').'#shared-with-me'],
+            ['label' => 'Shared By Me', 'value' => $stats['shared_by_me'], 'theme' => 'navy', 'subtitle' => 'Shared with team', 'href' => route('team.prospects.screen', 'prospects').'#shared-by-me'],
             ['label' => 'Conversion Rate', 'value' => $stats['conversion_rate'].'%', 'theme' => 'emerald', 'subtitle' => 'Prospect to client', 'href' => route('team.prospects.analytics')],
         ] as $card)
             <a href="{{ $card['href'] }}" class="block rounded-lg transition hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A]">

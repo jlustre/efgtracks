@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Prospect;
 use App\Models\ProspectActivity;
 use App\Services\Prospects\ProspectFunnelService;
+use App\Support\ProspectActivityForm;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -31,6 +32,9 @@ class ProspectActivityController extends Controller
             'pipeline_stages' => $this->pipelineStagesFor($prospect),
             'current_pipeline_stage_id' => $prospect->pipeline_stage_id,
             'current_pipeline_stage_name' => $prospect->stage?->name,
+            'activity_types' => ProspectActivityForm::activityTypes(),
+            'form_fields' => ProspectActivityForm::apiFieldDefinitions(),
+            'outcome_suggestions' => ProspectActivityForm::outcomeSuggestions(),
         ]);
     }
 
@@ -38,9 +42,13 @@ class ProspectActivityController extends Controller
     {
         $this->authorize('create', [ProspectActivity::class, $prospect]);
 
-        $validated = $this->validatedActivityData($request);
+        $validated = $this->validatedApiInput($request);
 
-        $activity = $this->funnels->logActivity($prospect, $request->user(), $validated);
+        $activity = $this->funnels->logActivity(
+            $prospect,
+            $request->user(),
+            ProspectActivityForm::toLogPayloadFromApi($validated),
+        );
 
         return response()->json([
             'activity' => $this->serializeActivity($activity->load('user:id,name')),
@@ -56,21 +64,29 @@ class ProspectActivityController extends Controller
 
         $this->authorize('update', $activity);
 
-        $validated = $this->validatedActivityData($request);
+        $validated = $this->validatedApiInput($request);
+        $payload = ProspectActivityForm::toLogPayloadFromApi($validated);
 
         $metadata = is_array($activity->metadata) ? $activity->metadata : [];
 
-        if (filled($validated['subject'] ?? null)) {
-            $metadata['subject'] = $validated['subject'];
+        if (filled($payload['subject'] ?? null)) {
+            $metadata['subject'] = $payload['subject'];
         } else {
             unset($metadata['subject']);
         }
 
-        $pipelineStageId = $validated['pipeline_stage_id'] ?? null;
-        unset($validated['subject'], $validated['pipeline_stage_id']);
-        $validated['metadata'] = $metadata !== [] ? $metadata : null;
+        $pipelineStageId = $payload['pipeline_stage_id'] ?? null;
 
-        $activity->update($validated);
+        $activity->update([
+            'activity_type' => $payload['activity_type'],
+            'occurred_at' => $payload['occurred_at'],
+            'duration_minutes' => $payload['duration_minutes'] ?? null,
+            'outcome' => $payload['outcome'] ?? null,
+            'notes' => $payload['notes'] ?? null,
+            'next_action' => $payload['next_action'] ?? null,
+            'next_follow_up_at' => $payload['next_follow_up_at'] ?? null,
+            'metadata' => $metadata !== [] ? $metadata : null,
+        ]);
 
         if (filled($pipelineStageId)) {
             $stageId = (int) $pipelineStageId;
@@ -114,20 +130,27 @@ class ProspectActivityController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function validatedActivityData(Request $request): array
+    private function validatedApiInput(Request $request): array
     {
-        $validated = $request->validate([
-            'activity_type' => ['required', 'string', 'in:'.implode(',', array_keys(ProspectActivity::activityTypes()))],
-            'subject' => ['nullable', 'string', 'max:255'],
-            'notes' => ['nullable', 'string', 'max:5000'],
-            'occurred_at' => ['required', 'date'],
-            'outcome' => ['nullable', 'string', 'max:80'],
-            'next_action' => ['nullable', 'string', 'max:1000'],
-            'next_follow_up_at' => ['nullable', 'date'],
-            'pipeline_stage_id' => ['nullable', 'integer', 'exists:pipeline_stages,id'],
-        ]);
+        $this->normalizeLegacyActivityType($request);
 
-        return $validated;
+        return $request->validate(ProspectActivityForm::apiValidationRules());
+    }
+
+    private function normalizeLegacyActivityType(Request $request): void
+    {
+        $aliases = [
+            'call' => 'phone_call',
+            'text' => 'text_message',
+            'meeting' => 'zoom_meeting',
+            'visit' => 'in_person_meeting',
+        ];
+
+        $activityType = (string) $request->input('activity_type', '');
+
+        if (array_key_exists($activityType, $aliases)) {
+            $request->merge(['activity_type' => $aliases[$activityType]]);
+        }
     }
 
     private function syncProspectContactFields(Prospect $prospect, ProspectActivity $activity): void
@@ -167,16 +190,15 @@ class ProspectActivityController extends Controller
      */
     private function serializeActivity(ProspectActivity $activity): array
     {
-        $types = ProspectActivity::activityTypes();
-
         return [
             'id' => $activity->id,
             'activity_type' => $activity->activity_type,
-            'activity_type_label' => $types[$activity->activity_type] ?? str($activity->activity_type)->title(),
+            'activity_type_label' => ProspectActivityForm::activityTypeLabel($activity->activity_type),
             'subject' => $activity->metadata['subject'] ?? null,
             'notes' => $activity->notes,
             'occurred_at' => $activity->occurred_at?->toIso8601String(),
             'occurred_at_label' => $activity->occurred_at?->format('M j, Y g:i A'),
+            'duration_minutes' => $activity->duration_minutes,
             'outcome' => $activity->outcome,
             'next_action' => $activity->next_action,
             'next_follow_up_at' => $activity->next_follow_up_at?->toIso8601String(),

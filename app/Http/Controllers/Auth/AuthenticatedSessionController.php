@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Services\ProfileCompletionService;
+use App\Services\TodaysAgendaService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -23,7 +24,7 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request, ProfileCompletionService $profileCompletion): RedirectResponse
+    public function store(LoginRequest $request, ProfileCompletionService $profileCompletion, TodaysAgendaService $todaysAgenda): RedirectResponse
     {
         $request->authenticate();
 
@@ -41,6 +42,8 @@ class AuthenticatedSessionController extends Controller
 
         if (! $profileCompletion->isComplete($user)) {
             $redirect->with('show_profile_completion_modal', true);
+        } elseif ($todaysAgenda->summaryFor($user)['has_items']) {
+            $redirect->with('show_todays_agenda_modal', true);
         }
 
         return $redirect;

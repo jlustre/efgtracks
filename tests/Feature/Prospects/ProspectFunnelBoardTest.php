@@ -3,6 +3,7 @@
 namespace Tests\Feature\Prospects;
 
 use App\Livewire\Prospects\LogActivityModal;
+use App\Livewire\Prospects\ProspectActivityLogForm;
 use App\Livewire\Prospects\ProspectFunnelBoard;
 use App\Models\Prospect;
 use App\Models\User;
@@ -53,7 +54,7 @@ class ProspectFunnelBoardTest extends TestCase
         $this->actingAs($this->owner)
             ->get(route('team.prospects.pipeline'))
             ->assertOk()
-            ->assertSee('Pipeline Board')
+            ->assertSee('Sales Pipeline')
             ->assertSee('Kanban Test')
             ->assertSee('New Lead');
     }
@@ -139,11 +140,19 @@ class ProspectFunnelBoardTest extends TestCase
         Livewire::actingAs($this->owner)
             ->test(LogActivityModal::class)
             ->dispatch('open-log-activity-modal', prospectId: $prospect->id, activityType: 'phone_call')
-            ->assertSet('show', true)
-            ->set('activity_outcome', 'Connected')
-            ->set('activity_notes', 'Discussed coverage.')
+            ->assertSet('show', true);
+
+        Livewire::actingAs($this->owner)
+            ->test(ProspectActivityLogForm::class, [
+                'prospectId' => (string) $prospect->id,
+                'initialActivityType' => 'phone_call',
+                'embedded' => true,
+            ])
+            ->set('state.activity_occurred_at', now()->format('Y-m-d\TH:i'))
+            ->set('state.activity_outcome', 'Connected')
+            ->set('state.activity_notes', 'Discussed coverage.')
             ->call('save')
-            ->assertSet('show', false);
+            ->assertHasNoErrors();
 
         $this->assertDatabaseHas('prospect_activities', [
             'prospect_id' => $prospect->id,
@@ -181,5 +190,25 @@ class ProspectFunnelBoardTest extends TestCase
             'priority' => 'high',
             'status' => 'pending',
         ]);
+    }
+
+    public function test_stage_info_modal_shows_detailed_stage_content(): void
+    {
+        $funnelStageId = DB::table('prospect_funnel_stages')
+            ->where('slug', 'new-lead')
+            ->whereIn('prospect_funnel_id', DB::table('prospect_funnels')->where('key', 'insurance')->pluck('id'))
+            ->value('id');
+
+        Livewire::actingAs($this->owner)
+            ->test(ProspectFunnelBoard::class)
+            ->call('openStageInfo', (int) $funnelStageId)
+            ->assertSet('showStageInfoModal', true)
+            ->assertSet('stageInfo.title', 'New Lead')
+            ->assertSee('Overview')
+            ->assertSee('A new prospect has entered your pipeline but has not yet been contacted.', false)
+            ->assertSee('When to advance')
+            ->call('closeStageInfo')
+            ->assertSet('showStageInfoModal', false)
+            ->assertSet('stageInfo', []);
     }
 }

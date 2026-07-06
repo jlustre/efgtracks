@@ -2,6 +2,8 @@ const defaultCategories = [
 
     'Prospect Follow-Up',
 
+    'Onboarding',
+
     'Licensing',
 
     'Training',
@@ -55,8 +57,6 @@ export default function taskManagement(initial = {}) {
         activeView: 'list',
 
         showFilters: false,
-
-        showNewTask: false,
 
         showFormPanel: true,
 

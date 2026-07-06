@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\User;
 use App\Services\Goals\GoalDashboardService;
 use App\Support\ResourceLinkCategories;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
 
 class DashboardHomeService
@@ -73,14 +74,12 @@ class DashboardHomeService
 
         $trackers = [
             [
-                'key' => 'goals',
-                'label' => 'Goal Progress',
-                'percent' => (int) ($goalSummary['completion_percent'] ?? 0),
-                'summary' => $user->can('manage goals')
-                    ? (($goalSummary['active'] ?? 0).' active goal'.(($goalSummary['active'] ?? 0) === 1 ? '' : 's'))
-                    : 'Goal planning is not enabled for your account',
-                'route' => $user->can('manage goals') && Route::has('goals.index') ? 'goals.index' : null,
-                'restricted' => ! $user->can('manage goals'),
+                'key' => 'onboarding',
+                'label' => 'Onboarding Progress',
+                'percent' => $this->stats->onboardingPercent($user),
+                'summary' => 'New member onboarding checklist',
+                'route' => Route::has('onboarding.index') ? 'onboarding.index' : null,
+                'restricted' => false,
             ],
             [
                 'key' => 'licensing',
@@ -106,6 +105,16 @@ class DashboardHomeService
                 'route' => Route::has('training.index') ? 'training.index' : null,
                 'restricted' => false,
             ],
+            [
+                'key' => 'goals',
+                'label' => 'Goal Progress',
+                'percent' => (int) ($goalSummary['completion_percent'] ?? 0),
+                'summary' => $user->can('manage goals')
+                    ? (($goalSummary['active'] ?? 0).' active goal'.(($goalSummary['active'] ?? 0) === 1 ? '' : 's'))
+                    : 'Goal planning is not enabled for your account',
+                'route' => $user->can('manage goals') && Route::has('goals.index') ? 'goals.index' : null,
+                'restricted' => ! $user->can('manage goals'),
+            ],
         ];
 
         return $trackers;
@@ -126,16 +135,22 @@ class DashboardHomeService
             [
                 'label' => 'Prospects',
                 'description' => 'Manage your CRM pipeline.',
-                'route' => 'team.prospects',
+                'action' => 'open-dashboard-prospects-modal',
                 'permissions' => ['manage prospects'],
                 'icon' => 'prospects',
             ],
             [
-                'label' => 'Log Activity',
-                'description' => 'Record a call, meeting, or note for a prospect.',
-                'action' => 'open-prospect-log-activity-picker',
+                'label' => 'Prospect Activity',
+                'description' => 'Log a touchpoint or schedule a future activity for a prospect.',
+                'action' => 'open-dashboard-prospect-activity-modal',
                 'permissions' => ['manage prospects'],
-                'icon' => 'log_activity',
+                'icon' => 'prospect_activity',
+            ],
+            [
+                'label' => 'Schedule Phone Call',
+                'description' => 'Plan a call reminder for prospects, clients, team, or others.',
+                'action' => 'open-dashboard-schedule-phone-call-modal',
+                'icon' => 'schedule_phone_call',
             ],
             [
                 'label' => 'Training',
@@ -209,7 +224,7 @@ class DashboardHomeService
     }
 
     /**
-     * @return array{links: \Illuminate\Support\Collection, categories: array<string, array{label: string, description: string, accent: string, icon: string}>, library_url: string|null}
+     * @return array{links: Collection, categories: array<string, array{label: string, description: string, accent: string, icon: string}>, library_url: string|null}
      */
     private function quickLinksFor(): array
     {

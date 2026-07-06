@@ -149,6 +149,6 @@ class CfmManagementSeederTest extends TestCase
             ->assertSee('FAP Queue — California', false)
             ->assertSee('FAP Queue — Washington', false)
             ->assertSee('Smart Recommendations', false)
-            ->assertSee('ON, CA', false);
+            ->assertSee('ON:CAN', false);
     }
 }

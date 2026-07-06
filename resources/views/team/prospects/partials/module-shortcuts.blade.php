@@ -7,8 +7,7 @@
         <div class="grid gap-3 p-5 sm:grid-cols-2">
             @foreach ([
                 ['Recruiting Pipeline', 'Dedicated associate recruiting kanban, invitations, and recruit journey — separate from sales CRM.', route('team.recruiting.index')],
-                ['Add Prospect', 'Create prospects with source, tags, interests, and privacy defaults.', route('team.prospects.create')],
-                ['Pipeline Board', 'Kanban board for stage, priority, interest, and conversion flow.', route('team.prospects.pipeline')],
+                ['Sales Pipeline', 'Kanban board for sales stage flow, priority, interest, and conversion tracking.', route('team.prospects.pipeline')],
                 ['Follow-Up Center', 'Daily follow-ups, overdue tasks, and completion tracking.', route('team.prospects.follow-ups')],
                 ['Appointment Calendar', 'Scheduled calls, reminders, no-shows, and reschedules.', route('team.prospects.appointments')],
                 ['Analytics & Goals', 'Funnel conversion charts and period goal tracking.', route('team.prospects.analytics')],

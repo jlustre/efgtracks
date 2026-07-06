@@ -50,6 +50,16 @@
                     <p class="text-xs text-slate-500">{{ $event->organizer?->email }}</p>
                 </div>
 
+                @if ($event->relatedProspect)
+                    <div class="rounded-lg border border-[#516070] bg-white p-4 shadow-sm">
+                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Linked Prospect</p>
+                        <a href="{{ route('team.prospects.records.show', $event->relatedProspect) }}" class="mt-2 block text-sm font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">
+                            {{ $event->relatedProspect->displayName() }}
+                        </a>
+                        <p class="mt-1 text-xs text-slate-500">{{ str($event->relatedProspect->funnel_type ?? 'insurance')->headline() }}{{ $event->relatedProspect->stage ? ' - '.$event->relatedProspect->stage->name : '' }}</p>
+                    </div>
+                @endif
+
                 <div class="rounded-lg border border-[#516070] bg-white p-4 shadow-sm">
                     <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Attendees</p>
                     <div class="mt-3 space-y-2">

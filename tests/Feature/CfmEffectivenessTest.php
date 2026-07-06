@@ -99,4 +99,42 @@ class CfmEffectivenessTest extends TestCase
             ->assertOk()
             ->assertSee('Quarterly CFM Evaluation');
     }
+
+    public function test_dashboard_profile_counts_use_database_outcomes(): void
+    {
+        $cfm = User::factory()->create();
+        $cfm->assignRole('certified-field-mentor');
+
+        $trainee = User::factory()->create(['mentor_id' => $cfm->id]);
+        $trainee->assignRole('associate');
+
+        MentorAssignment::query()->create([
+            'mentor_id' => $cfm->id,
+            'apprentice_id' => $trainee->id,
+            'assigned_by' => $cfm->id,
+            'status' => 'active',
+            'started_at' => now()->subDays(30)->toDateString(),
+            'confirmed_at' => now()->subDays(29),
+        ]);
+
+        $dashboard = app(\App\Services\CfmEffectiveness\CfmEffectivenessDashboardService::class)
+            ->dashboardFor($cfm, $cfm);
+
+        $this->assertSame(0, $dashboard['cfm']['licensed_trainees']);
+        $this->assertSame(0, $dashboard['cfm']['promoted_trainees']);
+        $this->assertSame(1, $dashboard['cfm']['active_trainees']);
+    }
+
+    public function test_responsiveness_metric_returns_no_data_without_assignments(): void
+    {
+        $cfm = User::factory()->create();
+        $cfm->assignRole('certified-field-mentor');
+
+        $metrics = app(\App\Services\CfmEffectiveness\CfmEffectivenessMetricsService::class)
+            ->calculateFor($cfm);
+
+        $this->assertEquals(0, $metrics['responsiveness_score']['score']);
+        $this->assertSame('No data', $metrics['responsiveness_score']['meta']['band']);
+        $this->assertNull($metrics['responsiveness_score']['meta']['average_hours']);
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Prospects;
 
+use App\Models\Prospect;
 use App\Services\Prospects\ProspectAnalyticsService;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
@@ -12,7 +13,7 @@ class ProspectAnalytics extends Component
 
     public function mount(): void
     {
-        $this->authorize('viewAny', \App\Models\Prospect::class);
+        $this->authorize('viewAny', Prospect::class);
     }
 
     public function render(ProspectAnalyticsService $analytics): View
@@ -24,6 +25,7 @@ class ProspectAnalytics extends Component
 
         return view('livewire.prospects.prospect-analytics', [
             'summary' => $analytics->summaryFor($user),
+            'performanceReport' => $analytics->performanceReport($user),
             'funnelConversion' => $analytics->funnelConversion($user, $this->funnelFilter),
             'leadSources' => $leadSources,
             'activityTrend' => $activityTrend,

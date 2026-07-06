@@ -111,6 +111,10 @@ class AdminManagementController extends Controller
                 ->get(['id', 'code', 'name'])
             : collect();
 
+        $checklistTypeQuickFilters = $resource === 'checklists'
+            ? $this->checklistTypeQuickFilters()
+            : [];
+
         $validChecklistTypeIds = $checklistTypes->pluck('id')->map(fn (int $id): string => (string) $id)->all();
 
         $records = DB::table($config['table'])
@@ -197,6 +201,7 @@ class AdminManagementController extends Controller
             ],
             'indexQueryParams' => $this->resourceIndexQueryParams($request, $resource),
             'checklistTypes' => $checklistTypes,
+            'checklistTypeQuickFilters' => $checklistTypeQuickFilters,
             'embedded' => $request->boolean('embedded'),
             'canManage' => $this->canManageResource($resource),
             'canDeleteRecords' => $this->canDeleteResourceRecords($resource),
@@ -876,6 +881,19 @@ class AdminManagementController extends Controller
         }
 
         return $params;
+    }
+
+    /**
+     * @return list<array{code: string, label: string}>
+     */
+    private function checklistTypeQuickFilters(): array
+    {
+        return [
+            ['code' => 'onboarding', 'label' => 'Onboarding'],
+            ['code' => 'fap', 'label' => 'FAP'],
+            ['code' => 'cfm-mentoring', 'label' => 'CFM Mentoring'],
+            ['code' => 'cfm-training', 'label' => 'CFM Training'],
+        ];
     }
 
     private function resourceCategoryFor(string $key): string

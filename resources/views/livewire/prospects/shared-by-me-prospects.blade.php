@@ -1,17 +1,19 @@
-<div class="space-y-6">
-    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
-        <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
-                <h1 class="mt-2 text-2xl font-semibold">Shared By Me</h1>
-                <p class="mt-2 text-sm text-slate-200">Manage prospect records you have shared with collaborators.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-                <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
-                <a href="{{ route('team.prospects.access-manager') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Access Manager</a>
+<div @class(['space-y-6' => ! $embedded])>
+    @unless ($embedded)
+        <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
+            <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
+                    <h1 class="mt-2 text-2xl font-semibold">Shared By Me</h1>
+                    <p class="mt-2 text-sm text-slate-200">Manage prospect records you have shared with collaborators.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
+                    <a href="{{ route('team.prospects.access-manager') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Access Manager</a>
+                </div>
             </div>
         </div>
-    </div>
+    @endunless
 
     @if (session('status'))
         <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
@@ -19,9 +21,14 @@
         </div>
     @endif
 
-    <div class="overflow-hidden rounded-lg border border-[#C8A24A]/30 bg-white shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">Your Shares</h2>
+    <section @class(['overflow-hidden rounded-lg border border-[#C8A24A]/30 bg-white shadow-sm' => ! $embedded, 'rounded-xl border border-slate-200 bg-white shadow-sm' => $embedded]) id="shared-by-me">
+        <div @class(['flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4' => ! $embedded, 'flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4' => $embedded])>
+            <div>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">{{ $embedded ? 'Shared By Me' : 'Your Shares' }}</h2>
+                @if ($embedded)
+                    <p class="mt-1 text-sm text-slate-600">Manage prospect records you have shared with collaborators.</p>
+                @endif
+            </div>
             <select wire:model.live="shareStatusFilter" class="rounded-lg border-slate-300 text-sm">
                 <option value="active">Active</option>
                 <option value="inactive">Expired / Revoked</option>
@@ -74,5 +81,5 @@
         @if ($shares->hasPages())
             <div class="border-t border-slate-200 px-4 py-3">{{ $shares->links() }}</div>
         @endif
-    </div>
+    </section>
 </div>

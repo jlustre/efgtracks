@@ -120,4 +120,28 @@ class ProspectImportWizardTest extends TestCase
             'duplicate_rows' => 1,
         ]);
     }
+
+    public function test_import_template_download_requires_permission(): void
+    {
+        $user = User::factory()->create();
+        $user->assignRole('certified-field-mentor');
+
+        $this->actingAs($user)
+            ->get(route('team.prospects.import-template'))
+            ->assertForbidden();
+    }
+
+    public function test_import_template_download_returns_blank_csv_headers(): void
+    {
+        $response = $this->actingAs($this->owner)
+            ->get(route('team.prospects.import-template'));
+
+        $response->assertOk();
+        $response->assertHeader('content-type', 'text/csv; charset=UTF-8');
+        $response->assertDownload('prospect-import-template.csv');
+
+        $content = $response->streamedContent();
+
+        $this->assertStringStartsWith("\xEF\xBB\xBFfirst_name,last_name,email,phone,city,source,funnel_type", $content);
+    }
 }

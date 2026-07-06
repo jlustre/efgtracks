@@ -6,6 +6,8 @@ use App\Mail\TemplatedMail;use App\Models\EmailTemplate;
 use App\Models\MentorAssignment;
 use App\Models\User;
 use App\Services\CfmEffectiveness\CfmMilestoneReviewTriggerService;
+use App\Services\CfmAssignmentConfirmationTaskService;
+use App\Services\NewMemberValidatedTaskService;
 use App\Services\Notifications\NotificationOrchestrator;
 use App\Support\EmailTemplateTokens;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +23,7 @@ class CfmAssignmentWorkflowService
         private readonly MemberUplineService $memberUpline,
         private readonly NotificationOrchestrator $notifications,
         private readonly CfmMilestoneReviewTriggerService $milestoneReviews,
+        private readonly CfmAssignmentConfirmationTaskService $confirmationTasks,
     ) {}
 
     public function sendConfirmationRequest(MentorAssignment $assignment, bool $notifyCfm = true): void
@@ -40,6 +43,8 @@ class CfmAssignmentWorkflowService
             ]),
         );
 
+        $this->confirmationTasks->assignIfNeeded($assignment);
+
         $this->notifications->dispatch('cfm_assignment_pending_confirm', [
             'queue' => true,
             'recipients' => [$assignment->mentor_id],
@@ -52,7 +57,8 @@ class CfmAssignmentWorkflowService
                 'cfm_name' => $assignment->mentor->name,
             ],
             'action_link' => [
-                'route' => 'cfm.portal',
+                'route' => 'cfm.portal.assignments.review',
+                'params' => ['assignment' => $assignment->id],
                 'label' => 'Confirm assignment',
             ],
         ]);
@@ -123,6 +129,10 @@ class CfmAssignmentWorkflowService
             $assignment->apprentice->update([
                 'mentor_id' => $assignment->mentor_id,
             ]);
+
+            app(NewMemberValidatedTaskService::class)->completeCfmAssignmentTasksIfOpen($assignment->apprentice->fresh());
+
+            $this->confirmationTasks->completeForAssignment($assignment);
 
             $this->sendConfirmationEmails($assignment->fresh(['mentor', 'apprentice.sponsor', 'assignedBy']));
             $this->dispatchAssignmentActivatedNotifications($assignment->fresh(['mentor', 'apprentice.sponsor', 'assignedBy']));

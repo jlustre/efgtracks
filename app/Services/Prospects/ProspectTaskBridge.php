@@ -5,6 +5,7 @@ namespace App\Services\Prospects;
 use App\Models\Prospect;
 use App\Models\ProspectActivity;
 use App\Models\ProspectAppointment;
+use App\Models\ProspectFollowUp;
 use App\Models\TaskUser;
 use App\Models\User;
 use App\Support\TaskUserAttributes;
@@ -42,12 +43,33 @@ class ProspectTaskBridge
 
         $activity->loadMissing(['prospect', 'user']);
 
-        return $this->createTask(
-            prospect: $activity->prospect,
+        return $this->createFromFollowUp(
+            followUp: new ProspectFollowUp([
+                'prospect_id' => $activity->prospect_id,
+                'assigned_user_id' => $activity->prospect->owner_id,
+                'due_at' => $activity->next_follow_up_at ?? now()->addDay(),
+                'priority' => 'medium',
+                'notes' => $activity->next_action,
+            ]),
             title: 'Follow up: '.$activity->prospect->displayName(),
             description: $activity->next_action,
-            priority: 'medium',
-            dueDate: ($activity->next_follow_up_at ?? now()->addDay())->toDateString(),
+        );
+    }
+
+    public function createFromFollowUp(ProspectFollowUp $followUp, ?string $title = null, ?string $description = null): ?TaskUser
+    {
+        $followUp->loadMissing(['prospect']);
+
+        if (! $followUp->prospect) {
+            return null;
+        }
+
+        return $this->createTask(
+            prospect: $followUp->prospect,
+            title: $title ?? 'Follow up: '.$followUp->prospect->displayName(),
+            description: $description ?? $followUp->notes,
+            priority: $followUp->priority ?? 'medium',
+            dueDate: $followUp->due_at?->toDateString() ?? now()->addDay()->toDateString(),
             systemAssigned: true,
         );
     }
@@ -66,6 +88,22 @@ class ProspectTaskBridge
         );
     }
 
+    public function createFromScheduledAppointment(
+        Prospect $prospect,
+        string $title,
+        ?string $description,
+        string $dueDate,
+    ): ?TaskUser {
+        return $this->createTask(
+            prospect: $prospect,
+            title: $title,
+            description: $description,
+            priority: 'medium',
+            dueDate: $dueDate,
+            systemAssigned: true,
+        );
+    }
+
     private function createTask(
         Prospect $prospect,
         string $title,
@@ -74,6 +112,18 @@ class ProspectTaskBridge
         string $dueDate,
         bool $systemAssigned = false,
     ): TaskUser {
+        $existing = TaskUser::query()
+            ->where('assignee_id', $prospect->owner_id)
+            ->where('related_prospect_id', $prospect->id)
+            ->whereDate('due_date', $dueDate)
+            ->whereNotIn('status', ['completed', 'cancelled'])
+            ->whereHas('task', fn ($query) => $query->where('title', $title))
+            ->first();
+
+        if ($existing) {
+            return $existing;
+        }
+
         $attributes = [
             'assignee_id' => $prospect->owner_id,
             'additional_notes' => $description,

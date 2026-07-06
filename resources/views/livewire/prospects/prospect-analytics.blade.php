@@ -8,7 +8,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
-                <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Pipeline</a>
+                <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Sales Pipeline</a>
             </div>
         </div>
 
@@ -57,6 +57,100 @@
             </div>
         </div>
     @endif
+
+    <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
+        <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Phase 5 Reporting</p>
+                <h2 class="mt-1 text-lg font-semibold text-[#0B1F3A]">CRM Performance Reports</h2>
+                <p class="mt-1 text-sm text-slate-600">Appointment outcomes, follow-up SLA, source conversion, and team rollups.</p>
+            </div>
+        </div>
+
+        <div class="mt-5 grid gap-4 lg:grid-cols-4">
+            @php($appointment = $performanceReport['appointment'])
+            @foreach ([
+                ['label' => 'Appointments', 'value' => $appointment['total'], 'detail' => $appointment['calendar_linked'].' calendar linked'],
+                ['label' => 'Completed', 'value' => $appointment['completed'], 'detail' => $appointment['completion_rate'].'% completion'],
+                ['label' => 'No-Shows', 'value' => $appointment['no_show'], 'detail' => $appointment['attendance_rate'].'% attendance'],
+                ['label' => 'Cancelled', 'value' => $appointment['cancelled'], 'detail' => $appointment['cancellation_rate'].'% cancellation'],
+            ] as $metric)
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                    <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $metric['label'] }}</p>
+                    <p class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $metric['value'] }}</p>
+                    <p class="mt-1 text-xs text-slate-500">{{ $metric['detail'] }}</p>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_1fr_1.1fr]">
+            @php($sla = $performanceReport['follow_up_sla'])
+            <div class="rounded-lg border border-slate-200 p-4">
+                <h3 class="text-sm font-semibold text-[#0B1F3A]">Follow-Up SLA</h3>
+                <div class="mt-4 space-y-3">
+                    @foreach ([
+                        ['label' => 'On time', 'value' => $sla['on_time'], 'bar' => $sla['on_time_rate'], 'color' => 'bg-emerald-500'],
+                        ['label' => 'Late', 'value' => $sla['late'], 'bar' => $sla['completed'] > 0 ? round(($sla['late'] / max(1, $sla['completed'])) * 100) : 0, 'color' => 'bg-amber-500'],
+                        ['label' => 'Open overdue', 'value' => $sla['overdue_open'], 'bar' => $sla['total'] > 0 ? round(($sla['overdue_open'] / max(1, $sla['total'])) * 100) : 0, 'color' => 'bg-red-500'],
+                    ] as $row)
+                        <div>
+                            <div class="mb-1 flex justify-between text-xs">
+                                <span class="font-semibold text-slate-600">{{ $row['label'] }}</span>
+                                <span class="text-slate-500">{{ $row['value'] }}</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100">
+                                <div class="h-2 rounded-full {{ $row['color'] }}" style="width: {{ max(2, min(100, $row['bar'])) }}%"></div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <p class="mt-3 text-xs text-slate-500">{{ $sla['completion_rate'] }}% of follow-ups completed in the reporting window.</p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 p-4">
+                <h3 class="text-sm font-semibold text-[#0B1F3A]">Lead Source Conversion</h3>
+                <div class="mt-4 space-y-3">
+                    @forelse ($performanceReport['source_conversion'] as $source)
+                        <div class="flex items-center justify-between gap-3 text-sm">
+                            <div class="min-w-0">
+                                <p class="truncate font-semibold text-[#0B1F3A]">{{ $source['source'] }}</p>
+                                <p class="text-xs text-slate-500">{{ $source['converted'] }} of {{ $source['prospects'] }} converted</p>
+                            </div>
+                            <span class="rounded-full bg-[#FFF4CF] px-2 py-1 text-xs font-bold text-[#8A6A1F]">{{ $source['conversion_rate'] }}%</span>
+                        </div>
+                    @empty
+                        <p class="text-sm text-slate-500">No source conversion data yet.</p>
+                    @endforelse
+                </div>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 p-4">
+                <h3 class="text-sm font-semibold text-[#0B1F3A]">Agent / Team Rollup</h3>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="min-w-full text-left text-xs">
+                        <thead class="text-slate-500">
+                            <tr>
+                                <th class="pb-2 font-semibold">Name</th>
+                                <th class="pb-2 text-right font-semibold">Prospects</th>
+                                <th class="pb-2 text-right font-semibold">Appts</th>
+                                <th class="pb-2 text-right font-semibold">Conv.</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            @foreach ($performanceReport['team_rollup'] as $member)
+                                <tr>
+                                    <td class="py-2 pr-3 font-medium text-[#0B1F3A]">{{ $member['name'] }}</td>
+                                    <td class="py-2 text-right text-slate-600">{{ $member['prospects'] }}</td>
+                                    <td class="py-2 text-right text-slate-600">{{ $member['appointments'] }}</td>
+                                    <td class="py-2 text-right text-slate-600">{{ $member['conversions'] }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="grid gap-6 xl:grid-cols-[1fr_22rem]">
         <div class="space-y-6">

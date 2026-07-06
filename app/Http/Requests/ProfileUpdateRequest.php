@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\User;
+use App\Services\ProfilePhotoService;
 use App\Support\LocationOptions;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
@@ -92,6 +93,15 @@ class ProfileUpdateRequest extends FormRequest
             if (! LocationOptions::isValidStateProvinceId($countryId, $stateProvinceId)) {
                 $validator->errors()->add('state_province_id', 'Select a valid province or state for the chosen country.');
             }
+
+            if ($validator->errors()->isNotEmpty()
+                && $this->hasFile('photo')
+                && ! $validator->errors()->has('photo')) {
+                app(ProfilePhotoService::class)->stageForPreview(
+                    $this->user(),
+                    $this->file('photo'),
+                );
+            }
         });
     }
 
@@ -104,6 +114,13 @@ class ProfileUpdateRequest extends FormRequest
 
         if ($this->input('redirect_to') === 'dashboard') {
             session()->flash('show_profile_completion_modal', true);
+        }
+
+        if ($this->hasFile('photo') && ! $validator->errors()->has('photo')) {
+            app(ProfilePhotoService::class)->stageForPreview(
+                $this->user(),
+                $this->file('photo'),
+            );
         }
 
         throw (new ValidationException($validator))

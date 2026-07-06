@@ -320,6 +320,8 @@ class CfmManagementService
                 $status = 'active';
             }
 
+            app(NewMemberValidatedTaskService::class)->completeCfmAssignmentTasksForMember($associate->fresh());
+
             return [
                 'message' => $message,
                 'status' => $status,

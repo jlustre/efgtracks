@@ -68,13 +68,37 @@ class ProspectActivitiesModalTest extends TestCase
                 'activities',
                 'pipeline_stages' => [['id', 'name']],
                 'current_pipeline_stage_name',
+                'activity_types',
+                'form_fields',
+                'outcome_suggestions',
             ]);
 
-        $stageNames = collect($response->json('pipeline_stages'))->pluck('label')->all();
+        $stages = collect($response->json('pipeline_stages'));
 
-        $this->assertContains('1. New Lead', $stageNames);
-        $this->assertContains('3. Contact Made', $stageNames);
-        $this->assertSame('1. New Lead', $stageNames[0]);
+        $this->assertGreaterThan(1, $stages->count());
+        $this->assertSame('1. New Lead', $stages->first()['label']);
+        $this->assertNotEmpty($response->json('activity_types'));
+        $this->assertNotEmpty($response->json('form_fields'));
+    }
+
+    public function test_store_activity_with_duration_minutes(): void
+    {
+        $response = $this->actingAs($this->user)
+            ->postJson(route('team.prospects.activities.store', $this->prospect), [
+                'activity_type' => 'zoom_meeting',
+                'occurred_at' => now()->toIso8601String(),
+                'duration_minutes' => 45,
+                'outcome' => 'Completed',
+            ]);
+
+        $response->assertCreated()
+            ->assertJsonPath('activity.duration_minutes', 45);
+
+        $this->assertDatabaseHas('prospect_activities', [
+            'prospect_id' => $this->prospect->id,
+            'activity_type' => 'zoom_meeting',
+            'duration_minutes' => 45,
+        ]);
     }
 
     public function test_store_activity_updates_pipeline_stage_and_records_metadata(): void

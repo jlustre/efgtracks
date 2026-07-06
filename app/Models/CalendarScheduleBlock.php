@@ -45,4 +45,23 @@ class CalendarScheduleBlock extends Model
     {
         return $this->label ?: $this->typeLabel();
     }
+
+    /**
+     * @param  array<int, string>  $weekdayLabels
+     */
+    public function weeklyRangeLabel(array $weekdayLabels): string
+    {
+        $endWeekday = $this->end_weekday ?? $this->weekday;
+
+        if ((int) $endWeekday === (int) $this->weekday) {
+            return ($weekdayLabels[$this->weekday] ?? 'Day '.$this->weekday)
+                .' · '.substr((string) $this->starts_at, 0, 5)
+                .' – '.substr((string) $this->ends_at, 0, 5);
+        }
+
+        return ($weekdayLabels[$this->weekday] ?? 'Day '.$this->weekday)
+            .' '.substr((string) $this->starts_at, 0, 5)
+            .' → '.($weekdayLabels[$endWeekday] ?? 'Day '.$endWeekday)
+            .' '.substr((string) $this->ends_at, 0, 5);
+    }
 }

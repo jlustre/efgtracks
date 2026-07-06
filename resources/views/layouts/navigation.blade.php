@@ -56,6 +56,30 @@
 
         foreach ((array) $patterns as $pattern) {
             if (request()->routeIs($pattern)) {
+                foreach (($item['active_params'] ?? []) as $key => $value) {
+                    $actual = request()->route($key);
+
+                    if ($actual === null) {
+                        $actual = request()->query($key);
+                    }
+
+                    if ((string) $actual !== (string) $value) {
+                        return false;
+                    }
+                }
+
+                foreach (($item['active_query'] ?? []) as $key => $value) {
+                    if ((string) request()->query($key, '') !== (string) $value) {
+                        return false;
+                    }
+                }
+
+                foreach (($item['missing_query'] ?? []) as $key) {
+                    if (filled(request()->query($key))) {
+                        return false;
+                    }
+                }
+
                 return true;
             }
         }
@@ -68,11 +92,10 @@
     $topItems = [
         ['label' => 'My Dashboard', 'route' => 'dashboard'],
         ['label' => 'My Profile', 'route' => 'profile.edit', 'active' => ['profile.*']],
+        ['label' => 'Calendar', 'route' => 'calendar.index', 'active' => ['calendar.*']],
     ];
 
     $topItems = array_merge($topItems, [
-        ['label' => 'My Messages', 'route' => 'messages.index', 'permissions' => ['view conversations'], 'active' => ['messages.*']],
-        ['label' => 'Help & Support', 'route' => 'support.index', 'permissions' => ['submit support ticket'], 'active' => ['support.*']],
         ['label' => 'CFM Management', 'route' => 'team.cfms', 'access' => 'canAccessCfmManagement'],
         ['label' => 'CFM Portal', 'route' => 'cfm.portal', 'access' => 'canAccessCfmPortal'],
         ['label' => 'CFM Effectiveness', 'route' => 'cfm.effectiveness.index', 'permissions' => ['view CFM effectiveness'], 'active' => ['cfm.effectiveness.*']],
@@ -95,6 +118,23 @@
             ],
         ],
         [
+            'label' => 'Prospect Management',
+            'active' => ['team.prospects*', 'team.recruiting.*'],
+            'items' => [
+                ['label' => 'Summary', 'route' => 'team.prospects', 'permissions' => ['manage prospects'], 'active' => ['team.prospects']],
+                ['label' => 'Prospects', 'route' => 'team.prospects.screen', 'params' => ['prospects'], 'permissions' => ['manage prospects'], 'active' => ['team.prospects.screen'], 'active_params' => ['screen' => 'prospects']],
+                ['label' => 'Follow-Up Center', 'route' => 'team.prospects.follow-ups', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.follow-ups']],
+                ['label' => 'Activity Logs', 'route' => 'team.prospects.screen', 'params' => ['activity-logs'], 'permissions' => ['manage prospects'], 'active' => ['team.prospects.screen'], 'active_params' => ['screen' => 'activity-logs']],
+                ['label' => 'Recruiting Pipeline', 'route' => 'team.recruiting.index', 'permissions' => ['manage prospects'], 'active' => ['team.recruiting.*']],
+                ['label' => 'Sales Pipeline', 'route' => 'team.prospects.pipeline', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.pipeline']],
+                ['label' => 'Appointments', 'route' => 'team.prospects.appointments', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.appointments']],
+                ['label' => 'Access Manager', 'route' => 'team.prospects.access-manager', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.access-manager']],
+                ['label' => 'Analytics & Goals', 'route' => 'team.prospects.analytics', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.analytics']],
+                ['label' => 'AI Coach', 'route' => 'team.prospects.ai-coach', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.ai-coach']],
+                ['label' => 'Import Prospects', 'route' => 'team.prospects.import', 'permissions' => ['import prospects'], 'active' => ['team.prospects.import']],
+            ],
+        ],
+        [
             'label' => 'My Team',
             'items' => [
                 ['label' => 'Downline Dashboard', 'route' => 'team.index', 'permissions' => ['view own team']],
@@ -102,21 +142,21 @@
                 ['label' => 'Hierarchy Table', 'route' => 'team.hierarchy', 'permissions' => ['view team tree']],
                 ['label' => 'Org Chart', 'route' => 'team.org-chart', 'permissions' => ['view org chart']],
                 ['label' => 'Team Table', 'route' => 'team.table', 'permissions' => ['view team table']],
-                ['label' => 'My Directs', 'route' => 'team.directs', 'permissions' => ['view team']],
+                ['label' => 'My Directs', 'route' => 'team.directs', 'permissions' => ['view own team']],
                 ['label' => 'My Trainees', 'route' => 'team.trainees', 'permissions' => ['view team']],
                 ['label' => 'All Downlines', 'route' => 'team.downlines', 'permissions' => ['view team']],
-                ['label' => 'Prospect Management', 'route' => 'team.prospects', 'permissions' => ['manage prospects']],
-                ['label' => 'Recruiting Pipeline', 'route' => 'team.recruiting.index', 'permissions' => ['manage prospects'], 'active' => ['team.recruiting.*']],
                 ['label' => 'FNA Management', 'route' => 'team.fna.dashboard', 'permissions' => ['manage fna records']],
             ],
         ],
         [
             'label' => 'Communications',
+            'active' => ['messages.*', 'support.*'],
             'items' => [
+                ['label' => 'My Messages', 'route' => 'messages.index', 'permissions' => ['view conversations'], 'active' => ['messages.*']],
+                ['label' => 'Help & Support', 'route' => 'support.index', 'permissions' => ['submit support ticket'], 'active' => ['support.*']],
                 ['label' => 'Communication Hub', 'route' => 'communications.index'],
                 ['label' => 'Leadership Desk', 'route' => 'communications.leadership'],
                 ['label' => 'Events', 'route' => 'events.index'],
-                ['label' => 'Calendar', 'route' => 'calendar.index', 'active' => ['calendar.*']],
                 ['label' => 'Mentor Scheduling', 'route' => 'bookings.dashboard', 'active' => ['bookings.*'], 'permissions' => ['view booking dashboard']],
                 ['label' => 'Notifications', 'route' => 'notifications.index'],
                 ['label' => 'Rank Advancement', 'route' => 'rank-advancement.index'],
@@ -142,6 +182,7 @@
                 ['label' => 'Support Queue', 'route' => 'admin.support.index', 'permissions' => ['view all support tickets'], 'active' => ['admin.support.*']],
                 ['label' => 'User Management', 'route' => 'admin.users.index', 'active' => ['admin.users.*'], 'roles' => ['super-admin', 'admin', 'agency-owner']],
                 ['label' => 'Roles & Permissions', 'route' => 'admin.roles.index', 'permissions' => ['manage roles']],
+                ['label' => 'Backup Operations', 'route' => 'admin.backups.index', 'active' => ['admin.backups.*'], 'roles' => ['super-admin'], 'permissions' => ['view backups']],
                 ['label' => 'Ranks', 'route' => 'admin.management.resource.index', 'params' => ['ranks'], 'active_resource' => 'ranks', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Profile Completion Fields', 'route' => 'admin.management.resource.index', 'params' => ['profile-completion-fields'], 'active_resource' => 'profile-completion-fields', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Teams', 'route' => 'admin.management.resource.index', 'params' => ['teams'], 'active_resource' => 'teams', 'roles' => ['super-admin', 'admin']],

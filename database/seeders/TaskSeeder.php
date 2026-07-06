@@ -16,6 +16,7 @@ class TaskSeeder extends Seeder
             ['category' => 'Prospect Follow-Up', 'title' => 'Schedule a prospect appointment', 'description' => 'Book the next meeting or call with a warm lead.', 'priority' => 'medium', 'module' => 'Prospects'],
             ['category' => 'FNA', 'title' => 'Send FNA client invite', 'description' => 'Invite a client to complete their financial needs analysis.', 'priority' => 'high', 'module' => 'FNA'],
             ['category' => 'Licensing', 'title' => 'Complete licensing milestone', 'description' => 'Finish the next licensing checklist item or exam prep step.', 'priority' => 'high', 'module' => 'Licensing'],
+            ['category' => 'Onboarding', 'title' => 'Schedule onboarding start date', 'description' => 'Open My Onboarding tracker and choose your Day 1 start date to begin your checklist.', 'priority' => 'high', 'module' => 'Onboarding'],
             ['category' => 'Training', 'title' => 'Complete next training lesson', 'description' => 'Continue academy lessons or assigned certification work.', 'priority' => 'medium', 'module' => 'Training'],
             ['category' => 'CFM Mentorship', 'title' => 'Schedule mentor review session', 'description' => 'Book a mentorship check-in with your trainee or CFM.', 'priority' => 'medium', 'module' => 'Team'],
             ['category' => 'Assign a CFM', 'title' => 'Assign a CFM to a new associate', 'description' => 'Match a new member with a Certified Field Mentor.', 'priority' => 'high', 'module' => 'Team'],
@@ -24,6 +25,7 @@ class TaskSeeder extends Seeder
             ['category' => 'Team Meeting', 'title' => 'Prepare team meeting agenda', 'description' => 'Outline topics, metrics, and recognition for the next team call.', 'priority' => 'low', 'module' => 'Team'],
             ['category' => 'Resource Review', 'title' => 'Review assigned resource', 'description' => 'Read or watch a library item assigned to your workflow.', 'priority' => 'low', 'module' => 'Resources'],
             ['category' => 'Personal', 'title' => 'Update member profile', 'description' => 'Complete profile fields needed for team visibility.', 'priority' => 'low', 'module' => 'Profile'],
+            ['category' => 'Personal', 'title' => 'Complete your member profile', 'description' => 'Fill in the required profile fields so your team can support your onboarding.', 'priority' => 'high', 'module' => 'Profile'],
             ['category' => 'Admin', 'title' => 'Complete administrative follow-up', 'description' => 'Handle an operational or admin task from your queue.', 'priority' => 'medium', 'module' => 'Admin'],
         ];
 

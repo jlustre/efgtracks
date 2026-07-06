@@ -18,12 +18,12 @@ class UsersSeeder extends Seeder
         $superAdmin = User::updateOrCreate(
             ['email' => 'super-admin@efgtrack.com'],
             [
-                'name' => 'JLustre',
+                'name' => 'Super Admin',
                 'password' => Hash::make('Password123'),
                 'joined_at' => now(),
                 'sponsor_id' => null,
                 'mentor_id' => null,
-                'rank_id' => 4,
+                'rank_id' => 5,
                 'team_id' => 1,
                 'is_online' => false,
                 'is_active' => true,
@@ -46,9 +46,55 @@ class UsersSeeder extends Seeder
         if ($teamId) {
             $superAdmin->forceFill([
                 'team_id' => $teamId,
-                // 'sponsor_id' => $superAdmin->id,
+                'sponsor_id' => 1,
                 'mentor_id' => $superAdmin->id,
             ])->save();
+
+            $agencyOwner = User::updateOrCreate(
+                ['email' => 'agency-owner@efgtrack.com'],
+                [
+                    'name' => 'Agency Owner',
+                    'password' => Hash::make('Password123'),
+                    'joined_at' => now(),
+                    'sponsor_id' => $superAdmin->id,
+                    'mentor_id' => $superAdmin->id,
+                    'rank_id' => 4,
+                    'team_id' => $teamId,
+                    'is_online' => false,
+                    'is_active' => true,
+                    'last_login_at' => today(),
+                    'email_verified_at' => today(),
+                    'created_at' => today(),
+                    'updated_at' => today(),
+                ]
+            );
+
+            $agencyOwner->syncRoles([
+                'agency-owner',
+            ]);
+
+            $cfmUser = User::updateOrCreate(
+                ['email' => 'cfm@efgtrack.com'],
+                [
+                    'name' => 'CFM User',
+                    'password' => Hash::make('Password123'),
+                    'joined_at' => now(),
+                    'sponsor_id' => $agencyOwner->id,
+                    'mentor_id' => $superAdmin->id,
+                    'rank_id' => 3,
+                    'team_id' => $teamId,
+                    'is_online' => false,
+                    'is_active' => true,
+                    'last_login_at' => today(),
+                    'email_verified_at' => today(),
+                    'created_at' => today(),
+                    'updated_at' => today(),
+                ]
+            );
+
+            $cfmUser->syncRoles([
+                'certified-field-mentor',
+            ]);
 
             DB::table('teams')->where('id', $teamId)->update([
                 'owner_id' => $superAdmin->id,

@@ -77,6 +77,7 @@
                     <thead>
                         <tr class="text-left text-xs uppercase tracking-wide text-slate-500">
                             <th class="px-3 py-2">Candidate</th>
+                            <th class="px-3 py-2">Pipeline</th>
                             <th class="px-3 py-2">Stage</th>
                             <th class="px-3 py-2">Interest</th>
                             <th class="px-3 py-2">Next follow-up</th>
@@ -88,6 +89,13 @@
                                 <td class="px-3 py-3 font-semibold">
                                     <a href="{{ $candidate['profile_url'] }}" class="text-[#0B1F3A] hover:underline">{{ $candidate['name'] }}</a>
                                 </td>
+                                <td class="px-3 py-3">
+                                    <span @class([
+                                        'inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide',
+                                        'bg-emerald-100 text-emerald-800' => ($candidate['funnel_type'] ?? 'recruiting') === 'recruiting',
+                                        'bg-violet-100 text-violet-800' => ($candidate['funnel_type'] ?? '') === 'both',
+                                    ])>{{ $candidate['pipeline'] ?? 'Recruiting' }}</span>
+                                </td>
                                 <td class="px-3 py-3 text-slate-600">{{ $candidate['stage'] }}</td>
                                 <td class="px-3 py-3 capitalize text-slate-600">{{ $candidate['interest_level'] }}</td>
                                 <td class="px-3 py-3 {{ $candidate['is_overdue'] ? 'font-semibold text-red-700' : 'text-slate-600' }}">
@@ -96,7 +104,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-3 py-6 text-center text-slate-500">No active recruiting candidates. Add your first recruit candidate to get started.</td>
+                                <td colspan="5" class="px-3 py-6 text-center text-slate-500">No active recruiting candidates. Add your first recruit candidate to get started.</td>
                             </tr>
                         @endforelse
                     </tbody>

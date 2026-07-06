@@ -2,15 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\TaskController;
+use App\Livewire\Dashboard\MyTasksModal;
+use App\Livewire\Prospects\ProspectQuickLogModal;
 use App\Models\PortalResource;
 use App\Models\Prospect;
 use App\Models\Rank;
 use App\Models\User;
+use App\Services\DailyQuoteService;
 use App\Services\DashboardActivityService;
 use App\Services\DashboardHomeService;
-use App\Services\DailyQuoteService;
 use App\Services\ResourceLinksService;
-use App\Support\TaskUserAttributes;
 use Database\Seeders\ChecklistSeeder;
 use Database\Seeders\ChecklistTypeSeeder;
 use Database\Seeders\CountrySeeder;
@@ -23,6 +25,7 @@ use Database\Seeders\ResourceDocumentSeeder;
 use Database\Seeders\ResourceLinkSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\StateProvinceSeeder;
+use Database\Seeders\TaskScenarioSeeder;
 use Database\Seeders\TeamSeeder;
 use Database\Seeders\TimezoneSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -61,7 +64,7 @@ class DashboardActivityTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Tasks Due Today', false)
+            ->assertSee('My Tasks', false)
             ->assertSee('Upcoming Meetings', false)
             ->assertSee('Calendar', false)
             ->assertSee('Notifications', false)
@@ -77,8 +80,8 @@ class DashboardActivityTest extends TestCase
             ->assertOk()
             ->assertSee('Welcome Message', false)
             ->assertSee('Daily Quote', false)
-            ->assertSee('Profile Completion', false)
             ->assertSee('Progress Trackers', false)
+            ->assertSee('Onboarding Progress', false)
             ->assertSee('Goal Progress', false)
             ->assertSee('Licensing Progress', false)
             ->assertSee('FAP Progress', false)
@@ -182,26 +185,26 @@ class DashboardActivityTest extends TestCase
             ->assertSee('open-my-tasks-modal', false);
 
         Livewire::actingAs($user)
-            ->test(\App\Livewire\Dashboard\MyTasksModal::class)
+            ->test(MyTasksModal::class)
             ->dispatch('open-my-tasks-modal')
             ->assertSet('show', true)
-            ->assertSee('Open tasks by priority', false);
+            ->assertSee('Assigned to me', false);
     }
 
     public function test_open_tasks_by_priority_returns_highest_priority_first(): void
     {
         $this->seed([
-            \Database\Seeders\RankSeeder::class,
-            \Database\Seeders\RolePermissionSeeder::class,
-            \Database\Seeders\TeamSeeder::class,
-            \Database\Seeders\ChecklistTypeSeeder::class,
-            \Database\Seeders\ChecklistSeeder::class,
-            \Database\Seeders\TaskScenarioSeeder::class,
+            RankSeeder::class,
+            RolePermissionSeeder::class,
+            TeamSeeder::class,
+            ChecklistTypeSeeder::class,
+            ChecklistSeeder::class,
+            TaskScenarioSeeder::class,
         ]);
 
         $agencyOwner = User::where('email', 'agency-owner@efgtrack.com')->firstOrFail();
 
-        $payload = app(\App\Http\Controllers\TaskController::class)->openTasksByPriorityFor($agencyOwner);
+        $payload = app(TaskController::class)->openTasksByPriorityFor($agencyOwner);
 
         $this->assertNotEmpty($payload['items']);
 
@@ -234,21 +237,37 @@ class DashboardActivityTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Log Activity', false);
+            ->assertSee('Prospect Activity', false);
 
         Livewire::actingAs($user)
-            ->test(\App\Livewire\Prospects\ProspectLogActivityPicker::class)
-            ->dispatch('open-prospect-log-activity-picker')
+            ->test(\App\Livewire\Dashboard\DashboardLogActivityModal::class)
+            ->dispatch('open-dashboard-log-activity-modal')
             ->assertSet('show', true)
-            ->call('selectProspect', (string) $prospect->id)
-            ->assertSet('show', false)
-            ->assertDispatched('open-prospect-quick-log-modal');
+            ->call('selectPerson', 'prospect:'.$prospect->id, 'Quick Log', 'Prospect')
+            ->assertSet('step', 'detail')
+            ->assertSet('prospectId', (string) $prospect->id);
 
         Livewire::actingAs($user)
             ->test(\App\Livewire\Prospects\ProspectQuickLogModal::class)
             ->dispatch('open-prospect-quick-log-modal', prospectId: (string) $prospect->id, tab: 'activity', activityType: 'phone_call')
             ->assertSet('show', true)
             ->assertSet('prospectName', $prospect->displayName());
+    }
+
+    public function test_activity_service_my_tasks_panel_lists_all_incomplete_assigned_tasks(): void
+    {
+        $this->seed([
+            TaskScenarioSeeder::class,
+        ]);
+
+        $agencyOwner = User::where('email', 'agency-owner@efgtrack.com')->firstOrFail();
+
+        $panels = app(DashboardActivityService::class)->panelsFor($agencyOwner);
+        $myTasks = $panels['my_tasks'];
+
+        $this->assertSame('My Tasks', $myTasks['title']);
+        $this->assertGreaterThan(0, $myTasks['count']);
+        $this->assertCount($myTasks['count'], $myTasks['items']);
     }
 
     public function test_activity_service_returns_database_backed_notifications(): void
@@ -296,8 +315,10 @@ class DashboardActivityTest extends TestCase
 
         $this->assertArrayHasKey('welcome', $home);
         $this->assertArrayHasKey('daily_quote', $home);
-        $this->assertCount(4, $home['progress']);
-        $this->assertSame('Licensing Progress', $home['progress'][1]['label']);
+        $this->assertCount(5, $home['progress']);
+        $this->assertSame('Onboarding Progress', $home['progress'][0]['label']);
+        $this->assertSame('Training Progress', $home['progress'][3]['label']);
+        $this->assertSame('Goal Progress', $home['progress'][4]['label']);
     }
 
     private function createMember(string $email): User

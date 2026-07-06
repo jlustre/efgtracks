@@ -14,6 +14,8 @@ class SharedByMeProspects extends Component
 {
     use WithPagination;
 
+    public bool $embedded = false;
+
     #[Url(as: 'share_status')]
     public string $shareStatusFilter = 'active';
 
@@ -65,6 +67,7 @@ class SharedByMeProspects extends Component
 
         return view('livewire.prospects.shared-by-me-prospects', [
             'shares' => $shares,
+            'embedded' => $this->embedded,
         ]);
     }
 }

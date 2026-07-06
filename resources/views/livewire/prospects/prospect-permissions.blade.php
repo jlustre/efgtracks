@@ -8,7 +8,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
-                <a href="{{ route('team.prospects.shared-by-me') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Shared By Me</a>
+                <a href="{{ route('team.prospects.screen', 'prospects') }}#shared-by-me" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Shared By Me</a>
             </div>
         </div>
     </div>
@@ -18,6 +18,88 @@
             {{ session('status') }}
         </div>
     @endif
+
+    <div class="overflow-hidden rounded-lg border border-[#0B1F3A]/15 bg-white shadow-sm">
+        <div class="flex flex-col gap-2 border-b border-slate-200 bg-slate-950 px-6 py-4 text-white md:flex-row md:items-center md:justify-between">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Phase 8 Governance</p>
+                <h2 class="mt-1 text-lg font-semibold">CRM Governance & Calendar Risk Review</h2>
+            </div>
+            <p class="text-sm text-slate-300">Shared access, recent views, and linked CRM calendar visibility.</p>
+        </div>
+
+        <div class="grid gap-px bg-slate-200 md:grid-cols-3 xl:grid-cols-6">
+            @foreach ([
+                'Owned prospects' => $governanceReport['metrics']['owned_prospects'],
+                'Active shares' => $governanceReport['metrics']['active_shares'],
+                'Expiring soon' => $governanceReport['metrics']['expiring_shares'],
+                'Open ended' => $governanceReport['metrics']['stale_open_shares'],
+                'External views' => $governanceReport['metrics']['external_views'],
+                'Calendar reviews' => $governanceReport['metrics']['calendar_exposure'],
+            ] as $label => $value)
+                <div class="bg-white px-4 py-3">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ $label }}</p>
+                    <p class="mt-1 text-2xl font-bold text-[#0B1F3A]">{{ $value }}</p>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="grid gap-4 p-4 xl:grid-cols-3">
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <h3 class="text-sm font-bold uppercase tracking-wide text-[#0B1F3A]">Review Queue</h3>
+                <div class="mt-3 space-y-3">
+                    @foreach ($governanceReport['review_items'] as $item)
+                        @php
+                            $badgeClasses = [
+                                'attention' => 'border-amber-200 bg-amber-50 text-amber-800',
+                                'warning' => 'border-red-200 bg-red-50 text-red-700',
+                                'info' => 'border-sky-200 bg-sky-50 text-sky-700',
+                                'clear' => 'border-emerald-200 bg-emerald-50 text-emerald-700',
+                            ][$item['severity']] ?? 'border-slate-200 bg-slate-100 text-slate-700';
+                        @endphp
+                        <div class="rounded-lg border px-3 py-2 {{ $badgeClasses }}">
+                            <p class="text-sm font-semibold">{{ $item['label'] }}</p>
+                            <p class="mt-1 text-xs">{{ $item['detail'] }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 bg-white p-4">
+                <h3 class="text-sm font-bold uppercase tracking-wide text-[#0B1F3A]">Expiring Access</h3>
+                <div class="mt-3 space-y-3">
+                    @forelse ($governanceReport['expiring_shares'] as $share)
+                        @php
+                            $prospectName = trim(($share->preferred_name ?: trim($share->first_name.' '.$share->last_name)) ?: 'Unnamed Prospect');
+                        @endphp
+                        <div class="border-b border-slate-100 pb-3 last:border-0 last:pb-0">
+                            <p class="text-sm font-semibold text-[#0B1F3A]">{{ $prospectName }}</p>
+                            <p class="text-xs text-slate-500">{{ $share->collaborator_name }} - expires {{ now()->parse($share->expires_at)->format('M j, Y') }}</p>
+                        </div>
+                    @empty
+                        <p class="text-sm text-slate-500">No shared access expires in the next 7 days.</p>
+                    @endforelse
+                </div>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 bg-white p-4">
+                <h3 class="text-sm font-bold uppercase tracking-wide text-[#0B1F3A]">Calendar Exposure</h3>
+                <div class="mt-3 space-y-3">
+                    @forelse ($governanceReport['calendar_exposures'] as $event)
+                        @php
+                            $prospectName = trim(($event->preferred_name ?: trim($event->first_name.' '.$event->last_name)) ?: 'Unnamed Prospect');
+                        @endphp
+                        <div class="border-b border-slate-100 pb-3 last:border-0 last:pb-0">
+                            <p class="text-sm font-semibold text-[#0B1F3A]">{{ $event->title }}</p>
+                            <p class="text-xs text-slate-500">{{ $prospectName }} - {{ str($event->visibility)->title() }} - {{ now()->parse($event->starts_at)->format('M j, Y g:i A') }}</p>
+                        </div>
+                    @empty
+                        <p class="text-sm text-slate-500">No upcoming CRM calendar events need visibility review.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-4 shadow-sm">
         <h2 class="text-base font-semibold text-[#0B1F3A]">Bulk Visibility Preset</h2>

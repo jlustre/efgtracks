@@ -22,6 +22,9 @@ class CalendarModuleSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(NotificationModuleSeeder::class);
+        $this->call(PublicHolidayCalendarSeeder::class);
+
         $categories = collect([
             ['name' => 'Personal', 'slug' => 'personal', 'color' => '#64748B', 'icon' => 'user', 'sort_order' => 10],
             ['name' => 'Team', 'slug' => 'team', 'color' => '#0B1F3A', 'icon' => 'users', 'sort_order' => 20],
@@ -53,8 +56,19 @@ class CalendarModuleSeeder extends Seeder
             ['Agency Event', 'agency-event', 'organization', '#0E7490'],
         ];
 
+        foreach (config('crm-calendar.event_types', []) as $slug => $type) {
+            $typeSeeds[] = [
+                $type['name'],
+                $slug,
+                config('crm-calendar.category.slug', 'prospects'),
+                $type['color'] ?? '#16A34A',
+                $type['sort_order'] ?? null,
+            ];
+        }
+
         $types = collect($typeSeeds)->mapWithKeys(function (array $type, int $index) use ($categories): array {
             [$name, $slug, $categorySlug, $color] = $type;
+            $sortOrder = $type[4] ?? (($index + 1) * 10);
 
             return [
                 $slug => CalendarEventType::updateOrCreate(
@@ -64,7 +78,7 @@ class CalendarModuleSeeder extends Seeder
                         'name' => $name,
                         'slug' => $slug,
                         'color' => $color,
-                        'sort_order' => ($index + 1) * 10,
+                        'sort_order' => $sortOrder,
                         'is_active' => true,
                     ]
                 ),
@@ -86,7 +100,13 @@ class CalendarModuleSeeder extends Seeder
                 [
                     'default_view' => 'month',
                     'timezone' => 'America/Vancouver',
-                    'visible_calendar_categories' => $categories->pluck('id')->values()->all(),
+                    'visible_calendar_categories' => CalendarCategory::query()
+                        ->whereNull('user_id')
+                        ->where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->pluck('id')
+                        ->values()
+                        ->all(),
                     'show_weekends' => true,
                 ]
             );
@@ -256,8 +276,13 @@ class CalendarModuleSeeder extends Seeder
                 'joined_at' => now()->subDays(30),
                 'is_active' => true,
                 'is_online' => false,
+                'email_verified_at' => now(),
             ]
         );
+
+        if (! $user->email_verified_at) {
+            $user->forceFill(['email_verified_at' => now()])->save();
+        }
 
         $user->syncRoles([$role]);
 

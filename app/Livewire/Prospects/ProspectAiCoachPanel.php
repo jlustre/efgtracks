@@ -20,9 +20,11 @@ class ProspectAiCoachPanel extends Component
     public function render(ProspectAiCoachService $coach): View
     {
         $recommendations = collect($coach->recommendationsForProspect($this->prospect))->take(3);
+        $intelligence = $coach->intelligenceForProspect($this->prospect->fresh());
 
         return view('livewire.prospects.prospect-ai-coach-panel', [
             'recommendations' => $recommendations,
+            'intelligence' => $intelligence,
         ]);
     }
 }

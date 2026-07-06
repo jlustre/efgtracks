@@ -168,6 +168,8 @@ class RecruitingPipelineService
             ->map(fn (Prospect $prospect): array => [
                 'id' => $prospect->id,
                 'name' => $prospect->displayName(),
+                'pipeline' => $prospect->pipelineLabel(),
+                'funnel_type' => $prospect->funnel_type,
                 'stage' => $prospect->stage?->name ?? '—',
                 'stage_slug' => $prospect->stage?->slug,
                 'interest_level' => $prospect->interest_level,

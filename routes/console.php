@@ -1,6 +1,7 @@
 <?php
 
 use App\Jobs\Fna\RollupFnaAnalytics;
+use App\Jobs\CleanupOldBackupsJob;
 use App\Jobs\CfmEffectiveness\RollupCfmEffectivenessScores;
 use App\Jobs\CfmEffectiveness\SyncCfmMilestoneDayReviews;
 use App\Jobs\DispatchComplianceRenewalReminders;
@@ -13,7 +14,9 @@ use App\Jobs\Notifications\DispatchCalendarRemindersJob;
 use App\Jobs\Notifications\EvaluateNotificationEscalationsJob;
 use App\Jobs\Notifications\SendNotificationDigestsJob;
 use App\Jobs\Support\CheckSupportTicketSlaJob;
-use App\Services\Goals\GoalAlertService;
+use App\Services\Calendar\PublicHolidayCatalog;
+use App\Services\Calendar\PublicHolidaySyncService;
+use Illuminate\Support\Facades\Cache;
 use App\Jobs\Prospects\RollupProspectAnalytics;
 use App\Jobs\Prospects\RunProspectFollowUpEngine;
 use Illuminate\Foundation\Inspiring;
@@ -23,6 +26,16 @@ use Illuminate\Support\Facades\Schedule;
 Artisan::command('inspire', function (): void {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+Artisan::command('calendar:sync-public-holidays', function (PublicHolidaySyncService $sync, PublicHolidayCatalog $catalog): void {
+    $years = $catalog->yearsForRollingWindow();
+
+    $sync->syncYears($years);
+
+    Cache::put('public-holidays.synced-through.'.max($years), true, now()->addDay());
+
+    $this->info('Synced public holidays for years: '.implode(', ', $years));
+})->purpose('Generate public holiday calendar events for the configured year window');
 
 Schedule::job(RunProspectFollowUpEngine::class)->hourly();
 Schedule::job(RollupProspectAnalytics::class)->daily();
@@ -45,3 +58,6 @@ Schedule::job(SyncCfmMilestoneDayReviews::class)->dailyAt('06:30');
 Schedule::job(RollupCfmEffectivenessScores::class)->dailyAt('06:45');
 Schedule::job(new RollupCfmEffectivenessScores('monthly'))->monthlyOn(1, '07:00');
 Schedule::job(DispatchComplianceRenewalReminders::class)->dailyAt('07:15');
+Schedule::job(CleanupOldBackupsJob::class)->dailyAt('02:30');
+
+Schedule::command('calendar:sync-public-holidays')->monthlyOn(1, '03:15');

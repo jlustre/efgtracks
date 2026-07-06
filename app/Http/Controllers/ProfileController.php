@@ -16,6 +16,8 @@ use App\Services\DownlineHierarchyService;
 use App\Services\MemberProductionService;
 use App\Services\MemberProfileTabsService;
 use App\Services\MemberUplineService;
+use App\Services\Members\MemberInvitationService;
+use App\Services\NewMemberValidatedTaskService;
 use App\Services\ProfileCompletionService;
 use App\Services\ProfilePhotoService;
 use App\Support\EmailTemplateTokens;
@@ -25,8 +27,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class ProfileController extends Controller
 {
@@ -37,6 +41,7 @@ class ProfileController extends Controller
         private readonly DownlineHierarchyService $downlineHierarchy,
         private readonly ProfileCompletionService $profileCompletion,
         private readonly MemberProductionService $memberProduction,
+        private readonly NewMemberValidatedTaskService $validatedTasks,
     ) {}
 
     /**
@@ -172,7 +177,13 @@ class ProfileController extends Controller
 
         if ($request->hasFile('photo')) {
             $this->profilePhotos->update($user, $request->file('photo'));
+        } elseif ($stagedPath = session('profile_completion_staged_photo_path')) {
+            $this->profilePhotos->applyStagedPreview($user, $stagedPath);
         }
+
+        $this->profilePhotos->clearStagedPreview($user);
+
+        $this->validatedTasks->completeProfileTaskIfOpen($user->fresh(['profile']));
 
         $redirectRoute = $request->input('redirect_to') === 'dashboard'
             ? route('dashboard')
@@ -184,19 +195,38 @@ class ProfileController extends Controller
         ]);
     }
 
+    public function completionPhotoPreview(Request $request): BinaryFileResponse
+    {
+        $user = $request->user();
+        $path = $this->profilePhotos->stagedPreviewPath($user);
+
+        abort_unless($path !== null, 404);
+
+        return response()->file(
+            Storage::disk(ProfilePhotoService::DISK)->path($path),
+            ['Cache-Control' => 'private, no-cache, no-store, must-revalidate'],
+        );
+    }
+
     public function updateInsuranceLicenses(UpdateProfileInsuranceLicensesRequest $request): RedirectResponse
     {
         $user = $request->user();
+        $isLicensed = $request->isLicensedLifeInsurance();
         $licenses = $request->normalizedInsuranceLicenses();
 
         $user->profile()->updateOrCreate(
             ['user_id' => $user->id],
-            ['insurance_licenses' => $licenses],
+            [
+                'is_licensed_life_insurance' => $isLicensed,
+                'insurance_licenses' => $licenses,
+            ],
         );
 
         if ($user->hasRole('certified-field-mentor')) {
             app(CfmManagementService::class)->syncLicensedJurisdictions($user, $licenses);
         }
+
+        $this->validatedTasks->completeProfileTaskIfOpen($user->fresh(['profile']));
 
         return Redirect::route('profile.edit', ['tab' => 'licenses'])->with('licenses_feedback', [
             'type' => 'success',
@@ -220,6 +250,8 @@ class ProfileController extends Controller
             ],
         );
 
+        $this->validatedTasks->completeProfileTaskIfOpen($request->user()->fresh(['profile']));
+
         return Redirect::route('profile.edit')
             ->with('status', 'efg-invite-link-saved')
             ->with('efg_details_feedback', [
@@ -235,6 +267,8 @@ class ProfileController extends Controller
 
         $user->unsetRelation('profile');
         $user->setRelation('profile', $profile);
+
+        $this->validatedTasks->completeProfileTaskIfOpen($user->fresh(['profile']));
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -272,32 +306,16 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function createInvitation(Request $request): RedirectResponse
+    public function createInvitation(Request $request, MemberInvitationService $invitations): RedirectResponse
     {
-        $user = $request->user();
-
-        abort_unless($user->is_active, 403, 'Your account must be active to invite new members.');
-        abort_unless(
-            $user->hasAnyRole(['member', 'agency-owner', 'team-leader', 'certified-field-mentor']),
-            403,
-            'Only active EFGTrack members can send registration invitations.'
-        );
-
         $validated = $request->validate([
             'email' => ['nullable', 'string', 'lowercase', 'email', 'max:255'],
         ]);
 
-        $this->ensureEmailCanReceiveInvitation($validated['email'] ?? null);
-
-        $invitation = RegistrationInvitation::create([
-            'sponsor_id' => $request->user()->id,
-            'code' => RegistrationInvitation::generateCode(),
-            'email' => $validated['email'] ?? null,
-            'role_name' => 'member',
-            'max_uses' => 1,
-            'uses_count' => 0,
-            'expires_at' => now()->addDays(14),
-        ]);
+        $invitation = $invitations->createInvitation(
+            $request->user(),
+            $validated['email'] ?? null,
+        );
 
         return Redirect::route('profile.edit', ['open_invitations' => 1])
             ->with('status', 'invitation-created')
@@ -315,7 +333,7 @@ class ProfileController extends Controller
             'message' => ['required', 'string', 'max:20000'],
         ]);
 
-        $this->ensureEmailCanReceiveInvitation($validated['recipient_email'], $invitation);
+        app(MemberInvitationService::class)->ensureEmailCanReceiveInvitation($validated['recipient_email'], $invitation);
 
         if (! $this->messageContainsRegistrationLink($validated['message'], $invitation->invitationUrl())) {
             throw ValidationException::withMessages([
@@ -342,11 +360,7 @@ class ProfileController extends Controller
 
     public function destroyInvitation(Request $request, RegistrationInvitation $invitation): RedirectResponse
     {
-        abort_unless($invitation->sponsor_id === $request->user()->id, 403);
-
-        $invitation->forceFill([
-            'revoked_at' => now(),
-        ])->save();
+        app(MemberInvitationService::class)->revokeInvitation($request->user(), $invitation);
 
         return Redirect::route('profile.edit', ['open_invitations' => 1])
             ->with('status', 'invitation-deleted');
@@ -354,27 +368,7 @@ class ProfileController extends Controller
 
     private function ensureEmailCanReceiveInvitation(?string $email, ?RegistrationInvitation $currentInvitation = null): void
     {
-        if (! $email) {
-            return;
-        }
-
-        if (User::where('email', $email)->exists()) {
-            throw ValidationException::withMessages([
-                $currentInvitation ? 'recipient_email' : 'email' => 'This email is already registered as an EFGTrack member.',
-            ]);
-        }
-
-        $activeInvitationQuery = RegistrationInvitation::activeForEmail($email);
-
-        if ($currentInvitation) {
-            $activeInvitationQuery->whereKeyNot($currentInvitation->id);
-        }
-
-        if ($activeInvitationQuery->exists()) {
-            throw ValidationException::withMessages([
-                $currentInvitation ? 'recipient_email' : 'email' => 'An active registration link already exists for this email recipient.',
-            ]);
-        }
+        app(MemberInvitationService::class)->ensureEmailCanReceiveInvitation($email, $currentInvitation);
     }
 
     public function renderInvitationEmail(RegistrationInvitation $invitation, ?EmailTemplate $template = null): array

@@ -52,6 +52,7 @@
                                         <span class="text-xs text-slate-500" x-text="activity.occurred_at_label"></span>
                                     </div>
                                     <p class="mt-2 font-semibold text-[#0B1F3A]" x-show="activity.subject" x-text="activity.subject"></p>
+                                    <p class="mt-1 text-[11px] text-slate-500" x-show="activity.duration_minutes" x-text="activity.duration_minutes + ' min'"></p>
                                     <p class="mt-1 text-sm text-slate-600" x-show="activity.notes" x-text="activity.notes"></p>
                                     <p class="mt-2 text-xs text-slate-500" x-show="activity.pipeline_stage_name">
                                         <span class="font-semibold text-slate-600">Pipeline stage:</span>
@@ -131,13 +132,23 @@
                     </div>
 
                     <div>
+                        <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Duration (minutes)</label>
+                        <input type="number" min="1" max="600" x-model="form.duration_minutes" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Optional">
+                    </div>
+
+                    <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Notes</label>
                         <textarea x-model="form.notes" rows="3" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="What happened?"></textarea>
                     </div>
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Outcome</label>
-                        <input type="text" x-model="form.outcome" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Reached, voicemail, interested, etc.">
+                        <input type="text" x-model="form.outcome" list="prospect-activity-outcome-suggestions" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Connected, left voicemail, booked appointment…">
+                        <datalist id="prospect-activity-outcome-suggestions">
+                            <template x-for="suggestion in outcomeSuggestions" :key="'outcome-' + suggestion">
+                                <option :value="suggestion"></option>
+                            </template>
+                        </datalist>
                     </div>
 
                     <div>

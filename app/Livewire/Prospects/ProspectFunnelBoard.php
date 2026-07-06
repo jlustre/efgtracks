@@ -4,32 +4,26 @@ namespace App\Livewire\Prospects;
 
 use App\Models\Prospect;
 use App\Models\ProspectFunnel;
+use App\Models\ProspectFunnelStage;
+use App\Services\Prospects\PipelineStageInfoService;
 use App\Services\Prospects\ProspectFunnelService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\On;
-use Livewire\Attributes\Url;
 use Livewire\Component;
 
 class ProspectFunnelBoard extends Component
 {
-    #[Url(as: 'funnel')]
-    public string $funnelType = 'insurance';
+    private const FUNNEL_KEY = 'insurance';
+
+    public bool $showStageInfoModal = false;
+
+    /** @var array<string, mixed> */
+    public array $stageInfo = [];
 
     public function mount(): void
     {
         $this->authorize('viewAny', Prospect::class);
-
-        if (! in_array($this->funnelType, ['insurance', 'recruiting'], true)) {
-            $this->funnelType = 'insurance';
-        }
-    }
-
-    public function updatedFunnelType(): void
-    {
-        if (! in_array($this->funnelType, ['insurance', 'recruiting'], true)) {
-            $this->funnelType = 'insurance';
-        }
     }
 
     #[On('prospect-board-refresh')]
@@ -50,11 +44,28 @@ class ProspectFunnelBoard extends Component
         $funnels->moveStage($prospect, auth()->user(), $stageId, 'kanban');
     }
 
+    public function openStageInfo(int $funnelStageId, PipelineStageInfoService $stageInfo): void
+    {
+        $stage = ProspectFunnelStage::query()
+            ->whereKey($funnelStageId)
+            ->whereHas('funnel', fn ($query) => $query->where('key', self::FUNNEL_KEY))
+            ->firstOrFail();
+
+        $this->stageInfo = $stageInfo->forStage(self::FUNNEL_KEY, $stage);
+        $this->showStageInfoModal = true;
+    }
+
+    public function closeStageInfo(): void
+    {
+        $this->showStageInfoModal = false;
+        $this->stageInfo = [];
+    }
+
     public function render(ProspectFunnelService $funnels): View
     {
         $funnel = ProspectFunnel::query()
             ->whereNull('user_id')
-            ->where('key', $this->funnelType)
+            ->where('key', self::FUNNEL_KEY)
             ->where('is_active', true)
             ->firstOrFail();
 
@@ -66,11 +77,7 @@ class ProspectFunnelBoard extends Component
             ->where('owner_id', auth()->id())
             ->where('status', 'active')
             ->where('is_archived', false)
-            ->when(
-                $this->funnelType === 'recruiting',
-                fn ($query) => $query->where('funnel_type', 'recruiting'),
-                fn ($query) => $query->whereIn('funnel_type', ['insurance', 'both']),
-            )
+            ->forSalesPipeline()
             ->whereIn('pipeline_stage_id', $stageIds)
             ->orderByRaw("CASE priority WHEN 'urgent' THEN 1 WHEN 'high' THEN 2 WHEN 'medium' THEN 3 ELSE 4 END")
             ->orderBy('next_follow_up_at')
@@ -83,7 +90,6 @@ class ProspectFunnelBoard extends Component
             'funnel' => $funnel,
             'stages' => $stages,
             'groupedProspects' => $grouped,
-            'funnelTypes' => collect(config('prospects.funnel_types'))->only(['insurance', 'recruiting']),
         ]);
     }
 }

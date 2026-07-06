@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\TaskCategory;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class TaskCategoryService
 {
@@ -76,5 +77,30 @@ class TaskCategoryService
         }
 
         return $this->findByName($name)?->id;
+    }
+
+    public function createCategory(string $name): TaskCategory
+    {
+        $name = trim($name);
+        $baseSlug = Str::slug($name) ?: 'category';
+        $slug = $baseSlug;
+        $suffix = 1;
+
+        while (TaskCategory::query()->where('slug', $slug)->exists()) {
+            $slug = $baseSlug.'-'.$suffix;
+            $suffix++;
+        }
+
+        $category = TaskCategory::query()->create([
+            'name' => $name,
+            'slug' => $slug,
+            'description' => null,
+            'sort_order' => (int) TaskCategory::query()->max('sort_order') + 10,
+            'is_active' => true,
+        ]);
+
+        $this->activeCategories = null;
+
+        return $category;
     }
 }

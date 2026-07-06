@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Prospects\LogActivityModal;
+use App\Livewire\Prospects\ProspectActivityLogForm;
 use App\Livewire\Prospects\ProspectCreate;
 use App\Livewire\Prospects\ProspectProfileTabs;
 use App\Livewire\Prospects\ProspectQuickLogModal;
@@ -51,7 +53,7 @@ class ProspectManagementModuleTest extends TestCase
             ->assertOk()
             ->assertSee('Prospect Management', false)
             ->assertSee('Private CRM workspace', false)
-            ->assertSee('Pipeline Board', false)
+            ->assertSee('Sales Pipeline', false)
             ->assertSee('Privacy Rules', false);
     }
 
@@ -99,10 +101,10 @@ class ProspectManagementModuleTest extends TestCase
         $owner = User::where('email', 'prospects@efgtrack.com')->firstOrFail();
 
         $this->actingAs($owner)
-            ->get(route('team.prospects', ['prospect_search' => 'Avery']))
+            ->get(route('team.prospects', ['prospect_search' => 'Jordan']))
             ->assertOk()
             ->assertSee('All Prospects')
-            ->assertSee('Avery Carter')
+            ->assertSee('Jordan Bennett')
             ->assertSee('View prospect')
             ->assertSee('Edit prospect')
             ->assertSee('Archive prospect')
@@ -191,6 +193,26 @@ class ProspectManagementModuleTest extends TestCase
         $this->assertNotNull($prospect->archived_at);
 
         $this->actingAs($owner)
+            ->get(route('team.prospects', ['prospect_status' => 'archived']))
+            ->assertOk()
+            ->assertSee('Restore prospect')
+            ->assertSee('Delete prospect');
+
+        $this->actingAs($owner)
+            ->patch(route('team.prospects.records.restore', $prospect))
+            ->assertRedirect();
+
+        $prospect->refresh();
+
+        $this->assertSame('active', $prospect->status);
+        $this->assertFalse($prospect->is_archived);
+        $this->assertNull($prospect->archived_at);
+
+        $this->actingAs($owner)
+            ->patch(route('team.prospects.records.archive', $prospect))
+            ->assertRedirect(route('team.prospects'));
+
+        $this->actingAs($owner)
             ->delete(route('team.prospects.records.destroy', $prospect))
             ->assertRedirect(route('team.prospects'));
 
@@ -221,12 +243,16 @@ class ProspectManagementModuleTest extends TestCase
 
         $this->actingAs($owner)
             ->get(route('team.prospects.shared-with-me'))
-            ->assertOk()
-            ->assertSee('Shared With Me');
+            ->assertRedirect(route('team.prospects.screen', 'prospects').'#shared-with-me');
 
         $this->actingAs($owner)
             ->get(route('team.prospects.shared-by-me'))
+            ->assertRedirect(route('team.prospects.screen', 'prospects').'#shared-by-me');
+
+        $this->actingAs($owner)
+            ->get(route('team.prospects.screen', 'prospects'))
             ->assertOk()
+            ->assertSee('Shared With Me')
             ->assertSee('Shared By Me');
 
         $this->actingAs($owner)
@@ -240,6 +266,8 @@ class ProspectManagementModuleTest extends TestCase
             ->assertSee('Import Prospects');
 
         foreach ([
+            'prospects' => 'All Prospects',
+            'activity-logs' => 'CRM Activity Logs',
             'settings' => 'Pipeline Stages',
         ] as $screen => $expectedText) {
             $this->actingAs($owner)
@@ -248,6 +276,48 @@ class ProspectManagementModuleTest extends TestCase
                 ->assertSee($expectedText)
                 ->assertSee('<table', false);
         }
+
+        $this->actingAs($owner)
+            ->get(route('team.prospects.screen', 'prospects'))
+            ->assertOk()
+            ->assertSee('Quick Add')
+            ->assertSee('Import CSV')
+            ->assertSee('Download template')
+            ->assertSee('Quick Add Prospect', false);
+    }
+
+    public function test_quick_add_prospect_persists_essential_fields_and_returns_to_prospects_page(): void
+    {
+        $this->seed([
+            RolePermissionSeeder::class,
+            ProspectLookupSeeder::class,
+            ProspectFunnelSeeder::class,
+        ]);
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $stageId = DB::table('pipeline_stages')->where('slug', 'new-lead')->value('id');
+        $sourceId = DB::table('prospect_sources')->where('slug', 'warm-market')->value('id');
+
+        Livewire::actingAs($user)
+            ->test(ProspectCreate::class, ['embedded' => true, 'quick' => true])
+            ->set('first_name', 'Quick')
+            ->set('last_name', 'Lead')
+            ->set('phone', '555-0100')
+            ->set('pipeline_stage_id', $stageId)
+            ->set('prospect_source_id', $sourceId)
+            ->set('interest_level', 'hot')
+            ->set('priority', 'high')
+            ->call('save')
+            ->assertRedirect(route('team.prospects.screen', 'prospects'));
+
+        $prospect = Prospect::where('first_name', 'Quick')->where('last_name', 'Lead')->firstOrFail();
+
+        $this->assertSame('555-0100', $prospect->phone);
+        $this->assertSame('hot', $prospect->interest_level);
+        $this->assertSame('high', $prospect->priority);
+        $this->assertSame($sourceId, $prospect->prospect_source_id);
     }
 
     public function test_prospect_policy_allows_owner_and_active_share_only(): void
@@ -375,7 +445,7 @@ class ProspectManagementModuleTest extends TestCase
         $this->actingAs($owner)
             ->get(route('team.prospects.pipeline'))
             ->assertOk()
-            ->assertSee('Pipeline Board')
+            ->assertSee('Sales Pipeline')
             ->assertSee('New Lead');
     }
 
@@ -422,7 +492,7 @@ class ProspectManagementModuleTest extends TestCase
             ->assertDispatched('open-prospect-quick-log-modal');
 
         Livewire::actingAs($user)
-            ->test(\App\Livewire\Prospects\ProspectQuickLogModal::class)
+            ->test(ProspectQuickLogModal::class)
             ->dispatch('open-prospect-quick-log-modal', prospectId: $prospect->id, tab: 'activity', activityType: 'phone_call')
             ->assertSet('show', true)
             ->assertSet('prospectName', $prospect->displayName());
@@ -440,11 +510,19 @@ class ProspectManagementModuleTest extends TestCase
         ]);
 
         Livewire::actingAs($user)
-            ->test(\App\Livewire\Prospects\LogActivityModal::class)
+            ->test(LogActivityModal::class)
             ->dispatch('open-log-activity-modal', prospectId: $prospect->id)
-            ->set('activity_type', 'phone_call')
-            ->set('activity_outcome', 'Connected')
-            ->set('activity_notes', 'Discussed coverage needs.')
+            ->assertSet('show', true);
+
+        Livewire::actingAs($user)
+            ->test(ProspectActivityLogForm::class, [
+                'prospectId' => (string) $prospect->id,
+                'embedded' => true,
+            ])
+            ->set('state.activity_type', 'phone_call')
+            ->set('state.activity_occurred_at', now()->format('Y-m-d\TH:i'))
+            ->set('state.activity_outcome', 'Connected')
+            ->set('state.activity_notes', 'Discussed coverage needs.')
             ->call('save')
             ->assertHasNoErrors();
 
@@ -484,17 +562,21 @@ class ProspectManagementModuleTest extends TestCase
         $this->actingAs($user)
             ->get(route('team.prospects'))
             ->assertOk()
-            ->assertSee('Log activity', false);
+            ->assertSee('View prospect', false);
 
         Livewire::actingAs($user)
             ->test(ProspectQuickLogModal::class)
             ->dispatch('open-prospect-quick-log-modal', prospectId: $prospect->id)
             ->assertSet('show', true)
-            ->assertSet('prospectName', $prospect->displayName())
-            ->set('activity_type', 'presentation')
-            ->set('activity_outcome', 'Completed')
-            ->set('activity_notes', 'Walked through product overview.')
-            ->call('saveActivity')
+            ->assertSet('prospectName', $prospect->displayName());
+
+        Livewire::actingAs($user)
+            ->test(ProspectActivityLogForm::class, ['prospectId' => (string) $prospect->id, 'embedded' => true])
+            ->set('state.activity_type', 'presentation')
+            ->set('state.activity_occurred_at', now()->format('Y-m-d\TH:i'))
+            ->set('state.activity_outcome', 'Completed')
+            ->set('state.activity_notes', 'Walked through product overview.')
+            ->call('save')
             ->assertHasNoErrors();
 
         $this->assertDatabaseHas('prospect_activities', [

@@ -54,6 +54,8 @@ class TaskUser extends Model
 
         'completed_at',
 
+        'delegation_tracker_archived_at',
+
     ];
 
 
@@ -67,6 +69,8 @@ class TaskUser extends Model
             'due_date' => 'date',
 
             'completed_at' => 'datetime',
+
+            'delegation_tracker_archived_at' => 'datetime',
 
             'progress' => 'integer',
 

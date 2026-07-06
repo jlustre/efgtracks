@@ -4,16 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Prospect;
 use App\Models\ProspectFunnel;
+use App\Services\Prospects\ProspectAnalyticsService;
 use App\Services\Prospects\ProspectExportService;
 use App\Services\Prospects\ProspectFunnelService;
 use App\Services\Prospects\ProspectShareService;
-use App\Services\Prospects\ProspectAnalyticsService;
+use App\Services\Prospects\ProspectTimelineService;
 use App\Support\ProspectFormRules;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProspectManagementController extends Controller
@@ -22,21 +24,31 @@ class ProspectManagementController extends Controller
         private ProspectFunnelService $funnels,
         private ProspectShareService $shares,
         private ProspectAnalyticsService $analytics,
+        private ProspectTimelineService $timeline,
     ) {}
+
     public function index(Request $request): View
     {
         $user = $request->user();
 
-        $ownProspects = Prospect::query()->where('owner_id', $user->id);
+        $ownProspects = Prospect::query()
+            ->where('owner_id', $user->id)
+            ->forSalesPipeline();
         $activeProspects = (clone $ownProspects)->where('status', 'active')->where('is_archived', false);
         $stats = $this->analytics->dashboardStatsFor($user);
-        $pipelineFunnelId = $this->funnels->primaryFunnelIdFor($user);
+        $pipelineFunnelId = (int) (ProspectFunnel::query()
+            ->whereNull('user_id')
+            ->where('key', 'insurance')
+            ->where('is_active', true)
+            ->value('id') ?? $this->funnels->primaryFunnelIdFor($user));
         $pipelineSummary = $this->funnels->pipelineSummaryFor($user, $pipelineFunnelId);
+        $pipelineSummaryGrouped = $this->funnels->pipelineSummaryGroupedFor($user, $pipelineFunnelId);
         $pipelineSummaryFunnel = ProspectFunnel::query()->find($pipelineFunnelId)?->name;
 
         $followUpsDueToday = DB::table('prospect_followups')
             ->join('prospects', 'prospects.id', '=', 'prospect_followups.prospect_id')
             ->where('prospect_followups.assigned_user_id', $user->id)
+            ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
             ->whereIn('prospect_followups.status', ['pending', 'overdue'])
             ->whereDate('prospect_followups.due_at', '<=', now()->toDateString())
             ->whereNull('prospect_followups.deleted_at')
@@ -60,6 +72,7 @@ class ProspectManagementController extends Controller
             ->leftJoin('appointment_types', 'appointment_types.id', '=', 'prospect_appointments.appointment_type_id')
             ->leftJoin('users as helpers', 'helpers.id', '=', 'prospect_appointments.assigned_helper_id')
             ->where('prospect_appointments.owner_id', $user->id)
+            ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
             ->where('prospect_appointments.status', 'scheduled')
             ->where('prospect_appointments.scheduled_at', '>=', now())
             ->whereNull('prospect_appointments.deleted_at')
@@ -90,6 +103,7 @@ class ProspectManagementController extends Controller
             ->join('prospects', 'prospects.id', '=', 'prospect_communications.prospect_id')
             ->leftJoin('communication_types', 'communication_types.id', '=', 'prospect_communications.communication_type_id')
             ->where('prospects.owner_id', $user->id)
+            ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
             ->whereNull('prospect_communications.deleted_at')
             ->whereNull('prospects.deleted_at')
             ->orderByDesc('prospect_communications.contacted_at')
@@ -121,6 +135,7 @@ class ProspectManagementController extends Controller
         $followUpsTable = DB::table('prospect_followups')
             ->join('prospects', 'prospects.id', '=', 'prospect_followups.prospect_id')
             ->where('prospect_followups.assigned_user_id', $user->id)
+            ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
             ->whereNull('prospect_followups.deleted_at')
             ->whereNull('prospects.deleted_at')
             ->orderBy('prospect_followups.due_at')
@@ -144,6 +159,7 @@ class ProspectManagementController extends Controller
             ->leftJoin('appointment_types', 'appointment_types.id', '=', 'prospect_appointments.appointment_type_id')
             ->leftJoin('users as helpers', 'helpers.id', '=', 'prospect_appointments.assigned_helper_id')
             ->where('prospect_appointments.owner_id', $user->id)
+            ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
             ->whereNull('prospect_appointments.deleted_at')
             ->whereNull('prospects.deleted_at')
             ->orderByDesc('prospect_appointments.scheduled_at')
@@ -225,6 +241,7 @@ class ProspectManagementController extends Controller
             ->leftJoin('prospects', function ($join) use ($user): void {
                 $join->on('prospects.prospect_source_id', '=', 'prospect_sources.id')
                     ->where('prospects.owner_id', '=', $user->id)
+                    ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
                     ->whereNull('prospects.deleted_at');
             })
             ->where('prospect_sources.is_active', true)
@@ -237,6 +254,7 @@ class ProspectManagementController extends Controller
         $allProspects = Prospect::query()
             ->with(['source:id,name', 'stage:id,name'])
             ->where('owner_id', $user->id)
+            ->forSalesPipeline()
             ->when($request->filled('prospect_search'), function ($query) use ($request): void {
                 $search = trim((string) $request->string('prospect_search'));
 
@@ -252,6 +270,8 @@ class ProspectManagementController extends Controller
             ->when($request->filled('prospect_stage'), fn ($query) => $query->where('pipeline_stage_id', $request->integer('prospect_stage')))
             ->when($request->filled('prospect_source'), fn ($query) => $query->where('prospect_source_id', $request->integer('prospect_source')))
             ->when($request->filled('prospect_interest'), fn ($query) => $query->where('interest_level', $request->string('prospect_interest')))
+            ->when($request->filled('prospect_priority'), fn ($query) => $query->where('priority', $request->string('prospect_priority')))
+            ->when($request->filled('prospect_funnel'), fn ($query) => $query->where('funnel_type', $request->string('prospect_funnel')))
             ->when($request->boolean('prospect_converted'), fn ($query) => $query->whereNotNull('converted_to'))
             ->orderByDesc('updated_at')
             ->paginate(10, ['*'], 'prospects_page')
@@ -261,6 +281,8 @@ class ProspectManagementController extends Controller
             'stats' => $stats,
             'pipelineStages' => DB::table('pipeline_stages')->whereNull('user_id')->where('is_active', true)->orderBy('sort_order')->get(),
             'pipelineSummary' => $pipelineSummary,
+            'pipelineSummaryGrouped' => $pipelineSummaryGrouped,
+            'pipelineFunnelId' => $pipelineFunnelId,
             'pipelineSummaryFunnel' => $pipelineSummaryFunnel,
             'allProspects' => $allProspects,
             'prospectStatuses' => (clone $ownProspects)->select('status')->distinct()->orderBy('status')->pluck('status'),
@@ -290,11 +312,49 @@ class ProspectManagementController extends Controller
         return view('team.prospect-create');
     }
 
-    public function pipeline(): View
+    public function pipeline(): View|RedirectResponse
     {
         $this->authorize('viewAny', Prospect::class);
 
+        if (request()->query('funnel') === 'recruiting') {
+            return redirect()->route('team.recruiting.index');
+        }
+
         return view('team.prospect-pipeline');
+    }
+
+    public function pipelineStageProspects(Request $request, int $stage): JsonResponse
+    {
+        $this->authorize('viewAny', Prospect::class);
+
+        $user = $request->user();
+        $funnelId = $request->filled('funnel_id')
+            ? $request->integer('funnel_id')
+            : $this->funnels->primaryFunnelIdFor($user);
+
+        $prospects = Prospect::query()
+            ->where('owner_id', $user->id)
+            ->where('prospect_funnel_id', $funnelId)
+            ->where('pipeline_stage_id', $stage)
+            ->where('status', 'active')
+            ->where('is_archived', false)
+            ->whereNull('deleted_at')
+            ->orderBy('first_name')
+            ->orderBy('last_name')
+            ->get(['id', 'first_name', 'last_name', 'preferred_name', 'email', 'phone', 'interest_level', 'status']);
+
+        return response()->json([
+            'stage_label' => $this->funnels->stageLabelForFunnel($funnelId, $stage),
+            'prospects' => $prospects->map(fn (Prospect $prospect): array => [
+                'id' => $prospect->id,
+                'name' => $prospect->displayName(),
+                'email' => $prospect->email,
+                'phone' => $prospect->phone,
+                'interest_level' => str($prospect->interest_level)->title(),
+                'status' => str($prospect->status)->title(),
+                'profile_url' => route('team.prospects.records.show', $prospect),
+            ])->values(),
+        ]);
     }
 
     public function followUps(): View
@@ -318,18 +378,18 @@ class ProspectManagementController extends Controller
         return view('team.prospect-access-manager');
     }
 
-    public function sharedWithMe(): View
+    public function sharedWithMe(): RedirectResponse
     {
         $this->authorize('viewAny', Prospect::class);
 
-        return view('team.prospect-shared-with-me');
+        return redirect()->to(route('team.prospects.screen', 'prospects').'#shared-with-me');
     }
 
-    public function sharedByMe(): View
+    public function sharedByMe(): RedirectResponse
     {
         $this->authorize('viewAny', Prospect::class);
 
-        return view('team.prospect-shared-by-me');
+        return redirect()->to(route('team.prospects.screen', 'prospects').'#shared-by-me');
     }
 
     public function analytics(): View
@@ -353,6 +413,22 @@ class ProspectManagementController extends Controller
         return view('team.prospect-import');
     }
 
+    public function downloadImportTemplate(): StreamedResponse
+    {
+        abort_unless(auth()->user()?->can('import prospects'), 403);
+
+        $path = resource_path('templates/prospect-import-template.csv');
+
+        abort_unless(is_file($path), 404);
+
+        return response()->streamDownload(function () use ($path): void {
+            echo "\xEF\xBB\xBF";
+            readfile($path);
+        }, 'prospect-import-template.csv', [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
     public function export(Request $request, ProspectExportService $exports): StreamedResponse
     {
         $this->authorize('viewAny', Prospect::class);
@@ -363,6 +439,8 @@ class ProspectManagementController extends Controller
     public function placeholder(Request $request, string $screen): View
     {
         abort_unless(in_array($screen, [
+            'prospects',
+            'activity-logs',
             'settings',
         ], true), 404);
 
@@ -394,6 +472,7 @@ class ProspectManagementController extends Controller
                 'conversions.convertedBy:id,name',
                 'conversions.createdUser:id,name',
             ]),
+            'relationshipStats' => $this->timeline->statsFor($prospect),
         ]);
     }
 
@@ -495,6 +574,19 @@ class ProspectManagementController extends Controller
             ->with('status', 'Prospect archived.');
     }
 
+    public function restore(Prospect $prospect): RedirectResponse
+    {
+        $this->authorize('update', $prospect);
+
+        $prospect->update([
+            'status' => 'active',
+            'is_archived' => false,
+            'archived_at' => null,
+        ]);
+
+        return back()->with('status', 'Prospect restored.');
+    }
+
     public function destroy(Prospect $prospect): RedirectResponse
     {
         $this->authorize('delete', $prospect);
@@ -518,13 +610,46 @@ class ProspectManagementController extends Controller
             'prospects' => Prospect::query()
                 ->with(['source:id,name', 'stage:id,name'])
                 ->where('owner_id', $user->id)
+                ->forSalesPipeline()
                 ->whereNull('deleted_at')
                 ->latest()
                 ->limit(25)
                 ->get(),
+            'allProspects' => Prospect::query()
+                ->with(['source:id,name', 'stage:id,name'])
+                ->where('owner_id', $user->id)
+                ->forSalesPipeline()
+                ->when($request->filled('prospect_search'), function ($query) use ($request): void {
+                    $search = trim((string) $request->string('prospect_search'));
+
+                    $query->where(function ($query) use ($search): void {
+                        $query->where('first_name', 'like', "%{$search}%")
+                            ->orWhere('last_name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%")
+                            ->orWhere('phone', 'like', "%{$search}%")
+                            ->orWhere('city', 'like', "%{$search}%");
+                    });
+                })
+                ->when($request->filled('prospect_status'), fn ($query) => $query->where('status', $request->string('prospect_status')))
+                ->when($request->filled('prospect_stage'), fn ($query) => $query->where('pipeline_stage_id', $request->integer('prospect_stage')))
+                ->when($request->filled('prospect_source'), fn ($query) => $query->where('prospect_source_id', $request->integer('prospect_source')))
+                ->when($request->filled('prospect_interest'), fn ($query) => $query->where('interest_level', $request->string('prospect_interest')))
+                ->when($request->filled('prospect_priority'), fn ($query) => $query->where('priority', $request->string('prospect_priority')))
+                ->when($request->filled('prospect_funnel'), fn ($query) => $query->where('funnel_type', $request->string('prospect_funnel')))
+                ->orderByDesc('updated_at')
+                ->paginate(10, ['*'], 'prospects_page')
+                ->withQueryString(),
+            'prospectStatuses' => Prospect::query()
+                ->where('owner_id', $user->id)
+                ->select('status')
+                ->distinct()
+                ->orderBy('status')
+                ->pluck('status'),
+            'prospectSources' => DB::table('prospect_sources')->where('is_active', true)->orderBy('sort_order')->get(),
             'followUps' => DB::table('prospect_followups')
                 ->join('prospects', 'prospects.id', '=', 'prospect_followups.prospect_id')
                 ->where('prospect_followups.assigned_user_id', $user->id)
+                ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
                 ->whereNull('prospect_followups.deleted_at')
                 ->whereNull('prospects.deleted_at')
                 ->orderBy('prospect_followups.due_at')
@@ -546,6 +671,7 @@ class ProspectManagementController extends Controller
                 ->leftJoin('appointment_types', 'appointment_types.id', '=', 'prospect_appointments.appointment_type_id')
                 ->leftJoin('users as helpers', 'helpers.id', '=', 'prospect_appointments.assigned_helper_id')
                 ->where('prospect_appointments.owner_id', $user->id)
+                ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
                 ->whereNull('prospect_appointments.deleted_at')
                 ->whereNull('prospects.deleted_at')
                 ->orderByDesc('prospect_appointments.scheduled_at')
@@ -560,6 +686,27 @@ class ProspectManagementController extends Controller
                     'helpers.name as helper_name',
                     'prospects.first_name',
                     'prospects.last_name',
+                ]),
+            'activities' => DB::table('prospect_activities')
+                ->join('prospects', 'prospects.id', '=', 'prospect_activities.prospect_id')
+                ->where('prospects.owner_id', $user->id)
+                ->whereIn('prospects.funnel_type', config('prospects.sales_funnel_types', ['insurance', 'both']))
+                ->whereNull('prospect_activities.deleted_at')
+                ->whereNull('prospects.deleted_at')
+                ->orderByDesc('prospect_activities.occurred_at')
+                ->limit(25)
+                ->get([
+                    'prospect_activities.id',
+                    'prospect_activities.activity_type',
+                    'prospect_activities.occurred_at',
+                    'prospect_activities.duration_minutes',
+                    'prospect_activities.outcome',
+                    'prospect_activities.next_action',
+                    'prospects.id as prospect_id',
+                    'prospects.first_name',
+                    'prospects.last_name',
+                    'prospects.email',
+                    'prospects.phone',
                 ]),
             'shares' => DB::table('prospect_shares')
                 ->join('prospects', 'prospects.id', '=', 'prospect_shares.prospect_id')

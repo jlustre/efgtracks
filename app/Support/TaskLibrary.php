@@ -16,7 +16,7 @@ class TaskLibrary
         ?string $defaultPriority = null,
     ): Task {
         $categoryId = app(TaskCategoryService::class)->idForName($categoryName)
-            ?? TaskCategory::query()->where('slug', 'admin')->value('id');
+            ?? self::fallbackCategoryId($categoryName);
 
         $slug = Str::slug($title);
 
@@ -35,7 +35,7 @@ class TaskLibrary
     public static function forCategory(string $categoryName): Task
     {
         $categoryId = app(TaskCategoryService::class)->idForName($categoryName)
-            ?? TaskCategory::query()->where('slug', 'admin')->value('id');
+            ?? self::fallbackCategoryId($categoryName);
 
         $task = Task::query()
             ->where('task_category_id', $categoryId)
@@ -64,6 +64,28 @@ class TaskLibrary
             'CFM Mentorship' => 'Schedule mentor review session',
             default => $categoryName.' task',
         };
+    }
+
+    private static function fallbackCategoryId(string $categoryName): int
+    {
+        $category = TaskCategory::query()->where('slug', Str::slug($categoryName))->first()
+            ?? TaskCategory::query()->where('slug', 'admin')->first();
+
+        if ($category) {
+            return (int) $category->id;
+        }
+
+        return (int) TaskCategory::query()->create([
+            'name' => $categoryName,
+            'slug' => Str::slug($categoryName),
+            'description' => self::defaultDescriptionForCategory($categoryName),
+            'action_route' => 'tasks.index',
+            'action_label' => 'Open Tasks',
+            'icon' => 'check-circle',
+            'accent_class' => 'border-sky-200 bg-sky-50 text-sky-800',
+            'sort_order' => 900,
+            'is_active' => true,
+        ])->id;
     }
 
     private static function defaultDescriptionForCategory(string $categoryName): ?string

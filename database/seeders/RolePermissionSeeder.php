@@ -140,6 +140,13 @@ class RolePermissionSeeder extends Seeder
             'manage mentor reviews',
             'view analytics',
             'manage action plans',
+            'view backups',
+            'create backups',
+            'download backups',
+            'delete backups',
+            'restore backups',
+            'manage backup schedules',
+            'manage backups',
         ];
 
         foreach ($permissions as $permission) {
@@ -195,10 +202,20 @@ class RolePermissionSeeder extends Seeder
             'view support reports',
         ]);
 
+        $superAdminOnlyPermissions = [
+            'view backups',
+            'create backups',
+            'download backups',
+            'delete backups',
+            'restore backups',
+            'manage backup schedules',
+            'manage backups',
+        ];
+
         $roles = [
             'super-admin' => $permissions,
-            'admin' => array_values(array_diff($permissions, ['manage roles'])),
-            'agency-owner' => array_values(array_diff($permissions, ['manage roles'])),
+            'admin' => array_values(array_diff($permissions, ['manage roles', ...$superAdminOnlyPermissions])),
+            'agency-owner' => array_values(array_diff($permissions, ['manage roles', ...$superAdminOnlyPermissions])),
             'team-leader' => [
                 'view dashboard',
                 'view team',

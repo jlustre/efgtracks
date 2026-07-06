@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Calendar\PublicHolidayCatalog;
+use App\Services\Calendar\PublicHolidaySyncService;
 use App\Models\CalendarCategory;
 use App\Models\CalendarEvent;
 use App\Models\CalendarEventActivityLog;
@@ -14,8 +16,11 @@ use App\Models\CalendarScheduleBlock;
 use App\Models\CalendarScheduleBlockOverride;
 use App\Models\User;
 use App\Models\UserCalendarPreference;
+use App\Services\CalendarEventDisplayService;
 use App\Services\CalendarScheduleBlockService;
 use App\Services\CalendarShareService;
+use App\Services\CalendarSpanLayoutService;
+use App\Services\DashboardActivityService;
 use App\Services\Notifications\NotificationOrchestrator;
 use App\Support\LocationOptions;
 use Carbon\CarbonImmutable;
@@ -34,7 +39,10 @@ class CalendarController extends Controller
     public function __construct(
         private readonly CalendarShareService $calendarShare,
         private readonly CalendarScheduleBlockService $scheduleBlocks,
+        private readonly CalendarEventDisplayService $eventDisplay,
+        private readonly CalendarSpanLayoutService $spanLayout,
         private readonly NotificationOrchestrator $notifications,
+        private readonly DashboardActivityService $dashboardActivity,
     ) {}
 
     public function index(Request $request): View
@@ -325,7 +333,7 @@ class CalendarController extends Controller
         $this->authorize('view', $event);
 
         return view('events.show', [
-            'event' => $event->load(['organizer', 'type', 'category', 'attendees.user', 'reminders', 'notes.creator']),
+            'event' => $event->load(['organizer', 'type', 'category', 'attendees.user', 'relatedProspect.stage', 'relatedProspect.funnel', 'reminders', 'notes.creator']),
         ]);
     }
 
@@ -336,7 +344,6 @@ class CalendarController extends Controller
             ['user_id' => $user->id],
             [
                 'timezone' => $user->profile?->timezone ?? config('app.timezone'),
-                'share_schedule_blocks_with_mentor' => true,
             ]
         );
 
@@ -400,6 +407,19 @@ class CalendarController extends Controller
             ->with('status', 'Date block saved.');
     }
 
+    public function updateScheduleBlockOverride(Request $request, CalendarScheduleBlockOverride $override): RedirectResponse
+    {
+        abort_unless($override->user_id === $request->user()->id, 403);
+
+        $validated = $this->validateScheduleBlockOverride($request, updating: true);
+
+        $this->scheduleBlocks->updateOverride($override, $validated);
+
+        return redirect()
+            ->to($this->safeReturnUrl($validated['return_to'] ?? route('calendar.settings')))
+            ->with('status', 'Date block updated.');
+    }
+
     public function destroyScheduleBlockOverride(Request $request, CalendarScheduleBlockOverride $override): RedirectResponse
     {
         abort_unless($override->user_id === $request->user()->id, 403);
@@ -409,25 +429,6 @@ class CalendarController extends Controller
         return redirect()
             ->to($this->safeReturnUrl($request->input('return_to', route('calendar.settings'))))
             ->with('status', 'Date block removed.');
-    }
-
-    public function updateScheduleSharing(Request $request): RedirectResponse
-    {
-        abort_unless($request->user()->hasPermissionTo('view calendar'), 403);
-
-        $validated = $request->validate([
-            'share_schedule_blocks_with_mentor' => ['nullable', 'boolean'],
-            'return_to' => ['nullable', 'string', 'max:2048'],
-        ]);
-
-        $this->scheduleBlocks->updateSharingPreference(
-            $request->user(),
-            (bool) ($validated['share_schedule_blocks_with_mentor'] ?? false)
-        );
-
-        return redirect()
-            ->to($this->safeReturnUrl($validated['return_to'] ?? route('calendar.settings')))
-            ->with('status', 'Availability sharing updated.');
     }
 
     public function export(Request $request): Response
@@ -469,6 +470,9 @@ class CalendarController extends Controller
 
         $viewMode = in_array($viewMode, ['month', 'week', 'work-week', 'day', 'agenda'], true) ? $viewMode : 'month';
         $currentDate = CarbonImmutable::parse($request->input('date', now()->toDateString()))->startOfDay();
+
+        app(PublicHolidaySyncService::class)->ensureRollingWindow((int) $currentDate->year);
+
         [$rangeStart, $rangeEnd] = $this->dateRange($currentDate, $viewMode);
         $selectedCalendarIds = $this->selectedCalendarIds($request);
         $sharedMentorCalendars = $this->calendarShare->sharedCfmOrganizersFor($request->user());
@@ -495,6 +499,49 @@ class CalendarController extends Controller
         $user = $request->user();
         $ownScheduleBlocksByDate = $this->scheduleBlocks->expandedBlocksByDate($user, $rangeStart, $rangeEnd);
         $sharedScheduleBlocksByDate = $this->scheduleBlocks->sharedExpandedBlocksByDate($user, $rangeStart, $rangeEnd);
+        $agendaScheduleBlocks = $this->scheduleBlocks->agendaBlocksFromExpanded(
+            $ownScheduleBlocksByDate,
+            $sharedScheduleBlocksByDate,
+            $rangeStart,
+            $rangeEnd,
+        );
+        $eventSegmentsByDate = $this->eventDisplay->segmentsByDate($events, $rangeStart, $rangeEnd);
+        $monthDays = $this->monthDays($currentDate);
+        $weekDays = $this->weekDays($rangeStart, $viewMode === 'work-week');
+        $weekSpanRows = $this->spanLayout->spanningRows(
+            $weekDays,
+            $ownScheduleBlocksByDate,
+            $sharedScheduleBlocksByDate,
+            $eventSegmentsByDate,
+        );
+        $weekSinglesByDate = $this->spanLayout->singlesByDate(
+            $weekDays,
+            $ownScheduleBlocksByDate,
+            $sharedScheduleBlocksByDate,
+            $eventSegmentsByDate,
+        );
+        $monthWeekLayouts = $monthDays->chunk(7)->map(function (Collection $weekDaysChunk) use (
+            $ownScheduleBlocksByDate,
+            $sharedScheduleBlocksByDate,
+            $eventSegmentsByDate,
+        ): array {
+            return [
+                'days' => $weekDaysChunk,
+                'spanningRows' => $this->spanLayout->spanningRows(
+                    $weekDaysChunk,
+                    $ownScheduleBlocksByDate,
+                    $sharedScheduleBlocksByDate,
+                    $eventSegmentsByDate,
+                ),
+                'singlesByDate' => $this->spanLayout->singlesByDate(
+                    $weekDaysChunk,
+                    $ownScheduleBlocksByDate,
+                    $sharedScheduleBlocksByDate,
+                    $eventSegmentsByDate,
+                ),
+            ];
+        })->values();
+        $activityPanels = $this->dashboardActivity->panelsFor($user);
 
         return view('events.index', [
             'viewMode' => $viewMode,
@@ -503,12 +550,17 @@ class CalendarController extends Controller
             'rangeEnd' => $rangeEnd,
             'events' => $events,
             'eventsByDate' => $events->groupBy(fn (CalendarEvent $event): string => $event->starts_at->toDateString()),
+            'eventSegmentsByDate' => $eventSegmentsByDate,
+            'weekSpanRows' => $weekSpanRows,
+            'weekSinglesByDate' => $weekSinglesByDate,
+            'monthWeekLayouts' => $monthWeekLayouts,
             'miniCalendarDays' => $this->miniCalendarDays($currentDate),
-            'monthDays' => $this->monthDays($currentDate),
-            'weekDays' => $this->weekDays($rangeStart, $viewMode === 'work-week'),
+            'monthDays' => $monthDays,
+            'weekDays' => $weekDays,
             'hours' => range(7, 20),
             'upcomingEvents' => $upcomingEvents,
-            'categories' => $this->visibleCategories($request->user()),
+            'categories' => $this->regularVisibleCategories($request->user()),
+            'holidayCategories' => $this->holidayCategories($request->user()),
             'assignableCategories' => $this->assignableCategories($request->user()),
             'types' => CalendarEventType::query()->where('is_active', true)->orderBy('sort_order')->get(),
             'attendeeUsers' => $this->attendeeUsers($request),
@@ -518,10 +570,12 @@ class CalendarController extends Controller
             'sharedScheduleBlockOwners' => $this->calendarShare->sharedScheduleBlockOwnersFor($request->user()),
             'ownScheduleBlocksByDate' => $ownScheduleBlocksByDate,
             'sharedScheduleBlocksByDate' => $sharedScheduleBlocksByDate,
+            'agendaScheduleBlocks' => $agendaScheduleBlocks,
             'stats' => $this->stats($events, $upcomingEvents),
             'filters' => $request->only(['q', 'category', 'category_ids', 'calendars_filter', 'type', 'status', 'visibility']),
             'previousDate' => $this->shiftedDate($currentDate, $viewMode, -1),
             'nextDate' => $this->shiftedDate($currentDate, $viewMode, 1),
+            'tasksPanel' => $activityPanels['my_tasks'],
         ]);
     }
 
@@ -657,6 +711,31 @@ class CalendarController extends Controller
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();
+    }
+
+    private function regularVisibleCategories(User $user): Collection
+    {
+        return $this->visibleCategories($user)
+            ->reject(fn (CalendarCategory $category): bool => $this->isHolidayCategory($category))
+            ->values();
+    }
+
+    /**
+     * @return Collection<int, CalendarCategory>
+     */
+    private function holidayCategories(User $user): Collection
+    {
+        return $this->visibleCategories($user)
+            ->filter(fn (CalendarCategory $category): bool => $this->isHolidayCategory($category))
+            ->values();
+    }
+
+    private function isHolidayCategory(CalendarCategory $category): bool
+    {
+        return in_array($category->slug, [
+            PublicHolidayCatalog::US_CATEGORY_SLUG,
+            PublicHolidayCatalog::CANADA_CATEGORY_SLUG,
+        ], true);
     }
 
     private function assignableCategories(User $user): Collection
@@ -828,30 +907,66 @@ class CalendarController extends Controller
 
     private function validateScheduleBlock(Request $request): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'block_type' => ['required', Rule::in(array_keys(CalendarScheduleBlock::TYPES))],
             'label' => ['nullable', 'string', 'max:120'],
             'weekday' => ['required', 'integer', 'min:1', 'max:7'],
+            'end_weekday' => ['nullable', 'integer', 'min:1', 'max:7'],
             'starts_at' => ['required', 'date_format:H:i'],
-            'ends_at' => ['required', 'date_format:H:i', 'after:starts_at'],
+            'ends_at' => ['required', 'date_format:H:i'],
             'is_shared' => ['nullable', 'boolean'],
             'return_to' => ['nullable', 'string', 'max:2048'],
         ]);
+
+        $endWeekday = filled($validated['end_weekday'] ?? null)
+            ? (int) $validated['end_weekday']
+            : (int) $validated['weekday'];
+
+        if ($endWeekday === (int) $validated['weekday'] && $validated['ends_at'] <= $validated['starts_at']) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'ends_at' => 'End time must be after start time when the block ends on the same day.',
+            ]);
+        }
+
+        if (! filled($validated['end_weekday'] ?? null)) {
+            $validated['end_weekday'] = null;
+        }
+
+        return $validated;
     }
 
-    private function validateScheduleBlockOverride(Request $request): array
+    private function validateScheduleBlockOverride(Request $request, bool $updating = false): array
     {
-        return $request->validate([
-            'block_date' => ['required', 'date', 'after_or_equal:today'],
+        $validated = $request->validate([
+            'block_date' => array_merge(
+                ['required', 'date'],
+                $updating ? [] : ['after_or_equal:today'],
+            ),
+            'block_end_date' => ['nullable', 'date', 'after_or_equal:block_date'],
             'block_type' => ['required', Rule::in(array_keys(CalendarScheduleBlock::TYPES))],
             'label' => ['nullable', 'string', 'max:120'],
             'reason' => ['nullable', 'string', 'max:255'],
             'is_all_day' => ['nullable', 'boolean'],
             'starts_at' => ['nullable', 'required_unless:is_all_day,1', 'date_format:H:i'],
-            'ends_at' => ['nullable', 'required_unless:is_all_day,1', 'date_format:H:i', 'after:starts_at'],
+            'ends_at' => ['nullable', 'required_unless:is_all_day,1', 'date_format:H:i'],
             'is_shared' => ['nullable', 'boolean'],
             'return_to' => ['nullable', 'string', 'max:2048'],
         ]);
+
+        $isAllDay = (bool) ($validated['is_all_day'] ?? false);
+        $endDate = $validated['block_end_date'] ?? $validated['block_date'];
+
+        if (! $isAllDay && $endDate === $validated['block_date'] && ($validated['ends_at'] ?? '') <= ($validated['starts_at'] ?? '')) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'ends_at' => 'End time must be after start time when the block ends on the same day.',
+            ]);
+        }
+
+        if (! filled($validated['block_end_date'] ?? null)) {
+            $validated['block_end_date'] = null;
+        }
+
+        return $validated;
     }
 
     /**

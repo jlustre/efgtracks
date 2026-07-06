@@ -61,6 +61,7 @@ class ProspectActivityLogSummaryTest extends TestCase
 
         Livewire::actingAs($user)
             ->test(\App\Livewire\Prospects\ProspectActivityLogSummary::class)
+            ->assertSet('grouping', 'monthly')
             ->assertSee('Calls Attempted')
             ->set('grouping', 'weekly')
             ->assertSet('grouping', 'weekly')
