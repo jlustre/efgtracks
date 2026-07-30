@@ -1,18 +1,22 @@
 @php
     $isOwnProfile = $isOwnProfile ?? true;
+    $useLivewire = $useLivewire ?? false;
     $locationOptions = $profileContext['locationOptions'];
-    $selectedLicenses = old(
-        'insurance_licenses',
-        $user->profile?->insurance_licenses ?? []
-    );
-    $isLicensedLifeInsurance = old(
-        'is_licensed_life_insurance',
-        $user->profile?->is_licensed_life_insurance ?? ($user->profile?->insurance_licenses ?? []) !== []
-    );
+    $selectedLicenses = $useLivewire
+        ? $insuranceLicenses
+        : old('insurance_licenses', $user->profile?->insurance_licenses ?? []);
+    $isLicensedLifeInsuranceValue = $useLivewire
+        ? $isLicensedLifeInsurance
+        : old(
+            'is_licensed_life_insurance',
+            $user->profile?->is_licensed_life_insurance ?? ($user->profile?->insurance_licenses ?? []) !== []
+        );
     $licenseLabels = \App\Support\LocationOptions::labelsForJurisdictionKeys(
         is_array($selectedLicenses) ? $selectedLicenses : []
     );
-    $licensesFeedback = session('licenses_feedback');
+    $licensesFeedbackValue = $useLivewire
+        ? ($licensesFeedback ?? null)
+        : session('licenses_feedback');
 @endphp
 
 <section>
@@ -27,35 +31,44 @@
                 @endif
             </p>
         </div>
-        @if ($isOwnProfile && $isLicensedLifeInsurance && $licenseLabels !== [])
+        @if ($isOwnProfile && $isLicensedLifeInsuranceValue && $licenseLabels !== [])
             <span class="rounded-full bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#8A6A1F]">
                 {{ count($licenseLabels) }} {{ str('license')->plural(count($licenseLabels)) }}
             </span>
         @endif
     </div>
 
-    @if ($licensesFeedback)
+    @if ($licensesFeedbackValue)
         <div
             id="member-licenses-feedback"
-            class="mb-5 rounded-lg border px-4 py-3 text-sm {{ $licensesFeedback['type'] === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800' }}"
+            class="mb-5 rounded-lg border px-4 py-3 text-sm {{ $licensesFeedbackValue['type'] === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800' }}"
             role="alert"
         >
-            <p class="font-semibold {{ $licensesFeedback['type'] === 'success' ? 'text-emerald-900' : 'text-red-900' }}">
-                {{ $licensesFeedback['type'] === 'success' ? 'Licenses saved' : 'Could not save licenses' }}
+            <p class="font-semibold {{ $licensesFeedbackValue['type'] === 'success' ? 'text-emerald-900' : 'text-red-900' }}">
+                {{ $licensesFeedbackValue['type'] === 'success' ? 'Licenses saved' : 'Could not save licenses' }}
             </p>
-            <p class="mt-1">{{ $licensesFeedback['message'] }}</p>
+            <p class="mt-1">{{ $licensesFeedbackValue['message'] }}</p>
         </div>
-    @elseif ($errors->has('insurance_licenses') || $errors->has('insurance_licenses.*') || $errors->has('is_licensed_life_insurance'))
+    @elseif ($errors->has('insurance_licenses') || $errors->has('insurance_licenses.*') || $errors->has('is_licensed_life_insurance') || $errors->has('insuranceLicenses') || $errors->has('insuranceLicenses.*') || $errors->has('isLicensedLifeInsurance'))
         <div id="member-licenses-feedback" class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
             <p class="font-semibold text-red-900">Could not save licenses</p>
             <ul class="mt-2 list-disc list-inside space-y-1">
                 @foreach ($errors->get('is_licensed_life_insurance') as $error)
                     <li>{{ $error }}</li>
                 @endforeach
+                @foreach ($errors->get('isLicensedLifeInsurance') as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
                 @foreach ($errors->get('insurance_licenses') as $error)
                     <li>{{ $error }}</li>
                 @endforeach
+                @foreach ($errors->get('insuranceLicenses') as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
                 @foreach ($errors->get('insurance_licenses.*') as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+                @foreach ($errors->get('insuranceLicenses.*') as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
@@ -64,24 +77,35 @@
 
     @if ($isOwnProfile)
         <form
-            method="post"
-            action="{{ route('profile.licenses.update') }}"
+            @if ($useLivewire)
+                wire:submit="saveLicenses"
+                x-data="{ licensedLifeInsurance: @entangle('isLicensedLifeInsurance') }"
+            @else
+                method="post"
+                action="{{ route('profile.licenses.update') }}"
+                x-data="{ licensedLifeInsurance: @js((bool) $isLicensedLifeInsuranceValue) }"
+                @submit="licensesSaving = true"
+            @endif
             class="space-y-6"
-            x-data="{ licensedLifeInsurance: @js((bool) $isLicensedLifeInsurance) }"
-            @submit="licensesSaving = true"
         >
-            @csrf
-            @method('patch')
+            @unless ($useLivewire)
+                @csrf
+                @method('patch')
+            @endunless
 
             <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
                 <label class="flex cursor-pointer items-start gap-3">
                     <input
                         type="checkbox"
-                        name="is_licensed_life_insurance"
-                        value="1"
+                        @if ($useLivewire)
+                            wire:model.live="isLicensedLifeInsurance"
+                        @else
+                            name="is_licensed_life_insurance"
+                            value="1"
+                            x-model="licensedLifeInsurance"
+                            @checked($isLicensedLifeInsuranceValue)
+                        @endif
                         class="mt-1 rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]"
-                        x-model="licensedLifeInsurance"
-                        @checked($isLicensedLifeInsurance)
                     >
                     <span>
                         <span class="text-sm font-semibold text-[#0B1F3A]">I am licensed in Life Insurance</span>
@@ -90,7 +114,7 @@
                         </span>
                     </span>
                 </label>
-                @error('is_licensed_life_insurance')
+                @error($useLivewire ? 'isLicensedLifeInsurance' : 'is_licensed_life_insurance')
                     <p class="mt-2 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
@@ -100,6 +124,7 @@
                     'locationOptions' => $locationOptions,
                     'selectedKeys' => is_array($selectedLicenses) ? $selectedLicenses : [],
                     'inputName' => 'insurance_licenses',
+                    'wireModel' => $useLivewire ? 'insuranceLicenses' : null,
                     'title' => 'License jurisdictions',
                     'description' => 'Expand each country to select the states or provinces where you are licensed. You can choose multiple regions.',
                     'sectionClass' => 'rounded-lg border border-slate-200 bg-slate-50/80 p-4',
@@ -108,7 +133,7 @@
                 ])
             </div>
 
-            @if ($isLicensedLifeInsurance && $licenseLabels !== [])
+            @if ($isLicensedLifeInsuranceValue && $licenseLabels !== [])
                 <div class="rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA]/60 px-4 py-3">
                     <p class="text-xs font-semibold uppercase tracking-wide text-[#8A6A1F]">Currently saved</p>
                     <div class="mt-2 flex flex-wrap gap-2">
@@ -123,10 +148,20 @@
                 <button
                     type="submit"
                     class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                    :disabled="licensesSaving"
+                    @if ($useLivewire)
+                        wire:loading.attr="disabled"
+                        wire:target="saveLicenses"
+                    @else
+                        :disabled="licensesSaving"
+                    @endif
                 >
-                    <span x-show="! licensesSaving">Save Licenses</span>
-                    <span x-show="licensesSaving" x-cloak>Saving…</span>
+                    @if ($useLivewire)
+                        <span wire:loading.remove wire:target="saveLicenses">Save Licenses</span>
+                        <span wire:loading wire:target="saveLicenses">Saving…</span>
+                    @else
+                        <span x-show="! licensesSaving">Save Licenses</span>
+                        <span x-show="licensesSaving" x-cloak>Saving…</span>
+                    @endif
                 </button>
             </div>
         </form>

@@ -145,9 +145,9 @@ class DownlineManagementModuleTest extends TestCase
             ->assertSee($member->name, false);
 
         $this->actingAs($owner)
-            ->get(route('team.table', ['search' => $member->name]))
+            ->get(route('team.downlines', ['search' => $member->name]))
             ->assertOk()
-            ->assertSee('Downline Member List')
+            ->assertSee('All Downlines')
             ->assertSee($member->name);
 
         $this->actingAs($owner)
@@ -388,6 +388,32 @@ class DownlineManagementModuleTest extends TestCase
             ->get(route('team.directs'))
             ->assertOk()
             ->assertSee(route('team.member.profile', $direct), false);
+    }
+
+    public function test_all_downlines_page_shows_stat_cards(): void
+    {
+        $this->seed([
+            RankSeeder::class,
+            RolePermissionSeeder::class,
+            TeamSeeder::class,
+            DownlineManagementSeeder::class,
+        ]);
+
+        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner->forceFill(['email_verified_at' => now()])->save();
+        $direct = User::where('sponsor_id', $owner->id)->firstOrFail();
+
+        $this->actingAs($owner)
+            ->get(route('team.downlines'))
+            ->assertOk()
+            ->assertSee('All Downlines', false)
+            ->assertSee('Total Downlines', false)
+            ->assertSee('Active', false)
+            ->assertSee('Licensed', false)
+            ->assertSee('CFM Assigned', false)
+            ->assertSee('New This Month', false)
+            ->assertSee('Building Teams', false)
+            ->assertSee($direct->name, false);
     }
 
     public function test_downline_export_requires_export_permission(): void

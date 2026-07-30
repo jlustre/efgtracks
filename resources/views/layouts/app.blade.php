@@ -235,7 +235,9 @@
                                     <livewire:dashboard.open-task-count-badge wire:key="open-task-count-badge" />
                                 </button>
 
-                                <livewire:notifications.notification-bell />
+                                @can('view notifications')
+                                    <livewire:notifications.notification-bell />
+                                @endcan
 
                                 <x-dropdown align="right" width="64" contentClasses="bg-white p-0">
                                     <x-slot name="trigger">
@@ -261,6 +263,9 @@
                                             <div class="py-1">
                                                 <x-dropdown-link :href="route('dashboard')">Dashboard</x-dropdown-link>
                                                 <x-dropdown-link :href="route('profile.edit')">My Profile</x-dropdown-link>
+                                                @if ($canInviteMembers)
+                                                    <x-dropdown-link :href="route('invites.index')">My Invites</x-dropdown-link>
+                                                @endif
                                                 @can('view team')
                                                     <x-dropdown-link :href="route('team.directs')">My Team</x-dropdown-link>
                                                 @endcan

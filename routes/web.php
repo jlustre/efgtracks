@@ -63,6 +63,16 @@ use App\Livewire\Communication\RecognitionComposer;
 use App\Livewire\Fna\Client\FnaClientPortalGate;
 use App\Livewire\Fna\Client\FnaClientPortalReturn;
 use App\Livewire\Fna\Client\FnaClientPortalWizard;
+use App\Livewire\Activities\DailyActivitiesPage;
+use App\Livewire\Admin\Crm\PipelineManager;
+use App\Livewire\Booking\BookingsHub;
+use App\Livewire\ComplianceLifecycleHub;
+use App\Livewire\Trackers\TrackerChecklistPage;
+use App\Livewire\Crm\ConsultantTracker;
+use App\Livewire\Crm\FunnelBoard;
+use App\Livewire\Crm\FunnelDashboard;
+use App\Livewire\Crm\PipelineComparison;
+use App\Livewire\Members\MyInvitesPage;
 use App\Livewire\Messaging\MessageCenter;
 use App\Livewire\Notifications\NotificationCenter;
 use App\Livewire\Notifications\NotificationPreferences;
@@ -111,20 +121,32 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
 
     Route::get('/search', [GlobalSearchController::class, 'index'])->name('search.index');
     Route::get('/search/suggest', [GlobalSearchController::class, 'suggest'])->name('search.suggest');
-    Route::get('/onboarding', [OnboardingController::class, 'index'])->name('onboarding.index');
+    Route::get('/onboarding', TrackerChecklistPage::class)->name('onboarding.index');
     Route::patch('/onboarding/{step}', [OnboardingController::class, 'update'])->name('onboarding.update');
     Route::patch('/onboarding-progress/{progress}/review', [OnboardingController::class, 'review'])->name('onboarding.review');
-    Route::get('/licensing', [TrackerChecklistController::class, 'licensing'])->name('licensing.index');
+    Route::get('/licensing', TrackerChecklistPage::class)->name('licensing.index');
     Route::patch('/licensing/{step}', [TrackerChecklistController::class, 'updateLicensing'])->name('licensing.update');
     Route::patch('/licensing-progress/{progress}/review', [TrackerChecklistController::class, 'reviewLicensing'])->name('licensing.review');
-    Route::view('/compliance', 'compliance.index')->name('compliance.index');
+    Route::get('/compliance', ComplianceLifecycleHub::class)->name('compliance.index');
     Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
     Route::post('/tasks/{taskUser}/comments', [TaskController::class, 'storeComment'])->name('tasks.comments.store');
-    Route::get('/field-apprenticeship', [TrackerChecklistController::class, 'apprenticeship'])->name('apprenticeship.index');
+    Route::get('/invites', MyInvitesPage::class)->name('invites.index');
+    Route::get('/daily-activities', DailyActivitiesPage::class)->name('daily-activities.index');
+
+    Route::prefix('crm')
+        ->name('crm.')
+        ->middleware('permission:view crm funnels')
+        ->group(function (): void {
+            Route::get('/', FunnelDashboard::class)->name('index');
+            Route::get('/consultants', ConsultantTracker::class)->name('consultants');
+            Route::get('/pipelines/compare', PipelineComparison::class)->name('pipelines.compare');
+            Route::get('/funnels/{pipeline}', FunnelBoard::class)->name('funnels.show');
+        });
+    Route::get('/field-apprenticeship', TrackerChecklistPage::class)->name('apprenticeship.index');
     Route::patch('/field-apprenticeship/{step}', [TrackerChecklistController::class, 'updateApprenticeship'])->name('apprenticeship.update');
     Route::patch('/field-apprenticeship-progress/{progress}/review', [TrackerChecklistController::class, 'reviewApprenticeship'])->name('apprenticeship.review');
     Route::post('/checklists/{typeCode}/start', [ChecklistTypeStartController::class, 'storeSelf'])->name('checklists.type.start');
-    Route::get('/cfm-training', [TrackerChecklistController::class, 'cfmTraining'])->name('cfm-training.index');
+    Route::get('/cfm-training', TrackerChecklistPage::class)->name('cfm-training.index');
     Route::patch('/cfm-training/{step}', [TrackerChecklistController::class, 'updateCfmTraining'])->name('cfm-training.update');
     Route::patch('/cfm-training-progress/{progress}/review', [TrackerChecklistController::class, 'reviewCfmTraining'])->name('cfm-training.review');
     Route::get('/cfm/portal', Portal::class)->middleware('cfm.portal')->name('cfm.portal');
@@ -174,16 +196,16 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::get('/training/reports', [TrainingReportController::class, 'index'])->name('training.reports.index');
     Route::get('/training/reports/download', [TrainingReportController::class, 'download'])->name('training.reports.download');
     Route::post('/training/reports/email', [TrainingReportController::class, 'email'])->name('training.reports.email');
-    Route::view('/goals', 'goals.index')->middleware('permission:manage goals')->name('goals.index');
-    Route::view('/goals/plan', 'goals.plan')->middleware('permission:manage goals')->name('goals.plan');
-    Route::view('/goals/create', 'goals.create')->middleware('permission:manage goals')->name('goals.create');
+    Route::get('/goals', \App\Livewire\Goals\GoalsHub::class)->middleware('permission:manage goals')->name('goals.index');
+    Route::get('/goals/plan', fn () => redirect()->route('goals.index', ['tab' => 'plan']))->middleware('permission:manage goals')->name('goals.plan');
+    Route::get('/goals/create', fn () => redirect()->route('goals.index', array_filter(['tab' => 'create', 'template' => request('template')])))->middleware('permission:manage goals')->name('goals.create');
     Route::get('/goals/blueprint/{blueprint}', fn (GoalBlueprint $blueprint) => view('goals.blueprint.show', compact('blueprint')))->middleware('permission:manage goals')->name('goals.blueprint.show');
-    Route::view('/goals/what-if', 'goals.what-if')->middleware('permission:manage goals')->name('goals.what-if');
-    Route::view('/goals/scorecard', 'goals.scorecard')->middleware('permission:manage goals')->name('goals.scorecard');
-    Route::view('/goals/settings', 'goals.settings')->middleware('permission:manage goals')->name('goals.settings');
-    Route::view('/goals/team', 'goals.team')->middleware('permission:view team goals')->name('goals.team');
-    Route::view('/goals/coaching', 'goals.coaching')->middleware('permission:coach goals')->name('goals.coaching');
-    Route::view('/goals/reports', 'goals.reports')->middleware('permission:manage goals')->name('goals.reports');
+    Route::get('/goals/what-if', fn () => redirect()->route('goals.index', ['tab' => 'what-if']))->middleware('permission:manage goals')->name('goals.what-if');
+    Route::get('/goals/scorecard', fn () => redirect()->route('goals.index', ['tab' => 'scorecard']))->middleware('permission:manage goals')->name('goals.scorecard');
+    Route::get('/goals/settings', fn () => redirect()->route('goals.index', ['tab' => 'settings']))->middleware('permission:manage goals')->name('goals.settings');
+    Route::get('/goals/team', fn () => redirect()->route('goals.index', ['tab' => 'team']))->middleware('permission:view team goals')->name('goals.team');
+    Route::get('/goals/coaching', fn () => redirect()->route('goals.index', ['tab' => 'coaching']))->middleware('permission:coach goals')->name('goals.coaching');
+    Route::get('/goals/reports', fn () => redirect()->route('goals.index', ['tab' => 'reports']))->middleware('permission:manage goals')->name('goals.reports');
     Route::get('/goals/reports/download', [GoalReportController::class, 'download'])->middleware('permission:manage goals')->name('goals.reports.download');
     Route::post('/goals/reports/email', [GoalReportController::class, 'email'])->middleware('permission:manage goals')->name('goals.reports.email');
     Route::get('/assessments', [AssessmentController::class, 'index'])->name('assessments.index');
@@ -196,7 +218,8 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::get('/team/tree', [DownlineController::class, 'tree'])->middleware('permission:view team tree')->name('team.tree');
     Route::get('/team/tree/search', [DownlineController::class, 'treeSearch'])->middleware('permission:view team tree')->name('team.tree.search');
     Route::get('/team/org-chart', [DownlineController::class, 'orgChart'])->middleware('permission:view org chart')->name('team.org-chart');
-    Route::get('/team/table', [DownlineController::class, 'table'])->middleware('permission:view team table')->name('team.table');
+    Route::get('/team/downlines', [DownlineController::class, 'table'])->middleware('permission:view team table')->name('team.downlines');
+    Route::permanentRedirect('/team/table', '/team/downlines');
     Route::get('/team/hierarchy', [DownlineController::class, 'hierarchyTable'])->middleware('permission:view team tree')->name('team.hierarchy');
     Route::get('/team/member/{user}', [DownlineController::class, 'member'])->middleware('permission:view own team')->name('team.member');
     Route::post('/team/member/{user}/checklist-types/{typeCode}/start', [ChecklistTypeStartController::class, 'store'])->middleware('permission:view own team')->name('team.member.checklist-type.start');
@@ -212,7 +235,6 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::patch('/team/cfms/{user}/licensed-jurisdictions', [CfmManagementController::class, 'updateLicensedJurisdictions'])->middleware('cfm.management')->name('team.cfms.licensed-jurisdictions.update');
     Route::post('/team/cfms/assign', [CfmManagementController::class, 'assign'])->middleware('cfm.management')->name('team.cfms.assign');
     Route::post('/team/cfms', [CfmManagementController::class, 'store'])->middleware('cfm.management')->name('team.cfms.store');
-    Route::view('/team/downlines', 'team.downlines')->middleware('permission:view team')->name('team.downlines');
     Route::view('/team/recruiting', 'team.recruiting.index')->middleware('permission:manage prospects')->name('team.recruiting.index');
     Route::get('/team/prospects', [ProspectManagementController::class, 'index'])->middleware('permission:manage prospects')->name('team.prospects');
     Route::get('/team/prospects/create', [ProspectManagementController::class, 'create'])->middleware('permission:manage prospects')->name('team.prospects.create');
@@ -307,14 +329,15 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::patch('/calendar/schedule-block-overrides/{override}', [CalendarController::class, 'updateScheduleBlockOverride'])->middleware('permission:view calendar')->name('calendar.schedule-block-overrides.update');
     Route::delete('/calendar/schedule-block-overrides/{override}', [CalendarController::class, 'destroyScheduleBlockOverride'])->middleware('permission:view calendar')->name('calendar.schedule-block-overrides.destroy');
     Route::get('/calendar/export', [CalendarController::class, 'export'])->middleware('permission:view calendar')->name('calendar.export');
-    Route::get('/bookings', [BookingController::class, 'dashboard'])->middleware('permission:view booking dashboard')->name('bookings.dashboard');
-    Route::get('/bookings/availability', [BookingController::class, 'availability'])->middleware('permission:manage own availability')->name('bookings.availability');
-    Route::get('/bookings/event-types', [BookingController::class, 'eventTypes'])->middleware('permission:manage own booking event types')->name('bookings.event-types');
-    Route::get('/bookings/links', [BookingController::class, 'links'])->middleware('permission:create booking links')->name('bookings.links');
-    Route::get('/bookings/requests', [BookingController::class, 'requests'])->middleware('permission:approve booking requests')->name('bookings.requests');
-    Route::get('/bookings/my', [BookingController::class, 'myBookings'])->middleware('permission:view own bookings')->name('bookings.my');
-    Route::get('/bookings/calendar', [BookingController::class, 'calendar'])->middleware('permission:view own bookings')->name('bookings.calendar');
-    Route::get('/bookings/settings', [BookingController::class, 'settings'])->middleware('permission:manage booking settings')->name('bookings.settings');
+    Route::get('/bookings/my-appointments', BookingsHub::class)->middleware('permission:view own bookings')->name('bookings.my');
+    Route::redirect('/bookings/my', '/bookings/my-appointments');
+    Route::get('/bookings', fn () => redirect()->route('bookings.my', ['tab' => 'dashboard']))->middleware('permission:view booking dashboard')->name('bookings.dashboard');
+    Route::get('/bookings/availability', fn () => redirect()->route('bookings.my', ['tab' => 'availability']))->middleware('permission:manage own availability')->name('bookings.availability');
+    Route::get('/bookings/event-types', fn () => redirect()->route('bookings.my', ['tab' => 'event-types']))->middleware('permission:manage own booking event types')->name('bookings.event-types');
+    Route::get('/bookings/links', fn () => redirect()->route('bookings.my', ['tab' => 'links']))->middleware('permission:create booking links')->name('bookings.links');
+    Route::get('/bookings/requests', fn () => redirect()->route('bookings.my', ['tab' => 'requests']))->middleware('permission:approve booking requests')->name('bookings.requests');
+    Route::get('/bookings/calendar', fn () => redirect()->route('bookings.my', ['tab' => 'calendar']))->middleware('permission:view own bookings')->name('bookings.calendar');
+    Route::get('/bookings/settings', fn () => redirect()->route('bookings.my', ['tab' => 'settings']))->middleware('permission:manage booking settings')->name('bookings.settings');
     Route::redirect('/recognition', '/communications/recognition')->name('recognition.index');
     Route::redirect('/announcements', '/communications')->name('announcements.index');
 
@@ -392,6 +415,9 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
         ->group(function () {
             Route::get('/', AdminDashboardController::class)->name('index');
             Route::view('/settings', 'admin.settings')->middleware('role:super-admin|admin|agency-owner')->name('settings');
+            Route::get('/crm/pipelines', PipelineManager::class)
+                ->middleware('permission:manage crm funnels')
+                ->name('crm.pipelines');
             Route::middleware('role:super-admin|admin|agency-owner')->group(function () {
                 Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
                 Route::get('/users/create', [UserManagementController::class, 'create'])->name('users.create');

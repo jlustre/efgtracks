@@ -105,7 +105,7 @@ class OnboardingPageTest extends TestCase
 
             ->assertSee('Overall Progress')
 
-            ->assertSee('1/16')
+            ->assertSee('1/18')
 
             ->assertSee('Canada: Review Provincial Licensing Path')
 

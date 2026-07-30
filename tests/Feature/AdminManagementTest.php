@@ -635,4 +635,79 @@ class AdminManagementTest extends TestCase
             ->get(route('admin.management.resource.index', 'email-template-tokens'))
             ->assertForbidden();
     }
+
+    public function test_admin_can_manage_daily_quotes_with_search_filter_and_seeder_export(): void
+    {
+        $this->seed([
+            RolePermissionSeeder::class,
+            \Database\Seeders\DailyQuoteSeeder::class,
+        ]);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+
+        $this->actingAs($admin)
+            ->get(route('admin.management.resource.index', 'daily-quotes'))
+            ->assertOk()
+            ->assertSee('Daily Quotes', false)
+            ->assertSee('Update Seeder', false)
+            ->assertSee('Search daily quotes', false)
+            ->assertSee('All statuses', false)
+            ->assertSee('Leadership is not about being in charge', false);
+
+        $this->actingAs($admin)
+            ->get(route('admin.management.resource.index', [
+                'daily-quotes',
+                'search' => 'EFG Leadership',
+                'active' => '1',
+            ]))
+            ->assertOk()
+            ->assertSee('EFG Leadership', false)
+            ->assertDontSee('Aristotle', false);
+
+        $this->actingAs($admin)
+            ->post(route('admin.management.store', 'daily-quotes'), [
+                'quote' => 'Test quote for daily rotation management.',
+                'author' => 'QA Author',
+                'sort_order' => 999,
+                'is_active' => '1',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('daily_quotes', [
+            'quote' => 'Test quote for daily rotation management.',
+            'author' => 'QA Author',
+            'is_active' => 1,
+        ]);
+
+        $seederPath = database_path('seeders/DailyQuoteSeeder.php');
+        $originalSeeder = file_get_contents($seederPath);
+
+        try {
+            $this->actingAs($admin)
+                ->post(route('admin.management.update-seeder', 'daily-quotes'))
+                ->assertRedirect(route('admin.management.resource.index', 'daily-quotes'))
+                ->assertSessionHas('status', 'seeder-updated');
+
+            $seeder = file_get_contents($seederPath);
+            $this->assertStringContainsString('Test quote for daily rotation management.', $seeder);
+            $this->assertStringContainsString('DailyQuote::query()->withTrashed()->updateOrCreate', $seeder);
+        } finally {
+            file_put_contents($seederPath, $originalSeeder);
+        }
+    }
+
+    public function test_daily_quote_management_appears_in_admin_sidebar(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+
+        $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Daily Quote Management', false)
+            ->assertSee('data-sidebar-item="admin-management-daily-quote-management"', false);
+    }
 }

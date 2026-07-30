@@ -12,6 +12,7 @@
     $countryLabelClass = $countryLabelClass ?? 'text-xs font-semibold text-[#0B1F3A]';
     $optionLabelClass = $optionLabelClass ?? 'flex items-start gap-2 text-xs text-slate-700 cursor-pointer';
     $collapsibleCountries = $collapsibleCountries ?? true;
+    $wireModel = $wireModel ?? null;
 
     $countryPanels = [];
     foreach ($locationOptions['countries'] ?? [] as $country) {
@@ -97,7 +98,11 @@
                                 <label class="{{ $optionLabelClass }}">
                                     <input
                                         type="checkbox"
-                                        name="{{ $checkboxName }}"
+                                        @if ($wireModel)
+                                            wire:model="{{ $wireModel }}"
+                                        @else
+                                            name="{{ $checkboxName }}"
+                                        @endif
                                         value="{{ $jurisdictionKey }}"
                                         @checked(in_array($jurisdictionKey, $selectedKeys, true))
                                         class="{{ $checkboxClass }}"
@@ -123,7 +128,11 @@
                             <label class="{{ $optionLabelClass }}">
                                 <input
                                     type="checkbox"
-                                    name="{{ $checkboxName }}"
+                                    @if ($wireModel)
+                                        wire:model="{{ $wireModel }}"
+                                    @else
+                                        name="{{ $checkboxName }}"
+                                    @endif
                                     value="{{ $jurisdictionKey }}"
                                     @checked(in_array($jurisdictionKey, $selectedKeys, true))
                                     class="{{ $checkboxClass }}"
@@ -137,10 +146,10 @@
         </div>
     @endif
 
-    @error($inputName)
+    @error($wireModel ?: $inputName)
         <p class="mt-2 text-xs text-red-600">{{ $message }}</p>
     @enderror
-    @error($inputName.'.*')
+    @error(($wireModel ?: $inputName).'.*')
         <p class="mt-2 text-xs text-red-600">{{ $message }}</p>
     @enderror
 </div>

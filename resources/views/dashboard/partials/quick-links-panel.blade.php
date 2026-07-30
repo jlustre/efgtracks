@@ -4,7 +4,16 @@
     $categories = $quickLinks['categories'] ?? [];
     $libraryUrl = $quickLinks['library_url'] ?? null;
 
-    $cardClasses = 'group flex w-full items-start gap-3 rounded-lg border border-slate-300 bg-slate-100 p-4 text-left shadow-sm transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]';
+    // ROYGBIV gradients (inline so they always render without a Tailwind rebuild)
+    $rainbowGradients = [
+        ['background' => 'linear-gradient(135deg, #ef4444 0%, #dc2626 45%, #be123c 100%)', 'darkText' => false], // Red
+        ['background' => 'linear-gradient(135deg, #fb923c 0%, #f97316 45%, #c2410c 100%)', 'darkText' => false], // Orange
+        ['background' => 'linear-gradient(135deg, #fde047 0%, #facc15 45%, #ca8a04 100%)', 'darkText' => true],  // Yellow
+        ['background' => 'linear-gradient(135deg, #4ade80 0%, #22c55e 45%, #15803d 100%)', 'darkText' => false], // Green
+        ['background' => 'linear-gradient(135deg, #38bdf8 0%, #3b82f6 45%, #1d4ed8 100%)', 'darkText' => false], // Blue
+        ['background' => 'linear-gradient(135deg, #818cf8 0%, #6366f1 45%, #3730a3 100%)', 'darkText' => false], // Indigo
+        ['background' => 'linear-gradient(135deg, #c084fc 0%, #a855f7 45%, #7e22ce 100%)', 'darkText' => false], // Violet
+    ];
 @endphp
 
 @if ($links->isNotEmpty())
@@ -35,6 +44,17 @@
                     $categoryMeta = $categories[$categoryKey] ?? $categories['general'] ?? ['label' => 'General', 'accent' => 'bg-slate-100 text-slate-700 border-slate-200'];
                     $linkUrl = $link->resolvedAccessUrl();
                     $linkHost = $linkUrl ? parse_url($linkUrl, PHP_URL_HOST) : null;
+                    $theme = $rainbowGradients[$loop->index % count($rainbowGradients)];
+                    $darkText = $theme['darkText'];
+                    $titleClass = $darkText ? 'text-[#0B1F3A]' : 'text-white';
+                    $bodyClass = $darkText ? 'text-[#0B1F3A]/80' : 'text-white/90';
+                    $iconWrapClass = $darkText ? 'bg-[#0B1F3A]/10 text-[#0B1F3A]' : 'bg-white/20 text-white';
+                    $badgeClass = $darkText
+                        ? 'border-[#0B1F3A]/20 bg-white/55 text-[#0B1F3A]'
+                        : 'border-white/35 bg-white/20 text-white';
+                    $featuredClass = $darkText
+                        ? 'bg-[#0B1F3A]/10 text-[#0B1F3A]'
+                        : 'bg-white/25 text-white';
                 @endphp
 
                 @if ($linkUrl)
@@ -42,9 +62,10 @@
                         href="{{ $linkUrl }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="{{ $cardClasses }}"
+                        class="group flex w-full items-start gap-3 rounded-lg border border-black/5 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                        style="background: {{ $theme['background'] }};"
                     >
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B1F3A]/10 text-[#0B1F3A] transition group-hover:bg-[#C8A24A]/25">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full {{ $iconWrapClass }} transition group-hover:scale-105">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                             </svg>
@@ -52,13 +73,13 @@
 
                         <span class="min-w-0">
                             <span class="flex flex-wrap items-center gap-1.5">
-                                <span class="block text-sm font-semibold text-[#0B1F3A] group-hover:text-[#C8A24A]">{{ $link->title }}</span>
+                                <span class="block text-sm font-semibold {{ $titleClass }}">{{ $link->title }}</span>
                                 @if ($link->is_featured)
-                                    <span class="rounded-full bg-[#C8A24A]/15 px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-[#8A6A1F]">Featured</span>
+                                    <span class="rounded-full px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide {{ $featuredClass }}">Featured</span>
                                 @endif
                             </span>
 
-                            <span class="mt-0.5 block text-xs text-slate-500">
+                            <span class="mt-0.5 block text-xs {{ $bodyClass }}">
                                 @if (filled($link->description))
                                     {{ str($link->description)->limit(72) }}
                                 @elseif ($linkHost)
@@ -68,7 +89,7 @@
                                 @endif
                             </span>
 
-                            <span class="mt-1.5 inline-flex rounded-full border px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide {{ $categoryMeta['accent'] }}">
+                            <span class="mt-1.5 inline-flex rounded-full border px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide {{ $badgeClass }}">
                                 {{ $categoryMeta['label'] }}
                             </span>
                         </span>

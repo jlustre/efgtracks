@@ -28,7 +28,7 @@ class GoalReportController extends Controller
         $reports->sendEmail($request->user(), $period);
 
         return redirect()
-            ->route('goals.reports')
+            ->route('goals.index', ['tab' => 'reports'])
             ->with('goals_status', 'Performance report sent to your email.');
     }
 

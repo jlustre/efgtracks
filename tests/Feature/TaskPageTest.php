@@ -350,16 +350,19 @@ class TaskPageTest extends TestCase
             'high',
         ));
 
-        $response = $this->actingAs($member)
-            ->get(route('tasks.index'));
+        $this->actingAs($member)
+            ->get(route('tasks.index'))
+            ->assertOk()
+            ->assertSeeLivewire(\App\Livewire\Tasks\TasksPage::class)
+            ->assertSee('Schedule onboarding start date', false)
+            ->assertSee('Open My Onboarding', false);
 
-        $response->assertOk();
-
-        $payload = $response->viewData('taskManagementPayload');
+        $payload = app(TaskController::class)->workspaceFor($member)['taskManagementPayload'];
         $this->assertSame(1, $payload['stats']['total']);
         $this->assertSame(1, $payload['stats']['assignedToMe']);
         $this->assertSame('Schedule onboarding start date', $payload['tasks'][0]['title']);
         $this->assertStringContainsString('/onboarding', (string) ($payload['tasks'][0]['actionUrl'] ?? ''));
+        $this->assertSame('Open My Onboarding', $payload['tasks'][0]['actionLabel'] ?? null);
     }
 
     public function test_tasks_page_accepts_search_query_from_url(): void

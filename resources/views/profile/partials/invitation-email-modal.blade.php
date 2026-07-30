@@ -1,3 +1,7 @@
+@php
+    $useLivewire = $useLivewire ?? false;
+@endphp
+
 <template x-teleport="body">
     <div
         x-show="{{ $modalState }}"
@@ -14,18 +18,52 @@
                 <button type="button" class="rounded-md px-2 py-1 text-slate-500 hover:bg-slate-100" x-on:click="{{ $modalState }} = false">Close</button>
             </div>
 
-            <form method="POST" action="{{ route('profile.invitations.send', $invitation) }}" class="mt-5 space-y-4">
-                @csrf
+            <form
+                @if ($useLivewire)
+                    x-on:submit.prevent="
+                        window.tinymce?.triggerSave?.();
+                        $wire.sendInvitationEmail({{ $invitation->id }}, {
+                            recipient_email: $refs.recipientEmail.value,
+                            subject: $refs.subject.value,
+                            message: document.getElementById('{{ $inputPrefix }}_message')?.value ?? '',
+                        }).then(() => { {{ $modalState }} = false; });
+                    "
+                @else
+                    method="POST"
+                    action="{{ route('profile.invitations.send', $invitation) }}"
+                @endif
+                class="mt-5 space-y-4"
+            >
+                @unless ($useLivewire)
+                    @csrf
+                @endunless
 
                 <div>
                     <x-input-label for="{{ $inputPrefix }}_recipient_email" :value="__('To')" />
-                    <x-text-input id="{{ $inputPrefix }}_recipient_email" name="recipient_email" type="email" class="mt-1 block w-full" :value="old('recipient_email', $invitation->email)" required placeholder="new.member@example.com" />
+                    <x-text-input
+                        id="{{ $inputPrefix }}_recipient_email"
+                        name="recipient_email"
+                        type="email"
+                        class="mt-1 block w-full"
+                        :value="old('recipient_email', $invitation->email)"
+                        required
+                        placeholder="new.member@example.com"
+                        x-ref="recipientEmail"
+                    />
                     <x-input-error class="mt-2" :messages="$errors->get('recipient_email')" />
                 </div>
 
                 <div>
                     <x-input-label for="{{ $inputPrefix }}_subject" :value="__('Subject')" />
-                    <x-text-input id="{{ $inputPrefix }}_subject" name="subject" type="text" class="mt-1 block w-full" :value="old('subject', $emailPreview['subject'])" required />
+                    <x-text-input
+                        id="{{ $inputPrefix }}_subject"
+                        name="subject"
+                        type="text"
+                        class="mt-1 block w-full"
+                        :value="old('subject', $emailPreview['subject'])"
+                        required
+                        x-ref="subject"
+                    />
                     <x-input-error class="mt-2" :messages="$errors->get('subject')" />
                 </div>
 

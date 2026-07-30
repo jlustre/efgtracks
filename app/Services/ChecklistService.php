@@ -222,7 +222,7 @@ class ChecklistService
             ->keyBy(fn (UserChecklistTypeStart $record) => $record->checklistType?->code);
 
         return collect($this->memberFacingTypeCodes())
-            ->map(function (string $code) use ($member, $started): array {
+            ->map(function (string $code) use ($actor, $member, $started): array {
                 $type = ChecklistType::query()->where('code', $code)->first();
                 $record = $started->get($code);
 
@@ -408,6 +408,15 @@ class ChecklistService
     public function updateUserProgress(User $user, int $checklistId, bool $completed): void
     {
         abort_unless($this->activeChecklistExists($checklistId), 404);
+
+        $existing = ChecklistProgress::query()
+            ->where('user_id', $user->id)
+            ->where('checklist_id', $checklistId)
+            ->whereNull('mentor_assignment_id')
+            ->first();
+
+        // Confirmed items are locked — members cannot reopen or resubmit them.
+        abort_if($existing?->status === 'completed', 403);
 
         ChecklistProgress::query()->updateOrCreate(
             [

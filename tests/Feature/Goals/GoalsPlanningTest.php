@@ -99,6 +99,10 @@ class GoalsPlanningTest extends TestCase
 
         $this->actingAs($user)
             ->get(route('goals.plan'))
+            ->assertRedirect(route('goals.index', ['tab' => 'plan']));
+
+        $this->actingAs($user)
+            ->get(route('goals.index', ['tab' => 'plan']))
             ->assertOk()
             ->assertSee('Performance Planner', false)
             ->assertSee('Build your Success Blueprint', false);

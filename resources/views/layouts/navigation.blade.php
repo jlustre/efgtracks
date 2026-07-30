@@ -1,8 +1,4 @@
 @php
-    $linkClass = fn (bool $active) => 'efg-sidebar-top-link flex items-center rounded-md px-3 py-2 text-sm font-medium transition '.($active
-        ? 'bg-[#C8A24A] text-[#0B1F3A]'
-        : 'text-slate-200 hover:bg-white/10 hover:text-white');
-
     $childLinkClass = fn (bool $active) => 'efg-sidebar-child-link flex items-center rounded-md px-3 py-2 text-sm font-medium transition '.($active
         ? 'bg-white text-[#0B1F3A]'
         : 'text-slate-300 hover:bg-white/10 hover:text-white');
@@ -89,84 +85,46 @@
 
     $user = auth()->user()?->loadMissing('profile');
 
-    $topItems = [
-        ['label' => 'My Dashboard', 'route' => 'dashboard'],
-        ['label' => 'My Profile', 'route' => 'profile.edit', 'active' => ['profile.*']],
-        ['label' => 'Calendar', 'route' => 'calendar.index', 'active' => ['calendar.*']],
-    ];
-
-    $topItems = array_merge($topItems, [
-        ['label' => 'CFM Management', 'route' => 'team.cfms', 'access' => 'canAccessCfmManagement'],
-        ['label' => 'CFM Portal', 'route' => 'cfm.portal', 'access' => 'canAccessCfmPortal'],
-        ['label' => 'CFM Effectiveness', 'route' => 'cfm.effectiveness.index', 'permissions' => ['view CFM effectiveness'], 'active' => ['cfm.effectiveness.*']],
-    ]);
-
     $groups = [
         [
-            'label' => 'Trackers',
+            'label' => 'My Workspace',
+            'active' => ['dashboard', 'profile.*', 'tasks.*', 'invites.*', 'daily-activities.*', 'messages.*', 'calendar.*', 'bookings.my', 'bookings.calendar'],
             'items' => [
-                ['label' => 'My Tasks', 'route' => 'tasks.index'],
-                ['label' => 'My Onboarding', 'route' => 'onboarding.index'],
-                ['label' => 'Licensing Tracker', 'route' => 'licensing.index'],
-                ['label' => 'Compliance & Renewals', 'route' => 'compliance.index'],
-                ['label' => 'Field Apprenticeship', 'route' => 'apprenticeship.index'],
-                ['label' => 'CFM Training', 'route' => 'cfm-training.index'],
-                ['label' => 'Training Center', 'route' => 'training.index'],
-                ['label' => 'Production Dashboard', 'route' => 'team.production', 'active' => ['team.production']],
-                ['label' => 'Goals & Performance', 'route' => 'goals.index', 'permissions' => ['manage goals'], 'active' => ['goals.*']],
-                ['label' => 'Assessments', 'route' => 'assessments.index'],
-            ],
-        ],
-        [
-            'label' => 'Prospect Management',
-            'active' => ['team.prospects*', 'team.recruiting.*'],
-            'items' => [
-                ['label' => 'Summary', 'route' => 'team.prospects', 'permissions' => ['manage prospects'], 'active' => ['team.prospects']],
-                ['label' => 'Prospects', 'route' => 'team.prospects.screen', 'params' => ['prospects'], 'permissions' => ['manage prospects'], 'active' => ['team.prospects.screen'], 'active_params' => ['screen' => 'prospects']],
-                ['label' => 'Follow-Up Center', 'route' => 'team.prospects.follow-ups', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.follow-ups']],
-                ['label' => 'Activity Logs', 'route' => 'team.prospects.screen', 'params' => ['activity-logs'], 'permissions' => ['manage prospects'], 'active' => ['team.prospects.screen'], 'active_params' => ['screen' => 'activity-logs']],
-                ['label' => 'Recruiting Pipeline', 'route' => 'team.recruiting.index', 'permissions' => ['manage prospects'], 'active' => ['team.recruiting.*']],
-                ['label' => 'Sales Pipeline', 'route' => 'team.prospects.pipeline', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.pipeline']],
-                ['label' => 'Appointments', 'route' => 'team.prospects.appointments', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.appointments']],
-                ['label' => 'Access Manager', 'route' => 'team.prospects.access-manager', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.access-manager']],
-                ['label' => 'Analytics & Goals', 'route' => 'team.prospects.analytics', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.analytics']],
-                ['label' => 'AI Coach', 'route' => 'team.prospects.ai-coach', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.ai-coach']],
-                ['label' => 'Import Prospects', 'route' => 'team.prospects.import', 'permissions' => ['import prospects'], 'active' => ['team.prospects.import']],
-            ],
-        ],
-        [
-            'label' => 'My Team',
-            'items' => [
-                ['label' => 'Downline Dashboard', 'route' => 'team.index', 'permissions' => ['view own team']],
-                ['label' => 'Genealogy Tree', 'route' => 'team.tree', 'permissions' => ['view team tree']],
-                ['label' => 'Hierarchy Table', 'route' => 'team.hierarchy', 'permissions' => ['view team tree']],
-                ['label' => 'Org Chart', 'route' => 'team.org-chart', 'permissions' => ['view org chart']],
-                ['label' => 'Team Table', 'route' => 'team.table', 'permissions' => ['view team table']],
-                ['label' => 'My Directs', 'route' => 'team.directs', 'permissions' => ['view own team']],
-                ['label' => 'My Trainees', 'route' => 'team.trainees', 'permissions' => ['view team']],
-                ['label' => 'All Downlines', 'route' => 'team.downlines', 'permissions' => ['view team']],
-                ['label' => 'FNA Management', 'route' => 'team.fna.dashboard', 'permissions' => ['manage fna records']],
-            ],
-        ],
-        [
-            'label' => 'Communications',
-            'active' => ['messages.*', 'support.*'],
-            'items' => [
+                ['label' => 'My Dashboard', 'route' => 'dashboard'],
+                ['label' => 'My Profile', 'route' => 'profile.edit', 'active' => ['profile.*']],
+                ['label' => 'My Tasks', 'route' => 'tasks.index', 'active' => ['tasks.*']],
+                [
+                    'label' => 'My Invites',
+                    'route' => 'invites.index',
+                    'roles' => ['member', 'agency-owner', 'team-leader', 'certified-field-mentor'],
+                    'active' => ['invites.*'],
+                ],
+                ['label' => 'My Daily Activities', 'route' => 'daily-activities.index', 'active' => ['daily-activities.*']],
                 ['label' => 'My Messages', 'route' => 'messages.index', 'permissions' => ['view conversations'], 'active' => ['messages.*']],
-                ['label' => 'Help & Support', 'route' => 'support.index', 'permissions' => ['submit support ticket'], 'active' => ['support.*']],
-                ['label' => 'Communication Hub', 'route' => 'communications.index'],
-                ['label' => 'Leadership Desk', 'route' => 'communications.leadership'],
-                ['label' => 'Events', 'route' => 'events.index'],
-                ['label' => 'Mentor Scheduling', 'route' => 'bookings.dashboard', 'active' => ['bookings.*'], 'permissions' => ['view booking dashboard']],
-                ['label' => 'Notifications', 'route' => 'notifications.index'],
-                ['label' => 'Rank Advancement', 'route' => 'rank-advancement.index'],
-                ['label' => 'Recognition', 'route' => 'communications.recognition'],
-                ['label' => 'Campaigns', 'route' => 'communications.campaigns.index'],
+                ['label' => 'My Calendar', 'route' => 'calendar.index', 'active' => ['calendar.*']],
+                ['label' => 'My Appointments', 'route' => 'bookings.my', 'permissions' => ['view own bookings'], 'active' => ['bookings.my', 'bookings.calendar', 'bookings.dashboard', 'bookings.availability', 'bookings.event-types', 'bookings.links', 'bookings.requests', 'bookings.settings']],
             ],
         ],
         [
-            'label' => 'Resources',
+            'label' => 'My Progress',
+            'active' => ['onboarding.*', 'apprenticeship.*', 'licensing.*', 'compliance.*', 'assessments.*', 'rank-advancement.*', 'cfm-training.*', 'goals.*', 'team.production'],
             'items' => [
+                ['label' => 'My Onboarding', 'route' => 'onboarding.index', 'active' => ['onboarding.*']],
+                ['label' => 'Field Apprenticeship', 'route' => 'apprenticeship.index', 'active' => ['apprenticeship.*']],
+                ['label' => 'Licensing Tracker', 'route' => 'licensing.index', 'active' => ['licensing.*']],
+                ['label' => 'Compliance & Renewals', 'route' => 'compliance.index', 'active' => ['compliance.*']],
+                ['label' => 'Assessments', 'route' => 'assessments.index', 'active' => ['assessments.*']],
+                ['label' => 'Rank Advancement', 'route' => 'rank-advancement.index', 'active' => ['rank-advancement.*']],
+                ['label' => 'CFM Training', 'route' => 'cfm-training.index', 'active' => ['cfm-training.*']],
+                ['label' => 'Goals & Performance', 'route' => 'goals.index', 'permissions' => ['manage goals'], 'active' => ['goals.*']],
+                ['label' => 'Production Dashboard', 'route' => 'team.production', 'active' => ['team.production']],
+            ],
+        ],
+        [
+            'label' => 'Learning & Resources',
+            'active' => ['training.*', 'resources.*'],
+            'items' => [
+                ['label' => 'Training Center', 'route' => 'training.index', 'active' => ['training.*']],
                 ['label' => 'Library Home', 'route' => 'resources.index', 'active' => ['resources.index']],
                 ['label' => 'Documents', 'route' => 'resources.documents', 'active' => ['resources.documents']],
                 ['label' => 'Videos', 'route' => 'resources.videos', 'active' => ['resources.videos']],
@@ -175,17 +133,88 @@
             ],
         ],
         [
+            'label' => 'CRM Funnel System',
+            'active' => ['crm.*'],
+            'items' => [
+                ['label' => 'CRM Dashboard', 'route' => 'crm.index', 'permissions' => ['view crm funnels'], 'active' => ['crm.index']],
+                ['label' => 'Consultant Tracker', 'route' => 'crm.consultants', 'permissions' => ['view crm funnels'], 'active' => ['crm.consultants']],
+                ['label' => 'Leads & Prospects', 'route' => 'crm.funnels.show', 'params' => ['lead-prospect'], 'permissions' => ['view crm funnels'], 'active' => ['crm.funnels.show'], 'active_params' => ['pipeline' => 'lead-prospect']],
+                ['label' => 'Sales Funnel', 'route' => 'crm.funnels.show', 'params' => ['sales'], 'permissions' => ['view crm funnels'], 'active' => ['crm.funnels.show'], 'active_params' => ['pipeline' => 'sales']],
+                ['label' => 'Recruiting Funnel', 'route' => 'crm.funnels.show', 'params' => ['recruiting'], 'permissions' => ['view crm funnels'], 'active' => ['crm.funnels.show'], 'active_params' => ['pipeline' => 'recruiting']],
+                ['label' => 'Onboarding Funnel', 'route' => 'crm.funnels.show', 'params' => ['onboarding'], 'permissions' => ['view crm funnels'], 'active' => ['crm.funnels.show'], 'active_params' => ['pipeline' => 'onboarding']],
+                ['label' => 'FAP Funnel', 'route' => 'crm.funnels.show', 'params' => ['fap'], 'permissions' => ['view crm funnels'], 'active' => ['crm.funnels.show'], 'active_params' => ['pipeline' => 'fap']],
+                ['label' => 'Licensing Funnel', 'route' => 'crm.funnels.show', 'params' => ['licensing'], 'permissions' => ['view crm funnels'], 'active' => ['crm.funnels.show'], 'active_params' => ['pipeline' => 'licensing']],
+                ['label' => 'Compliance Pipeline', 'route' => 'crm.funnels.show', 'params' => ['compliance'], 'permissions' => ['view crm funnels'], 'active' => ['crm.funnels.show'], 'active_params' => ['pipeline' => 'compliance']],
+                ['label' => 'Contracting Pipeline', 'route' => 'crm.funnels.show', 'params' => ['contracting'], 'permissions' => ['view crm funnels'], 'active' => ['crm.funnels.show'], 'active_params' => ['pipeline' => 'contracting']],
+                ['label' => 'Pipelines & Stages', 'route' => 'crm.pipelines.compare', 'permissions' => ['view crm funnels'], 'active' => ['crm.pipelines.compare']],
+            ],
+        ],
+        [
+            'label' => 'Prospect Management',
+            'active' => ['team.prospects*', 'team.recruiting.*', 'team.fna.*'],
+            'items' => [
+                ['label' => 'Summary', 'route' => 'team.prospects', 'permissions' => ['manage prospects'], 'active' => ['team.prospects']],
+                ['label' => 'Prospects', 'route' => 'team.prospects.screen', 'params' => ['prospects'], 'permissions' => ['manage prospects'], 'active' => ['team.prospects.screen'], 'active_params' => ['screen' => 'prospects']],
+                ['label' => 'Follow-Up Center', 'route' => 'team.prospects.follow-ups', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.follow-ups']],
+                ['label' => 'Activity Logs', 'route' => 'team.prospects.screen', 'params' => ['activity-logs'], 'permissions' => ['manage prospects'], 'active' => ['team.prospects.screen'], 'active_params' => ['screen' => 'activity-logs']],
+                ['label' => 'Recruiting Pipeline', 'route' => 'team.recruiting.index', 'permissions' => ['manage prospects'], 'active' => ['team.recruiting.*']],
+                ['label' => 'Sales Pipeline', 'route' => 'team.prospects.pipeline', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.pipeline']],
+                ['label' => 'Appointments', 'route' => 'team.prospects.appointments', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.appointments']],
+                ['label' => 'FNA Management', 'route' => 'team.fna.dashboard', 'permissions' => ['manage fna records'], 'active' => ['team.fna.*']],
+                ['label' => 'Access Manager', 'route' => 'team.prospects.access-manager', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.access-manager']],
+                ['label' => 'Analytics & Goals', 'route' => 'team.prospects.analytics', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.analytics']],
+                ['label' => 'AI Coach', 'route' => 'team.prospects.ai-coach', 'permissions' => ['manage prospects'], 'active' => ['team.prospects.ai-coach']],
+                ['label' => 'Import Prospects', 'route' => 'team.prospects.import', 'permissions' => ['import prospects'], 'active' => ['team.prospects.import']],
+            ],
+        ],
+        [
+            'label' => 'My Team',
+            'active' => ['team.index', 'team.tree', 'team.hierarchy', 'team.org-chart', 'team.directs', 'team.downlines'],
+            'items' => [
+                ['label' => 'Downline Dashboard', 'route' => 'team.index', 'permissions' => ['view own team'], 'active' => ['team.index']],
+                ['label' => 'My Directs', 'route' => 'team.directs', 'permissions' => ['view own team'], 'active' => ['team.directs']],
+                ['label' => 'All Downlines', 'route' => 'team.downlines', 'permissions' => ['view team table'], 'active' => ['team.downlines']],
+                ['label' => 'Genealogy Tree', 'route' => 'team.tree', 'permissions' => ['view team tree'], 'active' => ['team.tree']],
+                ['label' => 'Hierarchy Table', 'route' => 'team.hierarchy', 'permissions' => ['view team tree'], 'active' => ['team.hierarchy']],
+                ['label' => 'Org Chart', 'route' => 'team.org-chart', 'permissions' => ['view org chart'], 'active' => ['team.org-chart']],
+            ],
+        ],
+        [
+            'label' => 'Mentoring & CFM',
+            'active' => ['team.cfms*', 'cfm.portal*', 'cfm.effectiveness.*', 'team.trainees', 'bookings.dashboard', 'bookings.availability', 'bookings.event-types', 'bookings.links', 'bookings.requests', 'bookings.settings'],
+            'items' => [
+                ['label' => 'CFM Portal', 'route' => 'cfm.portal', 'access' => 'canAccessCfmPortal', 'active' => ['cfm.portal*']],
+                ['label' => 'CFM Management', 'route' => 'team.cfms', 'access' => 'canAccessCfmManagement', 'active' => ['team.cfms*']],
+                ['label' => 'CFM Effectiveness', 'route' => 'cfm.effectiveness.index', 'permissions' => ['view CFM effectiveness'], 'active' => ['cfm.effectiveness.*']],
+                ['label' => 'My Trainees', 'route' => 'team.trainees', 'permissions' => ['view team'], 'active' => ['team.trainees']],
+                ['label' => 'Mentor Scheduling', 'route' => 'bookings.dashboard', 'permissions' => ['view booking dashboard'], 'active' => ['bookings.dashboard', 'bookings.availability', 'bookings.event-types', 'bookings.links', 'bookings.requests', 'bookings.settings']],
+            ],
+        ],
+        [
+            'label' => 'Communications',
+            'active' => ['support.*', 'communications.*', 'notifications.*', 'events.*'],
+            'items' => [
+                ['label' => 'Notifications', 'route' => 'notifications.index', 'active' => ['notifications.*']],
+                ['label' => 'Help & Support', 'route' => 'support.index', 'permissions' => ['submit support ticket'], 'active' => ['support.*']],
+                ['label' => 'Communication Hub', 'route' => 'communications.index', 'active' => ['communications.index']],
+                ['label' => 'Leadership Desk', 'route' => 'communications.leadership', 'active' => ['communications.leadership']],
+                ['label' => 'Campaigns', 'route' => 'communications.campaigns.index', 'active' => ['communications.campaigns.*']],
+                ['label' => 'Recognition', 'route' => 'communications.recognition', 'active' => ['communications.recognition']],
+                ['label' => 'Events', 'route' => 'events.index', 'active' => ['events.*']],
+            ],
+        ],
+        [
             'label' => 'Admin Management',
             'active' => ['admin.*'],
             'items' => [
                 ['label' => 'Admin Dashboard', 'route' => 'admin.index', 'active' => ['admin.index'], 'roles' => ['super-admin', 'admin', 'agency-owner', 'team-leader', 'certified-field-mentor', 'trainer']],
+                ['label' => 'CRM Pipelines & Stages', 'route' => 'admin.crm.pipelines', 'permissions' => ['manage crm funnels'], 'active' => ['admin.crm.*']],
                 ['label' => 'Support Queue', 'route' => 'admin.support.index', 'permissions' => ['view all support tickets'], 'active' => ['admin.support.*']],
                 ['label' => 'User Management', 'route' => 'admin.users.index', 'active' => ['admin.users.*'], 'roles' => ['super-admin', 'admin', 'agency-owner']],
                 ['label' => 'Roles & Permissions', 'route' => 'admin.roles.index', 'permissions' => ['manage roles']],
-                ['label' => 'Backup Operations', 'route' => 'admin.backups.index', 'active' => ['admin.backups.*'], 'roles' => ['super-admin'], 'permissions' => ['view backups']],
+                ['label' => 'Teams', 'route' => 'admin.management.resource.index', 'params' => ['teams'], 'active_resource' => 'teams', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Ranks', 'route' => 'admin.management.resource.index', 'params' => ['ranks'], 'active_resource' => 'ranks', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Profile Completion Fields', 'route' => 'admin.management.resource.index', 'params' => ['profile-completion-fields'], 'active_resource' => 'profile-completion-fields', 'roles' => ['super-admin', 'admin']],
-                ['label' => 'Teams', 'route' => 'admin.management.resource.index', 'params' => ['teams'], 'active_resource' => 'teams', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Task Categories', 'route' => 'admin.management.resource.index', 'params' => ['task-categories'], 'active_resource' => 'task-categories', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Tasks', 'route' => 'admin.management.resource.index', 'params' => ['tasks'], 'active_resource' => 'tasks', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Task Assignments', 'route' => 'admin.management.resource.index', 'params' => ['task-users'], 'active_resource' => 'task-users', 'roles' => ['super-admin', 'admin']],
@@ -198,9 +227,11 @@
                 ['label' => 'Bookings', 'route' => 'admin.management.resource.index', 'params' => ['bookings'], 'active_resource' => 'bookings', 'roles' => ['super-admin', 'admin', 'agency-owner']],
                 ['label' => 'Email Templates', 'route' => 'admin.management.resource.index', 'params' => ['email-templates'], 'active_resource' => 'email-templates', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Email Template Tokens', 'route' => 'admin.management.resource.index', 'params' => ['email-template-tokens'], 'active_resource' => 'email-template-tokens', 'roles' => ['super-admin', 'admin']],
+                ['label' => 'Daily Quote Management', 'route' => 'admin.management.resource.index', 'params' => ['daily-quotes'], 'active_resource' => 'daily-quotes', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Training Setup', 'route' => 'admin.training.index', 'active' => ['admin.training.*'], 'permissions' => ['manage training']],
                 ['label' => 'CFM Certification', 'route' => 'admin.cfm.index', 'permissions' => ['manage CFM certification']],
                 ['label' => 'All Setup Tables', 'route' => 'admin.management.index', 'active' => ['admin.management.index'], 'roles' => ['super-admin', 'admin']],
+                ['label' => 'Backup Operations', 'route' => 'admin.backups.index', 'active' => ['admin.backups.*'], 'roles' => ['super-admin'], 'permissions' => ['view backups']],
                 ['label' => 'Admin Settings', 'route' => 'admin.settings', 'roles' => ['super-admin', 'admin', 'agency-owner']],
             ],
         ],
@@ -227,27 +258,6 @@
         .efg-sidebar-group-button[data-open="true"] .efg-sidebar-group-icon { background: rgb(200 162 74 / .2); color: #C8A24A; }
         .efg-sidebar-group-button[data-open="true"] svg { transform: rotate(180deg); }
     </style>
-
-    @foreach ($topItems as $item)
-        @continue(! $canSee($item))
-
-        @php
-            $itemKey = 'top-'.str($item['label'])->slug();
-        @endphp
-
-        <a
-            href="{{ route($item['route'], $item['params'] ?? []) }}"
-            wire:navigate
-            class="{{ $linkClass($isActive($item)) }}"
-            data-sidebar-link
-            data-sidebar-group=""
-            data-sidebar-item="{{ $itemKey }}"
-            data-active-strict="{{ $activeIsStrict($item) ? 'true' : 'false' }}"
-            @if ($isActive($item)) data-server-active-item="{{ $itemKey }}" @endif
-        >
-            {{ $item['label'] }}
-        </a>
-    @endforeach
 
     @foreach ($groups as $group)
         @php

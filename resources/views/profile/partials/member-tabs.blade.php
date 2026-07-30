@@ -1,10 +1,15 @@
 @php
     $isOwnProfile = $isOwnProfile ?? true;
+    $useLivewire = $useLivewire ?? false;
     $hasNonEfgValidationErrors = $errors->any() && collect($errors->keys())->contains(
-        fn (string $key): bool => ! in_array($key, ['efg_associate_id', 'efg_invite_link'], true)
+        fn (string $key): bool => ! in_array($key, ['efg_associate_id', 'efg_invite_link', 'efgAssociateId', 'efgInviteLink'], true)
             && ! str_starts_with($key, 'insurance_licenses')
+            && ! str_starts_with($key, 'insuranceLicenses')
     );
-    $hasLicenseValidationErrors = $errors->has('insurance_licenses') || $errors->has('insurance_licenses.*');
+    $hasLicenseValidationErrors = $errors->has('insurance_licenses')
+        || $errors->has('insurance_licenses.*')
+        || $errors->has('insuranceLicenses')
+        || $errors->has('insuranceLicenses.*');
     $tabs = [
         'profile' => 'Profile Details',
         'licenses' => 'Licenses',
@@ -12,20 +17,24 @@
         'recruits' => 'Recruits',
         'annual-premium' => 'Annual Premium',
     ];
+    $initialTab = $useLivewire ? ($tab ?? 'profile') : request('tab', 'profile');
 @endphp
 
 <section
     x-data="{
-        activeTab: @js(request('tab', 'profile')),
+        activeTab: @if ($useLivewire) @entangle('tab') @else @js($initialTab) @endif,
         profileSaving: false,
         licensesSaving: false,
-        editCountryId: @js((string) old('country_id', $user->profile?->country_id ?? '')),
-        editProvinceId: @js((string) old('state_province_id', $user->profile?->state_province_id ?? '')),
+        editCountryId: @js((string) ($useLivewire ? ($countryId ?? '') : old('country_id', $user->profile?->country_id ?? ''))),
+        editProvinceId: @js((string) ($useLivewire ? ($stateProvinceId ?? '') : old('state_province_id', $user->profile?->state_province_id ?? ''))),
         editProvinces: @js($profileContext['locationOptions']['provincesByCountryId']),
         get editProvinceOptions() {
             return this.editProvinces[String(this.editCountryId)] || {};
         },
         syncProvinceSelect(selectId = 'state_province_id') {
+            if (! window.rebuildProvinceSelectOptions) {
+                return;
+            }
             const next = window.rebuildProvinceSelectOptions(selectId, this.editProvinceOptions, this.editProvinceId);
             if (next !== this.editProvinceId) {
                 this.editProvinceId = next;
@@ -37,18 +46,41 @@
         submitProfileForm() {
             this.profileSaving = true;
         },
+        setActiveTab(tab) {
+            this.activeTab = tab;
+            const url = new URL(window.location.href);
+            if (tab === 'profile') {
+                url.searchParams.delete('tab');
+            } else {
+                url.searchParams.set('tab', tab);
+            }
+            history.replaceState({}, '', url);
+        },
     }"
     x-init="
         $nextTick(() => syncProvinceSelect('state_province_id'));
-        @if (session('licenses_feedback') || $hasLicenseValidationErrors)
-            activeTab = 'licenses';
-            $nextTick(() => document.getElementById('member-licenses-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-        @elseif (session('production_feedback') || collect($errors->keys())->intersect(['description', 'policy_reference', 'annual_premium', 'posted_at'])->isNotEmpty())
-            activeTab = 'annual-premium';
-            $nextTick(() => document.getElementById('member-production-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-        @elseif (session('profile_feedback') || $hasNonEfgValidationErrors)
-            activeTab = 'profile';
-            $nextTick(() => document.getElementById('member-profile-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+        @if ($useLivewire)
+            @if ($licensesFeedback || $hasLicenseValidationErrors)
+                activeTab = 'licenses';
+                $nextTick(() => document.getElementById('member-licenses-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+            @elseif ($productionFeedback || collect($errors->keys())->intersect(['productionDescription', 'productionPolicyReference', 'productionAnnualPremium', 'productionPostedAt'])->isNotEmpty())
+                activeTab = 'annual-premium';
+                $nextTick(() => document.getElementById('member-production-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+            @elseif ($profileFeedback || $hasNonEfgValidationErrors)
+                activeTab = 'profile';
+                $nextTick(() => document.getElementById('member-profile-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+            @endif
+        @else
+            @if (session('licenses_feedback') || $hasLicenseValidationErrors)
+                activeTab = 'licenses';
+                $nextTick(() => document.getElementById('member-licenses-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+            @elseif (session('production_feedback') || collect($errors->keys())->intersect(['description', 'policy_reference', 'annual_premium', 'posted_at'])->isNotEmpty())
+                activeTab = 'annual-premium';
+                $nextTick(() => document.getElementById('member-production-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+            @elseif (session('profile_feedback') || $hasNonEfgValidationErrors)
+                activeTab = 'profile';
+                $nextTick(() => document.getElementById('member-profile-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+            @endif
         @endif
     "
     class="rounded-lg border border-slate-200 bg-white shadow-sm"
@@ -58,7 +90,7 @@
             @foreach ($tabs as $key => $label)
                 <button
                     type="button"
-                    @click="activeTab = @js($key)"
+                    @click="setActiveTab(@js($key))"
                     :class="activeTab === @js($key)
                         ? 'border-[#C8A24A] bg-white text-[#0B1F3A] shadow-sm'
                         : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-[#0B1F3A]'"
@@ -93,6 +125,7 @@
                 'user' => $user,
                 'isOwnProfile' => $isOwnProfile,
                 'profileContext' => $profileContext,
+                'useLivewire' => $useLivewire,
             ])
         </div>
 
@@ -187,6 +220,7 @@
                 @include('profile.partials.production-entry-form', [
                     'user' => $user,
                     'isOwnProfile' => $isOwnProfile,
+                    'useLivewire' => $useLivewire,
                 ])
             @endif
 

@@ -155,7 +155,7 @@ class GoalWizard extends Component
 
         session()->flash('goals_status', "Goal \"{$goal->name}\" created successfully.");
 
-        $this->redirect(route('goals.index'), navigate: true);
+        $this->dispatch('goals-goal-created');
     }
 
     public function evaluateSmart(): void
@@ -193,6 +193,7 @@ class GoalWizard extends Component
             'hierarchyLevels' => config('goals.hierarchy_levels', []),
             'measurementTypes' => config('goals.measurement_types', []),
             'metrics' => $metrics,
+            'fieldHelp' => config('goals-planning.wizard_fields', []),
             'partners' => $this->accountabilityPartnerOptions(),
             'parentGoals' => Goal::query()
                 ->where('user_id', auth()->id())

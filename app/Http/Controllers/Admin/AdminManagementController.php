@@ -117,11 +117,12 @@ class AdminManagementController extends Controller
 
         $validChecklistTypeIds = $checklistTypes->pluck('id')->map(fn (int $id): string => (string) $id)->all();
 
+        $hasSoftDeletes = $this->hasColumn($config['table'], 'deleted_at');
+
         $records = DB::table($config['table'])
             ->when($resource === 'resources', fn ($query) => $query->where('type', 'document'))
-            ->when($trashed === 'with', fn ($query) => $query)
-            ->when($trashed === 'only', fn ($query) => $query->whereNotNull('deleted_at'))
-            ->when($trashed !== 'only', fn ($query) => $query->whereNull('deleted_at'))
+            ->when($hasSoftDeletes && $trashed === 'only', fn ($query) => $query->whereNotNull('deleted_at'))
+            ->when($hasSoftDeletes && $trashed !== 'only' && $trashed !== 'with', fn ($query) => $query->whereNull('deleted_at'))
             ->when(
                 $resource === 'resources' && $category !== '' && \App\Support\ResourceDocumentCategories::isValid($category),
                 fn ($query) => $query->where('category', $category),
@@ -494,6 +495,7 @@ class AdminManagementController extends Controller
             'checklist-types' => File::put($this->seederPath($resource), $this->buildChecklistTypeSeeder()),
             'task-categories' => File::put($this->seederPath($resource), $this->buildTaskCategorySeeder()),
             'tasks' => File::put($this->seederPath($resource), $this->buildTaskSeeder()),
+            'daily-quotes' => File::put($this->seederPath($resource), $this->buildDailyQuoteSeeder()),
         };
 
         return redirect()
@@ -904,7 +906,7 @@ class AdminManagementController extends Controller
             in_array($key, ['training-categories', 'training-modules', 'training-lessons', 'assessments', 'questions', 'answers'], true) => 'training',
             in_array($key, ['calendar-categories', 'calendar-event-types', 'calendar-events', 'events'], true) => 'calendar',
             in_array($key, ['booking-event-types', 'booking-links', 'bookings'], true) => 'booking',
-            in_array($key, ['announcements', 'email-templates', 'email-template-tokens'], true) => 'communication',
+            in_array($key, ['announcements', 'email-templates', 'email-template-tokens', 'daily-quotes'], true) => 'communication',
             in_array($key, ['notification-types', 'notification-triggers', 'notification-templates', 'notifications', 'notification-escalation-rules'], true) => 'notifications',
             in_array($key, ['teams', 'profile-completion-fields', 'task-categories', 'tasks', 'task-users'], true) => 'organization',
             $key === 'resources' => 'resources',
@@ -1009,7 +1011,7 @@ class AdminManagementController extends Controller
 
     private function isSeederUpdatableResource(string $resource): bool
     {
-        return in_array($resource, ['email-templates', 'email-template-tokens', 'checklists', 'checklist-types', 'task-categories', 'tasks'], true);
+        return in_array($resource, ['email-templates', 'email-template-tokens', 'checklists', 'checklist-types', 'task-categories', 'tasks', 'daily-quotes'], true);
     }
 
     private function canUpdateSeeder(string $resource): bool
@@ -1018,7 +1020,7 @@ class AdminManagementController extends Controller
             return false;
         }
 
-        if (in_array($resource, ['checklists', 'checklist-types', 'task-categories', 'tasks'], true)) {
+        if (in_array($resource, ['checklists', 'checklist-types', 'task-categories', 'tasks', 'daily-quotes'], true)) {
             return auth()->user()->hasAnyRole(['super-admin', 'admin']);
         }
 
@@ -1043,6 +1045,7 @@ class AdminManagementController extends Controller
             'checklist-types' => database_path('seeders/ChecklistTypeSeeder.php'),
             'task-categories' => database_path('seeders/TaskCategorySeeder.php'),
             'tasks' => database_path('seeders/TaskSeeder.php'),
+            'daily-quotes' => database_path('seeders/DailyQuoteSeeder.php'),
         };
     }
 
@@ -1560,6 +1563,55 @@ class TaskCategorySeeder extends Seeder
 PHP;
     }
 
+    private function buildDailyQuoteSeeder(): string
+    {
+        $quotes = DB::table('daily_quotes')
+            ->whereNull('deleted_at')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get(['quote', 'author', 'is_active', 'sort_order']);
+
+        $exportedQuotes = $this->exportPhpArray(
+            $quotes->map(fn (object $quote): array => [
+                'quote' => $quote->quote,
+                'author' => $quote->author,
+                'is_active' => (bool) $quote->is_active,
+                'sort_order' => (int) $quote->sort_order,
+            ])->all(),
+            2,
+        );
+
+        return <<<PHP
+<?php
+
+namespace Database\\Seeders;
+
+use App\\Models\\DailyQuote;
+use Illuminate\\Database\\Seeder;
+
+class DailyQuoteSeeder extends Seeder
+{
+    public function run(): void
+    {
+        \$quotes = {$exportedQuotes};
+
+        foreach (\$quotes as \$index => \$entry) {
+            DailyQuote::query()->withTrashed()->updateOrCreate(
+                ['quote' => \$entry['quote']],
+                [
+                    'author' => \$entry['author'] ?? null,
+                    'is_active' => (bool) (\$entry['is_active'] ?? true),
+                    'sort_order' => (int) (\$entry['sort_order'] ?? (\$index + 1)),
+                    'deleted_at' => null,
+                ],
+            );
+        }
+    }
+}
+
+PHP;
+    }
+
     private function buildTaskSeeder(): string
     {
         $tasks = DB::table('tasks')
@@ -1815,6 +1867,23 @@ PHP;
                     ['name' => 'sort_order', 'label' => 'Sort Order', 'type' => 'number', 'rules' => ['required', 'integer', 'min:0']],
                     ['name' => 'description', 'label' => 'Description', 'type' => 'textarea', 'rules' => ['nullable', 'string']],
                     ['name' => 'is_active', 'label' => 'Active', 'type' => 'boolean', 'rules' => ['required', 'boolean']],
+                ],
+            ],
+            'daily-quotes' => [
+                'table' => 'daily_quotes',
+                'label' => 'Daily Quotes',
+                'description' => 'Manage inspirational quotes shown on My Dashboard. Active quotes rotate automatically each day.',
+                'order_by' => 'sort_order',
+                'order_direction' => 'asc',
+                'sortable' => true,
+                'sort_columns' => ['sort_order', 'author', 'created_at'],
+                'search' => ['quote', 'author'],
+                'columns' => ['quote', 'author', 'sort_order'],
+                'fields' => [
+                    ['name' => 'quote', 'label' => 'Quote', 'type' => 'textarea', 'rules' => ['required', 'string', 'max:2000']],
+                    ['name' => 'author', 'label' => 'Author', 'type' => 'text', 'rules' => ['nullable', 'string', 'max:255']],
+                    ['name' => 'sort_order', 'label' => 'Sort Order', 'type' => 'number', 'help' => 'Lower numbers appear earlier in the daily rotation sequence.', 'rules' => ['required', 'integer', 'min:0']],
+                    ['name' => 'is_active', 'label' => 'Active', 'type' => 'boolean', 'help' => 'Only active quotes appear on My Dashboard.', 'rules' => ['required', 'boolean']],
                 ],
             ],
             'profile-completion-fields' => $this->profileCompletionFieldsResource(),

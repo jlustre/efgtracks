@@ -26,14 +26,20 @@
             </div>
 
             <div class="mt-6 grid gap-4 md:grid-cols-2">
-                <div>
-                    <x-input-label for="target_value" value="Target value" />
+                <div class="overflow-visible">
+                    <div class="flex items-center gap-2">
+                        <x-input-label for="target_value" value="Target value" />
+                        <x-checklist-description-help :text="$fieldHelp['plan_target_value']['description'] ?? null" :examples="$fieldHelp['plan_target_value']['examples'] ?? []" />
+                    </div>
                     <x-text-input id="target_value" type="number" step="0.01" wire:model.live="targetValue" class="mt-1 block w-full" placeholder="{{ $planningType === 'income' ? '100000' : '24' }}" />
                     <x-input-error :messages="$errors->get('targetValue')" />
                 </div>
                 @if ($planningType === 'rank')
-                    <div>
-                        <x-input-label for="target_rank" value="Target rank" />
+                    <div class="overflow-visible">
+                        <div class="flex items-center gap-2">
+                            <x-input-label for="target_rank" value="Target rank" />
+                            <x-checklist-description-help :text="$fieldHelp['target_rank']['description'] ?? null" :examples="$fieldHelp['target_rank']['examples'] ?? []" />
+                        </div>
                         <select id="target_rank" wire:model="targetRank" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             @foreach ($rankOptions as $rank)
                                 <option value="{{ $rank }}">{{ $rank }}</option>
@@ -41,12 +47,18 @@
                         </select>
                     </div>
                 @endif
-                <div>
-                    <x-input-label for="plan_name" value="Plan name" />
+                <div class="overflow-visible">
+                    <div class="flex items-center gap-2">
+                        <x-input-label for="plan_name" value="Plan name" />
+                        <x-checklist-description-help :text="$fieldHelp['plan_name']['description'] ?? null" :examples="$fieldHelp['plan_name']['examples'] ?? []" />
+                    </div>
                     <x-text-input id="plan_name" wire:model="planName" class="mt-1 block w-full" />
                 </div>
-                <div>
-                    <x-input-label for="deadline_at" value="Deadline" />
+                <div class="overflow-visible">
+                    <div class="flex items-center gap-2">
+                        <x-input-label for="deadline_at" value="Deadline" />
+                        <x-checklist-description-help :text="$fieldHelp['plan_deadline']['description'] ?? null" :examples="$fieldHelp['plan_deadline']['examples'] ?? []" />
+                    </div>
                     <x-text-input id="deadline_at" type="date" wire:model="deadlineAt" class="mt-1 block w-full" />
                 </div>
             </div>

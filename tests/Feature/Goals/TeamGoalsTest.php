@@ -34,6 +34,10 @@ class TeamGoalsTest extends TestCase
 
         $this->actingAs($leader)
             ->get(route('goals.team'))
+            ->assertRedirect(route('goals.index', ['tab' => 'team']));
+
+        $this->actingAs($leader)
+            ->get(route('goals.index', ['tab' => 'team']))
             ->assertOk()
             ->assertSee('Team Goals', false)
             ->assertSee('Team goal visibility', false)
@@ -45,8 +49,14 @@ class TeamGoalsTest extends TestCase
         $recruit = User::factory()->create();
         $recruit->assignRole('new-recruit');
 
+        $recruit->syncRoles(['new-recruit']);
+
         $this->actingAs($recruit)
             ->get(route('goals.team'))
+            ->assertForbidden();
+
+        $this->actingAs($recruit)
+            ->get(route('goals.index', ['tab' => 'team']))
             ->assertForbidden();
     }
 

@@ -1,5 +1,8 @@
 @php
-    $profileFeedback = session('profile_feedback');
+    $useLivewire = $useLivewire ?? false;
+    $profileFeedback = $useLivewire
+        ? ($profileFeedback ?? null)
+        : session('profile_feedback');
 @endphp
 
 @if ($profileFeedback)
@@ -24,7 +27,7 @@
             @endforeach
         </ul>
     </div>
-@elseif ($errors->any() && ! $profileFeedback)
+@elseif ($errors->any() && ! $profileFeedback && ! $useLivewire)
     <div id="member-profile-feedback" class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
         <p class="font-semibold text-red-900">Could not save profile</p>
         <ul class="mt-2 list-disc list-inside space-y-1">

@@ -306,6 +306,40 @@ class DashboardActivityTest extends TestCase
 
         $this->assertNotNull($quote);
         $this->assertNotSame('', $quote['quote']);
+        $this->assertArrayHasKey('quotes', $quote);
+        $this->assertGreaterThan(1, $quote['total']);
+        $this->assertCount($quote['total'], $quote['quotes']);
+    }
+
+    public function test_daily_quote_rotates_by_calendar_day(): void
+    {
+        $service = app(DailyQuoteService::class);
+
+        $dayOne = $service->forDate(now()->startOfYear());
+        $dayTwo = $service->forDate(now()->startOfYear()->addDay());
+
+        $this->assertNotNull($dayOne);
+        $this->assertNotNull($dayTwo);
+        $this->assertNotSame($dayOne['quote'], $dayTwo['quote']);
+
+        $this->assertSame(
+            $dayOne['quote'],
+            $service->forDate(now()->startOfYear())['quote'],
+        );
+    }
+
+    public function test_dashboard_daily_quote_exposes_prev_next_controls(): void
+    {
+        $user = $this->createMember('quote.nav@example.com');
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Daily Quote', false)
+            ->assertSee('Previous quote', false)
+            ->assertSee('Next quote', false)
+            ->assertSee('x-on:click="prev()"', false)
+            ->assertSee('x-on:click="next()"', false);
     }
 
     public function test_home_service_returns_progress_trackers(): void

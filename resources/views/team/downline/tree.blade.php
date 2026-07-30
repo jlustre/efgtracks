@@ -10,7 +10,7 @@
                 <div class="flex flex-wrap gap-2">
                     <button type="button" x-on:click="compact = ! compact" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-3 py-2 text-sm font-semibold text-[#0B1F3A]">Compact</button>
                     <a href="{{ route('team.hierarchy') }}" class="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">Hierarchy Table</a>
-                    <a href="{{ route('team.table') }}" class="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">Flat Table</a>
+                    <a href="{{ route('team.downlines') }}" class="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">All Downlines</a>
                 </div>
             </div>
         </div>
@@ -147,7 +147,7 @@
                                             <a href="{{ route('team.member.tree', $child['id']) }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Direct Recruits</a>
                                             <a href="{{ route('licensing.index') }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Licensing Progress</a>
                                             <a href="{{ route('training.index') }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Training Progress</a>
-                                            <a href="{{ route('team.table', ['search' => $child['name']]) }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">Open In Table View</a>
+                                            <a href="{{ route('team.downlines', ['search' => $child['name']]) }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">Open In All Downlines</a>
                                         </div>
                                     </div>
                                 </div>

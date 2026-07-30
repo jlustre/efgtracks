@@ -3,7 +3,7 @@
         headline="Confirm Secure Access"
         intro="For sensitive actions, EFGTrack asks you to confirm your password before continuing."
         title="Confirm Password"
-        subtitle="Protected area &middot; account verification"
+        subtitle="Protected area · account verification"
     >
         <p class="mb-5 rounded-2xl border border-[#D4AF37]/20 bg-[#131316] p-4 text-sm leading-6 text-slate-300">
             This is a secure area of the portal. Please confirm your password before continuing.

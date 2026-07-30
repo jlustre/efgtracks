@@ -26,13 +26,68 @@
             </div>
 
             @if (filled($quote))
-                <blockquote class="max-w-md rounded-lg border border-white/10 bg-white/5 p-4 lg:mt-0">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Daily Quote</p>
-                    <p class="mt-2 text-sm italic leading-6 text-slate-100">&ldquo;{{ $quote['quote'] }}&rdquo;</p>
-                    @if (filled($quote['author'] ?? null))
-                        <footer class="mt-3 text-xs font-semibold text-slate-300">— {{ $quote['author'] }}</footer>
-                    @endif
-                </blockquote>
+                <div
+                    class="max-w-md rounded-lg border border-white/10 bg-white/5 p-4 lg:mt-0"
+                    x-data="{
+                        quotes: {{ \Illuminate\Support\Js::from($quote['quotes'] ?? [['quote' => $quote['quote'], 'author' => $quote['author'] ?? null]]) }},
+                        index: {{ (int) ($quote['index'] ?? 0) }},
+                        get current() {
+                            return this.quotes[this.index] ?? this.quotes[0] ?? null;
+                        },
+                        prev() {
+                            if (this.quotes.length < 2) return;
+                            this.index = (this.index - 1 + this.quotes.length) % this.quotes.length;
+                        },
+                        next() {
+                            if (this.quotes.length < 2) return;
+                            this.index = (this.index + 1) % this.quotes.length;
+                        },
+                    }"
+                >
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Daily Quote</p>
+                        <template x-if="quotes.length > 1">
+                            <div class="flex items-center gap-1">
+                                <button
+                                    type="button"
+                                    x-on:click="prev()"
+                                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 transition hover:border-[#C8A24A]/60 hover:bg-[#C8A24A]/15 hover:text-white"
+                                    aria-label="Previous quote"
+                                    title="Previous quote"
+                                >
+                                    <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 0 1-.02 1.06L8.832 10l3.938 3.71a.75.75 0 1 1-1.04 1.08l-4.5-4.25a.75.75 0 0 1 0-1.08l4.5-4.25a.75.75 0 0 1 1.06.02Z" clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                                <span class="min-w-[3rem] text-center text-[0.65rem] font-semibold tabular-nums text-slate-400" x-text="(index + 1) + ' / ' + quotes.length"></span>
+                                <button
+                                    type="button"
+                                    x-on:click="next()"
+                                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 transition hover:border-[#C8A24A]/60 hover:bg-[#C8A24A]/15 hover:text-white"
+                                    aria-label="Next quote"
+                                    title="Next quote"
+                                >
+                                    <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.5 4.25a.75.75 0 0 1 0 1.08l-4.5 4.25a.75.75 0 0 1-1.06-.02Z" clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+
+                    <blockquote class="mt-2">
+                        <p class="text-sm italic leading-6 text-slate-100">
+                            &ldquo;<span x-text="current?.quote ?? ''"></span>&rdquo;
+                        </p>
+                        <footer
+                            class="mt-3 text-xs font-semibold text-slate-300"
+                            x-show="current?.author"
+                            x-cloak
+                        >
+                            — <span x-text="current?.author ?? ''"></span>
+                        </footer>
+                    </blockquote>
+                </div>
             @endif
         </div>
     </div>

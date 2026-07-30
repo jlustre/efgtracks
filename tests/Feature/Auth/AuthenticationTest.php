@@ -45,6 +45,44 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
+    public function test_new_users_receive_member_role_by_default(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $user = User::factory()->create([
+            'email' => 'default.member@example.com',
+        ]);
+
+        $this->assertTrue($user->fresh()->hasRole(User::DEFAULT_ROLE));
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk();
+    }
+
+    public function test_roleless_users_receive_member_role_on_login_and_can_open_dashboard(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $user = User::factory()->create([
+            'email' => 'roleless.member@example.com',
+        ]);
+
+        $user->syncRoles([]);
+        $this->assertFalse($user->fresh()->hasRole(User::DEFAULT_ROLE));
+
+        $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertRedirect(route('dashboard', absolute: false));
+
+        $this->assertTrue($user->fresh()->hasRole(User::DEFAULT_ROLE));
+
+        $this->actingAs($user->fresh())
+            ->get(route('dashboard'))
+            ->assertOk();
+    }
+
     public function test_users_can_not_authenticate_with_invalid_password(): void
     {
         $user = User::factory()->create();

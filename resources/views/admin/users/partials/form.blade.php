@@ -7,10 +7,11 @@
     'mentors' => collect(),
     'locationOptions' => [],
     'profile' => null,
+    'selectedRole' => null,
 ])
 
 @php
-    $selectedRole = old('role', $managedUser?->getRoleNames()->first() ?? 'member');
+    $selectedRole = old('role', $selectedRole ?? $managedUser?->getRoleNames()->first() ?? \App\Models\User::DEFAULT_ROLE);
     $profile = $profile ?? $managedUser?->profile;
     $contactTimes = $locationOptions['contactTimes'] ?? [];
     $currentContactTime = old('best_contact_time', $profile?->best_contact_time ?? '');

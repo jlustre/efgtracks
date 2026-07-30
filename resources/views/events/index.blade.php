@@ -18,7 +18,48 @@
         $eventCard = 'rounded-md border px-2.5 py-2 text-left shadow-sm transition hover:shadow-md';
     @endphp
 
-    <div class="space-y-5" x-data="{ createOpen: @js($errors->any() && old('_form') !== 'calendar-category'), addCategoryOpen: @js(old('_form') === 'calendar-category'), allDay: @js((bool) old('is_all_day')), recurring: @js((bool) old('is_recurring')), recurrenceEndType: @js(old('recurrence_end_type', 'never')), recurrenceFrequency: @js(old('recurrence_frequency', 'weekly')) }" x-on:keydown.escape.window="createOpen = false; addCategoryOpen = false">
+    <div
+        class="space-y-5"
+        x-data="{
+            createOpen: @js($errors->any() && old('_form') !== 'calendar-category'),
+            addCategoryOpen: @js(old('_form') === 'calendar-category'),
+            dayPopupOpen: false,
+            dayPopupDate: null,
+            dayPopupLabel: '',
+            dayPopupItems: [],
+            allDay: @js((bool) old('is_all_day')),
+            recurring: @js((bool) old('is_recurring')),
+            recurrenceEndType: @js(old('recurrence_end_type', 'never')),
+            recurrenceFrequency: @js(old('recurrence_frequency', 'weekly')),
+            openDayPopup(date, label, items) {
+                this.dayPopupDate = date;
+                this.dayPopupLabel = label;
+                this.dayPopupItems = items || [];
+                this.dayPopupOpen = true;
+            },
+            openCreateForDay() {
+                this.dayPopupOpen = false;
+                this.createOpen = true;
+                this.$nextTick(() => {
+                    if (! this.dayPopupDate) {
+                        return;
+                    }
+
+                    const starts = document.getElementById('event-starts-at');
+                    const ends = document.getElementById('event-ends-at');
+
+                    if (starts) {
+                        starts.value = this.dayPopupDate + 'T09:00';
+                    }
+
+                    if (ends) {
+                        ends.value = this.dayPopupDate + 'T10:00';
+                    }
+                });
+            },
+        }"
+        x-on:keydown.escape.window="createOpen = false; addCategoryOpen = false; dayPopupOpen = false"
+    >
         @if (session('status'))
             <div class="rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
                 {{ session('status') }}
@@ -499,6 +540,49 @@
                 @else
                     @php
                         $monthWeekCount = (int) ceil($monthDays->count() / 7);
+                        $formatDayPopupItem = static function (?array $item): ?array {
+                            if ($item === null) {
+                                return null;
+                            }
+
+                            if (($item['type'] ?? null) === 'block') {
+                                $block = $item['payload'] ?? [];
+                                $rangeStart = $block['range_starts_at'] ?? $block['starts_at'] ?? null;
+                                $rangeEnd = $block['range_ends_at'] ?? $block['ends_at'] ?? null;
+                                $timeLabel = $block['time_label'] ?? (
+                                    ($block['range_is_all_day'] ?? $block['is_all_day'] ?? false)
+                                        ? 'All day'
+                                        : (filled($rangeStart) && filled($rangeEnd)
+                                            ? $rangeStart->format('g:i A').' – '.$rangeEnd->format('g:i A')
+                                            : 'Blocked')
+                                );
+
+                                return [
+                                    'type' => 'block',
+                                    'title' => $block['label'] ?? 'Blocked',
+                                    'time' => $timeLabel,
+                                    'meta' => $block['owner_name'] ?? null,
+                                    'url' => null,
+                                    'color' => $block['color'] ?? '#64748B',
+                                ];
+                            }
+
+                            $segment = $item['payload'] ?? [];
+                            $event = $segment['event'] ?? null;
+
+                            if (! $event) {
+                                return null;
+                            }
+
+                            return [
+                                'type' => 'event',
+                                'title' => $event->title,
+                                'time' => $segment['time_label'] ?? ($event->is_all_day ? 'All day' : $event->starts_at->format('g:i A')),
+                                'meta' => null,
+                                'url' => route('calendar.events.show', $event),
+                                'color' => $event->display_color,
+                            ];
+                        };
                     @endphp
                     <div class="flex min-h-0 flex-1 flex-col overflow-x-auto">
                         <div class="flex min-h-0 min-w-[54rem] flex-1 flex-col">
@@ -514,13 +598,30 @@
                                             $dateKey = $day->toDateString();
                                             $daySingles = collect($weekLayout['singlesByDate'][$dateKey] ?? []);
                                             $daySpanCount = count($weekLayout['spanningRows']);
-                                            $dayItemCount = $daySingles->count() + collect($weekLayout['spanningRows'])
-                                                ->filter(fn (array $row): bool => ($row[$dateKey] ?? null) !== null)
-                                                ->count();
+                                            $dayPopupItems = collect($weekLayout['spanningRows'])
+                                                ->map(fn (array $row) => $formatDayPopupItem($row[$dateKey] ?? null))
+                                                ->filter()
+                                                ->concat($daySingles->map(fn (array $item) => $formatDayPopupItem($item))->filter())
+                                                ->values()
+                                                ->all();
+                                            $dayItemCount = count($dayPopupItems);
                                         @endphp
-                                        <div class="flex min-h-0 flex-col overflow-visible border-b border-r border-[#516070]/15 bg-white p-2 last:border-r-0 {{ $day->month === $currentDate->month ? '' : 'bg-slate-50/70' }}">
+                                        <div
+                                            role="button"
+                                            tabindex="0"
+                                            data-calendar-day-cell
+                                            data-date="{{ $dateKey }}"
+                                            x-on:click="openDayPopup(@js($dateKey), @js($day->format('l, F j, Y')), @js($dayPopupItems))"
+                                            x-on:keydown.enter.prevent="openDayPopup(@js($dateKey), @js($day->format('l, F j, Y')), @js($dayPopupItems))"
+                                            x-on:keydown.space.prevent="openDayPopup(@js($dateKey), @js($day->format('l, F j, Y')), @js($dayPopupItems))"
+                                            class="group/day flex min-h-0 cursor-pointer flex-col overflow-visible border-b border-r border-[#516070]/15 bg-white p-2 last:border-r-0 transition hover:z-20 hover:border-[#C8A24A] hover:bg-[#FFF9EA]/50 hover:ring-2 hover:ring-inset hover:ring-[#C8A24A]/70 {{ $day->month === $currentDate->month ? '' : 'bg-slate-50/70' }}"
+                                        >
                                             <div class="mb-2 flex shrink-0 items-center justify-between">
-                                                <a href="{{ route('calendar.day', array_merge(request()->query(), ['date' => $day->toDateString()])) }}" class="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-[#C8A24A] text-[#0B1F3A]' : 'text-slate-600 hover:bg-[#FFF8E5]' }}">
+                                                <a
+                                                    href="{{ route('calendar.day', array_merge(request()->query(), ['date' => $day->toDateString()])) }}"
+                                                    x-on:click.stop
+                                                    class="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-[#C8A24A] text-[#0B1F3A]' : 'text-slate-600 group-hover/day:bg-[#FFF8E5]' }}"
+                                                >
                                                     {{ $day->day }}
                                                 </a>
                                                 <span class="text-[0.65rem] font-semibold text-slate-400">{{ $dayItemCount }}</span>
@@ -572,6 +673,7 @@
         </button>
 
         @include('events.partials.create-event-modal')
+        @include('events.partials.day-events-popup')
 
         <div x-show="addCategoryOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
             <div class="w-full max-w-md rounded-xl border border-[#C8A24A]/50 bg-white shadow-xl" x-on:click.outside="addCategoryOpen = false">

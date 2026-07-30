@@ -124,7 +124,22 @@
                             <div class="grid gap-5 sm:grid-cols-2">
                                 <div>
                                     <label for="email" class="block text-xs font-bold uppercase tracking-wide text-[#D4AF37]">Email <span class="text-red-400">*</span></label>
-                                    <input id="email" name="email" type="email" value="{{ old('email', $invitation->email) }}" required autocomplete="username" placeholder="new.member@example.com" class="mt-2 block w-full rounded-2xl border border-[#2a2a2e] bg-[#131316] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-[#D4AF37] focus:ring-[#D4AF37]">
+                                    @if ($invitation->hasInviteeEmail())
+                                        <input type="hidden" name="email" value="{{ $invitation->email }}">
+                                        <input
+                                            id="email"
+                                            type="email"
+                                            value="{{ $invitation->email }}"
+                                            disabled
+                                            autocomplete="username"
+                                            class="mt-2 block w-full rounded-2xl border border-[#2a2a2e] bg-[#131316] px-4 py-3 text-sm text-slate-200 shadow-sm"
+                                        >
+                                        <p class="mt-2 text-xs text-slate-400">
+                                            This invitation is locked to <span class="font-semibold text-slate-200">{{ $invitation->email }}</span> and cannot be used with another email.
+                                        </p>
+                                    @else
+                                        <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="username" placeholder="new.member@example.com" class="mt-2 block w-full rounded-2xl border border-[#2a2a2e] bg-[#131316] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 focus:border-[#D4AF37] focus:ring-[#D4AF37]">
+                                    @endif
                                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
                                 </div>
 

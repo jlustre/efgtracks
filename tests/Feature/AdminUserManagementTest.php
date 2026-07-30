@@ -187,6 +187,61 @@ class AdminUserManagementTest extends TestCase
         $this->assertNotSoftDeleted('users', ['id' => $admin->id]);
     }
 
+    public function test_admin_cannot_self_demote_out_of_user_management(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('super-admin');
+
+        $this
+            ->actingAs($admin)
+            ->patch(route('admin.users.update', $admin), [
+                'name' => $admin->name,
+                'email' => $admin->email,
+                'password' => '',
+                'password_confirmation' => '',
+                'role' => 'member',
+                'rank_id' => null,
+                'team_id' => null,
+                'sponsor_id' => null,
+                'is_active' => '1',
+                'joined_at' => now()->format('Y-m-d'),
+            ])
+            ->assertSessionHasErrors('role');
+
+        $this->assertTrue($admin->fresh()->hasRole('super-admin'));
+    }
+
+    public function test_cannot_demote_the_only_super_admin(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('super-admin');
+
+        $agencyOwner = User::factory()->create();
+        $agencyOwner->assignRole('agency-owner');
+
+        $this
+            ->actingAs($agencyOwner)
+            ->patch(route('admin.users.update', $admin), [
+                'name' => $admin->name,
+                'email' => $admin->email,
+                'password' => '',
+                'password_confirmation' => '',
+                'role' => 'agency-owner',
+                'rank_id' => null,
+                'team_id' => null,
+                'sponsor_id' => null,
+                'is_active' => '1',
+                'joined_at' => now()->format('Y-m-d'),
+            ])
+            ->assertSessionHasErrors('role');
+
+        $this->assertTrue($admin->fresh()->hasRole('super-admin'));
+    }
+
     public function test_team_leader_cannot_access_user_management_crud(): void
     {
         $this->seed(RolePermissionSeeder::class);

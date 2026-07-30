@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Trackers\TrackerChecklistPage;
 use App\Models\User;
 use App\Support\LocationOptions;
 use Database\Seeders\ChecklistSeeder;
@@ -10,6 +11,7 @@ use Database\Seeders\CountrySeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Livewire\Livewire;
 use Tests\Concerns\StartsChecklistTypes;
 use Tests\TestCase;
 
@@ -77,6 +79,86 @@ class TrackerChecklistPagesTest extends TestCase
             'mentor_assignment_id' => null,
             'status' => 'not_started',
             'completed_at' => null,
+        ]);
+    }
+
+    public function test_livewire_tracker_toggles_items_without_full_page_reload(): void
+    {
+        $this->seedTrackerData();
+
+        $user = $this->member();
+        $this->startChecklistType($user, 'licensing');
+        $stepId = $this->checklistId('licensing', 'Confirm Licensing Jurisdiction');
+
+        Livewire::actingAs($user)
+            ->test(TrackerChecklistPage::class, ['trackerKey' => 'licensing'])
+            ->assertSet('trackerKey', 'licensing')
+            ->assertSee('Licensing Tracker', false)
+            ->call('toggleStep', $stepId, true)
+            ->assertSet('statusMessage', 'licensing-item-submitted-for-confirmation')
+            ->assertSee('Pending Confirmation', false);
+
+        $this->assertDatabaseHas('checklist_progress', [
+            'user_id' => $user->id,
+            'checklist_id' => $stepId,
+            'status' => 'pending_confirmation',
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(TrackerChecklistPage::class, ['trackerKey' => 'licensing'])
+            ->call('toggleStep', $stepId, false)
+            ->assertSet('statusMessage', 'licensing-item-reopened');
+
+        $this->assertDatabaseHas('checklist_progress', [
+            'user_id' => $user->id,
+            'checklist_id' => $stepId,
+            'status' => 'not_started',
+        ]);
+    }
+
+    public function test_user_cannot_uncheck_confirmed_tracker_items(): void
+    {
+        $this->seedTrackerData();
+
+        $sponsor = $this->member();
+        $user = $this->member(['sponsor_id' => $sponsor->id]);
+        $this->startChecklistType($user, 'licensing', $sponsor);
+        $stepId = $this->checklistId('licensing', 'Confirm Licensing Jurisdiction');
+
+        $this->actingAs($user)
+            ->patch(route('licensing.update', $stepId), ['completed' => '1'])
+            ->assertRedirect();
+
+        $progressId = DB::table('checklist_progress')
+            ->where('user_id', $user->id)
+            ->where('checklist_id', $stepId)
+            ->whereNull('mentor_assignment_id')
+            ->value('id');
+
+        $this->actingAs($sponsor)
+            ->patch(route('licensing.review', $progressId), [
+                'decision' => 'confirmed',
+                'review_comments' => 'Looks good.',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('checklist_progress', [
+            'id' => $progressId,
+            'status' => 'completed',
+        ]);
+
+        $this->actingAs($user)
+            ->patch(route('licensing.update', $stepId), ['completed' => '0'])
+            ->assertForbidden();
+
+        Livewire::actingAs($user)
+            ->test(TrackerChecklistPage::class, ['trackerKey' => 'licensing'])
+            ->call('toggleStep', $stepId, false)
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('checklist_progress', [
+            'id' => $progressId,
+            'status' => 'completed',
         ]);
     }
 

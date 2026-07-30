@@ -122,11 +122,13 @@ class DownlineController extends Controller
 
     public function table(Request $request): View
     {
-        $members = $this->filteredMembers($request, $this->hierarchy->visibleMembersQuery($request->user()));
+        $user = $request->user();
+        $members = $this->filteredMembers($request, $this->hierarchy->visibleMembersQuery($user));
 
         return view('team.downline.table', [
+            'stats' => $this->downlineStats($user),
             'members' => $members->paginate(15)->withQueryString(),
-            'filters' => $this->filterOptions($request->user()),
+            'filters' => $this->filterOptions($user),
         ]);
     }
 
@@ -323,18 +325,34 @@ class DownlineController extends Controller
      */
     private function directStats(User $user): array
     {
-        $directs = $this->hierarchy->directRecruitsQuery($user);
+        return $this->memberSetStats($this->hierarchy->directRecruitsQuery($user));
+    }
 
+    /**
+     * @return array{total: int, active: int, licensed: int, cfm_assigned: int, new_this_month: int, with_downline: int}
+     */
+    private function downlineStats(User $user): array
+    {
+        return $this->memberSetStats(
+            $this->hierarchy->visibleMembersQuery($user)->where('users.id', '!=', $user->id)
+        );
+    }
+
+    /**
+     * @return array{total: int, active: int, licensed: int, cfm_assigned: int, new_this_month: int, with_downline: int}
+     */
+    private function memberSetStats(Builder $members): array
+    {
         return [
-            'total' => (clone $directs)->count(),
-            'active' => (clone $directs)->where('users.is_active', true)->count(),
-            'licensed' => (clone $directs)->whereHas('profile', fn (Builder $query) => $query->whereNotNull('license_number'))->count(),
-            'cfm_assigned' => (clone $directs)->whereNotNull('users.mentor_id')->count(),
-            'new_this_month' => (clone $directs)
+            'total' => (clone $members)->count(),
+            'active' => (clone $members)->where('users.is_active', true)->count(),
+            'licensed' => (clone $members)->whereHas('profile', fn (Builder $query) => $query->whereNotNull('license_number'))->count(),
+            'cfm_assigned' => (clone $members)->whereNotNull('users.mentor_id')->count(),
+            'new_this_month' => (clone $members)
                 ->whereMonth('users.joined_at', now()->month)
                 ->whereYear('users.joined_at', now()->year)
                 ->count(),
-            'with_downline' => (clone $directs)->has('sponsoredMembers')->count(),
+            'with_downline' => (clone $members)->has('sponsoredMembers')->count(),
         ];
     }
 

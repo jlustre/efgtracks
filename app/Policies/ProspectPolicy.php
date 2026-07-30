@@ -24,7 +24,8 @@ class ProspectPolicy
 
     public function create(User $user): bool
     {
-        return $user->hasPermissionTo('manage prospects') || $user->hasAnyRole(['super-admin', 'admin', 'agency-owner', 'team-leader', 'certified-field-mentor', 'trainer', 'member', 'associate', 'new-recruit']);
+        return $user->checkPermissionTo('manage prospects')
+            || $user->hasAnyRole(['super-admin', 'admin', 'agency-owner', 'team-leader', 'certified-field-mentor', 'trainer', 'member', 'associate', 'new-recruit']);
     }
 
     public function update(User $user, Prospect $prospect): bool

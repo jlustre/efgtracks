@@ -137,7 +137,10 @@ class GoalIndex extends Component
             ->where('user_id', auth()->id())
             ->with(['category', 'milestones', 'accountabilityPartner']);
 
-        if ($this->statusFilter !== 'all') {
+        if ($this->statusFilter === 'active') {
+            // "Active" means in-progress work: include off-track so newly flagged goals stay visible.
+            $query->whereIn('status', ['active', 'off_track']);
+        } elseif ($this->statusFilter !== 'all') {
             $query->where('status', $this->statusFilter);
         }
 

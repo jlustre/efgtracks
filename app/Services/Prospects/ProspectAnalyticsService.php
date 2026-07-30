@@ -672,8 +672,9 @@ class ProspectAnalyticsService
     public function computeMetricValue(User $user, string $metricKey, CarbonInterface $start, CarbonInterface $end): int
     {
         $prospectIds = $this->ownedProspectIds($user);
+        $manual = $this->manualActivityTally($user, $metricKey, $start, $end);
 
-        return match ($metricKey) {
+        $system = match ($metricKey) {
             'contacts' => $this->countCommunications($prospectIds, $user->id, $start, $end)
                 + $this->countActivities($prospectIds, $user->id, $start, $end),
             'appointments' => $this->countAppointments($user->id, $start, $end),
@@ -683,8 +684,51 @@ class ProspectAnalyticsService
             'registrations' => $this->countRegistrations($user, $prospectIds, $start, $end),
             'invitations_sent' => $this->countInvitationsSent($user, $start, $end),
             'new_prospects' => $this->countNewProspects($user, $start, $end),
+            'followups_completed' => $this->countCompletedFollowups($user->id, $start, $end),
+            'presentation_invitations', 'fna_started' => 0,
             default => 0,
         };
+
+        return max(0, $system + $manual);
+    }
+
+    private function manualActivityTally(User $user, string $metricKey, CarbonInterface $start, CarbonInterface $end): int
+    {
+        if (! in_array($metricKey, [
+            'contacts',
+            'followups_completed',
+            'presentation_invitations',
+            'presentations',
+            'fna_started',
+        ], true)) {
+            return 0;
+        }
+
+        return (int) round((float) DB::table('goal_activity_logs')
+            ->where('user_id', $user->id)
+            ->where('activity_key', $metricKey)
+            ->where('source', 'manual')
+            ->whereDate('logged_for_date', '>=', $start->toDateString())
+            ->whereDate('logged_for_date', '<=', $end->toDateString())
+            ->sum('value'));
+    }
+
+    private function countCompletedFollowups(int $userId, CarbonInterface $start, CarbonInterface $end): int
+    {
+        return (int) DB::table('prospect_followups')
+            ->where('assigned_user_id', $userId)
+            ->where('status', 'completed')
+            ->whereNull('deleted_at')
+            ->where(function ($query) use ($start, $end): void {
+                $query
+                    ->whereBetween('completed_at', [$start, $end])
+                    ->orWhere(function ($query) use ($start, $end): void {
+                        $query
+                            ->whereNull('completed_at')
+                            ->whereBetween('updated_at', [$start, $end]);
+                    });
+            })
+            ->count();
     }
 
     private function countNewProspects(User $user, CarbonInterface $start, CarbonInterface $end): int

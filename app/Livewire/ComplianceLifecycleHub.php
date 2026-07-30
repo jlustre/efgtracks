@@ -157,7 +157,7 @@ class ComplianceLifecycleHub extends Component
         return view('livewire.compliance-lifecycle-hub', [
             'hub' => $compliance->hubFor($viewer, $member),
             'typeConfig' => config('compliance-lifecycle.types.'.$this->complianceType, []),
-        ]);
+        ])->layout('layouts.app');
     }
 
     private function canEdit(): bool

@@ -68,6 +68,7 @@
                     'mentors' => $mentors,
                     'locationOptions' => $locationOptions,
                     'profile' => $managedUser->profile,
+                    'selectedRole' => $selectedRole,
                 ])
 
                 <div class="mt-6 flex items-center justify-end gap-3">

@@ -1,22 +1,29 @@
 @php
     $isOwnProfile = $isOwnProfile ?? true;
+    $useLivewire = $useLivewire ?? false;
     $formAction = $isOwnProfile
         ? route('profile.production.store')
         : route('team.member.production.store', $user);
+    $productionFeedbackValue = $useLivewire
+        ? ($productionFeedback ?? null)
+        : session('production_feedback');
 @endphp
 
-@if (session('production_feedback'))
+@if ($productionFeedbackValue)
     <div
         id="member-production-feedback"
-        class="mb-4 rounded-lg border px-4 py-3 text-sm {{ session('production_feedback.type') === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800' }}"
+        class="mb-4 rounded-lg border px-4 py-3 text-sm {{ ($productionFeedbackValue['type'] ?? '') === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800' }}"
         role="alert"
     >
-        <p class="font-semibold">{{ session('production_feedback.type') === 'success' ? 'Production saved' : 'Could not save production' }}</p>
-        <p class="mt-1">{{ session('production_feedback.message') }}</p>
+        <p class="font-semibold">{{ ($productionFeedbackValue['type'] ?? '') === 'success' ? 'Production saved' : 'Could not save production' }}</p>
+        <p class="mt-1">{{ $productionFeedbackValue['message'] }}</p>
     </div>
 @endif
 
-@if ($errors->any() && collect($errors->keys())->intersect(['description', 'policy_reference', 'annual_premium', 'posted_at'])->isNotEmpty())
+@if ($errors->any() && collect($errors->keys())->intersect([
+    'description', 'policy_reference', 'annual_premium', 'posted_at',
+    'productionDescription', 'productionPolicyReference', 'productionAnnualPremium', 'productionPostedAt',
+])->isNotEmpty())
     <div id="member-production-feedback" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
         <p class="font-semibold">Could not save production</p>
         <ul class="mt-1 list-inside list-disc">
@@ -27,8 +34,18 @@
     </div>
 @endif
 
-<form method="POST" action="{{ $formAction }}" class="mb-6 rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA]/40 p-4">
-    @csrf
+<form
+    @if ($useLivewire)
+        wire:submit="storeProduction"
+    @else
+        method="POST"
+        action="{{ $formAction }}"
+    @endif
+    class="mb-6 rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA]/40 p-4"
+>
+    @unless ($useLivewire)
+        @csrf
+    @endunless
 
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -54,9 +71,9 @@
             <label for="production_description" class="block text-xs font-semibold uppercase text-slate-500">Description</label>
             <input
                 id="production_description"
-                name="description"
+                @if ($useLivewire) wire:model="productionDescription" @else name="description" @endif
                 type="text"
-                value="{{ old('description') }}"
+                value="{{ $useLivewire ? '' : old('description') }}"
                 required
                 maxlength="255"
                 placeholder="Policy or case description"
@@ -68,9 +85,9 @@
             <label for="production_policy_reference" class="block text-xs font-semibold uppercase text-slate-500">Policy reference</label>
             <input
                 id="production_policy_reference"
-                name="policy_reference"
+                @if ($useLivewire) wire:model="productionPolicyReference" @else name="policy_reference" @endif
                 type="text"
-                value="{{ old('policy_reference') }}"
+                value="{{ $useLivewire ? '' : old('policy_reference') }}"
                 maxlength="255"
                 placeholder="Optional"
                 class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:outline-none focus:ring-1 focus:ring-[#C8A24A]"
@@ -83,11 +100,11 @@
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-sm text-slate-500">$</span>
                 <input
                     id="production_annual_premium"
-                    name="annual_premium"
+                    @if ($useLivewire) wire:model="productionAnnualPremium" @else name="annual_premium" @endif
                     type="number"
                     step="0.01"
                     min="0.01"
-                    value="{{ old('annual_premium') }}"
+                    value="{{ $useLivewire ? '' : old('annual_premium') }}"
                     required
                     placeholder="0.00"
                     class="block w-full rounded-lg border border-slate-300 py-2 pl-7 pr-3 text-sm text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:outline-none focus:ring-1 focus:ring-[#C8A24A]"
@@ -99,9 +116,9 @@
             <label for="production_posted_at" class="block text-xs font-semibold uppercase text-slate-500">Posted date</label>
             <input
                 id="production_posted_at"
-                name="posted_at"
+                @if ($useLivewire) wire:model="productionPostedAt" @else name="posted_at" @endif
                 type="date"
-                value="{{ old('posted_at', now()->toDateString()) }}"
+                value="{{ $useLivewire ? $productionPostedAt : old('posted_at', now()->toDateString()) }}"
                 max="{{ now()->toDateString() }}"
                 class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:outline-none focus:ring-1 focus:ring-[#C8A24A]"
             />
@@ -112,8 +129,17 @@
         <button
             type="submit"
             class="inline-flex items-center rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F]"
+            @if ($useLivewire)
+                wire:loading.attr="disabled"
+                wire:target="storeProduction"
+            @endif
         >
-            Add production entry
+            @if ($useLivewire)
+                <span wire:loading.remove wire:target="storeProduction">Add production entry</span>
+                <span wire:loading wire:target="storeProduction">Saving…</span>
+            @else
+                Add production entry
+            @endif
         </button>
     </div>
 </form>

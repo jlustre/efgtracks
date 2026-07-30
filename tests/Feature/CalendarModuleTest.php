@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Calendar\CalendarPage;
 use App\Models\CalendarEvent;
 use App\Models\CalendarCategory;
 use App\Models\User;
@@ -13,6 +14,7 @@ use Database\Seeders\RankSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\TeamSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class CalendarModuleTest extends TestCase
@@ -32,6 +34,28 @@ class CalendarModuleTest extends TestCase
                 ->assertSee('EFGTrack Calendar')
                 ->assertSeeText('Calendar & Events');
         }
+    }
+
+    public function test_month_view_day_cells_open_day_schedule_popup(): void
+    {
+        $this->seedCalendar();
+
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+
+        $response = $this->actingAs($user)
+            ->get(route('calendar.month'))
+            ->assertOk()
+            ->assertSee('data-calendar-day-cell', false)
+            ->assertSee('cursor-pointer', false)
+            ->assertSee('hover:border-[#C8A24A]', false)
+            ->assertSee('openDayPopup(', false)
+            ->assertSee('Day Schedule', false)
+            ->assertSee('Add event', false)
+            ->assertSee('openCreateForDay()', false);
+
+        $html = $response->getContent();
+        $this->assertTrue(str_contains($html, 'data-calendar-main-panel'), 'Calendar main panel marker missing');
+        $this->assertSame(1, substr_count($html, '<main'), 'Nested main tags break the app layout');
     }
 
     public function test_calendar_event_detail_is_visible_to_invited_attendee(): void
@@ -151,7 +175,7 @@ class CalendarModuleTest extends TestCase
                 'category_ids' => [$training->id],
             ]))
             ->assertOk()
-            ->assertSee('name="category_ids[]"', false)
+            ->assertSee('wire:click.prevent="toggleCalendar(', false)
             ->assertSee('New Associate Fast Start', false);
 
         $this->assertSame(
@@ -473,6 +497,161 @@ class CalendarModuleTest extends TestCase
         $this->assertSame('start', $rows[0][$friday->toDateString()]['payload']['span_position']);
         $this->assertSame('middle', $rows[0][$friday->copy()->addDay()->toDateString()]['payload']['span_position']);
         $this->assertSame('end', $rows[0][$friday->copy()->addDays(2)->toDateString()]['payload']['span_position']);
+    }
+
+    public function test_calendar_page_updates_view_and_date_without_full_reload(): void
+    {
+        $this->seedCalendar();
+
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $today = now()->toDateString();
+
+        Livewire::actingAs($user)
+            ->test(CalendarPage::class, ['viewMode' => 'month', 'date' => $today])
+            ->assertSet('viewMode', 'month')
+            ->call('setView', 'week')
+            ->assertSet('viewMode', 'week')
+            ->call('goToday')
+            ->assertSet('date', $today)
+            ->call('goNext')
+            ->assertNotSet('date', $today)
+            ->call('setView', 'day')
+            ->assertSet('viewMode', 'day')
+            ->assertSee('EFGTrack Calendar');
+    }
+
+    public function test_calendar_page_toggles_selected_calendars_inline(): void
+    {
+        $this->seedCalendar();
+
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $training = CalendarCategory::where('slug', 'training')->firstOrFail();
+
+        $component = Livewire::actingAs($user)
+            ->test(CalendarPage::class, ['viewMode' => 'month', 'date' => now()->toDateString()]);
+
+        $wasSelected = in_array($training->id, $component->get('selectedCalendarIds'), true);
+
+        $component->call('toggleCalendar', $training->id);
+
+        $visible = UserCalendarPreference::where('user_id', $user->id)->firstOrFail()->visible_calendar_categories;
+
+        $this->assertSame(! $wasSelected, in_array($training->id, $visible, true));
+        $this->assertSame(! $wasSelected, in_array($training->id, $component->get('selectedCalendarIds'), true));
+
+        $ids = collect($component->get('selectedCalendarIds'))
+            ->map(fn ($id): int => (int) $id)
+            ->values();
+
+        $flippedIds = $ids->contains($training->id)
+            ? $ids->reject(fn (int $id): bool => $id === $training->id)->values()->all()
+            : $ids->push($training->id)->all();
+
+        $component->set('selectedCalendarIds', $flippedIds);
+
+        $this->assertSame($wasSelected, in_array($training->id, $component->get('selectedCalendarIds'), true));
+        $this->assertSame(
+            $wasSelected,
+            in_array($training->id, UserCalendarPreference::where('user_id', $user->id)->firstOrFail()->visible_calendar_categories, true),
+        );
+    }
+
+    public function test_calendar_page_creates_event_inline_without_redirect(): void
+    {
+        $this->seedCalendar();
+
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $attendee = User::where('email', 'calendar-leader@efgtrack.com')->firstOrFail();
+        $starts = now()->addDays(3)->setTime(14, 0)->format('Y-m-d\TH:i');
+        $ends = now()->addDays(3)->setTime(15, 0)->format('Y-m-d\TH:i');
+
+        Livewire::actingAs($user)
+            ->test(CalendarPage::class, ['viewMode' => 'month', 'date' => now()->toDateString()])
+            ->call('openCreateModal')
+            ->assertSet('createOpen', true)
+            ->set('eventForm.title', 'Inline Strategy Session')
+            ->set('eventForm.starts_at', $starts)
+            ->set('eventForm.ends_at', $ends)
+            ->set('eventForm.timezone', 'PST')
+            ->set('eventForm.visibility', 'shared_team')
+            ->set('eventForm.status', 'scheduled')
+            ->set('eventForm.is_recurring', true)
+            ->set('eventForm.recurrence_frequency', 'weekly')
+            ->set('eventForm.recurrence_interval', 2)
+            ->set('eventForm.recurrence_weekdays', ['MO', 'WE'])
+            ->set('eventForm.recurrence_end_type', 'after')
+            ->set('eventForm.recurrence_ends_after_occurrences', 8)
+            ->set('eventForm.attendee_user_ids', [$attendee->id])
+            ->set('eventForm.reminder_minutes', [15, 60])
+            ->set('eventForm.reminder_channel', 'in_app')
+            ->set('eventForm.notes', 'Created from Livewire modal.')
+            ->call('createEvent')
+            ->assertSet('createOpen', false)
+            ->assertSet('statusMessage', 'Calendar event created.')
+            ->assertHasNoErrors();
+
+        $event = CalendarEvent::where('title', 'Inline Strategy Session')->firstOrFail();
+        $this->assertSame($user->id, $event->organizer_id);
+        $this->assertTrue($event->is_recurring);
+        $this->assertSame('FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE;COUNT=8', $event->recurrence_rule);
+    }
+
+    public function test_calendar_page_opens_event_detail_modal_inline(): void
+    {
+        $this->seedCalendar();
+
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $event = CalendarEvent::where('title', 'Monday Agency Leadership Huddle')->firstOrFail();
+
+        Livewire::actingAs($user)
+            ->test(CalendarPage::class, ['viewMode' => 'month', 'date' => now()->toDateString()])
+            ->assertSet('viewingEventId', null)
+            ->call('openEventDetail', $event->id)
+            ->assertSet('viewingEventId', $event->id)
+            ->assertSee('Monday Agency Leadership Huddle')
+            ->assertSee('Calendar Event')
+            ->assertSee('Open full page')
+            ->call('closeEventDetail')
+            ->assertSet('viewingEventId', null);
+    }
+
+    public function test_calendar_page_manages_personal_categories_inline(): void
+    {
+        $this->seedCalendar();
+
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+
+        $component = Livewire::actingAs($user)
+            ->test(CalendarPage::class, ['viewMode' => 'month', 'date' => now()->toDateString()])
+            ->call('openAddCategoryModal')
+            ->set('newCategoryName', 'Inline Personal Calendar')
+            ->set('newCategoryColor', '#112233')
+            ->set('newCategoryIsPublic', false)
+            ->call('storeCategory')
+            ->assertSet('addCategoryOpen', false)
+            ->assertSet('statusMessage', 'Personal calendar created.');
+
+        $category = CalendarCategory::where('name', 'Inline Personal Calendar')->where('user_id', $user->id)->firstOrFail();
+
+        $component
+            ->call('startEditCategory', $category->id)
+            ->set('editCategoryName', 'Inline Personal Calendar Updated')
+            ->set('editCategoryColor', '#445566')
+            ->call('updateCategory')
+            ->assertSet('editingCategoryId', null)
+            ->assertSet('statusMessage', 'Calendar updated.');
+
+        $this->assertDatabaseHas('calendar_categories', [
+            'id' => $category->id,
+            'name' => 'Inline Personal Calendar Updated',
+            'color' => '#445566',
+        ]);
+
+        $component
+            ->call('deleteCategory', $category->id)
+            ->assertSet('statusMessage', 'Calendar deleted.');
+
+        $this->assertSoftDeleted('calendar_categories', ['id' => $category->id]);
     }
 
     private function seedCalendar(): void

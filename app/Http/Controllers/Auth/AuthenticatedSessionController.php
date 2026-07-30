@@ -38,6 +38,8 @@ class AuthenticatedSessionController extends Controller
             'is_online' => true,
         ])->save();
 
+        $user->ensureDefaultRole();
+
         $redirect = redirect()->intended(route('dashboard', absolute: false));
 
         if (! $profileCompletion->isComplete($user)) {

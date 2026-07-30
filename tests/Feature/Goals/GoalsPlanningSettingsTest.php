@@ -33,9 +33,15 @@ class GoalsPlanningSettingsTest extends TestCase
 
         $this->actingAs($user)
             ->get(route('goals.settings'))
+            ->assertRedirect(route('goals.index', ['tab' => 'settings']));
+
+        $this->actingAs($user)
+            ->get(route('goals.index', ['tab' => 'settings']))
             ->assertOk()
             ->assertSee('Planning assumptions', false)
-            ->assertSee('Income commission rate', false);
+            ->assertSee('Income commission rate', false)
+            ->assertSee('Earn $100,000 at 20% commission', false)
+            ->assertSee('Examples', false);
     }
 
     public function test_custom_commission_rate_changes_income_funnel_production(): void

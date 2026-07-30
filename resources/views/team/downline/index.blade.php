@@ -16,7 +16,7 @@
                         <a href="{{ route('team.tree') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Tree View</a>
                         <a href="{{ route('team.hierarchy') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Hierarchy Table</a>
                         <a href="{{ route('team.org-chart') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Org Chart</a>
-                        <a href="{{ route('team.table') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Flat Table</a>
+                        <a href="{{ route('team.downlines') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">All Downlines</a>
                     </div>
                 </div>
             </div>
@@ -80,7 +80,7 @@
                     <h2 class="text-lg font-semibold text-[#0B1F3A]">Visible Team Members</h2>
                     <p class="mt-1 text-sm text-slate-600">Privacy-filtered preview of members you are allowed to see.</p>
                 </div>
-                <a href="{{ route('team.table', request()->query()) }}" class="rounded-lg border border-[#C8A24A] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]">Open Full Table</a>
+                <a href="{{ route('team.downlines', request()->query()) }}" class="rounded-lg border border-[#C8A24A] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]">Open All Downlines</a>
             </div>
 
             <form method="GET" action="{{ route('team.index') }}" class="mt-5 space-y-3 rounded-lg border border-slate-300 bg-white/85 p-4">

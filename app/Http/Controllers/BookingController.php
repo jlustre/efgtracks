@@ -73,13 +73,7 @@ class BookingController extends Controller
     {
         abort_unless($request->user()->hasPermissionTo('view own bookings'), 403);
 
-        return view('bookings.my-bookings', [
-            'bookings' => Booking::query()
-                ->where(fn ($query) => $query->where('cfm_id', $request->user()->id)->orWhere('trainee_id', $request->user()->id))
-                ->with('eventType', 'cfm', 'trainee')
-                ->orderByDesc('starts_at')
-                ->paginate(12),
-        ]);
+        return view('bookings.my-bookings');
     }
 
     public function calendar(Request $request): View

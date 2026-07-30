@@ -22,6 +22,8 @@ use App\Models\User;
 
 use App\Services\NotificationService;
 
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+
 use Illuminate\Support\Collection;
 
 use Illuminate\Support\Str;
@@ -108,7 +110,11 @@ class NotificationOrchestrator extends NotificationService
 
         $options = $this->normalizeDeliveryOptions($options);
 
-
+        try {
+            $this->resolveTrigger($options);
+        } catch (ModelNotFoundException|InvalidArgumentException) {
+            return collect();
+        }
 
         $channels = $this->resolveChannels($options);
 
@@ -338,7 +344,7 @@ class NotificationOrchestrator extends NotificationService
 
                 ->first();
 
-        } catch (InvalidArgumentException) {
+        } catch (ModelNotFoundException|InvalidArgumentException) {
 
             return null;
 

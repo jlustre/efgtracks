@@ -201,6 +201,88 @@ class RegistrationTest extends TestCase
             ->assertSee('Required fields', false);
     }
 
+    public function test_email_bound_invitation_rejects_a_different_email(): void
+    {
+        $this->seed([
+            RankSeeder::class,
+            RolePermissionSeeder::class,
+        ]);
+
+        $invitation = RegistrationInvitation::factory()->create([
+            'email' => 'invited.member@example.com',
+        ]);
+
+        $response = $this->post('/register', [
+            'registration_code' => $invitation->code,
+            'first_name' => 'Other',
+            'last_name' => 'Person',
+            'email' => 'someone.else@example.com',
+            'efg_associate_id' => 'EFG-LOCKED-1',
+            'city' => 'Vancouver',
+            ...$this->registrationLocationIds(),
+            'sponsor_confirmed' => '1',
+            'active_associate_confirmed' => '1',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $response->assertSessionHasErrors('email');
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', [
+            'email' => 'someone.else@example.com',
+        ]);
+        $this->assertDatabaseMissing('users', [
+            'email' => 'invited.member@example.com',
+        ]);
+    }
+
+    public function test_email_bound_invitation_locks_email_on_registration_form(): void
+    {
+        $invitation = RegistrationInvitation::factory()->create([
+            'email' => 'locked.invitee@example.com',
+        ]);
+
+        $this->get(route('register.invitation', $invitation->code))
+            ->assertOk()
+            ->assertSee('locked.invitee@example.com', false)
+            ->assertSee('This invitation is locked to', false)
+            ->assertSee('cannot be used with another email', false);
+    }
+
+    public function test_email_bound_invitation_allows_the_invitee_email(): void
+    {
+        $this->seed([
+            RankSeeder::class,
+            RolePermissionSeeder::class,
+            EmailTemplateSeeder::class,
+            NotificationConfigSeeder::class,
+            ProfileCompletionFieldSeeder::class,
+        ]);
+
+        $invitation = RegistrationInvitation::factory()->create([
+            'email' => 'invited.member@example.com',
+        ]);
+
+        $this->post('/register', [
+            'registration_code' => $invitation->code,
+            'first_name' => 'Invited',
+            'last_name' => 'Member',
+            'email' => 'invited.member@example.com',
+            'efg_associate_id' => 'EFG-LOCKED-2',
+            'city' => 'Vancouver',
+            ...$this->registrationLocationIds(),
+            'sponsor_confirmed' => '1',
+            'active_associate_confirmed' => '1',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ])->assertRedirect(route('login', absolute: false));
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'invited.member@example.com',
+            'sponsor_id' => $invitation->sponsor_id,
+        ]);
+    }
+
     public function test_registration_requires_sponsor_and_active_associate_confirmation(): void
     {
         $invitation = RegistrationInvitation::factory()->create();

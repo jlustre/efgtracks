@@ -97,7 +97,15 @@
                         </form>
                     </template>
 
-                    <template x-if="selectedTask.actionUrl">
+                    <template x-if="selectedTask.actionEvent">
+                        <button
+                            type="button"
+                            @click="openTask(selectedTask)"
+                            class="inline-flex w-full items-center justify-center rounded-md bg-[#C8A24A] px-4 py-2.5 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
+                            x-text="selectedTask.actionLabel"
+                        ></button>
+                    </template>
+                    <template x-if="! selectedTask.actionEvent && selectedTask.actionUrl">
                         <a
                             :href="selectedTask.actionUrl"
                             class="inline-flex w-full items-center justify-center rounded-md bg-[#C8A24A] px-4 py-2.5 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"

@@ -59,6 +59,8 @@ class RolePermissionSeeder extends Seeder
             'share prospects',
             'import prospects',
             'export prospects',
+            'view crm funnels',
+            'manage crm funnels',
             'view calendar',
             'create calendar events',
             'edit own calendar events',
@@ -213,6 +215,7 @@ class RolePermissionSeeder extends Seeder
         ];
 
         $roles = [
+            'system' => [],
             'super-admin' => $permissions,
             'admin' => array_values(array_diff($permissions, ['manage roles', ...$superAdminOnlyPermissions])),
             'agency-owner' => array_values(array_diff($permissions, ['manage roles', ...$superAdminOnlyPermissions])),
@@ -263,6 +266,8 @@ class RolePermissionSeeder extends Seeder
                 'manage prospects',
                 'view shared prospects',
                 'share prospects',
+                'view crm funnels',
+                'manage crm funnels',
                 'view booking dashboard',
                 'view own bookings',
                 'book mentor sessions',
@@ -307,6 +312,8 @@ class RolePermissionSeeder extends Seeder
                 'view training summary',
                 'manage prospects',
                 'view shared prospects',
+                'view crm funnels',
+                'manage crm funnels',
                 'view calendar',
                 'create calendar events',
                 'edit own calendar events',
@@ -357,6 +364,8 @@ class RolePermissionSeeder extends Seeder
                 'view training summary',
                 'manage prospects',
                 'view shared prospects',
+                'view crm funnels',
+                'manage crm funnels',
                 'view calendar',
                 'create calendar events',
                 'edit own calendar events',
@@ -399,6 +408,8 @@ class RolePermissionSeeder extends Seeder
                 'share prospects',
                 'import prospects',
                 'export prospects',
+                'view crm funnels',
+                'manage crm funnels',
                 'view calendar',
                 'create calendar events',
                 'edit own calendar events',
@@ -444,6 +455,8 @@ class RolePermissionSeeder extends Seeder
                 'share prospects',
                 'import prospects',
                 'export prospects',
+                'view crm funnels',
+                'manage crm funnels',
                 'view calendar',
                 'create calendar events',
                 'edit own calendar events',
@@ -505,6 +518,12 @@ class RolePermissionSeeder extends Seeder
         ];
 
         foreach ($roles as $roleName => $rolePermissions) {
+            if ($roleName === 'system') {
+                Role::findOrCreate($roleName)->syncPermissions([]);
+
+                continue;
+            }
+
             if (in_array($roleName, ['associate', 'member', 'new-recruit'], true)) {
                 $rolePermissions = array_values(array_unique(array_merge($rolePermissions, $supportUserPermissions)));
             }

@@ -29,6 +29,8 @@ class MemberProfileAccessTest extends TestCase
         $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
         $member = User::where('sponsor_id', $owner->id)->firstOrFail();
 
+        $owner->forceFill(['email_verified_at' => now()])->save();
+
         $this->actingAs($owner)
             ->get(route('team.member.profile', $member))
             ->assertOk()

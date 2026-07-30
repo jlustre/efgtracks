@@ -14,14 +14,11 @@ use App\Models\User;
 use App\Services\CfmManagementService;
 use App\Services\DownlineHierarchyService;
 use App\Services\MemberProductionService;
-use App\Services\MemberProfileTabsService;
-use App\Services\MemberUplineService;
 use App\Services\Members\MemberInvitationService;
 use App\Services\NewMemberValidatedTaskService;
 use App\Services\ProfileCompletionService;
 use App\Services\ProfilePhotoService;
 use App\Support\EmailTemplateTokens;
-use App\Support\LocationOptions;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,8 +32,6 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class ProfileController extends Controller
 {
     public function __construct(
-        private readonly MemberProfileTabsService $memberProfileTabs,
-        private readonly MemberUplineService $memberUpline,
         private readonly ProfilePhotoService $profilePhotos,
         private readonly DownlineHierarchyService $downlineHierarchy,
         private readonly ProfileCompletionService $profileCompletion,
@@ -69,56 +64,10 @@ class ProfileController extends Controller
             return Redirect::to($redirectRoute);
         }
 
-        $user->unsetRelation('profile');
-
-        $user->load([
-            'profile',
-            'rank',
-            'team.owner',
-            'team',
-            'sponsor',
-            'mentor',
-        ]);
-
-        $invitationTemplate = null;
-        $invitationEmails = collect();
-        $invitationHistory = collect();
-
-        if ($isOwnProfile) {
-            $invitationHistory = RegistrationInvitation::query()
-                ->where('sponsor_id', $user->id)
-                ->with('acceptedBy')
-                ->latest()
-                ->limit(100)
-                ->get();
-
-            $invitationTemplate = EmailTemplate::where('key', 'member_invitation')
-                ->where('is_active', true)
-                ->first();
-            $invitationEmails = $invitationHistory
-                ->filter(fn (RegistrationInvitation $invitation): bool => $invitation->isAvailable())
-                ->mapWithKeys(fn (RegistrationInvitation $invitation) => [
-                    $invitation->id => $this->renderInvitationEmail($invitation, $invitationTemplate),
-                ]);
-        }
-
-        $viewer = $request->user();
-
         return view('profile.edit', [
-            'user' => $user,
-            'isOwnProfile' => $isOwnProfile,
-            'viewer' => $viewer,
-            'invitationHistory' => $invitationHistory,
-            'invitationTemplate' => $invitationTemplate,
-            'invitationEmails' => $invitationEmails,
-            'memberTabs' => $this->memberProfileTabs->forUser($user),
-            'profileCompletion' => $this->profileCompletion->snapshot($user),
-            'profileContext' => [
-                'readonly' => $this->memberUpline->contextFor($user),
-                'locationOptions' => LocationOptions::forPortal(),
-                'canViewSensitive' => $viewer->can('viewSensitive', $user),
-            ],
-            'canEnterProduction' => $viewer->can('enterProduction', $user),
+            'memberUserId' => $isOwnProfile ? null : $user->id,
+            'tab' => (string) $request->query('tab', 'profile'),
+            'openInvitations' => $request->boolean('open_invitations'),
         ]);
     }
 

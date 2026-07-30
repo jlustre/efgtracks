@@ -1,4 +1,5 @@
 @php
+    $useLivewire = $useLivewire ?? false;
     $efgDetailsFeedback = $efgDetailsFeedback ?? session('efg_details_feedback');
 @endphp
 
@@ -8,7 +9,7 @@
         shareOpen: false,
         copied: false,
         recipientEmail: '',
-        inviteLink: @js(old('efg_invite_link', $profile?->efg_invite_link ?? '')),
+        inviteLink: @js($useLivewire ? ($efgInviteLink ?? '') : old('efg_invite_link', $profile?->efg_invite_link ?? '')),
         senderName: @js($user->name),
         hasInviteLink() {
             return this.inviteLink.trim().length > 0;
@@ -74,11 +75,11 @@
         </div>
     @endif
 
-    @if ($errors->has('efg_associate_id') || $errors->has('efg_invite_link'))
+    @if ($errors->has('efg_associate_id') || $errors->has('efg_invite_link') || $errors->has('efgAssociateId') || $errors->has('efgInviteLink'))
         <div class="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">
             <p class="font-semibold text-red-900">Could not save EFG details</p>
             <ul class="mt-2 list-inside list-disc space-y-1">
-                @foreach (['efg_associate_id', 'efg_invite_link'] as $efgField)
+                @foreach (['efg_associate_id', 'efg_invite_link', 'efgAssociateId', 'efgInviteLink'] as $efgField)
                     @foreach ($errors->get($efgField) as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -87,21 +88,42 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('profile.invite-link.update') }}" class="mt-5 space-y-4">
-        @csrf
-        @method('PATCH')
+    <form
+        @if ($useLivewire)
+            wire:submit="saveEfgDetails"
+        @else
+            method="POST"
+            action="{{ route('profile.invite-link.update') }}"
+        @endif
+        class="mt-5 space-y-4"
+    >
+        @unless ($useLivewire)
+            @csrf
+            @method('PATCH')
+        @endunless
 
         <div>
             <x-input-label for="efg_associate_id" :value="__('EFG Associate ID')" />
-            <x-text-input
-                id="efg_associate_id"
-                name="efg_associate_id"
-                type="text"
-                class="mt-1 block w-full"
-                :value="old('efg_associate_id', $profile?->efg_associate_id)"
-                placeholder="EFG-1001"
-            />
-            <x-input-error class="mt-2" :messages="$errors->get('efg_associate_id')" />
+            @if ($useLivewire)
+                <x-text-input
+                    id="efg_associate_id"
+                    wire:model="efgAssociateId"
+                    type="text"
+                    class="mt-1 block w-full"
+                    placeholder="EFG-1001"
+                />
+                <x-input-error class="mt-2" :messages="$errors->get('efgAssociateId')" />
+            @else
+                <x-text-input
+                    id="efg_associate_id"
+                    name="efg_associate_id"
+                    type="text"
+                    class="mt-1 block w-full"
+                    :value="old('efg_associate_id', $profile?->efg_associate_id)"
+                    placeholder="EFG-1001"
+                />
+                <x-input-error class="mt-2" :messages="$errors->get('efg_associate_id')" />
+            @endif
         </div>
 
         <div>
@@ -121,18 +143,32 @@
                     </svg>
                 </button>
             </div>
-            <x-text-input
-                id="efg_invite_link"
-                name="efg_invite_link"
-                type="text"
-                class="mt-1 block w-full"
-                :value="old('efg_invite_link', $profile?->efg_invite_link)"
-                placeholder="https://experiorfinancial.com/invite/..."
-                inputmode="url"
-                autocomplete="url"
-                x-on:input="inviteLink = $event.target.value; shareOpen = false; copied = false"
-            />
-            <x-input-error class="mt-2" :messages="$errors->get('efg_invite_link')" />
+            @if ($useLivewire)
+                <x-text-input
+                    id="efg_invite_link"
+                    wire:model="efgInviteLink"
+                    type="text"
+                    class="mt-1 block w-full"
+                    placeholder="https://experiorfinancial.com/invite/..."
+                    inputmode="url"
+                    autocomplete="url"
+                    x-on:input="inviteLink = $event.target.value; shareOpen = false; copied = false"
+                />
+                <x-input-error class="mt-2" :messages="$errors->get('efgInviteLink')" />
+            @else
+                <x-text-input
+                    id="efg_invite_link"
+                    name="efg_invite_link"
+                    type="text"
+                    class="mt-1 block w-full"
+                    :value="old('efg_invite_link', $profile?->efg_invite_link)"
+                    placeholder="https://experiorfinancial.com/invite/..."
+                    inputmode="url"
+                    autocomplete="url"
+                    x-on:input="inviteLink = $event.target.value; shareOpen = false; copied = false"
+                />
+                <x-input-error class="mt-2" :messages="$errors->get('efg_invite_link')" />
+            @endif
 
             <div
                 x-show="shareOpen"
@@ -189,6 +225,18 @@
             </div>
         </div>
 
-        <x-primary-button>{{ __('Save EFG Details') }}</x-primary-button>
+        @if ($useLivewire)
+            <button
+                type="submit"
+                class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] focus:bg-[#132F55] focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2 disabled:opacity-60"
+                wire:loading.attr="disabled"
+                wire:target="saveEfgDetails"
+            >
+                <span wire:loading.remove wire:target="saveEfgDetails">{{ __('Save EFG Details') }}</span>
+                <span wire:loading wire:target="saveEfgDetails">Saving…</span>
+            </button>
+        @else
+            <x-primary-button>{{ __('Save EFG Details') }}</x-primary-button>
+        @endif
     </form>
 </section>

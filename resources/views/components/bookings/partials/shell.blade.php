@@ -7,7 +7,7 @@
         ['label' => 'Event Types', 'route' => 'bookings.event-types', 'permission' => 'manage own booking event types'],
         ['label' => 'Booking Links', 'route' => 'bookings.links', 'permission' => 'create booking links'],
         ['label' => 'Requests', 'route' => 'bookings.requests', 'permission' => 'approve booking requests'],
-        ['label' => 'My Bookings', 'route' => 'bookings.my', 'permission' => 'view own bookings'],
+        ['label' => 'My Appointments', 'route' => 'bookings.my', 'permission' => 'view own bookings'],
         ['label' => 'Session Calendar', 'route' => 'bookings.calendar', 'permission' => 'view own bookings'],
         ['label' => 'Settings', 'route' => 'bookings.settings', 'permission' => 'manage booking settings'],
     ];

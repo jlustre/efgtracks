@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Calendar\CalendarMutationService;
 use App\Services\Calendar\PublicHolidayCatalog;
 use App\Services\Calendar\PublicHolidaySyncService;
 use App\Models\CalendarCategory;
@@ -43,31 +44,44 @@ class CalendarController extends Controller
         private readonly CalendarSpanLayoutService $spanLayout,
         private readonly NotificationOrchestrator $notifications,
         private readonly DashboardActivityService $dashboardActivity,
+        private readonly CalendarMutationService $mutations,
     ) {}
 
     public function index(Request $request): View
     {
-        return $this->calendar($request, $request->string('view', 'month')->value());
+        return $this->workspace($request, $request->string('view', 'month')->value());
     }
 
     public function month(Request $request): View
     {
-        return $this->calendar($request, 'month');
+        return $this->workspace($request, 'month');
     }
 
     public function week(Request $request): View
     {
-        return $this->calendar($request, 'week');
+        return $this->workspace($request, 'week');
     }
 
     public function day(Request $request): View
     {
-        return $this->calendar($request, 'day');
+        return $this->workspace($request, 'day');
     }
 
     public function agenda(Request $request): View
     {
-        return $this->calendar($request, 'agenda');
+        return $this->workspace($request, 'agenda');
+    }
+
+    private function workspace(Request $request, string $viewMode): View
+    {
+        abort_unless($request->user()->hasAnyPermission(['view calendar', 'view shared calendar events', 'manage organization calendar']), 403);
+
+        $viewMode = in_array($viewMode, ['month', 'week', 'work-week', 'day', 'agenda'], true) ? $viewMode : 'month';
+
+        return view('calendar.workspace', [
+            'viewMode' => $viewMode,
+            'date' => $request->input('date', now()->toDateString()),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -106,131 +120,11 @@ class CalendarController extends Controller
             'return_to' => ['nullable', 'string', 'max:2048'],
         ]);
 
-        $type = filled($validated['calendar_event_type_id'] ?? null)
-            ? CalendarEventType::query()->find($validated['calendar_event_type_id'])
-            : null;
-        $category = filled($validated['calendar_category_id'] ?? null)
-            ? CalendarCategory::query()->find($validated['calendar_category_id'])
-            : null;
-
-        if ($category && ! $this->assignableCategories($request->user())->contains('id', $category->id)) {
-            return back()
-                ->withErrors(['calendar_category_id' => 'Select a calendar category you are allowed to use.'])
-                ->withInput();
+        try {
+            $this->mutations->createEvent($request->user(), $validated);
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            return back()->withErrors($exception->errors())->withInput();
         }
-
-        $resolvedCategory = $category ?? $type?->category;
-        $categoryId = $resolvedCategory?->id;
-        $color = $resolvedCategory?->color ?? $type?->color ?? '#C8A24A';
-        $isRecurring = (bool) ($validated['is_recurring'] ?? false);
-        $recurrence = $isRecurring ? $this->recurrenceData($validated) : null;
-
-        $event = CalendarEvent::create([
-            'calendar_event_type_id' => $type?->id,
-            'calendar_category_id' => $categoryId,
-            'organizer_id' => $request->user()->id,
-            'title' => $validated['title'],
-            'description' => $validated['description'] ?? null,
-            'starts_at' => $validated['starts_at'],
-            'ends_at' => $validated['ends_at'] ?? null,
-            'timezone' => $validated['timezone'],
-            'is_all_day' => (bool) ($validated['is_all_day'] ?? false),
-            'is_recurring' => $isRecurring,
-            'recurrence_rule' => $recurrence['rule'] ?? null,
-            'location' => $validated['location'] ?? null,
-            'meeting_link' => $validated['meeting_link'] ?? null,
-            'visibility' => $validated['visibility'],
-            'status' => $validated['status'],
-            'color' => $color,
-            'notes' => $validated['notes'] ?? null,
-        ]);
-
-        if ($recurrence) {
-            CalendarEventRecurrence::create([
-                'calendar_event_id' => $event->id,
-                'frequency' => $recurrence['frequency'],
-                'interval' => $recurrence['interval'],
-                'weekdays' => $recurrence['weekdays'],
-                'ends_after_occurrences' => $recurrence['ends_after_occurrences'],
-                'ends_on' => $recurrence['ends_on'],
-            ]);
-        }
-
-        collect($validated['attendee_user_ids'] ?? [])
-            ->unique()
-            ->reject(fn (int|string $userId): bool => (int) $userId === $request->user()->id)
-            ->each(fn (int|string $userId) => CalendarEventAttendee::create([
-                'calendar_event_id' => $event->id,
-                'user_id' => (int) $userId,
-                'attendee_type' => 'user',
-                'rsvp_status' => 'pending',
-            ]));
-
-        $attendeeIds = collect($validated['attendee_user_ids'] ?? [])
-            ->unique()
-            ->reject(fn (int|string $userId): bool => (int) $userId === $request->user()->id)
-            ->map(fn (int|string $userId) => (int) $userId)
-            ->values()
-            ->all();
-
-        if ($validated['status'] === 'scheduled' && $attendeeIds !== []) {
-            $this->notifications->dispatch('calendar_event_invited', [
-                'queue' => true,
-                'sender' => $request->user(),
-                'recipients' => ['user_ids' => $attendeeIds],
-                'module' => 'calendar',
-                'priority' => 'medium',
-                'related' => ['type' => CalendarEvent::class, 'id' => $event->id],
-                'template_data' => [
-                    'event_title' => $event->title,
-                    'organizer_name' => $request->user()->name,
-                    'session_time' => $event->starts_at?->format('M j, Y g:i A') ?? '',
-                ],
-                'action_link' => [
-                    'route' => 'calendar.index',
-                    'label' => 'View calendar',
-                ],
-            ]);
-        }
-
-        if (filled($validated['external_attendee_email'] ?? null) || filled($validated['external_attendee_name'] ?? null)) {
-            CalendarEventAttendee::create([
-                'calendar_event_id' => $event->id,
-                'name' => $validated['external_attendee_name'] ?? null,
-                'email' => $validated['external_attendee_email'] ?? null,
-                'attendee_type' => 'external',
-                'rsvp_status' => 'pending',
-            ]);
-        }
-
-        foreach (array_unique(Arr::wrap($validated['reminder_minutes'] ?? [15])) as $minutesBefore) {
-            CalendarEventReminder::create([
-                'calendar_event_id' => $event->id,
-                'user_id' => $request->user()->id,
-                'minutes_before' => (int) $minutesBefore,
-                'channel' => $validated['reminder_channel'],
-            ]);
-        }
-
-        if (filled($validated['notes'] ?? null)) {
-            CalendarEventNote::create([
-                'calendar_event_id' => $event->id,
-                'created_by' => $request->user()->id,
-                'note' => $validated['notes'],
-                'is_private' => false,
-            ]);
-        }
-
-        CalendarEventActivityLog::create([
-            'calendar_event_id' => $event->id,
-            'user_id' => $request->user()->id,
-            'action' => 'created',
-            'payload' => [
-                'visibility' => $event->visibility,
-                'status' => $event->status,
-                'attendee_count' => $event->attendees()->count(),
-            ],
-        ]);
 
         return redirect()
             ->to($this->safeReturnUrl($validated['return_to'] ?? route('calendar.index')))
@@ -255,26 +149,7 @@ class CalendarController extends Controller
             'return_to' => ['nullable', 'string', 'max:2048'],
         ]);
 
-        $slug = $this->uniqueCategorySlug($user->id, $validated['name']);
-
-        $category = CalendarCategory::create([
-            'user_id' => $user->id,
-            'name' => $validated['name'],
-            'slug' => $slug,
-            'color' => strtoupper($validated['color']),
-            'icon' => 'calendar',
-            'sort_order' => (int) (CalendarCategory::query()->where('user_id', $user->id)->max('sort_order') ?? 900) + 10,
-            'is_active' => true,
-            'is_public' => (bool) ($validated['is_public'] ?? false),
-        ]);
-
-        $preference = $this->calendarPreference($request);
-        $visibleIds = collect($preference->visible_calendar_categories ?? [])
-            ->push($category->id)
-            ->unique()
-            ->values()
-            ->all();
-        $preference->update(['visible_calendar_categories' => $visibleIds]);
+        $this->mutations->storeCategory($user, $validated);
 
         return redirect()
             ->to($this->safeReturnUrl($validated['return_to'] ?? route('calendar.index')))
@@ -283,7 +158,7 @@ class CalendarController extends Controller
 
     public function updateCategory(Request $request, CalendarCategory $category): RedirectResponse
     {
-        abort_unless($this->canManageCategory($request->user(), $category), 403);
+        abort_unless($this->mutations->canManageCategory($request->user(), $category), 403);
 
         $nameRule = $category->isSystem()
             ? Rule::unique('calendar_categories', 'name')->ignore($category->id)->where(fn ($query) => $query->whereNull('user_id'))
@@ -296,11 +171,7 @@ class CalendarController extends Controller
             'return_to' => ['nullable', 'string', 'max:2048'],
         ]);
 
-        $category->update([
-            'name' => $validated['name'],
-            'color' => strtoupper($validated['color']),
-            'is_public' => $category->isSystem() ? false : (bool) ($validated['is_public'] ?? false),
-        ]);
+        $this->mutations->updateCategory($request->user(), $category, $validated);
 
         return redirect()
             ->to($this->safeReturnUrl($validated['return_to'] ?? route('calendar.index')))
@@ -309,19 +180,7 @@ class CalendarController extends Controller
 
     public function destroyCategory(Request $request, CalendarCategory $category): RedirectResponse
     {
-        abort_unless($this->canManageCategory($request->user(), $category), 403);
-
-        $category->delete();
-
-        $preference = UserCalendarPreference::query()->where('user_id', $request->user()->id)->first();
-        if ($preference) {
-            $preference->update([
-                'visible_calendar_categories' => collect($preference->visible_calendar_categories ?? [])
-                    ->reject(fn ($id): bool => (int) $id === (int) $category->id)
-                    ->values()
-                    ->all(),
-            ]);
-        }
+        $this->mutations->destroyCategory($request->user(), $category);
 
         return redirect()
             ->to($this->safeReturnUrl($request->input('return_to', route('calendar.index'))))
@@ -461,121 +320,6 @@ class CalendarController extends Controller
         return response($csv, 200, [
             'Content-Type' => 'text/csv',
             'Content-Disposition' => 'attachment; filename="efgtrack-calendar-events.csv"',
-        ]);
-    }
-
-    private function calendar(Request $request, string $viewMode): View
-    {
-        abort_unless($request->user()->hasAnyPermission(['view calendar', 'view shared calendar events', 'manage organization calendar']), 403);
-
-        $viewMode = in_array($viewMode, ['month', 'week', 'work-week', 'day', 'agenda'], true) ? $viewMode : 'month';
-        $currentDate = CarbonImmutable::parse($request->input('date', now()->toDateString()))->startOfDay();
-
-        app(PublicHolidaySyncService::class)->ensureRollingWindow((int) $currentDate->year);
-
-        [$rangeStart, $rangeEnd] = $this->dateRange($currentDate, $viewMode);
-        $selectedCalendarIds = $this->selectedCalendarIds($request);
-        $sharedMentorCalendars = $this->calendarShare->sharedCfmOrganizersFor($request->user());
-
-        $events = $this->visibleEventsQuery($request, $selectedCalendarIds)
-            ->where(function (Builder $query) use ($rangeStart, $rangeEnd): void {
-                $query->whereBetween('starts_at', [$rangeStart, $rangeEnd])
-                    ->orWhereBetween('ends_at', [$rangeStart, $rangeEnd])
-                    ->orWhere(function (Builder $query) use ($rangeStart, $rangeEnd): void {
-                        $query->where('starts_at', '<=', $rangeStart)->where('ends_at', '>=', $rangeEnd);
-                    });
-            })
-            ->with(['organizer:id,name,email', 'type', 'category', 'attendees'])
-            ->orderBy('starts_at')
-            ->get();
-
-        $upcomingEvents = $this->visibleEventsQuery($request, $selectedCalendarIds)
-            ->with(['type', 'category'])
-            ->where('starts_at', '>=', now())
-            ->orderBy('starts_at')
-            ->limit(8)
-            ->get();
-
-        $user = $request->user();
-        $ownScheduleBlocksByDate = $this->scheduleBlocks->expandedBlocksByDate($user, $rangeStart, $rangeEnd);
-        $sharedScheduleBlocksByDate = $this->scheduleBlocks->sharedExpandedBlocksByDate($user, $rangeStart, $rangeEnd);
-        $agendaScheduleBlocks = $this->scheduleBlocks->agendaBlocksFromExpanded(
-            $ownScheduleBlocksByDate,
-            $sharedScheduleBlocksByDate,
-            $rangeStart,
-            $rangeEnd,
-        );
-        $eventSegmentsByDate = $this->eventDisplay->segmentsByDate($events, $rangeStart, $rangeEnd);
-        $monthDays = $this->monthDays($currentDate);
-        $weekDays = $this->weekDays($rangeStart, $viewMode === 'work-week');
-        $weekSpanRows = $this->spanLayout->spanningRows(
-            $weekDays,
-            $ownScheduleBlocksByDate,
-            $sharedScheduleBlocksByDate,
-            $eventSegmentsByDate,
-        );
-        $weekSinglesByDate = $this->spanLayout->singlesByDate(
-            $weekDays,
-            $ownScheduleBlocksByDate,
-            $sharedScheduleBlocksByDate,
-            $eventSegmentsByDate,
-        );
-        $monthWeekLayouts = $monthDays->chunk(7)->map(function (Collection $weekDaysChunk) use (
-            $ownScheduleBlocksByDate,
-            $sharedScheduleBlocksByDate,
-            $eventSegmentsByDate,
-        ): array {
-            return [
-                'days' => $weekDaysChunk,
-                'spanningRows' => $this->spanLayout->spanningRows(
-                    $weekDaysChunk,
-                    $ownScheduleBlocksByDate,
-                    $sharedScheduleBlocksByDate,
-                    $eventSegmentsByDate,
-                ),
-                'singlesByDate' => $this->spanLayout->singlesByDate(
-                    $weekDaysChunk,
-                    $ownScheduleBlocksByDate,
-                    $sharedScheduleBlocksByDate,
-                    $eventSegmentsByDate,
-                ),
-            ];
-        })->values();
-        $activityPanels = $this->dashboardActivity->panelsFor($user);
-
-        return view('events.index', [
-            'viewMode' => $viewMode,
-            'currentDate' => $currentDate,
-            'rangeStart' => $rangeStart,
-            'rangeEnd' => $rangeEnd,
-            'events' => $events,
-            'eventsByDate' => $events->groupBy(fn (CalendarEvent $event): string => $event->starts_at->toDateString()),
-            'eventSegmentsByDate' => $eventSegmentsByDate,
-            'weekSpanRows' => $weekSpanRows,
-            'weekSinglesByDate' => $weekSinglesByDate,
-            'monthWeekLayouts' => $monthWeekLayouts,
-            'miniCalendarDays' => $this->miniCalendarDays($currentDate),
-            'monthDays' => $monthDays,
-            'weekDays' => $weekDays,
-            'hours' => range(7, 20),
-            'upcomingEvents' => $upcomingEvents,
-            'categories' => $this->regularVisibleCategories($request->user()),
-            'holidayCategories' => $this->holidayCategories($request->user()),
-            'assignableCategories' => $this->assignableCategories($request->user()),
-            'types' => CalendarEventType::query()->where('is_active', true)->orderBy('sort_order')->get(),
-            'attendeeUsers' => $this->attendeeUsers($request),
-            'eventTimezones' => LocationOptions::timezones(),
-            'selectedCalendarIds' => $selectedCalendarIds,
-            'sharedMentorCalendars' => $sharedMentorCalendars,
-            'sharedScheduleBlockOwners' => $this->calendarShare->sharedScheduleBlockOwnersFor($request->user()),
-            'ownScheduleBlocksByDate' => $ownScheduleBlocksByDate,
-            'sharedScheduleBlocksByDate' => $sharedScheduleBlocksByDate,
-            'agendaScheduleBlocks' => $agendaScheduleBlocks,
-            'stats' => $this->stats($events, $upcomingEvents),
-            'filters' => $request->only(['q', 'category', 'category_ids', 'calendars_filter', 'type', 'status', 'visibility']),
-            'previousDate' => $this->shiftedDate($currentDate, $viewMode, -1),
-            'nextDate' => $this->shiftedDate($currentDate, $viewMode, 1),
-            'tasksPanel' => $activityPanels['my_tasks'],
         ]);
     }
 

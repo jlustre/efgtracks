@@ -29,7 +29,14 @@ class SidebarNavigationTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
+            ->assertSee('My Workspace', false)
             ->assertSee('My Dashboard', false)
+            ->assertSee('My Profile', false)
+            ->assertSee('My Tasks', false)
+            ->assertSee('My Invites', false)
+            ->assertSee('My Calendar', false)
+            ->assertSee('My Appointments', false)
+            ->assertSee('data-sidebar-group="my-workspace"', false)
             ->assertSee('My Messages', false)
             ->assertDontSee('Pre-employment', false);
     }
@@ -50,6 +57,7 @@ class SidebarNavigationTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
+            ->assertSee('My Workspace', false)
             ->assertSee('My Dashboard', false)
             ->assertSee('My Messages', false)
             ->assertDontSee('Pre-employment', false);
@@ -69,7 +77,46 @@ class SidebarNavigationTest extends TestCase
         $this->actingAs($user)
             ->get(route('messages.index'))
             ->assertOk()
-            ->assertSee('data-server-active-item="communications-my-messages"', false);
+            ->assertSee('data-server-active-item="my-workspace-my-messages"', false);
+    }
+
+    public function test_sidebar_groups_are_organized_by_relevancy(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        Profile::query()->create([
+            'user_id' => $user->id,
+            'is_efg_active_associate' => true,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('data-sidebar-group="my-workspace"', false)
+            ->assertSee('data-sidebar-group="my-progress"', false)
+            ->assertSee('data-sidebar-group="learning-resources"', false)
+            ->assertDontSee('data-sidebar-group="performance"', false)
+            ->assertSee('data-sidebar-group="prospect-management"', false)
+            ->assertSee('data-sidebar-group="my-team"', false)
+            ->assertSee('data-sidebar-group="communications"', false)
+            ->assertSee('My Progress', false)
+            ->assertSee('Learning &amp; Resources', false)
+            ->assertSee('Goals &amp; Performance', false)
+            ->assertSee('Production Dashboard', false)
+            ->assertSee('Rank Advancement', false)
+            ->assertSee('FNA Management', false)
+            ->assertSee('Summary', false)
+            ->assertSee('Follow-Up Center', false)
+            ->assertSee('Activity Logs', false)
+            ->assertSee('Recruiting Pipeline', false)
+            ->assertSee('Sales Pipeline', false)
+            ->assertDontSee('Pipeline Board', false)
+            ->assertSee('Access Manager', false)
+            ->assertSee('Analytics &amp; Goals', false)
+            ->assertDontSee('data-sidebar-group="trackers"', false);
     }
 
     public function test_prospect_management_is_separate_sidebar_group(): void

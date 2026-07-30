@@ -160,7 +160,44 @@ class TaskController extends Controller
 
     public function index(Request $request): View
     {
-        $user = $request->user()->loadMissing(['profile', 'rank', 'team']);
+        return view('tasks.index', [
+            'q' => $request->string('q')->toString(),
+            'status' => $request->string('status')->toString(),
+            'priority' => $request->string('priority')->toString(),
+            'assignee' => $request->string('assignee')->toString(),
+            'category' => $request->string('category')->toString(),
+            'module' => $request->string('module')->toString(),
+            'dueDate' => $request->string('due_date')->toString(),
+            'page' => max(1, (int) $request->input('page', 1)),
+            'view' => $request->string('view')->toString() ?: 'list',
+        ]);
+    }
+
+    /**
+     * @param  array{
+     *     q?: string,
+     *     status?: string,
+     *     priority?: string,
+     *     assignee?: string,
+     *     category?: string,
+     *     module?: string,
+     *     due_date?: string,
+     *     page?: int,
+     *     view?: string
+     * }  $filters
+     * @return array{
+     *     user: User,
+     *     allTasks: Collection,
+     *     groupedTasks: array<string, Collection>,
+     *     fastActions: Collection,
+     *     stats: array<string, int>,
+     *     todayLabel: string,
+     *     taskManagementPayload: array<string, mixed>
+     * }
+     */
+    public function workspaceFor(User $user, array $filters = []): array
+    {
+        $user->loadMissing(['profile', 'rank', 'team', 'roles']);
         $confirmationTasks = $this->confirmationTasksFor($user);
         $cfmAssignmentTasks = $this->cfmAssignmentTasksFor($user);
         $emailTasks = $this->emailTasksFor($user);
@@ -234,18 +271,19 @@ class TaskController extends Controller
             ->values()
             ->all();
 
-        $filters = [
-            'q' => $request->string('q')->toString(),
-            'status' => $request->string('status')->toString(),
-            'priority' => $request->string('priority')->toString(),
-            'assignee' => $request->string('assignee')->toString(),
-            'category' => $request->string('category')->toString(),
-            'module' => $request->string('module')->toString(),
-            'due_date' => $request->string('due_date')->toString(),
-            'page' => max(1, (int) $request->input('page', 1)),
+        $normalizedFilters = [
+            'q' => (string) ($filters['q'] ?? ''),
+            'status' => (string) ($filters['status'] ?? ''),
+            'priority' => (string) ($filters['priority'] ?? ''),
+            'assignee' => (string) ($filters['assignee'] ?? ''),
+            'category' => (string) ($filters['category'] ?? ''),
+            'module' => (string) ($filters['module'] ?? ''),
+            'due_date' => (string) ($filters['due_date'] ?? ''),
+            'page' => max(1, (int) ($filters['page'] ?? 1)),
+            'view' => (string) ($filters['view'] ?? 'list'),
         ];
 
-        return view('tasks.index', [
+        return [
             'user' => $user,
             'allTasks' => $allTasks,
             'groupedTasks' => $groupedTasks,
@@ -256,7 +294,7 @@ class TaskController extends Controller
                 'currentUserName' => $user->name,
                 'tasks' => $uiTasks->values()->all(),
                 'assignees' => $uiTasks->pluck('assignee')->filter()->unique()->sort()->values()->all(),
-                'filters' => $filters,
+                'filters' => $normalizedFilters,
                 'pageSize' => 10,
                 'teamMembers' => $this->teamMembersFromGroupedTasks($groupedTasks),
                 'stats' => [
@@ -286,7 +324,7 @@ class TaskController extends Controller
                 'calendarToday' => (int) $today->day,
                 'calendarEvents' => $this->calendarEventsFor($uiTasks, $today),
             ],
-        ]);
+        ];
     }
 
     public function storeComment(Request $request, TaskUser $taskUser): JsonResponse
@@ -474,6 +512,8 @@ class TaskController extends Controller
             'createdBy' => $user->name,
             'actionUrl' => $task['action_url'] ?? null,
             'actionLabel' => $task['action_label'] ?? 'Open',
+            'actionEvent' => $task['action_event'] ?? null,
+            'actionEventParams' => $task['action_event_params'] ?? [],
             'reviewUrl' => $task['review_url'] ?? null,
             'type' => $task['type'],
             'memberEmail' => $task['member_email'] ?? null,

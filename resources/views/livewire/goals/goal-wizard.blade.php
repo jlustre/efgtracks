@@ -26,8 +26,8 @@
         </div>
     </div>
 
-    <div class="grid gap-6 p-6 lg:grid-cols-[minmax(0,1fr)_240px]">
-        <div class="space-y-5">
+    <div class="grid gap-6 overflow-visible p-6 lg:grid-cols-[minmax(0,1fr)_240px]">
+        <div class="space-y-5 overflow-visible">
             @if ($step === 1)
                 <div class="grid gap-3 sm:grid-cols-2">
                     @foreach ($categories as $category)
@@ -60,17 +60,26 @@
                 @endif
                 <x-input-error :messages="$errors->get('goalCategoryId')" />
             @elseif ($step === 2)
-                <div>
-                    <x-input-label for="goal_name" value="Goal name" />
+                <div class="overflow-visible">
+                    <div class="flex items-center gap-2">
+                        <x-input-label for="goal_name" value="Goal name" />
+                        <x-checklist-description-help :text="$fieldHelp['name']['description'] ?? null" :examples="$fieldHelp['name']['examples'] ?? []" />
+                    </div>
                     <x-text-input id="goal_name" wire:model.live.debounce.500ms="name" class="mt-1 block w-full" placeholder="e.g. Recruit 4 associates this month" />
                     <x-input-error :messages="$errors->get('name')" />
                 </div>
-                <div>
-                    <x-input-label for="goal_description" value="Description" />
+                <div class="overflow-visible">
+                    <div class="flex items-center gap-2">
+                        <x-input-label for="goal_description" value="Description" />
+                        <x-checklist-description-help :text="$fieldHelp['description']['description'] ?? null" :examples="$fieldHelp['description']['examples'] ?? []" />
+                    </div>
                     <textarea id="goal_description" wire:model.live.debounce.500ms="description" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="What does success look like?"></textarea>
                 </div>
-                <div>
-                    <x-input-label for="hierarchy_level" value="Goal level" />
+                <div class="overflow-visible">
+                    <div class="flex items-center gap-2">
+                        <x-input-label for="hierarchy_level" value="Goal level" />
+                        <x-checklist-description-help :text="$fieldHelp['hierarchy_level']['description'] ?? null" :examples="$fieldHelp['hierarchy_level']['examples'] ?? []" />
+                    </div>
                     <select id="hierarchy_level" wire:model="hierarchyLevel" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                         @foreach ($hierarchyLevels as $key => $label)
                             <option value="{{ $key }}">{{ $label }}</option>
@@ -78,8 +87,11 @@
                     </select>
                 </div>
                 @if ($parentGoals->isNotEmpty())
-                    <div>
-                        <x-input-label for="parent_goal" value="Link to parent goal (optional)" />
+                    <div class="overflow-visible">
+                        <div class="flex items-center gap-2">
+                            <x-input-label for="parent_goal" value="Link to parent goal (optional)" />
+                            <x-checklist-description-help :text="$fieldHelp['parent_goal']['description'] ?? null" :examples="$fieldHelp['parent_goal']['examples'] ?? []" />
+                        </div>
                         <select id="parent_goal" wire:model="parentGoalId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             <option value="">None — standalone goal</option>
                             @foreach ($parentGoals as $parent)
@@ -89,14 +101,20 @@
                     </div>
                 @endif
             @elseif ($step === 3)
-                <div>
-                    <x-input-label for="target_value" value="Target value" />
+                <div class="overflow-visible">
+                    <div class="flex items-center gap-2">
+                        <x-input-label for="target_value" value="Target value" />
+                        <x-checklist-description-help :text="$fieldHelp['target_value']['description'] ?? null" :examples="$fieldHelp['target_value']['examples'] ?? []" />
+                    </div>
                     <x-text-input id="target_value" type="number" step="0.01" wire:model="targetValue" class="mt-1 block w-full" />
                     <x-input-error :messages="$errors->get('targetValue')" />
                 </div>
                 @if (count($metrics) > 0)
-                    <div>
-                        <x-input-label for="metric_key" value="Automated KPI (optional)" />
+                    <div class="overflow-visible">
+                        <div class="flex items-center gap-2">
+                            <x-input-label for="metric_key" value="Automated KPI (optional)" />
+                            <x-checklist-description-help :text="$fieldHelp['metric_key']['description'] ?? null" :examples="$fieldHelp['metric_key']['examples'] ?? []" />
+                        </div>
                         <select id="metric_key" wire:model="metricKey" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             <option value="">Manual tracking</option>
                             @foreach ($metrics as $key => $metric)
@@ -106,6 +124,10 @@
                     </div>
                 @endif
             @elseif ($step === 4)
+                <div class="mb-2 flex items-center gap-2">
+                    <p class="text-sm font-semibold text-[#0B1F3A]">Measurement type</p>
+                    <x-checklist-description-help :text="$fieldHelp['measurement_type']['description'] ?? null" :examples="$fieldHelp['measurement_type']['examples'] ?? []" />
+                </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                     @foreach ($measurementTypes as $key => $label)
                         <button type="button" wire:click="selectMeasurementType('{{ $key }}')" @class([
@@ -118,17 +140,27 @@
                 <x-input-error :messages="$errors->get('measurementType')" />
             @elseif ($step === 5)
                 <div class="grid gap-4 md:grid-cols-2">
-                    <div>
-                        <x-input-label for="starts_at" value="Start date" />
+                    <div class="overflow-visible">
+                        <div class="flex items-center gap-2">
+                            <x-input-label for="starts_at" value="Start date" />
+                            <x-checklist-description-help :text="$fieldHelp['starts_at']['description'] ?? null" :examples="$fieldHelp['starts_at']['examples'] ?? []" />
+                        </div>
                         <x-text-input id="starts_at" type="date" wire:model="startsAt" class="mt-1 block w-full" />
                     </div>
-                    <div>
-                        <x-input-label for="deadline_at" value="Deadline" />
+                    <div class="overflow-visible">
+                        <div class="flex items-center gap-2">
+                            <x-input-label for="deadline_at" value="Deadline" />
+                            <x-checklist-description-help :text="$fieldHelp['deadline_at']['description'] ?? null" :examples="$fieldHelp['deadline_at']['examples'] ?? []" />
+                        </div>
                         <x-text-input id="deadline_at" type="date" wire:model="deadlineAt" class="mt-1 block w-full" />
                         <x-input-error :messages="$errors->get('deadlineAt')" />
                     </div>
                 </div>
             @elseif ($step === 6)
+                <div class="mb-2 flex items-center gap-2">
+                    <p class="text-sm font-semibold text-[#0B1F3A]">Milestones</p>
+                    <x-checklist-description-help :text="$fieldHelp['milestones']['description'] ?? null" :examples="$fieldHelp['milestones']['examples'] ?? []" />
+                </div>
                 <div class="space-y-3">
                     @foreach ($milestones as $index => $milestone)
                         <div wire:key="milestone-{{ $index }}" class="grid gap-2 rounded-lg border border-slate-200 p-3 md:grid-cols-[1fr_140px_100px_auto]">
@@ -141,8 +173,11 @@
                     <button type="button" wire:click="addMilestone" class="text-sm font-semibold text-[#8A6A1F] hover:underline">+ Add milestone</button>
                 </div>
             @elseif ($step === 7)
-                <div>
-                    <x-input-label for="accountability_partner" value="Accountability partner" />
+                <div class="overflow-visible">
+                    <div class="flex items-center gap-2">
+                        <x-input-label for="accountability_partner" value="Accountability partner" />
+                        <x-checklist-description-help :text="$fieldHelp['accountability_partner']['description'] ?? null" :examples="$fieldHelp['accountability_partner']['examples'] ?? []" />
+                    </div>
                     <select id="accountability_partner" wire:model="accountabilityPartnerId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                         <option value="">None selected</option>
                         @foreach ($partners as $partner)
@@ -151,6 +186,10 @@
                     </select>
                 </div>
             @elseif ($step === 8)
+                <div class="mb-2 flex items-center gap-2">
+                    <p class="text-sm font-semibold text-[#0B1F3A]">Notifications</p>
+                    <x-checklist-description-help :text="$fieldHelp['notifications']['description'] ?? null" :examples="$fieldHelp['notifications']['examples'] ?? []" />
+                </div>
                 <div class="space-y-3">
                     <label class="flex items-center gap-2 text-sm text-[#0B1F3A]"><input type="checkbox" wire:model="notifyEmail" class="rounded border-slate-300 text-[#C8A24A]"> Email progress updates</label>
                     <label class="flex items-center gap-2 text-sm text-[#0B1F3A]"><input type="checkbox" wire:model="notifyInApp" class="rounded border-slate-300 text-[#C8A24A]"> In-app notifications</label>

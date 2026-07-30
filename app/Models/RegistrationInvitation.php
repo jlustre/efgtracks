@@ -112,6 +112,20 @@ class RegistrationInvitation extends Model
             && (bool) $this->sponsor?->is_active;
     }
 
+    public function hasInviteeEmail(): bool
+    {
+        return filled($this->email);
+    }
+
+    public function matchesInviteeEmail(?string $email): bool
+    {
+        if (! $this->hasInviteeEmail()) {
+            return true;
+        }
+
+        return strtolower(trim((string) $email)) === strtolower(trim((string) $this->email));
+    }
+
     public function hasCompletedRegistration(): bool
     {
         return $this->accepted_at !== null

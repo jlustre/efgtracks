@@ -90,6 +90,7 @@ class PerformancePlannerWizard extends Component
         return view('livewire.goals.performance-planner-wizard', [
             'planningTypes' => config('goals-planning.planning_types', []),
             'rankOptions' => array_keys(config('goals-planning.rank_requirements', [])),
+            'fieldHelp' => config('goals-planning.wizard_fields', []),
         ]);
     }
 }

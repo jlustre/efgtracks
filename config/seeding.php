@@ -40,6 +40,7 @@ return [
         Database\Seeders\ChecklistSeeder::class,
         Database\Seeders\ProspectLookupSeeder::class,
         Database\Seeders\ProspectFunnelSeeder::class,
+        Database\Seeders\CrmFunnelSeeder::class,
         Database\Seeders\UsersSeeder::class,
         Database\Seeders\SystemTaskAssignorSeeder::class,
         Database\Seeders\PublicHolidayCalendarSeeder::class,

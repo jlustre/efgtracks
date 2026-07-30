@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\NewMemberRegistrationService;
+use App\Support\SystemTaskAssignor;
 use App\Support\UserAvatar;
 use App\Support\UserRankRoleLabel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -25,6 +27,8 @@ class User extends Authenticatable implements MustVerifyEmail
     use MustVerifyEmailTrait;
     use Notifiable;
     use SoftDeletes;
+
+    public const DEFAULT_ROLE = 'member';
 
     protected $fillable = [
         'name',
@@ -64,6 +68,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected static function booted(): void
     {
+        static::created(function (User $user): void {
+            $user->ensureDefaultRole();
+        });
+
         static::deleting(function (User $user): void {
             $relatedRecords = [
                 $user->profile(),
@@ -78,6 +86,30 @@ class User extends Authenticatable implements MustVerifyEmail
                     : $relation->delete();
             }
         });
+    }
+
+    public function isSystemUser(): bool
+    {
+        return SystemTaskAssignor::isSystemAssignor($this->id)
+            || $this->email === SystemTaskAssignor::EMAIL;
+    }
+
+    /**
+     * Ensure every account has a baseline role (member, or system for the system user).
+     */
+    public function ensureDefaultRole(): void
+    {
+        if ($this->roles()->exists()) {
+            return;
+        }
+
+        if ($this->isSystemUser()) {
+            $this->assignRole(Role::findOrCreate('system'));
+
+            return;
+        }
+
+        $this->assignRole(Role::findOrCreate(self::DEFAULT_ROLE));
     }
 
     public function profile(): HasOne

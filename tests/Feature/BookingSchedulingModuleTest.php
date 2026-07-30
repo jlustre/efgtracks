@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Booking\BookingsHub;
+use App\Livewire\Booking\MyBookingsList;
 use App\Models\AvailabilitySchedule;
 use App\Models\Booking;
 use App\Models\BookingEventType;
@@ -13,6 +15,7 @@ use Database\Seeders\RankSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\TeamSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class BookingSchedulingModuleTest extends TestCase
@@ -38,20 +41,51 @@ class BookingSchedulingModuleTest extends TestCase
         $cfm = User::where('email', 'booking-cfm@efgtrack.com')->firstOrFail();
 
         foreach ([
-            'bookings.dashboard',
-            'bookings.availability',
-            'bookings.event-types',
-            'bookings.links',
-            'bookings.requests',
-            'bookings.my',
-            'bookings.calendar',
-            'bookings.settings',
-        ] as $route) {
+            'bookings.dashboard' => 'dashboard',
+            'bookings.availability' => 'availability',
+            'bookings.event-types' => 'event-types',
+            'bookings.links' => 'links',
+            'bookings.requests' => 'requests',
+            'bookings.calendar' => 'calendar',
+            'bookings.settings' => 'settings',
+        ] as $route => $tab) {
             $this->actingAs($cfm)
                 ->get(route($route))
-                ->assertOk()
-                ->assertSee('CFM Mentor Scheduling');
+                ->assertRedirect(route('bookings.my', ['tab' => $tab]));
         }
+
+        $this->actingAs($cfm)
+            ->get(route('bookings.my'))
+            ->assertOk()
+            ->assertSee('CFM Mentor Scheduling', false)
+            ->assertSeeLivewire(BookingsHub::class);
+
+        $this->actingAs($cfm)
+            ->followingRedirects()
+            ->get(route('bookings.dashboard'))
+            ->assertOk()
+            ->assertSee('Mentor Booking Dashboard', false);
+    }
+
+    public function test_bookings_hub_switches_tabs_without_leaving_page(): void
+    {
+        $this->seedScheduling();
+
+        $cfm = User::where('email', 'booking-cfm@efgtrack.com')->firstOrFail();
+
+        Livewire::actingAs($cfm)
+            ->test(BookingsHub::class)
+            ->assertSet('tab', 'appointments')
+            ->assertSee('My Appointments', false)
+            ->call('setTab', 'calendar')
+            ->assertSet('tab', 'calendar')
+            ->assertSee('Mentor Session Calendar', false)
+            ->call('setTab', 'dashboard')
+            ->assertSet('tab', 'dashboard')
+            ->assertSee('Mentor Booking Dashboard', false)
+            ->call('setTab', 'appointments')
+            ->assertSet('tab', 'appointments')
+            ->assertSee('Your mentor sessions', false);
     }
 
     public function test_trainee_can_view_own_bookings_but_not_cfm_availability_manager(): void
@@ -60,14 +94,49 @@ class BookingSchedulingModuleTest extends TestCase
 
         $trainee = User::where('email', 'booking-trainee@efgtrack.com')->firstOrFail();
 
+        $this->assertSame(url('/bookings/my-appointments'), route('bookings.my'));
+
         $this->actingAs($trainee)
             ->get(route('bookings.my'))
             ->assertOk()
-            ->assertSee('My Bookings');
+            ->assertSee('My Appointments')
+            ->assertSee('Your mentor sessions', false)
+            ->assertSeeLivewire(MyBookingsList::class);
+
+        $this->actingAs($trainee)
+            ->get('/bookings/my')
+            ->assertRedirect('/bookings/my-appointments');
 
         $this->actingAs($trainee)
             ->get(route('bookings.availability'))
             ->assertForbidden();
+    }
+
+    public function test_my_appointments_table_filters_and_searches_without_full_reload(): void
+    {
+        $this->seedScheduling();
+
+        $trainee = User::where('email', 'booking-trainee@efgtrack.com')->firstOrFail();
+        $confirmed = Booking::query()->where('status', 'confirmed')->firstOrFail();
+
+        Livewire::actingAs($trainee)
+            ->test(MyBookingsList::class)
+            ->assertSee('Weekly Progress Review')
+            ->assertSee('Field Apprenticeship Session')
+            ->set('status', 'confirmed')
+            ->assertSee('Weekly Progress Review')
+            ->assertDontSee('Field Apprenticeship Session')
+            ->set('status', '')
+            ->set('q', 'Apprenticeship')
+            ->assertSee('Field Apprenticeship Session')
+            ->assertDontSee($confirmed->eventType?->title ?? 'Weekly Progress Review')
+            ->set('q', '')
+            ->set('role', 'trainee')
+            ->assertSee('Weekly Progress Review')
+            ->call('clearFilters')
+            ->assertSet('status', '')
+            ->assertSet('q', '')
+            ->assertSet('when', 'upcoming');
     }
 
     public function test_public_booking_invite_page_renders_seeded_event_type(): void

@@ -3,9 +3,9 @@
         <div class="rounded-lg border border-slate-400 bg-gradient-to-br from-[#05070B] via-[#111827] to-[#2A2110] p-6 text-white shadow-sm">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Table View</p>
-                    <h1 class="mt-2 text-2xl font-semibold">Downline Member List</h1>
-                    <p class="mt-2 text-sm text-slate-300">CRM-style searching, filtering, pagination, quick actions, and export-ready member data.</p>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Team</p>
+                    <h1 class="mt-2 text-2xl font-semibold">All Downlines</h1>
+                    <p class="mt-2 text-sm text-slate-300">Search, filter, and review every member in your visible downline.</p>
                 </div>
                 <div class="flex gap-2">
                     <a href="{{ route('team.tree') }}" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Tree</a>
@@ -15,6 +15,26 @@
                         <a href="{{ route('team.export', request()->query()) }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Export CSV</a>
                     @endif
                 </div>
+            </div>
+        </div>
+
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+            <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+                @foreach ([
+                    ['label' => 'Total Downlines', 'value' => $stats['total'], 'theme' => 'navy', 'subtitle' => 'Visible members in your team'],
+                    ['label' => 'Active', 'value' => $stats['active'], 'theme' => 'emerald', 'subtitle' => 'Currently active members'],
+                    ['label' => 'Licensed', 'value' => $stats['licensed'], 'theme' => 'gold', 'subtitle' => 'Licensed producers'],
+                    ['label' => 'CFM Assigned', 'value' => $stats['cfm_assigned'], 'theme' => 'cyan', 'subtitle' => 'With mentor coverage'],
+                    ['label' => 'New This Month', 'value' => $stats['new_this_month'], 'theme' => 'violet', 'subtitle' => 'Recent recruits'],
+                    ['label' => 'Building Teams', 'value' => $stats['with_downline'], 'theme' => 'amber', 'subtitle' => 'Members with their own recruits'],
+                ] as $card)
+                    <x-tracker-stat-card
+                        :label="$card['label']"
+                        :value="$card['value']"
+                        :subtitle="$card['subtitle']"
+                        :theme="$card['theme']"
+                    />
+                @endforeach
             </div>
         </div>
 
@@ -43,7 +63,7 @@
             <div class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 <input name="joined_from" type="date" value="{{ request('joined_from') }}" class="h-10 rounded-lg border-slate-300 text-sm">
                 <input name="joined_to" type="date" value="{{ request('joined_to') }}" class="h-10 rounded-lg border-slate-300 text-sm">
-                <a href="{{ route('team.table') }}" class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
+                <a href="{{ route('team.downlines') }}" class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
             </div>
         </form>
 

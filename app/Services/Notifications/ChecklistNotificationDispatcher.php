@@ -121,9 +121,9 @@ class ChecklistNotificationDispatcher
     {
         return match ($typeCode) {
             'onboarding' => ['route' => 'onboarding.index', 'label' => 'View onboarding'],
-            'licensing' => ['route' => 'tracker.licensing', 'label' => 'View licensing'],
-            'fap' => ['route' => 'tracker.fap', 'label' => 'View FAP'],
-            'cfm-training' => ['route' => 'tracker.cfm-training', 'label' => 'View training'],
+            'licensing' => ['route' => 'licensing.index', 'label' => 'View licensing'],
+            'fap' => ['route' => 'apprenticeship.index', 'label' => 'View FAP'],
+            'cfm-training' => ['route' => 'cfm-training.index', 'label' => 'View training'],
             default => ['route' => 'dashboard', 'label' => 'View dashboard'],
         };
     }

@@ -105,6 +105,12 @@ class UserManagementController extends Controller
                 ->withErrors(['is_active' => 'You cannot deactivate your own account.']);
         }
 
+        if ($roleError = $this->roleChangeError($request->user(), $user, $validated['role'])) {
+            return back()
+                ->withInput()
+                ->withErrors(['role' => $roleError]);
+        }
+
         $emailChanged = $validated['email'] !== $user->email;
 
         $user->forceFill([
@@ -342,6 +348,61 @@ class UserManagementController extends Controller
             'mentors' => $memberOptions,
             'locationOptions' => LocationOptions::forPortal(),
             'profile' => $user?->profile,
+            'selectedRole' => $this->primaryRoleName($user),
         ];
+    }
+
+    private function primaryRoleName(?User $user): string
+    {
+        if (! $user) {
+            return User::DEFAULT_ROLE;
+        }
+
+        $priority = [
+            'system',
+            'super-admin',
+            'admin',
+            'agency-owner',
+            'team-leader',
+            'certified-field-mentor',
+            'trainer',
+            'support-agent',
+            'associate',
+            User::DEFAULT_ROLE,
+            'new-recruit',
+        ];
+
+        $roleNames = $user->getRoleNames();
+
+        foreach ($priority as $role) {
+            if ($roleNames->contains($role)) {
+                return $role;
+            }
+        }
+
+        return (string) ($roleNames->first() ?? User::DEFAULT_ROLE);
+    }
+
+    private function roleChangeError(User $actor, User $target, string $nextRole): ?string
+    {
+        $managementRoles = ['super-admin', 'admin', 'agency-owner'];
+        $hadManagementAccess = $target->hasAnyRole($managementRoles);
+        $keepsManagementAccess = in_array($nextRole, $managementRoles, true);
+
+        if ($actor->is($target) && $hadManagementAccess && ! $keepsManagementAccess) {
+            return 'You cannot remove your own user-management access.';
+        }
+
+        if ($target->hasRole('super-admin') && $nextRole !== 'super-admin') {
+            $otherSuperAdmins = User::role('super-admin')
+                ->whereKeyNot($target->id)
+                ->count();
+
+            if ($otherSuperAdmins === 0) {
+                return 'You cannot demote the only Super Admin account.';
+            }
+        }
+
+        return null;
     }
 }

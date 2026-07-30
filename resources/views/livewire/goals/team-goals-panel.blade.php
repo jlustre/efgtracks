@@ -49,9 +49,13 @@
                     >{{ $label }}</button>
                 @endforeach
                 @if ($canCoach)
-                    <a href="{{ route('goals.coaching') }}" class="rounded-full border border-[#C8A24A] bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#8A6A1F] hover:bg-[#F7E8B8]">
+                    <button
+                        type="button"
+                        wire:click="$dispatch('goals-hub-set-tab', { tab: 'coaching' })"
+                        class="rounded-full border border-[#C8A24A] bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#8A6A1F] hover:bg-[#F7E8B8]"
+                    >
                         CFM Coaching
-                    </a>
+                    </button>
                 @endif
             </div>
         </div>
@@ -227,7 +231,7 @@
                                                         </div>
                                                     @endif
                                                     @if ($canCoach)
-                                                        <a href="{{ route('goals.coaching') }}" class="inline-flex text-xs font-semibold text-[#8A6A1F] hover:underline">Open CFM coaching</a>
+                                                        <button type="button" wire:click="$dispatch('goals-hub-set-tab', { tab: 'coaching' })" class="inline-flex text-xs font-semibold text-[#8A6A1F] hover:underline">Open CFM coaching</button>
                                                     @endif
                                                 </div>
                                             </div>
@@ -263,7 +267,7 @@
                     <p class="mt-1 text-xs text-slate-600">Active goals from apprentices you are mentoring.</p>
                 </div>
                 @if ($canCoach)
-                    <a href="{{ route('goals.coaching') }}" class="rounded-lg border border-[#C8A24A] bg-white px-3 py-1.5 text-xs font-semibold text-[#8A6A1F] hover:bg-[#FFF9EA]">Manage coaching notes</a>
+                    <button type="button" wire:click="$dispatch('goals-hub-set-tab', { tab: 'coaching' })" class="rounded-lg border border-[#C8A24A] bg-white px-3 py-1.5 text-xs font-semibold text-[#8A6A1F] hover:bg-[#FFF9EA]">Manage coaching notes</button>
                 @endif
             </div>
             <div class="mt-4 grid gap-3 md:grid-cols-2">

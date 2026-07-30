@@ -14,7 +14,7 @@
                 <div class="flex gap-2">
                     <a href="{{ route('team.tree') }}" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Tree View</a>
                     <a href="{{ route('team.hierarchy') }}" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Hierarchy Table</a>
-                    <a href="{{ route('team.table') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Flat Table</a>
+                    <a href="{{ route('team.downlines') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">All Downlines</a>
                 </div>
             </div>
         </div>

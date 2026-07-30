@@ -74,10 +74,12 @@ return [
       'appointments' => ['label' => 'Appointments', 'category' => 'prospecting', 'source' => 'prospects'],
       'applications' => ['label' => 'Applications', 'category' => 'prospecting', 'source' => 'prospects'],
       'followups_completed' => ['label' => 'Follow-ups completed', 'category' => 'prospecting', 'source' => 'prospects'],
+      'presentation_invitations' => ['label' => 'Presentation invitations', 'category' => 'prospecting', 'source' => 'prospects'],
 
       // Financial review / FNA
       'fna_completed' => ['label' => 'FNAs completed', 'category' => 'financial_review', 'source' => 'fna'],
       'fna_approved' => ['label' => 'FNAs approved', 'category' => 'financial_review', 'source' => 'fna'],
+      'fna_started' => ['label' => 'FNAs started', 'category' => 'financial_review', 'source' => 'prospects'],
 
       // FAP
       'fap_completion' => ['label' => 'FAP completion %', 'category' => 'fap', 'source' => 'fap', 'measurement_type' => 'percentage'],

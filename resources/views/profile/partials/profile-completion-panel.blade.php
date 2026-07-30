@@ -74,12 +74,22 @@
         </div>
 
         @if (! ($completion['is_complete'] ?? true) && ($isOwnProfile ?? true))
-            <a
-                href="{{ route('profile.edit', ['tab' => 'profile']) }}"
-                class="mt-5 inline-flex w-full items-center justify-center rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55]"
-            >
-                Complete profile details
-            </a>
+            @if ($useLivewire ?? false)
+                <button
+                    type="button"
+                    wire:click="setTab('profile')"
+                    class="mt-5 inline-flex w-full items-center justify-center rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55]"
+                >
+                    Complete profile details
+                </button>
+            @else
+                <a
+                    href="{{ route('profile.edit', ['tab' => 'profile']) }}"
+                    class="mt-5 inline-flex w-full items-center justify-center rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55]"
+                >
+                    Complete profile details
+                </a>
+            @endif
         @endif
     @else
         <p class="mt-4 text-sm text-slate-500">No profile fields are currently tracked.</p>

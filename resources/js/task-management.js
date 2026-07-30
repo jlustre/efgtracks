@@ -54,7 +54,7 @@ export default function taskManagement(initial = {}) {
 
     return {
 
-        activeView: 'list',
+        activeView: initialFilters.view || 'list',
 
         showFilters: false,
 
@@ -418,11 +418,115 @@ export default function taskManagement(initial = {}) {
 
         openTask(task) {
 
+            if (task?.actionEvent && window.Livewire) {
+
+                window.Livewire.dispatch(task.actionEvent, task.actionEventParams || {});
+
+                return;
+
+            }
+
+
+
             if (task?.actionUrl) {
 
                 window.location.href = task.actionUrl;
 
             }
+
+        },
+
+
+
+        applyPayload(payload = {}) {
+
+            if (! payload || typeof payload !== 'object') {
+
+                return;
+
+            }
+
+
+
+            const selectedId = this.selectedTask?.id;
+
+
+
+            this.tasks = payload.tasks ?? this.tasks;
+
+            this.assigneeOptions = payload.assignees ?? this.assigneeOptions;
+
+            this.categories = payload.categories ?? this.categories;
+
+            this.teamMembers = payload.teamMembers ?? this.teamMembers;
+
+            this.aiSuggestions = payload.aiSuggestions ?? this.aiSuggestions;
+
+            this.stats = payload.stats ?? this.stats;
+
+            this.calendarLabel = payload.calendarLabel ?? this.calendarLabel;
+
+            this.currentUserName = payload.currentUserName ?? this.currentUserName;
+
+
+
+            this.buildKanban();
+
+            this.buildCalendar();
+
+            this.resetPagination();
+
+
+
+            if (selectedId) {
+
+                this.selectedTask = this.tasks.find((task) => task.id === selectedId) ?? this.filteredTasks[0] ?? null;
+
+            } else {
+
+                this.selectedTask = this.paginatedTasks[0] ?? this.filteredTasks[0] ?? this.tasks[0] ?? null;
+
+            }
+
+        },
+
+
+
+        syncFiltersToLivewire() {
+
+            const wire = this.$wire;
+
+
+
+            if (! wire || typeof wire.syncFiltersFromClient !== 'function') {
+
+                return;
+
+            }
+
+
+
+            wire.syncFiltersFromClient(
+
+                this.searchQuery ?? '',
+
+                this.filterStatus ?? '',
+
+                this.filterPriority ?? '',
+
+                this.filterAssignee ?? '',
+
+                this.filterCategory ?? '',
+
+                this.filterModule ?? '',
+
+                this.filterDueDate ?? '',
+
+                this.currentPage ?? 1,
+
+                this.activeView ?? 'list',
+
+            );
 
         },
 
@@ -810,9 +914,25 @@ export default function taskManagement(initial = {}) {
 
                 this.$watch(property, () => {
 
-                    this.resetPagination();
+                    if (property !== 'pageSize') {
+
+                        this.resetPagination();
+
+                    }
+
+
+
+                    this.syncFiltersToLivewire();
 
                 });
+
+            });
+
+
+
+            this.$watch('currentPage', () => {
+
+                this.syncFiltersToLivewire();
 
             });
 
@@ -843,6 +963,8 @@ export default function taskManagement(initial = {}) {
             this.buildCalendar();
 
             this.registerFilterWatchers();
+
+            this.syncFiltersToLivewire();
 
 
 

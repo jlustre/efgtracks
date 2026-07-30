@@ -171,12 +171,21 @@ class Goal extends Model
 
     public function isOffTrack(): bool
     {
-        if ($this->status !== 'active' || ! $this->deadline_at) {
+        if (! in_array($this->status, ['active', 'off_track'], true) || ! $this->deadline_at) {
             return false;
         }
 
-        $totalDays = max(1, $this->starts_at?->diffInDays($this->deadline_at) ?? 1);
-        $elapsedDays = max(0, $this->starts_at?->diffInDays(now()) ?? 0);
+        $start = ($this->starts_at ?? $this->created_at ?? now())->copy()->startOfDay();
+        $deadline = $this->deadline_at->copy()->startOfDay();
+        $today = now()->copy()->startOfDay();
+
+        // Do not flag goals as off-track on (or before) their start day.
+        if ($today->lte($start) || $deadline->lte($start)) {
+            return false;
+        }
+
+        $totalDays = max(1, (int) $start->diffInDays($deadline));
+        $elapsedDays = min($totalDays, (int) $start->diffInDays($today));
         $expectedProgress = min(100, (int) round(($elapsedDays / $totalDays) * 100));
 
         return $this->progressPercent() < ($expectedProgress * 0.8);

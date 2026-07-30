@@ -129,6 +129,24 @@ class ChecklistSeeder extends Seeder
           ],
           10 => 
           [
+            'title' => 'Canada: Review Provincial Licensing Path',
+            'description' => 'Review the provincial licensing path, regulators, education requirements, and exam process that apply in Canada.',
+            'sort_order' => 85,
+            'nth_day' => 8,
+            'is_required' => true,
+            'country' => 'Canada',
+          ],
+          11 => 
+          [
+            'title' => 'United States: Review State Licensing Path',
+            'description' => 'Review the state licensing path, regulators, education requirements, and exam process that apply in the United States.',
+            'sort_order' => 85,
+            'nth_day' => 8,
+            'is_required' => true,
+            'country' => 'United States',
+          ],
+          12 => 
+          [
             'title' => 'Start Licensing Tracker',
             'description' => 'Open the licensing tracker, review required steps, and update the initial licensing status.',
             'sort_order' => 90,
@@ -136,7 +154,7 @@ class ChecklistSeeder extends Seeder
             'is_required' => true,
             'country' => NULL,
           ],
-          11 => 
+          13 => 
           [
             'title' => 'Complete Starter Training Module',
             'description' => 'Finish the first training module covering Experior basics, field expectations, products, and client conversations.',
@@ -145,7 +163,7 @@ class ChecklistSeeder extends Seeder
             'is_required' => true,
             'country' => NULL,
           ],
-          12 => 
+          14 => 
           [
             'title' => 'Review Resource Library',
             'description' => 'Open Documents, Videos, Recorded Webinars, and Zoom Links to understand where key support materials live.',
@@ -154,7 +172,7 @@ class ChecklistSeeder extends Seeder
             'is_required' => false,
             'country' => NULL,
           ],
-          13 => 
+          15 => 
           [
             'title' => 'Begin Field Apprenticeship Program',
             'description' => 'Meet with the assigned CFM and review apprenticeship steps, mentor sessions, expectations, and approval workflow.',
@@ -163,7 +181,7 @@ class ChecklistSeeder extends Seeder
             'is_required' => true,
             'country' => NULL,
           ],
-          14 => 
+          16 => 
           [
             'title' => 'Set First 30-Day Activity Goals',
             'description' => 'Define initial prospecting, training, licensing, mentorship, and team meeting goals with the sponsor or leader.',
@@ -172,7 +190,7 @@ class ChecklistSeeder extends Seeder
             'is_required' => true,
             'country' => NULL,
           ],
-          15 => 
+          17 => 
           [
             'title' => 'Review Rank Advancement Path',
             'description' => 'Review FA through EP rank path, rank requirements, recognition milestones, and leadership development expectations.',
@@ -181,7 +199,7 @@ class ChecklistSeeder extends Seeder
             'is_required' => false,
             'country' => NULL,
           ],
-          16 => 
+          18 => 
           [
             'title' => 'Attend First Team Event Or Training',
             'description' => 'Attend a live team event, webinar, huddle, or training session and record any follow-up tasks.',
@@ -203,6 +221,8 @@ class ChecklistSeeder extends Seeder
           'Receive Certified Field Mentor Assignment' => 'SP, AO',
           'Complete Business Standards Review' => 'Self, SP, TL',
           'Review Licensing Roadmap' => 'Self, SP, CFM',
+          'Canada: Review Provincial Licensing Path' => 'Self, SP, CFM',
+          'United States: Review State Licensing Path' => 'Self, SP, CFM',
           'Start Licensing Tracker' => 'Self, SP, CFM',
           'Complete Starter Training Module' => 'Self, SP, TR',
           'Review Resource Library' => 'Self, SP',
@@ -223,6 +243,8 @@ class ChecklistSeeder extends Seeder
           'Receive Certified Field Mentor Assignment' => 'SP, CFM, AO',
           'Complete Business Standards Review' => 'SP, TL',
           'Review Licensing Roadmap' => 'SP, CFM',
+          'Canada: Review Provincial Licensing Path' => 'SP, CFM',
+          'United States: Review State Licensing Path' => 'SP, CFM',
           'Start Licensing Tracker' => 'SP, CFM',
           'Complete Starter Training Module' => 'SP, TR',
           'Review Resource Library' => 'SP',

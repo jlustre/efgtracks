@@ -19,7 +19,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use Spatie\Permission\Models\Role;
 
 class RegisteredUserController extends Controller
 {
@@ -109,13 +108,17 @@ class RegisteredUserController extends Controller
                 ]);
             }
 
-            if ($invitation->email && strtolower($invitation->email) !== strtolower($request->email)) {
+            $email = $invitation->hasInviteeEmail()
+                ? strtolower(trim((string) $invitation->email))
+                : strtolower(trim((string) $request->input('email')));
+
+            if (! $invitation->matchesInviteeEmail((string) $request->input('email'))) {
                 throw ValidationException::withMessages([
-                    'email' => 'This invitation was issued for a different email address.',
+                    'email' => 'This invitation can only be used with the invitee email address.',
                 ]);
             }
 
-            if (User::where('email', $request->email)->exists()) {
+            if (User::where('email', $email)->exists()) {
                 throw ValidationException::withMessages([
                     'email' => 'This email is already registered as an EFGTrack member.',
                 ]);
@@ -125,7 +128,7 @@ class RegisteredUserController extends Controller
 
             $user = User::create([
                 'name' => trim($request->first_name.' '.$request->last_name),
-                'email' => $request->email,
+                'email' => $email,
                 'password' => Hash::make($request->password),
                 'rank_id' => $fieldAssociateRank?->id,
                 'team_id' => $invitation->sponsor?->team_id,
@@ -149,8 +152,7 @@ class RegisteredUserController extends Controller
                 'is_efg_active_associate' => true,
             ]);
 
-            $memberRole = Role::findOrCreate('member');
-            $user->assignRole($memberRole);
+            $user->syncRoles([User::DEFAULT_ROLE]);
 
             $invitation->forceFill([
                 'accepted_by' => $user->id,

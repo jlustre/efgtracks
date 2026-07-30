@@ -271,6 +271,7 @@ class BookingSchedulingSeeder extends Seeder
             [
                 'name' => $name,
                 'password' => Hash::make('password'),
+                'email_verified_at' => now(),
                 'team_id' => $teamId,
                 'rank_id' => $rankId,
                 'sponsor_id' => $sponsorId,

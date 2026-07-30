@@ -27,9 +27,17 @@ class ProfileTest extends TestCase
     use RefreshDatabase;
     use StartsChecklistTypes;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(RolePermissionSeeder::class);
+    }
+
     public function test_profile_page_is_displayed(): void
     {
         $user = User::factory()->create();
+        $user->syncRoles(['member']);
 
         $response = $this
             ->actingAs($user)
@@ -231,6 +239,10 @@ class ProfileTest extends TestCase
             ->assertRedirect(route('profile.edit', ['tab' => 'profile']))
             ->assertSessionHas('profile_feedback', fn (array $feedback) => $feedback['type'] === 'success');
 
+        // Profile update clears email verification on the authenticated user instance; restore
+        // in-memory verification so verified middleware allows the follow-up page assertions.
+        $user->forceFill(['email_verified_at' => now()]);
+
         $this->actingAs($user)
             ->get(route('profile.edit', ['tab' => 'profile']))
             ->assertOk()
@@ -242,7 +254,8 @@ class ProfileTest extends TestCase
         $this->actingAs($user)
             ->get(route('profile.edit', ['tab' => 'profile']))
             ->assertOk()
-            ->assertSee('value="'.$ontarioId.'" selected', false);
+            ->assertSee('value="'.$ontarioId.'"', false)
+            ->assertSee('wire:model="stateProvinceId"', false);
 
         $user->refresh()->load('profile.stateProvince', 'profile.countryRecord', 'profile.timezoneRecord');
 
@@ -666,6 +679,7 @@ class ProfileTest extends TestCase
 
         $response
             ->assertOk()
+            ->assertSee('My Invites')
             ->assertSee('View Invitation Log')
             ->assertSee('Invitation Link Log')
             ->assertSee($activeInvitation->code)

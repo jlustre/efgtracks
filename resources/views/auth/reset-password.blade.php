@@ -3,7 +3,7 @@
         headline="Create A New Password"
         intro="Set a fresh secure password and continue your EFGTrack journey with confidence."
         title="Reset Password"
-        subtitle="Secure account recovery &middot; member access"
+        subtitle="Secure account recovery · member access"
     >
         <form method="POST" action="{{ route('password.store') }}" class="space-y-5">
             @csrf

@@ -2,7 +2,7 @@
     <div class="flex flex-col gap-4 border-b border-slate-200 p-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
             <h2 class="text-lg font-semibold text-[#0B1F3A]">My Goals</h2>
-            <p class="text-sm text-slate-600">Track active goals across all categories.</p>
+            <p class="text-sm text-slate-600">Track in-progress goals across all categories (includes off-track).</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             @foreach ($viewModes as $key => $label)
@@ -26,7 +26,9 @@
         <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search goals…" class="rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
         <select wire:model.live="statusFilter" class="rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
             <option value="all">All statuses</option>
+            <option value="active">In progress (Active + Off Track)</option>
             @foreach (config('goals.statuses', []) as $key => $label)
+                @continue($key === 'active')
                 <option value="{{ $key }}">{{ $label }}</option>
             @endforeach
         </select>
@@ -329,7 +331,13 @@
                 @empty
                     <div class="md:col-span-2 xl:col-span-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
                         <p class="text-sm text-slate-600">No goals yet. Create your first SMART goal to start tracking performance.</p>
-                        <a href="{{ route('goals.create') }}" class="mt-4 inline-flex rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55]">Create Goal</a>
+                        <button
+                            type="button"
+                            wire:click="$dispatch('goals-hub-set-tab', { tab: 'create' })"
+                            class="mt-4 inline-flex rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55]"
+                        >
+                            Create Goal
+                        </button>
                     </div>
                 @endforelse
             </div>

@@ -7,6 +7,10 @@
         'used' => 'bg-slate-200 text-slate-700',
     ];
     $highlightInvitationId = $highlightInvitationId ?? null;
+    $useLivewire = $useLivewire ?? false;
+    $invitationStatusValue = $useLivewire
+        ? ($invitationStatus ?? null)
+        : session('status');
 @endphp
 
 <template x-teleport="body">
@@ -35,11 +39,11 @@
         </div>
 
         <div class="max-h-[min(70vh,36rem)] space-y-3 overflow-y-auto p-4">
-            @if (session('status') === 'invitation-email-sent')
+            @if ($invitationStatusValue === 'invitation-email-sent')
                 <div class="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">
                     Invitation email sent.
                 </div>
-            @elseif (session('status') === 'invitation-deleted')
+            @elseif ($invitationStatusValue === 'invitation-deleted')
                 <div class="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">
                     Invitation deleted. You can create a new link for that email if needed.
                 </div>
@@ -119,13 +123,24 @@
                                 </button>
                             @endif
 
-                            <form method="POST" action="{{ route('profile.invitations.destroy', $invitation) }}" class="flex-1" onsubmit="return confirm('Delete this invitation link?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="w-full rounded-md border border-red-300 bg-white px-2 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-red-700 hover:bg-red-50">
+                            @if ($useLivewire)
+                                <button
+                                    type="button"
+                                    class="flex-1 rounded-md border border-red-300 bg-white px-2 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-red-700 hover:bg-red-50"
+                                    wire:click="destroyInvitation({{ $invitation->id }})"
+                                    wire:confirm="Delete this invitation link?"
+                                >
                                     Delete
                                 </button>
-                            </form>
+                            @else
+                                <form method="POST" action="{{ route('profile.invitations.destroy', $invitation) }}" class="flex-1" onsubmit="return confirm('Delete this invitation link?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="w-full rounded-md border border-red-300 bg-white px-2 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-red-700 hover:bg-red-50">
+                                        Delete
+                                    </button>
+                                </form>
+                            @endif
                         </div>
                     @else
                         <p class="mt-2.5 text-center text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">No actions available</p>
@@ -137,6 +152,7 @@
                             'emailPreview' => $emailPreview,
                             'modalState' => 'mailOpen',
                             'inputPrefix' => 'history_'.$invitation->id,
+                            'useLivewire' => $useLivewire,
                         ])
                     @endif
                 </div>

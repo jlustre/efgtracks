@@ -3,7 +3,7 @@
         headline="Verify Your Email"
         intro="Keep your account protected and make sure important team updates reach the right inbox."
         title="Email Verification"
-        subtitle="Member security &middot; account activation"
+        subtitle="Member security · account activation"
     >
         <p class="mb-5 rounded-2xl border border-[#D4AF37]/20 bg-[#131316] p-4 text-sm leading-6 text-slate-300">
             Before getting started, please verify your email address by clicking the link we sent to you. If you did not receive it, we can send another.

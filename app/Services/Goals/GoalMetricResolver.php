@@ -29,8 +29,8 @@ class GoalMetricResolver
             return 0;
         }
 
-        $start ??= now()->startOfMonth();
-        $end ??= now()->endOfMonth();
+        $start = ($start ?? now()->startOfMonth())->copy();
+        $end = ($end ?? now()->endOfMonth())->copy();
 
         return match ($metric['source'] ?? 'manual') {
             'prospects' => (float) $this->prospectMetric($user, $metricKey, $start, $end),

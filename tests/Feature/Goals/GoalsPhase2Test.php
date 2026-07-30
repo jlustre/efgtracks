@@ -218,6 +218,10 @@ class GoalsPhase2Test extends TestCase
 
         $this->actingAs($user)
             ->get(route('goals.reports'))
+            ->assertRedirect(route('goals.index', ['tab' => 'reports']));
+
+        $this->actingAs($user)
+            ->get(route('goals.index', ['tab' => 'reports']))
             ->assertOk()
             ->assertSee('Performance Reports', false)
             ->assertSee(route('goals.reports.download', ['period' => 'weekly']), false);
@@ -258,7 +262,7 @@ class GoalsPhase2Test extends TestCase
 
         $this->actingAs($user)
             ->post(route('goals.reports.email'), ['period' => 'monthly'])
-            ->assertRedirect(route('goals.reports'))
+            ->assertRedirect(route('goals.index', ['tab' => 'reports']))
             ->assertSessionHas('goals_status');
 
         Mail::assertSent(GoalPerformanceReportMail::class, fn (GoalPerformanceReportMail $mail) => $mail->hasTo($user->email));

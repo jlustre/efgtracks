@@ -1,3 +1,7 @@
+@php
+    $useLivewire = $useLivewire ?? false;
+@endphp
+
 <section x-data="profilePhotoUpload(@js($user->profilePhotoUrl()), @js($user->initials()))">
     <header>
         <h2 class="text-lg font-medium text-gray-900">
@@ -32,29 +36,55 @@
 
         <div class="min-w-0 flex-1 space-y-4">
             <form
-                method="post"
-                action="{{ route('profile.photo.update') }}"
-                enctype="multipart/form-data"
+                @if ($useLivewire)
+                    wire:submit="uploadPhoto"
+                @else
+                    method="post"
+                    action="{{ route('profile.photo.update') }}"
+                    enctype="multipart/form-data"
+                @endif
                 class="space-y-4"
             >
-                @csrf
+                @unless ($useLivewire)
+                    @csrf
+                @endunless
 
                 <div>
                     <x-input-label for="profile_photo" :value="__('Choose Photo')" />
                     <input
                         id="profile_photo"
-                        name="photo"
+                        @if ($useLivewire)
+                            wire:model="photo"
+                        @else
+                            name="photo"
+                        @endif
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         class="mt-1 block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-[#0B1F3A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#C8A24A] hover:file:bg-[#132F55]"
                         x-ref="photoInput"
                         x-on:change="onFileSelected($event)"
                     >
-                    <x-input-error :messages="$errors->getBag('profilePhoto')->get('photo')" class="mt-2" />
+                    @if ($useLivewire)
+                        <x-input-error :messages="$errors->get('photo')" class="mt-2" />
+                    @else
+                        <x-input-error :messages="$errors->getBag('profilePhoto')->get('photo')" class="mt-2" />
+                    @endif
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <x-primary-button>{{ __('Upload Photo') }}</x-primary-button>
+                    @if ($useLivewire)
+                        <button
+                            type="submit"
+                            class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] focus:bg-[#132F55] focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2 disabled:opacity-60"
+                            wire:loading.attr="disabled"
+                            wire:target="uploadPhoto,photo"
+                        >
+                            <span wire:loading.remove wire:target="uploadPhoto,photo">{{ __('Upload Photo') }}</span>
+                            <span wire:loading wire:target="uploadPhoto,photo">Uploading…</span>
+                        </button>
+                    @else
+                        <x-primary-button>{{ __('Upload Photo') }}</x-primary-button>
+                    @endif
                     <button
                         type="button"
                         class="text-sm font-medium text-slate-600 hover:text-[#0B1F3A]"
@@ -68,17 +98,28 @@
             </form>
 
             @if ($user->profile?->profile_photo_path)
-                <form
-                    method="post"
-                    action="{{ route('profile.photo.destroy') }}"
-                    onsubmit="return confirm('Remove your profile photo?');"
-                >
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="text-sm font-semibold text-red-600 hover:text-red-700">
+                @if ($useLivewire)
+                    <button
+                        type="button"
+                        class="text-sm font-semibold text-red-600 hover:text-red-700"
+                        wire:click="removePhoto"
+                        wire:confirm="Remove your profile photo?"
+                    >
                         {{ __('Remove Photo') }}
                     </button>
-                </form>
+                @else
+                    <form
+                        method="post"
+                        action="{{ route('profile.photo.destroy') }}"
+                        onsubmit="return confirm('Remove your profile photo?');"
+                    >
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="text-sm font-semibold text-red-600 hover:text-red-700">
+                            {{ __('Remove Photo') }}
+                        </button>
+                    </form>
+                @endif
             @endif
         </div>
     </div>

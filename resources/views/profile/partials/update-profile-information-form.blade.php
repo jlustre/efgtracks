@@ -1,10 +1,13 @@
 @php
     $isOwnProfile = $isOwnProfile ?? true;
+    $useLivewire = $useLivewire ?? false;
     $readonly = $profileContext['readonly'];
     $canViewSensitive = $profileContext['canViewSensitive'] ?? true;
     $locationOptions = $profileContext['locationOptions'];
     $contactTimes = $locationOptions['contactTimes'];
-    $currentContactTime = old('best_contact_time', $user->profile?->best_contact_time ?? '');
+    $currentContactTime = $useLivewire
+        ? ($bestContactTime ?? '')
+        : old('best_contact_time', $user->profile?->best_contact_time ?? '');
     $contactTimeIsLegacy = filled($currentContactTime) && ! array_key_exists($currentContactTime, $contactTimes);
 @endphp
 
@@ -111,17 +114,29 @@
     </form>
 
     @php
-        $profileFeedback = session('profile_feedback');
+        $inlineProfileFeedback = $useLivewire ? ($profileFeedback ?? null) : session('profile_feedback');
+        $provinceOptions = $locationOptions['provincesByCountryId'][$useLivewire ? ($countryId ?? '') : old('country_id', $user->profile?->country_id ?? '')] ?? [];
     @endphp
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6" @submit="submitProfileForm()">
-        @csrf
-        @method('patch')
+    <form
+        @if ($useLivewire)
+            wire:submit="saveProfile"
+        @else
+            method="post"
+            action="{{ route('profile.update') }}"
+            @submit="submitProfileForm()"
+        @endif
+        class="mt-6 space-y-6"
+    >
+        @unless ($useLivewire)
+            @csrf
+            @method('patch')
+        @endunless
 
-        @if ($profileFeedback && ($profileFeedback['type'] ?? '') === 'error')
+        @if ($inlineProfileFeedback && ($inlineProfileFeedback['type'] ?? '') === 'error')
             <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
                 <p class="font-semibold text-red-900">Could not save profile</p>
-                <p class="mt-1">{{ $profileFeedback['message'] }}</p>
+                <p class="mt-1">{{ $inlineProfileFeedback['message'] }}</p>
             </div>
         @endif
 
@@ -139,25 +154,44 @@
         <div class="grid gap-5 md:grid-cols-2">
             <div>
                 <x-input-label for="name" :value="__('Name')" />
-                <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
-                <x-input-error class="mt-2" :messages="$errors->get('name')" />
+                @if ($useLivewire)
+                    <x-text-input id="name" wire:model="name" type="text" class="mt-1 block w-full" required autofocus autocomplete="name" />
+                    <x-input-error class="mt-2" :messages="$errors->get('name')" />
+                @else
+                    <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+                    <x-input-error class="mt-2" :messages="$errors->get('name')" />
+                @endif
             </div>
 
             <div>
                 <x-input-label for="email" :value="__('Email')" />
-                <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
-                <x-input-error class="mt-2" :messages="$errors->get('email')" />
+                @if ($useLivewire)
+                    <x-text-input id="email" wire:model="email" type="email" class="mt-1 block w-full" required autocomplete="username" />
+                    <x-input-error class="mt-2" :messages="$errors->get('email')" />
+                @else
+                    <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
+                    <x-input-error class="mt-2" :messages="$errors->get('email')" />
+                @endif
             </div>
 
             <div>
                 <x-input-label for="phone" :value="__('Phone')" />
-                <x-text-input id="phone" name="phone" type="text" class="mt-1 block w-full" :value="old('phone', $user->profile?->phone)" autocomplete="tel" />
-                <x-input-error class="mt-2" :messages="$errors->get('phone')" />
+                @if ($useLivewire)
+                    <x-text-input id="phone" wire:model="phone" type="text" class="mt-1 block w-full" autocomplete="tel" />
+                    <x-input-error class="mt-2" :messages="$errors->get('phone')" />
+                @else
+                    <x-text-input id="phone" name="phone" type="text" class="mt-1 block w-full" :value="old('phone', $user->profile?->phone)" autocomplete="tel" />
+                    <x-input-error class="mt-2" :messages="$errors->get('phone')" />
+                @endif
             </div>
 
             <div>
                 <x-input-label for="best_contact_time" value="Best Contact Time" />
-                <select id="best_contact_time" name="best_contact_time" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select
+                    id="best_contact_time"
+                    @if ($useLivewire) wire:model="bestContactTime" @else name="best_contact_time" @endif
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                >
                     <option value="">Select best time to reach you</option>
                     @if ($contactTimeIsLegacy)
                         <option value="{{ $currentContactTime }}" selected>{{ $currentContactTime }}</option>
@@ -166,32 +200,84 @@
                         <option value="{{ $value }}" @selected($currentContactTime === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <x-input-error class="mt-2" :messages="$errors->get('best_contact_time')" />
+                <x-input-error class="mt-2" :messages="$errors->get($useLivewire ? 'bestContactTime' : 'best_contact_time')" />
             </div>
 
             <div>
                 <x-input-label for="city" :value="__('City')" />
-                <x-text-input id="city" name="city" type="text" class="mt-1 block w-full" :value="old('city', $user->profile?->city)" />
-                <x-input-error class="mt-2" :messages="$errors->get('city')" />
+                @if ($useLivewire)
+                    <x-text-input id="city" wire:model="city" type="text" class="mt-1 block w-full" />
+                    <x-input-error class="mt-2" :messages="$errors->get('city')" />
+                @else
+                    <x-text-input id="city" name="city" type="text" class="mt-1 block w-full" :value="old('city', $user->profile?->city)" />
+                    <x-input-error class="mt-2" :messages="$errors->get('city')" />
+                @endif
             </div>
 
-            @include('partials.profile-location-selects', [
-                'locationOptions' => $locationOptions,
-                'countryId' => $user->profile?->country_id,
-                'stateProvinceId' => $user->profile?->state_province_id,
-                'timezoneId' => $user->profile?->timezone_id,
-            ])
+            @if ($useLivewire)
+                <div>
+                    <x-input-label for="country_id" :value="__('Country')" />
+                    <select
+                        id="country_id"
+                        wire:model.live="countryId"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                    >
+                        <option value="">Select country</option>
+                        @foreach ($locationOptions['countries'] as $id => $countryName)
+                            <option value="{{ $id }}" @selected((string) $countryId === (string) $id)>{{ $countryName }}</option>
+                        @endforeach
+                    </select>
+                    <x-input-error class="mt-2" :messages="$errors->get('countryId')" />
+                </div>
+
+                <div>
+                    <x-input-label for="state_province_id" :value="__('Province / State')" />
+                    <select
+                        id="state_province_id"
+                        wire:model="stateProvinceId"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                    >
+                        <option value="">Select province / state</option>
+                        @foreach ($provinceOptions as $id => $provinceName)
+                            <option value="{{ $id }}" @selected((string) $stateProvinceId === (string) $id)>{{ $provinceName }}</option>
+                        @endforeach
+                    </select>
+                    <x-input-error class="mt-2" :messages="$errors->get('stateProvinceId')" />
+                </div>
+
+                <div>
+                    <x-input-label for="timezone_id" :value="__('Timezone')" />
+                    <select
+                        id="timezone_id"
+                        wire:model="timezoneId"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                    >
+                        <option value="">Select timezone</option>
+                        @foreach ($locationOptions['timezones'] as $id => $label)
+                            <option value="{{ $id }}" @selected((string) $timezoneId === (string) $id)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    <x-input-error class="mt-2" :messages="$errors->get('timezoneId')" />
+                </div>
+            @else
+                @include('partials.profile-location-selects', [
+                    'locationOptions' => $locationOptions,
+                    'countryId' => $user->profile?->country_id,
+                    'stateProvinceId' => $user->profile?->state_province_id,
+                    'timezoneId' => $user->profile?->timezone_id,
+                ])
+            @endif
         </div>
 
         <div>
             <x-input-label for="bio" :value="__('Member Bio')" />
             <textarea
                 id="bio"
-                name="bio"
+                @if ($useLivewire) wire:model="bio" @else name="bio" @endif
                 rows="4"
                 class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                 placeholder="Share your goals, specialty, or mentorship focus."
-            >{{ old('bio', $user->profile?->bio) }}</textarea>
+            >{{ $useLivewire ? $bio : old('bio', $user->profile?->bio) }}</textarea>
             <x-input-error class="mt-2" :messages="$errors->get('bio')" />
         </div>
 
@@ -217,10 +303,20 @@
             <button
                 type="submit"
                 class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] focus:bg-[#132F55] focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                :disabled="profileSaving"
+                @if ($useLivewire)
+                    wire:loading.attr="disabled"
+                    wire:target="saveProfile"
+                @else
+                    :disabled="profileSaving"
+                @endif
             >
-                <span x-show="! profileSaving">Save Profile</span>
-                <span x-show="profileSaving" x-cloak>Saving…</span>
+                @if ($useLivewire)
+                    <span wire:loading.remove wire:target="saveProfile">Save Profile</span>
+                    <span wire:loading wire:target="saveProfile">Saving…</span>
+                @else
+                    <span x-show="! profileSaving">Save Profile</span>
+                    <span x-show="profileSaving" x-cloak>Saving…</span>
+                @endif
             </button>
         </div>
     </form>

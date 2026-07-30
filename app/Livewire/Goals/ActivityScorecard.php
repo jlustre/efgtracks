@@ -3,17 +3,25 @@
 namespace App\Livewire\Goals;
 
 use App\Models\Goal;
+use App\Services\Activities\DailyActivityService;
 use App\Services\Goals\GoalActivityScorecardService;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
 class ActivityScorecard extends Component
 {
-    public string $periodType = 'weekly';
+    public string $periodType = DailyActivityService::PERIOD_WEEKLY;
 
     public function mount(): void
     {
         $this->authorize('viewAny', Goal::class);
+    }
+
+    public function updatedPeriodType(DailyActivityService $activities): void
+    {
+        if (! in_array($this->periodType, $activities->allowedPeriods(), true)) {
+            $this->periodType = DailyActivityService::PERIOD_WEEKLY;
+        }
     }
 
     public function render(GoalActivityScorecardService $scorecard): View
@@ -21,11 +29,9 @@ class ActivityScorecard extends Component
         return view('livewire.goals.activity-scorecard', [
             'scorecard' => $scorecard->scorecardFor(auth()->user(), $this->periodType),
             'periods' => [
-                'daily' => 'Daily',
-                'weekly' => 'Weekly',
-                'monthly' => 'Monthly',
-                'quarterly' => 'Quarterly',
-                'annual' => 'Annual',
+                DailyActivityService::PERIOD_DAILY => 'Daily',
+                DailyActivityService::PERIOD_WEEKLY => 'Weekly',
+                DailyActivityService::PERIOD_MONTHLY => 'Monthly',
             ],
         ]);
     }

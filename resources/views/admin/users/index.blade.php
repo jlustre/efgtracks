@@ -102,7 +102,14 @@
                                     <div class="font-semibold text-[#0B1F3A]">{{ $user->name }}</div>
                                     <div class="text-xs text-slate-500">{{ $user->email }}</div>
                                 </td>
-                                <td class="px-4 py-3">{{ $user->getRoleNames()->first() ?? 'none' }}</td>
+                                <td class="px-4 py-3">
+                                    @php
+                                        $rolePriority = ['system', 'super-admin', 'admin', 'agency-owner', 'team-leader', 'certified-field-mentor', 'trainer', 'support-agent', 'associate', 'member', 'new-recruit'];
+                                        $roleNames = $user->getRoleNames();
+                                        $displayRole = collect($rolePriority)->first(fn ($role) => $roleNames->contains($role)) ?? $roleNames->first();
+                                    @endphp
+                                    {{ $displayRole ?? 'none' }}
+                                </td>
                                 <td class="px-4 py-3">{{ $user->rank?->code ?? '-' }}</td>
                                 <td class="px-4 py-3">{{ $user->team?->name ?? '-' }}</td>
                                 <td class="px-4 py-3">{{ $user->sponsor?->name ?? '-' }}</td>
