@@ -1,10 +1,10 @@
 <form wire:submit="submit" class="space-y-6">
     <div class="rounded-xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm">
-        <h2 class="text-lg font-semibold text-[#0B1F3A]">Quarterly CFM Evaluation</h2>
+        <h2 class="text-lg font-semibold text-gw-primary">Quarterly CFM Evaluation</h2>
         <p class="mt-1 text-sm text-slate-600">Agency Owner scorecard — rate each category from 1 to 5.</p>
 
         <div class="mt-4">
-            <label class="text-sm font-medium text-[#0B1F3A]">Select CFM</label>
+            <label class="text-sm font-medium text-gw-primary">Select CFM</label>
             <select wire:model="cfmId" class="mt-1 w-full rounded-lg border-slate-300 shadow-sm">
                 <option value="">Choose a CFM...</option>
                 @foreach ($cfms as $cfm)
@@ -17,12 +17,12 @@
         <div class="mt-6 space-y-4">
             @foreach ($categories as $key => $label)
                 <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                    <p class="text-sm font-medium text-[#0B1F3A]">{{ $label }}</p>
+                    <p class="text-sm font-medium text-gw-primary">{{ $label }}</p>
                     <div class="mt-3 flex flex-wrap gap-2">
                         @for ($i = 1; $i <= 5; $i++)
                             <label class="cursor-pointer">
                                 <input type="radio" wire:model="categoryScores.{{ $key }}" value="{{ $i }}" class="peer sr-only">
-                                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-600 peer-checked:border-[#C8A24A] peer-checked:bg-[#C8A24A] peer-checked:text-[#0B1F3A]">{{ $i }}</span>
+                                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-600 peer-checked:border-gw-accent peer-checked:bg-gw-accent peer-checked:text-gw-primary">{{ $i }}</span>
                             </label>
                         @endfor
                     </div>
@@ -32,7 +32,7 @@
     </div>
 
     <div class="rounded-xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm">
-        <h3 class="text-lg font-semibold text-[#0B1F3A]">Comments & Potential</h3>
+        <h3 class="text-lg font-semibold text-gw-primary">Comments & Potential</h3>
         <div class="mt-4 grid gap-4 md:grid-cols-2">
             <div><label class="text-sm font-medium">Strengths</label><textarea wire:model="strengths" rows="3" class="mt-1 w-full rounded-lg border-slate-300"></textarea></div>
             <div><label class="text-sm font-medium">Improvement Areas</label><textarea wire:model="improvementAreas" rows="3" class="mt-1 w-full rounded-lg border-slate-300"></textarea></div>
@@ -43,13 +43,13 @@
     </div>
 
     <div class="flex justify-end">
-        <button type="submit" class="rounded-lg bg-[#C8A24A] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]">Submit Evaluation</button>
+        <button type="submit" class="rounded-lg bg-gw-accent px-5 py-2.5 text-sm font-semibold text-gw-primary hover:bg-gw-accent-soft">Submit Evaluation</button>
     </div>
 </form>
 
 @if ($recentEvaluations->isNotEmpty())
     <div class="rounded-xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm">
-        <h3 class="text-lg font-semibold text-[#0B1F3A]">Recent Evaluations</h3>
+        <h3 class="text-lg font-semibold text-gw-primary">Recent Evaluations</h3>
         <div class="mt-4 overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -64,7 +64,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @foreach ($recentEvaluations as $evaluation)
                         <tr>
-                            <td class="px-3 py-2 font-medium text-[#0B1F3A]">{{ $evaluation->cfm?->name ?? '—' }}</td>
+                            <td class="px-3 py-2 font-medium text-gw-primary">{{ $evaluation->cfm?->name ?? '—' }}</td>
                             <td class="px-3 py-2 text-slate-600">
                                 {{ $evaluation->period_start?->format('M j, Y') }} – {{ $evaluation->period_end?->format('M j, Y') }}
                             </td>

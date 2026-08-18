@@ -152,7 +152,7 @@ class ProspectPermissionsTest extends TestCase
             'timezone' => 'America/Vancouver',
             'visibility' => 'team',
             'status' => 'scheduled',
-            'color' => '#0B1F3A',
+            'color' => '#2D3E50',
             'related_prospect_id' => $prospect->id,
             'created_at' => now(),
             'updated_at' => now(),

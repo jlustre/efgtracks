@@ -19,13 +19,11 @@
         }"
         x-on:keydown.escape.window="closeManage()"
     >
-        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
-            <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">Operations Table Management</h1>
-            <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
-                Manage the key setup tables that power onboarding, licensing, training, recognition, communication, events, teams, and rank advancement.
-            </p>
-        </div>
+        <x-admin.page-hero
+            eyebrow="Admin Management"
+            title="Operations Table Management"
+            description="Manage the key setup tables that power onboarding, licensing, training, recognition, communication, events, teams, and rank advancement."
+        />
 
         <form method="GET" action="{{ route('admin.management.index') }}" class="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_auto_auto_auto]">
             <div>
@@ -35,12 +33,12 @@
                     name="search"
                     value="{{ $filters['search'] }}"
                     placeholder="Search table name, description, or key"
-                    class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                    class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                 >
             </div>
             <div>
                 <label for="category" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Category</label>
-                <select id="category" name="category" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select id="category" name="category" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">All categories</option>
                     @foreach ($categories as $value => $label)
                         <option value="{{ $value }}" @selected($filters['category'] === $value)>{{ $label }}</option>
@@ -48,7 +46,7 @@
                 </select>
             </div>
             <div class="flex items-end gap-2 md:col-span-2">
-                <button type="submit" class="rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#13345f]">Filter</button>
+                <button type="submit" class="rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#13345f]">Filter</button>
                 <a href="{{ route('admin.management.index') }}" class="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Reset</a>
             </div>
         </form>
@@ -71,7 +69,7 @@
                             @php($manageUrl = route('admin.management.resource.index', [$resource['key'], 'embedded' => 1]))
                             <tr>
                                 <td class="px-4 py-3">
-                                    <div class="font-semibold text-[#0B1F3A]">{{ $resource['label'] }}</div>
+                                    <div class="font-semibold text-gw-primary">{{ $resource['label'] }}</div>
                                     <div class="mt-1 text-xs text-slate-500">{{ $resource['table'] }}</div>
                                 </td>
                                 <td class="max-w-md px-4 py-3 text-slate-600">
@@ -88,7 +86,7 @@
                                     <button
                                         type="button"
                                         x-on:click="openManage(@js($resource['label']), @js($resource['description']), @js($manageUrl))"
-                                        class="inline-flex items-center justify-center rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
+                                        class="inline-flex items-center justify-center rounded-md bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover"
                                     >
                                         Manage
                                     </button>
@@ -122,14 +120,14 @@
             <div class="relative flex h-[90vh] w-full max-w-6xl shrink-0 flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
                 <div class="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
                     <div class="min-w-0">
-                        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Manage Setup Table</p>
-                        <h2 id="manage-table-title" class="mt-1 text-xl font-semibold text-[#0B1F3A]" x-text="manageLabel"></h2>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Manage Setup Table</p>
+                        <h2 id="manage-table-title" class="mt-1 text-xl font-semibold text-gw-primary" x-text="manageLabel"></h2>
                         <p class="mt-2 line-clamp-2 max-w-3xl text-sm leading-6 text-slate-600" x-text="manageDescription"></p>
                     </div>
                     <button
                         type="button"
                         x-on:click="closeManage()"
-                        class="efg-icon-btn-close"
+                        class="gw-icon-btn-close"
                         aria-label="Close manage modal"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

@@ -52,7 +52,7 @@
             <div class="w-1 shrink-0" style="background-color: {{ $color }};"></div>
             <div class="flex min-w-0 flex-1 flex-col justify-center py-0.5 pl-2 pr-2">
                 <div class="flex min-w-0 items-center gap-1.5">
-                    <span class="truncate text-xs font-semibold leading-tight text-[#0B1F3A]">{{ $title }}</span>
+                    <span class="truncate text-xs font-semibold leading-tight text-gw-primary">{{ $title }}</span>
                 </div>
                 <p class="truncate text-[0.65rem] font-medium leading-tight" style="color: {{ $color }};">
                     {{ $timeLabel }}

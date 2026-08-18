@@ -1,12 +1,12 @@
 {
-    "name": "efgtrack/portal",
+    "name": "gwtrack/portal",
     "type": "project",
-    "description": "EFGTrack private Experior Financial Group team tracking portal.",
+    "description": "GWTrack private Greatway Financial Group team tracking portal.",
     "keywords": [
         "laravel",
         "livewire",
         "tall",
-        "efgtrack"
+        "gwtrack"
     ],
     "license": "proprietary",
     "require": {

@@ -7,12 +7,12 @@
 
 <div>
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <label for="{{ $fieldId }}" class="block text-sm font-semibold text-[#0B1F3A]">{{ $field['label'] }}</label>
+        <label for="{{ $fieldId }}" class="block text-sm font-semibold text-gw-primary">{{ $field['label'] }}</label>
         <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs font-semibold">
             <button
                 type="button"
                 @click="contentMode = 'compose'"
-                :class="contentMode === 'compose' ? 'bg-white text-[#0B1F3A] shadow-sm' : 'text-slate-500 hover:text-[#0B1F3A]'"
+                :class="contentMode === 'compose' ? 'bg-white text-gw-primary shadow-sm' : 'text-slate-500 hover:text-gw-primary'"
                 class="rounded-md px-3 py-1.5 transition"
             >
                 Compose content
@@ -20,7 +20,7 @@
             <button
                 type="button"
                 @click="contentMode = 'upload'"
-                :class="contentMode === 'upload' ? 'bg-white text-[#0B1F3A] shadow-sm' : 'text-slate-500 hover:text-[#0B1F3A]'"
+                :class="contentMode === 'upload' ? 'bg-white text-gw-primary shadow-sm' : 'text-slate-500 hover:text-gw-primary'"
                 class="rounded-md px-3 py-1.5 transition"
             >
                 Upload PDF
@@ -39,7 +39,7 @@
             name="{{ $field['name'] }}"
             rows="{{ $field['rows'] ?? 14 }}"
             data-rich-text
-            class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+            class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
         >{{ $value }}</textarea>
     </div>
 
@@ -49,7 +49,7 @@
         </p>
         @if ($hasStoredPdf)
             <p class="mt-2 text-xs text-slate-600">
-                Current file: <span class="font-semibold text-[#0B1F3A]">{{ $storedPdfName }}</span>
+                Current file: <span class="font-semibold text-gw-primary">{{ $storedPdfName }}</span>
             </p>
         @endif
         <input
@@ -57,7 +57,7 @@
             name="pdf_file"
             type="file"
             accept="application/pdf,.pdf"
-            class="mt-2 block w-full rounded-md border border-slate-300 bg-white text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-[#0B1F3A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#13345f]"
+            class="mt-2 block w-full rounded-md border border-slate-300 bg-white text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-gw-primary file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#13345f]"
         >
         @error('pdf_file')
             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>

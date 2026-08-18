@@ -105,7 +105,7 @@ class ProspectConversionTest extends TestCase
             'first_name' => 'New',
             'last_name' => 'Recruit',
             'email' => 'new.recruit@example.com',
-            'efg_associate_id' => 'EFG-9001',
+            'gw_associate_id' => 'GW-9001',
             'city' => 'Vancouver',
             'country_id' => LocationOptions::resolveCountryId('Canada'),
             'state_province_id' => LocationOptions::resolveStateProvinceId('Canada', 'British Columbia'),

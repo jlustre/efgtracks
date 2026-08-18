@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="space-y-6">
-        <div class="overflow-visible rounded-xl border {{ $attempt->passed ? 'border-emerald-300' : 'border-amber-300' }} bg-gradient-to-br {{ $attempt->passed ? 'from-emerald-900 via-emerald-800 to-emerald-900' : 'from-[#0B1F3A] via-[#132F55] to-[#0B1F3A]' }} p-6 text-white shadow-lg">
-            <a href="{{ route('assessments.show', $assessment) }}" class="text-sm font-semibold text-[#C8A24A] transition hover:text-[#D8B75F]">&larr; {{ $assessment->title }}</a>
+        <div class="overflow-visible rounded-xl border {{ $attempt->passed ? 'border-emerald-300' : 'border-amber-300' }} bg-gradient-to-br {{ $attempt->passed ? 'from-emerald-900 via-emerald-800 to-emerald-900' : 'from-gw-primary via-gw-primary-hover to-gw-primary' }} p-6 text-white shadow-lg">
+            <a href="{{ route('assessments.show', $assessment) }}" class="text-sm font-semibold text-gw-accent transition hover:text-gw-accent-hover">&larr; {{ $assessment->title }}</a>
             <h1 class="mt-2 text-3xl font-semibold">{{ $attempt->passed ? 'Assessment passed' : 'Assessment complete' }}</h1>
             <p class="mt-2 text-sm text-slate-200">
                 Score {{ $attempt->score }}% · Required {{ $assessment->passing_score }}%
@@ -12,12 +12,12 @@
         <div class="grid gap-6 lg:grid-cols-3">
             <div class="space-y-4 lg:col-span-2">
                 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Question review</h2>
+                    <h2 class="text-lg font-semibold text-gw-primary">Question review</h2>
                     <div class="mt-4 space-y-4">
                         @foreach ($breakdown as $index => $row)
                             <div class="rounded-lg border border-slate-100 px-4 py-4 {{ $row['is_correct'] ? 'bg-emerald-50/70' : 'bg-red-50/70' }}">
                                 <div class="flex items-start justify-between gap-3">
-                                    <p class="text-sm font-semibold text-[#0B1F3A]">{{ $index + 1 }}. {{ $row['question'] }}</p>
+                                    <p class="text-sm font-semibold text-gw-primary">{{ $index + 1 }}. {{ $row['question'] }}</p>
                                     <span class="shrink-0 rounded-full px-2 py-0.5 text-[0.65rem] font-bold uppercase {{ $row['is_correct'] ? 'bg-emerald-200 text-emerald-900' : 'bg-red-200 text-red-900' }}">
                                         {{ $row['is_correct'] ? 'Correct' : 'Incorrect' }}
                                     </span>
@@ -44,13 +44,13 @@
                 </div>
 
                 @if ($assessment->module)
-                    <a href="{{ route('training.courses.show', $assessment->module) }}" class="flex w-full items-center justify-center rounded-md border border-slate-300 px-4 py-2.5 text-sm font-semibold text-[#0B1F3A] transition hover:bg-slate-50">
+                    <a href="{{ route('training.courses.show', $assessment->module) }}" class="flex w-full items-center justify-center rounded-md border border-slate-300 px-4 py-2.5 text-sm font-semibold text-gw-primary transition hover:bg-slate-50">
                         Back to course
                     </a>
                 @endif
 
                 @if ($canRetake)
-                    <a href="{{ route('assessments.take', $assessment) }}" class="flex w-full items-center justify-center rounded-md bg-[#C8A24A] px-4 py-2.5 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                    <a href="{{ route('assessments.take', $assessment) }}" class="flex w-full items-center justify-center rounded-md bg-gw-accent px-4 py-2.5 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover">
                         Retake assessment
                     </a>
                 @endif
@@ -69,7 +69,7 @@
                     </div>
                 @endif
 
-                <a href="{{ route('assessments.index') }}" class="flex w-full items-center justify-center rounded-md border border-slate-300 px-4 py-2.5 text-sm font-semibold text-[#0B1F3A] transition hover:bg-slate-50">
+                <a href="{{ route('assessments.index') }}" class="flex w-full items-center justify-center rounded-md border border-slate-300 px-4 py-2.5 text-sm font-semibold text-gw-primary transition hover:bg-slate-50">
                     All assessments
                 </a>
             </div>

@@ -1,5 +1,5 @@
 @if (count($suggestions))
-    <div class="rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA] px-4 py-3 text-[#0B1F3A]">
+    <div class="rounded-lg border border-gw-accent/40 bg-gw-accent-soft px-4 py-3 text-gw-primary">
         <strong class="text-sm">AI Completeness Hints</strong>
         <ul class="mt-2 space-y-2">
             @foreach ($suggestions as $hint)

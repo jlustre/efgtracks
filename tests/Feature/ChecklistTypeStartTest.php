@@ -273,8 +273,8 @@ class ChecklistTypeStartTest extends TestCase
         $user = User::factory()->create($attributes);
         $user->assignRole('member');
         $user->profile()->create(array_merge([
-            'is_efg_active_associate' => true,
-            'efg_associate_id' => 'EFG-START-'.$user->id,
+            'is_gw_active_associate' => true,
+            'gw_associate_id' => 'GW-START-'.$user->id,
         ], LocationOptions::profileLocationIds('Canada')));
 
         return $user;

@@ -10,11 +10,11 @@
 @endphp
 
 <div class="space-y-6">
-    <section class="rounded-lg border border-slate-200 bg-[#0B1F3A] px-6 py-6 text-white shadow-sm">
+    <section class="gw-page-hero rounded-lg border border-gw-primary bg-gw-primary px-6 py-6 text-white shadow-sm">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">CRM Funnel System</p>
-                <h1 class="mt-2 text-2xl font-semibold">Consultant Pipeline Tracker</h1>
+                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">CRM Funnel System</p>
+                <h1 class="mt-2 text-2xl font-semibold text-white">Consultant Pipeline Tracker</h1>
                 <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
                     Select a member consultant to see where they are on every independent pipeline at once.
                 </p>
@@ -44,11 +44,11 @@
                         wire:click="selectMember({{ $member->id }})"
                         @class([
                             'w-full rounded-md px-3 py-2 text-left transition',
-                            'bg-[#FFF9EA] border border-[#C8A24A]' => $memberId === $member->id,
+                            'bg-gw-accent-soft border border-gw-accent' => $memberId === $member->id,
                             'hover:bg-slate-50 border border-transparent' => $memberId !== $member->id,
                         ])
                     >
-                        <p class="text-sm font-semibold text-[#0B1F3A]">{{ $member->name }}</p>
+                        <p class="text-sm font-semibold text-gw-primary">{{ $member->name }}</p>
                         <p class="text-[11px] text-slate-500">{{ $member->email }}</p>
                     </button>
                 @empty
@@ -62,7 +62,7 @@
                 <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                            <h2 class="text-xl font-semibold text-[#0B1F3A]">{{ $overview['member']->name }}</h2>
+                            <h2 class="text-xl font-semibold text-gw-primary">{{ $overview['member']->name }}</h2>
                             <p class="mt-1 text-sm text-slate-600">{{ $overview['member']->email }}</p>
                         </div>
                         <div class="flex gap-2 text-xs font-semibold">
@@ -81,7 +81,7 @@
                             <div class="flex items-start justify-between gap-3">
                                 <div>
                                     <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ $row['short_name'] }}</p>
-                                    <h3 class="mt-1 text-base font-semibold text-[#0B1F3A]">{{ $row['name'] }}</h3>
+                                    <h3 class="mt-1 text-base font-semibold text-gw-primary">{{ $row['name'] }}</h3>
                                 </div>
                                 <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold {{ $indicatorClasses[$row['indicator']] ?? $indicatorClasses['gray'] }}">
                                     {{ $row['enrolled'] ? str($row['state'])->replace('_', ' ')->title() : 'Not Started' }}
@@ -102,7 +102,7 @@
                                         <button
                                             type="button"
                                             wire:click="enroll('{{ $row['key'] }}')"
-                                            class="w-full rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-3 py-2 text-xs font-semibold text-white"
+                                            class="w-full rounded-md border border-gw-primary bg-gw-primary px-3 py-2 text-xs font-semibold text-white"
                                         >
                                             Enroll in {{ $row['short_name'] }}
                                         </button>
@@ -122,7 +122,7 @@
                                 </div>
                             @endcan
 
-                            <a href="{{ route('crm.funnels.show', $row['key']) }}" class="mt-3 inline-flex text-xs font-semibold text-[#8A6A1F] hover:underline">
+                            <a href="{{ route('crm.funnels.show', $row['key']) }}" class="mt-3 inline-flex text-xs font-semibold text-gw-accent-dark hover:underline">
                                 Open {{ $row['short_name'] }} board →
                             </a>
                         </div>
@@ -130,7 +130,7 @@
                 </div>
             @else
                 <div class="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm">
-                    <p class="text-lg font-semibold text-[#0B1F3A]">Select a member consultant</p>
+                    <p class="text-lg font-semibold text-gw-primary">Select a member consultant</p>
                     <p class="mt-2 text-sm text-slate-600">Choose someone from the list to view their status across every CRM funnel.</p>
                 </div>
             @endif

@@ -6,17 +6,17 @@
         <div class="rounded-lg border border-slate-700 bg-gradient-to-br from-[#05070B] via-[#07111F] to-[#1B2433] p-6 text-white shadow-sm">
             <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Hierarchy Table</p>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Hierarchy Table</p>
                     <h1 class="mt-2 text-2xl font-semibold">Sponsor Hierarchy</h1>
                     <p class="mt-2 text-sm font-medium leading-6 text-slate-100">
                         @if ($isBranchView)
                             Branch rooted at
-                            <span class="font-semibold text-[#C8A24A]">{{ \App\Support\MemberDisplayName::for($root) }}</span>.
+                            <span class="font-semibold text-gw-accent">{{ \App\Support\MemberDisplayName::for($root) }}</span>.
                             <span class="text-slate-300">&uarr;</span> on a member = make them topmost;
                             <span class="text-slate-300">&darr;</span> on the top row = step up to their direct upline (back to your hierarchy when you are the upline).
                         @else
                             Your downline from
-                            <span class="font-semibold text-[#C8A24A]">{{ \App\Support\MemberDisplayName::for($root) }}</span>.
+                            <span class="font-semibold text-gw-accent">{{ \App\Support\MemberDisplayName::for($root) }}</span>.
                             <span class="text-slate-300">&uarr;</span> on a member = make them topmost;
                             <span class="text-slate-300">&darr;</span> on the top row = step up to their direct upline (back to your hierarchy when you are the upline).
                         @endif
@@ -27,7 +27,7 @@
                         <button type="button" x-on:click="expandAll()" class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">Expand All</button>
                         <button type="button" x-on:click="collapseAll()" class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">Collapse All</button>
                         <a href="{{ route('team.tree') }}" class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">Tree View</a>
-                        <a href="{{ route('team.downlines') }}" class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-2.5 py-1.5 text-center text-xs font-semibold text-[#0B1F3A] xl:text-sm">All Downlines</a>
+                        <a href="{{ route('team.downlines') }}" class="inline-flex items-center justify-center rounded-md border border-gw-accent bg-gw-accent px-2.5 py-1.5 text-center text-xs font-semibold text-gw-primary xl:text-sm">All Downlines</a>
                     </div>
                     @if ($isBranchView)
                         <a href="{{ route('team.hierarchy') }}" class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">My Hierarchy</a>
@@ -36,10 +36,10 @@
             </div>
         </div>
 
-        <div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-4 shadow-sm">
+        <div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft p-4 shadow-sm">
             <div class="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Members by sponsorship level</h2>
+                    <h2 class="text-lg font-semibold text-gw-primary">Members by sponsorship level</h2>
                     <p class="text-sm text-slate-600">{{ count($rows) }} members in this branch</p>
                 </div>
                 <div
@@ -71,8 +71,8 @@
                             <li role="option">
                                 <button
                                     type="button"
-                                    class="flex w-full items-center px-3 py-2 text-left text-sm text-[#0B1F3A] hover:bg-[#FFF4CF]"
-                                    :class="index === memberSearchHighlight ? 'bg-[#FFF4CF]' : ''"
+                                    class="flex w-full items-center px-3 py-2 text-left text-sm text-gw-primary hover:bg-gw-accent-muted"
+                                    :class="index === memberSearchHighlight ? 'bg-gw-accent-muted' : ''"
                                     x-on:click="selectMember(match)"
                                     x-text="match.name"
                                 ></button>
@@ -97,8 +97,8 @@
                         <template x-for="row in rows" :key="'hierarchy-row-' + row.id">
                             <tr
                                 x-show="isVisible(row)"
-                                class="hover:bg-[#FFF9EA]/60"
-                                :class="row.id === rootId ? 'bg-[#FFF4CF]/50' : ''"
+                                class="hover:bg-gw-accent-soft/60"
+                                :class="row.id === rootId ? 'bg-gw-accent-muted/50' : ''"
                             >
                                 <td class="px-2 py-0.5">
                                     <div
@@ -110,7 +110,7 @@
                                                 type="button"
                                                 x-show="row.has_children"
                                                 x-on:click="toggle(row.id)"
-                                                class="inline-flex h-5 w-5 items-center justify-center rounded border border-[#C8A24A]/60 bg-white text-xs font-bold text-[#0B1F3A] hover:bg-[#FFF4CF]"
+                                                class="inline-flex h-5 w-5 items-center justify-center rounded border border-gw-accent/60 bg-white text-xs font-bold text-gw-primary hover:bg-gw-accent-muted"
                                                 :aria-label="isExpanded(row.id) ? 'Collapse branch' : 'Expand branch'"
                                             >
                                                 <span x-show="! isExpanded(row.id)">+</span>
@@ -118,14 +118,14 @@
                                             </button>
                                             <span x-show="! row.has_children" class="text-xs text-slate-300">·</span>
                                         </span>
-                                        <span class="min-w-0 truncate text-sm font-semibold text-[#0B1F3A]" x-text="row.name"></span>
+                                        <span class="min-w-0 truncate text-sm font-semibold text-gw-primary" x-text="row.name"></span>
                                         <div class="flex w-[4.125rem] shrink-0 items-center justify-end gap-0.5">
                                             <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center">
                                                 <a
                                                     x-show="row.make_top_url"
                                                     :href="row.make_top_url"
                                                     title="Make this member the topmost"
-                                                    class="efg-icon-btn-dark-accent"
+                                                    class="gw-icon-btn-dark-accent"
                                                 >
                                                     <span class="sr-only">Make this member the topmost</span>
                                                     <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -138,7 +138,7 @@
                                                     x-show="row.upline_hierarchy_url"
                                                     :href="row.upline_hierarchy_url"
                                                     title="Make direct upline the topmost"
-                                                    class="efg-icon-btn-primary"
+                                                    class="gw-icon-btn-primary"
                                                 >
                                                     <span class="sr-only">Make direct upline the topmost</span>
                                                     <svg class="h-3 w-3 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -149,7 +149,7 @@
                                             <button
                                                 type="button"
                                                 x-on:click="openProfile(row)"
-                                                class="efg-icon-btn-xs"
+                                                class="gw-icon-btn-xs"
                                                 title="View member summary"
                                             >
                                                 <span class="sr-only">View summary</span>

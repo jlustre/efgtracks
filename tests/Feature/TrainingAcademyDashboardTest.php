@@ -24,7 +24,7 @@ class TrainingAcademyDashboardTest extends TestCase
             ->get(route('training.index'))
             ->assertOk()
             ->assertSee('Training Center')
-            ->assertSee('EFGTrack Academy')
+            ->assertSee('GWTrack Academy')
             ->assertSee('Learning Paths')
             ->assertSee('New Associate Path')
             ->assertSee('Prospecting Fundamentals');

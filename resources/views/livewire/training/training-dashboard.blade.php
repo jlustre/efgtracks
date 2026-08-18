@@ -26,7 +26,7 @@
         </div>
     </div>
 
-    <div class="rounded-xl border border-[#C8A24A]/30 bg-gradient-to-r from-[#FFF9EA] to-white p-5 shadow-sm">
+    <div class="rounded-xl border border-gw-accent/30 bg-gradient-to-r from-gw-accent-soft to-white p-5 shadow-sm">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div class="grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <x-tracker-stat-card label="Academy Points" :value="number_format($data['gamification']['points'])" theme="gold" />
@@ -36,7 +36,7 @@
                     <x-tracker-stat-card label="Rank" :value="'#'.$data['gamification']['rank']" theme="violet" />
                 @endif
             </div>
-            <a href="{{ route('training.achievements.index') }}" class="inline-flex shrink-0 rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]">
+            <a href="{{ route('training.achievements.index') }}" class="inline-flex shrink-0 rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gw-primary-hover">
                 View achievements
             </a>
         </div>
@@ -46,10 +46,10 @@
         <div class="rounded-xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm xl:col-span-2">
             <div class="flex items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Learning Activity</h2>
+                    <h2 class="text-lg font-semibold text-gw-primary">Learning Activity</h2>
                     <p class="mt-1 text-xs text-slate-500">Lessons started and completed over the last six months</p>
                 </div>
-                <span class="rounded-full bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#8A6A1F]">
+                <span class="rounded-full bg-gw-accent-soft px-3 py-1 text-xs font-semibold text-gw-accent-dark">
                     {{ $data['lesson_completion_percent'] }}% lesson completion
                 </span>
             </div>
@@ -58,7 +58,7 @@
                     <div class="flex min-w-0 flex-1 flex-col items-center gap-2">
                         <div class="flex h-32 w-full items-end justify-center gap-1">
                             <div class="w-3 rounded-t bg-sky-300" style="height: {{ max(4, ($month['started'] / $activityMax) * 100) }}%"></div>
-                            <div class="w-3 rounded-t bg-[#0B1F3A]" style="height: {{ max(4, ($month['completed'] / $activityMax) * 100) }}%"></div>
+                            <div class="w-3 rounded-t bg-gw-primary" style="height: {{ max(4, ($month['completed'] / $activityMax) * 100) }}%"></div>
                         </div>
                         <span class="text-xs font-semibold text-slate-500">{{ $month['month'] }}</span>
                     </div>
@@ -66,21 +66,21 @@
             </div>
             <div class="mt-4 flex gap-4 text-xs text-slate-600">
                 <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-sky-300"></span> Started</span>
-                <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#0B1F3A]"></span> Completed</span>
+                <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-gw-primary"></span> Completed</span>
             </div>
         </div>
 
-        <div class="rounded-xl border border-[#C8A24A]/30 bg-gradient-to-br from-[#FFF9EA] to-white p-6 shadow-sm">
+        <div class="rounded-xl border border-gw-accent/30 bg-gradient-to-br from-gw-accent-soft to-white p-6 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Recommended For You</h2>
-                <a href="{{ route('training.plan.index') }}" class="text-xs font-semibold text-[#0B1F3A] underline">My learning plan</a>
+                <h2 class="text-lg font-semibold text-gw-primary">Recommended For You</h2>
+                <a href="{{ route('training.plan.index') }}" class="text-xs font-semibold text-gw-primary underline">My learning plan</a>
             </div>
             <ul class="mt-4 space-y-3">
                 @foreach ($data['recommendations'] as $row)
-                    <li class="rounded-lg border border-[#C8A24A]/20 bg-white/80 px-3 py-2 text-sm text-[#0B1F3A]">
+                    <li class="rounded-lg border border-gw-accent/20 bg-white/80 px-3 py-2 text-sm text-gw-primary">
                         <p>{{ $row['recommendation']->message }}</p>
                         @if ($row['action_url'])
-                            <a href="{{ $row['action_url'] }}" class="mt-2 inline-flex text-xs font-semibold text-[#8A6A1F] underline">{{ $row['action_label'] }}</a>
+                            <a href="{{ $row['action_url'] }}" class="mt-2 inline-flex text-xs font-semibold text-gw-accent-dark underline">{{ $row['action_label'] }}</a>
                         @endif
                     </li>
                 @endforeach
@@ -91,22 +91,22 @@
     <div class="grid gap-6 lg:grid-cols-2">
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Learning Paths</h2>
-                <a href="{{ route('training.paths.index') }}" class="text-xs font-semibold text-[#0B1F3A] underline">View all</a>
+                <h2 class="text-lg font-semibold text-gw-primary">Learning Paths</h2>
+                <a href="{{ route('training.paths.index') }}" class="text-xs font-semibold text-gw-primary underline">View all</a>
             </div>
             <div class="mt-4 space-y-3">
                 @forelse ($data['learning_paths'] as $path)
-                    <a href="{{ route('training.paths.show', $path['code']) }}" class="block rounded-lg border border-slate-100 bg-slate-50/80 p-4 transition hover:border-[#C8A24A]/40 hover:bg-[#FFF9EA]">
+                    <a href="{{ route('training.paths.show', $path['code']) }}" class="block rounded-lg border border-slate-100 bg-slate-50/80 p-4 transition hover:border-gw-accent/40 hover:bg-gw-accent-soft">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <h3 class="font-semibold text-[#0B1F3A]">{{ $path['name'] }}</h3>
+                                <h3 class="font-semibold text-gw-primary">{{ $path['name'] }}</h3>
                                 <p class="mt-1 text-sm text-slate-600">{{ $path['description'] }}</p>
                                 <p class="mt-2 text-xs text-slate-500">{{ $path['module_count'] }} courses · {{ str($path['status'])->replace('_', ' ')->title() }}</p>
                             </div>
-                            <span class="rounded-full bg-[#0B1F3A] px-2.5 py-1 text-xs font-bold text-[#C8A24A]">{{ $path['progress_percent'] }}%</span>
+                            <span class="rounded-full bg-gw-primary px-2.5 py-1 text-xs font-bold text-gw-accent">{{ $path['progress_percent'] }}%</span>
                         </div>
                         <div class="mt-3 h-2 rounded-full bg-slate-200">
-                            <div class="h-2 rounded-full bg-[#C8A24A]" style="width: {{ $path['progress_percent'] }}%"></div>
+                            <div class="h-2 rounded-full bg-gw-accent" style="width: {{ $path['progress_percent'] }}%"></div>
                         </div>
                     </a>
                 @empty
@@ -117,15 +117,15 @@
 
         <div class="space-y-6">
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Featured Courses</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">Featured Courses</h2>
                 <div class="mt-4 space-y-3">
                     @forelse ($data['featured_courses'] as $course)
-                        <a href="{{ route('training.courses.show', $course) }}" class="flex items-start justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/80 px-4 py-3 transition hover:border-[#C8A24A]/40 hover:bg-[#FFF9EA]">
+                        <a href="{{ route('training.courses.show', $course) }}" class="flex items-start justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/80 px-4 py-3 transition hover:border-gw-accent/40 hover:bg-gw-accent-soft">
                             <div>
-                                <p class="font-semibold text-[#0B1F3A]">{{ $course->title }}</p>
+                                <p class="font-semibold text-gw-primary">{{ $course->title }}</p>
                                 <p class="mt-1 text-xs text-slate-500">{{ $course->category?->name }} · {{ str($course->course_type ?? 'video')->replace('_', ' ')->title() }}</p>
                             </div>
-                            <span class="rounded-full bg-[#FFF9EA] px-2 py-0.5 text-[0.65rem] font-bold uppercase text-[#8A6A1F]">{{ $course->difficulty ?? 'beginner' }}</span>
+                            <span class="rounded-full bg-gw-accent-soft px-2 py-0.5 text-[0.65rem] font-bold uppercase text-gw-accent-dark">{{ $course->difficulty ?? 'beginner' }}</span>
                         </a>
                     @empty
                         <p class="text-sm text-slate-600">Featured academy courses will appear here once published.</p>
@@ -134,15 +134,15 @@
             </div>
 
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Program Trackers</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">Program Trackers</h2>
                 <p class="mt-1 text-xs text-slate-500">Checklist-based development programs integrated with the academy</p>
                 <div class="mt-4 flex flex-wrap gap-2">
                     @foreach ($data['checklist_links'] as $link)
-                        <a href="{{ route($link['route']) }}" class="inline-flex items-center rounded-full border border-[#C8A24A]/40 bg-[#FFF9EA] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#C8A24A]/20">
+                        <a href="{{ route($link['route']) }}" class="inline-flex items-center rounded-full border border-gw-accent/40 bg-gw-accent-soft px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent/20">
                             {{ $link['label'] }}
                         </a>
                     @endforeach
-                    <a href="{{ route('training.coaching.index') }}" class="inline-flex items-center rounded-full border border-[#C8A24A]/40 bg-[#FFF9EA] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#C8A24A]/20">
+                    <a href="{{ route('training.coaching.index') }}" class="inline-flex items-center rounded-full border border-gw-accent/40 bg-gw-accent-soft px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent/20">
                         FAP & Coaching Center
                     </a>
                 </div>
@@ -153,12 +153,12 @@
     @if ($data['recent_badges']->isNotEmpty())
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Recent Achievements</h2>
-                <a href="{{ route('training.achievements.index') }}" class="text-xs font-semibold text-[#0B1F3A] underline">View all</a>
+                <h2 class="text-lg font-semibold text-gw-primary">Recent Achievements</h2>
+                <a href="{{ route('training.achievements.index') }}" class="text-xs font-semibold text-gw-primary underline">View all</a>
             </div>
             <div class="mt-4 flex flex-wrap gap-3">
                 @foreach ($data['recent_badges'] as $userBadge)
-                    <div class="rounded-full border border-[#C8A24A]/30 bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">
+                    <div class="rounded-full border border-gw-accent/30 bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-primary">
                         {{ $userBadge->badge?->name }}
                     </div>
                 @endforeach
@@ -169,21 +169,21 @@
     <div class="grid gap-6 lg:grid-cols-2">
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">My Assignments</h2>
-                <a href="{{ route('training.assignments.index') }}" class="text-xs font-semibold text-[#0B1F3A] underline">View all</a>
+                <h2 class="text-lg font-semibold text-gw-primary">My Assignments</h2>
+                <a href="{{ route('training.assignments.index') }}" class="text-xs font-semibold text-gw-primary underline">View all</a>
             </div>
             <div class="mt-4 space-y-3">
                 @forelse ($assignmentRows as $row)
                     <div class="rounded-lg border border-slate-100 bg-slate-50/80 px-4 py-3">
                         <div class="flex items-center justify-between gap-3">
                             <div>
-                                <p class="font-semibold text-[#0B1F3A]">{{ $row['module']?->title }}</p>
+                                <p class="font-semibold text-gw-primary">{{ $row['module']?->title }}</p>
                                 <p class="mt-1 text-xs text-slate-500">
                                     @if ($row['assignment']->due_at) Due {{ $row['assignment']->due_at->format('M j, Y') }} @endif
                                     @if ($row['is_overdue']) · <span class="font-semibold text-red-700">Overdue</span> @endif
                                 </p>
                             </div>
-                            <span class="rounded-full bg-[#0B1F3A] px-2 py-0.5 text-[0.65rem] font-bold text-[#C8A24A]">{{ $row['progress_percent'] }}%</span>
+                            <span class="rounded-full bg-gw-primary px-2 py-0.5 text-[0.65rem] font-bold text-gw-accent">{{ $row['progress_percent'] }}%</span>
                         </div>
                     </div>
                 @empty
@@ -194,15 +194,15 @@
 
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">My Certifications</h2>
-                <a href="{{ route('training.certifications.index') }}" class="text-xs font-semibold text-[#0B1F3A] underline">View all</a>
+                <h2 class="text-lg font-semibold text-gw-primary">My Certifications</h2>
+                <a href="{{ route('training.certifications.index') }}" class="text-xs font-semibold text-gw-primary underline">View all</a>
             </div>
             <div class="mt-4 space-y-3">
                 @forelse ($certificationRows as $row)
                     <div class="rounded-lg border border-slate-100 bg-slate-50/80 px-4 py-3">
                         <div class="flex items-center justify-between gap-3">
                             <div>
-                                <p class="font-semibold text-[#0B1F3A]">{{ $row['certification']?->name }}</p>
+                                <p class="font-semibold text-gw-primary">{{ $row['certification']?->name }}</p>
                                 <p class="mt-1 text-xs text-slate-500">{{ $row['status_label'] }}</p>
                             </div>
                             @if ($row['record']->certificate_number)
@@ -220,22 +220,22 @@
     <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div class="flex items-center justify-between gap-3">
             <div>
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Course Catalog</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">Course Catalog</h2>
                 <p class="mt-1 text-xs text-slate-500">All published academy courses</p>
             </div>
         </div>
         <div class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             @forelse ($courseCatalog as $entry)
-                <a href="{{ route('training.courses.show', $entry['module']) }}" class="rounded-lg border border-slate-100 bg-slate-50/80 p-4 transition hover:border-[#C8A24A]/40 hover:bg-[#FFF9EA]">
+                <a href="{{ route('training.courses.show', $entry['module']) }}" class="rounded-lg border border-slate-100 bg-slate-50/80 p-4 transition hover:border-gw-accent/40 hover:bg-gw-accent-soft">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <p class="font-semibold text-[#0B1F3A]">{{ $entry['module']->title }}</p>
+                            <p class="font-semibold text-gw-primary">{{ $entry['module']->title }}</p>
                             <p class="mt-1 text-xs text-slate-500">{{ $entry['module']->category?->name }} · {{ $entry['module']->lessons->count() }} lessons</p>
                         </div>
-                        <span class="rounded-full bg-[#0B1F3A] px-2 py-0.5 text-[0.65rem] font-bold text-[#C8A24A]">{{ $entry['progress_percent'] }}%</span>
+                        <span class="rounded-full bg-gw-primary px-2 py-0.5 text-[0.65rem] font-bold text-gw-accent">{{ $entry['progress_percent'] }}%</span>
                     </div>
                     <div class="mt-3 h-1.5 rounded-full bg-slate-200">
-                        <div class="h-1.5 rounded-full bg-[#C8A24A]" style="width: {{ $entry['progress_percent'] }}%"></div>
+                        <div class="h-1.5 rounded-full bg-gw-accent" style="width: {{ $entry['progress_percent'] }}%"></div>
                     </div>
                 </a>
             @empty

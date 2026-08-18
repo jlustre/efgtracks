@@ -13,10 +13,10 @@
             return [
                 'card' => $card,
                 'label' => 'text-[0.65rem] font-semibold uppercase tracking-wide '.($theme['label'] ?? 'text-slate-500'),
-                'value' => 'text-2xl font-bold '.($theme['value'] ?? 'text-[#0B1F3A]'),
-                'meta' => $darkCard ? 'text-xs text-[#C8A24A]/80' : 'text-xs text-slate-600',
+                'value' => 'text-2xl font-bold '.($theme['value'] ?? 'text-gw-primary'),
+                'meta' => $darkCard ? 'text-xs text-gw-accent/80' : 'text-xs text-slate-600',
                 'bar_track' => $theme['bar_track'] ?? 'bg-slate-200',
-                'bar_fill' => $theme['bar_fill'] ?? 'bg-[#C8A24A]',
+                'bar_fill' => $theme['bar_fill'] ?? 'bg-gw-accent',
             ];
         }
     }

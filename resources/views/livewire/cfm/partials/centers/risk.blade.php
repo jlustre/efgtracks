@@ -5,11 +5,11 @@
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Automated monitoring</p>
-                <h2 class="mt-1 text-xl font-semibold text-[#0B1F3A]">{{ $center['title'] }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Automated monitoring</p>
+                <h2 class="mt-1 text-xl font-semibold text-gw-primary">{{ $center['title'] }}</h2>
                 <p class="mt-2 max-w-3xl text-sm text-slate-600">{{ $center['description'] }}</p>
             </div>
-            <button type="button" wire:click="runRiskAssessment" class="inline-flex rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#102847]">Refresh assessment</button>
+            <button type="button" wire:click="runRiskAssessment" class="inline-flex rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-[#102847]">Refresh assessment</button>
         </div>
     </div>
 
@@ -35,14 +35,14 @@
         'border-emerald-200 bg-emerald-50' => ($assessment['level'] ?? '') === 'low',
     ])>
         <div class="flex items-center justify-between">
-            <h3 class="text-sm font-semibold uppercase tracking-wide text-[#0B1F3A]">Current assessment</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-gw-primary">Current assessment</h3>
             <span class="text-xs text-slate-600">Assessed {{ $assessment['assessed_at'] ?? '—' }}</span>
         </div>
 
         @if (count($assessment['flags'] ?? []) === 0)
             <p class="mt-4 text-sm text-emerald-800">No risk flags detected.</p>
         @else
-            <ul class="mt-4 list-inside list-disc space-y-1 text-sm text-[#0B1F3A]">
+            <ul class="mt-4 list-inside list-disc space-y-1 text-sm text-gw-primary">
                 @foreach ($assessment['flags'] as $flag)
                     <li>{{ $flag }}</li>
                 @endforeach
@@ -60,27 +60,27 @@
     </div>
 
     <div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div class="rounded-xl border border-[#C8A24A]/30 bg-[#FFF9EA] p-5 shadow-sm xl:col-span-1">
-            <h3 class="text-sm font-semibold text-[#0B1F3A]">Create action plan</h3>
+        <div class="rounded-xl border border-gw-accent/30 bg-gw-accent-soft p-5 shadow-sm xl:col-span-1">
+            <h3 class="text-sm font-semibold text-gw-primary">Create action plan</h3>
             <form wire:submit="createActionPlan" class="mt-4 space-y-3">
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Title</label>
-                    <input type="text" wire:model="actionPlanTitle" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="30-day recovery plan">
+                    <input type="text" wire:model="actionPlanTitle" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="30-day recovery plan">
                     @error('actionPlanTitle') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Summary</label>
-                    <textarea wire:model="actionPlanSummary" rows="3" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"></textarea>
+                    <textarea wire:model="actionPlanSummary" rows="3" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"></textarea>
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Steps (one per line)</label>
-                    <textarea wire:model="actionPlanSteps" rows="4" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"></textarea>
+                    <textarea wire:model="actionPlanSteps" rows="4" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"></textarea>
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Target date</label>
-                    <input type="date" wire:model="actionPlanTargetDate" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                    <input type="date" wire:model="actionPlanTargetDate" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                 </div>
-                <button type="submit" class="w-full rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#102847]">Save plan</button>
+                <button type="submit" class="w-full rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-[#102847]">Save plan</button>
             </form>
         </div>
 
@@ -105,7 +105,7 @@
                                         ])>{{ $plan['status'] }}</span>
                                         <span class="text-xs text-slate-500">Target {{ $plan['target_date'] }}</span>
                                     </div>
-                                    <p class="mt-2 font-semibold text-[#0B1F3A]">{{ $plan['title'] }}</p>
+                                    <p class="mt-2 font-semibold text-gw-primary">{{ $plan['title'] }}</p>
                                     @if ($plan['summary'])
                                         <p class="mt-1 text-sm text-slate-600">{{ $plan['summary'] }}</p>
                                     @endif
@@ -118,7 +118,7 @@
                                     @endif
                                 </div>
                                 @if ($plan['status'] === 'active')
-                                    <button type="button" wire:click="completeActionPlan({{ $plan['id'] }})" class="rounded-lg bg-[#C8A24A] px-3 py-1.5 text-xs font-bold text-[#0B1F3A] hover:bg-[#D8B75F]">Complete</button>
+                                    <button type="button" wire:click="completeActionPlan({{ $plan['id'] }})" class="rounded-lg bg-gw-accent px-3 py-1.5 text-xs font-bold text-gw-primary hover:bg-gw-accent-hover">Complete</button>
                                 @endif
                             </div>
                         </li>
@@ -137,7 +137,7 @@
                 @foreach ($center['history'] as $entry)
                     <li class="flex items-center justify-between px-5 py-3 text-sm">
                         <span class="text-slate-600">{{ $entry['assessed_at'] }}</span>
-                        <span class="font-semibold text-[#0B1F3A]">{{ $entry['score'] }}/100 · {{ ucfirst($entry['level']) }} · {{ $entry['flag_count'] }} flags</span>
+                        <span class="font-semibold text-gw-primary">{{ $entry['score'] }}/100 · {{ ucfirst($entry['level']) }} · {{ $entry['flag_count'] }} flags</span>
                     </li>
                 @endforeach
             </ul>

@@ -17,9 +17,9 @@
                 <tr class="cursor-pointer transition hover:bg-slate-50" @click="selectCfm(cfm)">
                     <td class="px-4 py-3">
                         <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#C8A24A] to-[#8A6A1F] text-sm font-bold text-[#0B1F3A]" x-text="cfm.initials"></div>
+                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gw-accent to-gw-accent-dark text-sm font-bold text-gw-primary" x-text="cfm.initials"></div>
                             <div>
-                                <div class="font-medium text-[#0B1F3A]" x-text="cfm.name"></div>
+                                <div class="font-medium text-gw-primary" x-text="cfm.name"></div>
                                 <div class="text-xs text-slate-500" x-text="cfm.rank"></div>
                             </div>
                         </div>
@@ -32,7 +32,7 @@
                             <span class="h-2.5 w-2.5 shrink-0 rounded-full" :class="statusDotClass(cfm.statusColor)"></span>
                             <span class="text-xs text-slate-600" x-text="cfm.activeApprentices + '/' + cfm.maxApprentices + ' apprentices'"></span>
                             <div class="h-1 max-w-[4rem] flex-1 rounded-full bg-slate-200">
-                                <div class="h-1 rounded-full bg-[#C8A24A]" :style="'width:' + loadWidth(cfm) + '%'"></div>
+                                <div class="h-1 rounded-full bg-gw-accent" :style="'width:' + loadWidth(cfm) + '%'"></div>
                             </div>
                         </div>
                     </td>
@@ -43,7 +43,7 @@
                         <div class="rounded-full px-2 py-1 text-center text-xs font-bold" :class="scoreClass(cfm.score)" x-text="cfm.score + '/100'"></div>
                     </td>
                     <td class="px-4 py-3">
-                        <button type="button" @click.stop="openAssign(cfm)" class="text-sm font-semibold text-[#8A6A1F] hover:text-[#C8A24A]">Assign</button>
+                        <button type="button" @click.stop="openAssign(cfm)" class="text-sm font-semibold text-gw-accent-dark hover:text-gw-accent">Assign</button>
                     </td>
                 </tr>
             </template>
@@ -56,9 +56,9 @@
         <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm" @click="selectCfm(cfm)">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#C8A24A] to-[#8A6A1F] text-sm font-bold text-[#0B1F3A]" x-text="cfm.initials"></div>
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gw-accent to-gw-accent-dark text-sm font-bold text-gw-primary" x-text="cfm.initials"></div>
                     <div>
-                        <div class="font-medium text-[#0B1F3A]" x-text="cfm.name"></div>
+                        <div class="font-medium text-gw-primary" x-text="cfm.name"></div>
                         <div class="text-xs text-slate-500" x-text="cfm.rank"></div>
                     </div>
                 </div>
@@ -68,7 +68,7 @@
                 <span x-text="cfm.hierarchy"></span>
                 <span x-text="cfm.activeApprentices + '/' + cfm.maxApprentices"></span>
             </div>
-            <button type="button" @click.stop="openAssign(cfm)" class="mt-3 w-full rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA] py-2 text-sm font-semibold text-[#8A6A1F]">Assign</button>
+            <button type="button" @click.stop="openAssign(cfm)" class="mt-3 w-full rounded-lg border border-gw-accent/40 bg-gw-accent-soft py-2 text-sm font-semibold text-gw-accent-dark">Assign</button>
         </div>
     </template>
 </div>

@@ -6,7 +6,7 @@
 @endphp
 
 <article
-    class="flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:border-[#C8A24A]/40 hover:shadow-md"
+    class="flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:border-gw-accent/40 hover:shadow-md"
     x-data="{ copied: false, copyLink() { if (! @js($linkUrl)) return; navigator.clipboard.writeText(@js($linkUrl)).then(() => { this.copied = true; setTimeout(() => this.copied = false, 2000); }); } }"
 >
     <div class="border-b border-slate-100 bg-gradient-to-r from-[#F8FAFC] to-white px-5 py-4">
@@ -17,7 +17,7 @@
                         {{ $categoryMeta['label'] }}
                     </span>
                     @if (($featured ?? false) || $link->is_featured)
-                        <span class="rounded-full bg-[#C8A24A]/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-[#8A6A1F]">
+                        <span class="rounded-full bg-gw-accent/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-gw-accent-dark">
                             Featured
                         </span>
                     @endif
@@ -27,12 +27,12 @@
                         href="{{ $linkUrl }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="mt-2 block text-left text-base font-semibold text-[#0B1F3A] transition hover:text-[#C8A24A]"
+                        class="mt-2 block text-left text-base font-semibold text-gw-primary transition hover:text-gw-accent"
                     >
                         {{ $link->title }}
                     </a>
                 @else
-                    <h3 class="mt-2 text-base font-semibold text-[#0B1F3A]">{{ $link->title }}</h3>
+                    <h3 class="mt-2 text-base font-semibold text-gw-primary">{{ $link->title }}</h3>
                 @endif
             </div>
             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-100 bg-sky-50 text-sky-700">
@@ -60,7 +60,7 @@
                     <button
                         type="button"
                         @click="copyLink()"
-                        class="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A] hover:bg-[#FFF9EA]"
+                        class="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:border-gw-accent hover:bg-gw-accent-soft"
                     >
                         <span x-text="copied ? 'Copied' : 'Copy'"></span>
                     </button>
@@ -68,7 +68,7 @@
                         href="{{ $linkUrl }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#13345f]"
+                        class="inline-flex items-center gap-1 rounded-md bg-gw-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#13345f]"
                     >
                         Open link
                     </a>

@@ -5,11 +5,11 @@
     $title = $title ?? 'Licensed provinces / states';
     $description = $description ?? 'Select every jurisdiction where you hold a life insurance license. Apprentices are matched to CFMs licensed in their province or state.';
     $checkboxName = str_ends_with($inputName, '[]') ? $inputName : $inputName.'[]';
-    $inputClass = $inputClass ?? 'mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]';
+    $inputClass = $inputClass ?? 'mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent';
     $labelClass = $labelClass ?? 'text-xs font-semibold text-slate-600';
     $sectionClass = $sectionClass ?? 'rounded-lg border border-slate-200 bg-slate-50 p-3';
-    $checkboxClass = $checkboxClass ?? 'mt-0.5 rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]';
-    $countryLabelClass = $countryLabelClass ?? 'text-xs font-semibold text-[#0B1F3A]';
+    $checkboxClass = $checkboxClass ?? 'mt-0.5 rounded border-gray-300 text-gw-accent focus:ring-gw-accent';
+    $countryLabelClass = $countryLabelClass ?? 'text-xs font-semibold text-gw-primary';
     $optionLabelClass = $optionLabelClass ?? 'flex items-start gap-2 text-xs text-slate-700 cursor-pointer';
     $collapsibleCountries = $collapsibleCountries ?? true;
     $wireModel = $wireModel ?? null;

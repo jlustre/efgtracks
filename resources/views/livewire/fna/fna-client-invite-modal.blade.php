@@ -4,9 +4,9 @@
             <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl" role="dialog" aria-modal="true">
                 <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
                     <div>
-                        <h2 class="text-lg font-semibold text-[#0B1F3A]">Send FNA Client Portal Link</h2>
+                        <h2 class="text-lg font-semibold text-gw-primary">Send FNA Client Portal Link</h2>
                         @if ($recipientMember)
-                            <p class="mt-1 text-sm text-slate-600">To EFGTrack member: {{ $recipientMember->name }}</p>
+                            <p class="mt-1 text-sm text-slate-600">To GWTrack member: {{ $recipientMember->name }}</p>
                         @elseif ($prospect)
                             <p class="mt-1 text-sm text-slate-600">To prospect: {{ $prospect->displayName() }}</p>
                         @endif

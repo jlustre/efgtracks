@@ -75,6 +75,7 @@ return [
         Database\Seeders\TaskManagementSeeder::class,
         Database\Seeders\DownlineManagementSeeder::class,
         Database\Seeders\CfmManagementSeeder::class,
+        Database\Seeders\CfmEvaluationDemoSeeder::class,
         Database\Seeders\ProspectDemoSeeder::class,
         Database\Seeders\CrmDemoSeeder::class,
         Database\Seeders\CalendarModuleSeeder::class,

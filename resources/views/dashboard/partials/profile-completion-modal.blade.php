@@ -19,18 +19,18 @@
         aria-hidden="true"
     ></div>
     <div
-        class="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-[#C8A24A]/30 bg-white shadow-2xl"
+        class="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-gw-accent/30 bg-white shadow-2xl"
     >
-        <div class="shrink-0 border-b border-slate-200 bg-gradient-to-r from-[#0B1F3A] to-[#132F55] px-6 py-5 text-white">
+        <div class="shrink-0 border-b border-slate-200 bg-gradient-to-r from-gw-primary to-gw-primary-hover px-6 py-5 text-white">
             <div class="flex items-start justify-between gap-4">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Welcome to EFGTrack</p>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Welcome to GWTrack</p>
                     <h2 id="profile-completion-modal-title" class="mt-1 text-2xl font-semibold">Complete your profile</h2>
                     <p class="mt-2 text-sm text-slate-200">Finish your member details so your team can support your onboarding.</p>
                 </div>
                 <button
                     type="button"
-                    class="rounded-full border border-white/20 p-2 text-slate-200 transition hover:border-[#C8A24A] hover:bg-white/10 hover:text-white"
+                    class="rounded-full border border-white/20 p-2 text-slate-200 transition hover:border-gw-accent hover:bg-white/10 hover:text-white"
                     x-on:click="dismissProfileCompletion()"
                     aria-label="Close profile completion form"
                 >
@@ -43,7 +43,7 @@
             <div class="mt-5 rounded-lg border border-white/10 bg-white/10 p-4">
                 <div class="flex items-end justify-between gap-3">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Profile completion</p>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Profile completion</p>
                         <p class="mt-1 text-3xl font-bold" x-text="`${completionPercent}%`"></p>
                     </div>
                     <p class="text-right text-xs text-slate-300">
@@ -51,7 +51,7 @@
                     </p>
                 </div>
                 <div class="mt-3 h-3 overflow-hidden rounded-full bg-white/15">
-                    <div class="h-3 rounded-full bg-[#C8A24A] transition-all duration-300" :style="`width: ${completionPercent}%`"></div>
+                    <div class="h-3 rounded-full bg-gw-accent transition-all duration-300" :style="`width: ${completionPercent}%`"></div>
                 </div>
             </div>
         </div>
@@ -101,7 +101,7 @@
 
                     <div>
                         <x-input-label for="completion_best_contact_time" value="Best Contact Time" />
-                        <select id="completion_best_contact_time" name="best_contact_time" x-model="form.best_contact_time" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                        <select id="completion_best_contact_time" name="best_contact_time" x-model="form.best_contact_time" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                             <option value="">Select best time to reach you</option>
                             @if ($contactTimeIsLegacy)
                                 <option value="{{ $currentContactTime }}" selected>{{ $currentContactTime }}</option>
@@ -114,15 +114,15 @@
                     </div>
 
                     <div>
-                        <x-input-label for="completion_efg_associate_id" :value="__('EFG Associate ID')" />
-                        <x-text-input id="completion_efg_associate_id" name="efg_associate_id" type="text" class="mt-1 block w-full" x-model="form.efg_associate_id" placeholder="EFG-1001" />
-                        <x-input-error class="mt-2" :messages="$errors->get('efg_associate_id')" />
+                        <x-input-label for="completion_gw_associate_id" :value="__('GW Associate ID')" />
+                        <x-text-input id="completion_gw_associate_id" name="gw_associate_id" type="text" class="mt-1 block w-full" x-model="form.gw_associate_id" placeholder="GW-1001" />
+                        <x-input-error class="mt-2" :messages="$errors->get('gw_associate_id')" />
                     </div>
 
                     <div>
-                        <x-input-label for="completion_efg_invite_link" :value="__('Experior invite URL')" />
-                        <x-text-input id="completion_efg_invite_link" name="efg_invite_link" type="text" class="mt-1 block w-full" x-model="form.efg_invite_link" placeholder="https://experiorfinancial.com/invite/..." inputmode="url" autocomplete="url" />
-                        <x-input-error class="mt-2" :messages="$errors->get('efg_invite_link')" />
+                        <x-input-label for="completion_gw_invite_link" :value="__('Greatway invite URL')" />
+                        <x-text-input id="completion_gw_invite_link" name="gw_invite_link" type="text" class="mt-1 block w-full" x-model="form.gw_invite_link" placeholder="https://greatwayfinancial.com/invite/..." inputmode="url" autocomplete="url" />
+                        <x-input-error class="mt-2" :messages="$errors->get('gw_invite_link')" />
                     </div>
 
                     <div>
@@ -154,7 +154,7 @@
                         name="bio"
                         rows="4"
                         x-model="form.bio"
-                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                         placeholder="Share your goals, specialty, or mentorship focus."
                     ></textarea>
                     <x-input-error class="mt-2" :messages="$errors->get('bio')" />
@@ -170,14 +170,14 @@
             </div>
 
             <aside class="shrink-0 overflow-y-auto border-t border-slate-200 bg-slate-50 p-4 sm:w-56 sm:border-l sm:border-t-0 md:w-60">
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Required fields</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Required fields</p>
                 <p class="mt-1 text-xs text-slate-500">Checked automatically when a field has a value.</p>
                 <div class="mt-4 space-y-2.5">
                     <template x-for="field in completionFields" :key="field.key">
-                        <label class="flex items-start gap-2.5 text-sm text-[#0B1F3A]">
+                        <label class="flex items-start gap-2.5 text-sm text-gw-primary">
                             <input
                                 type="checkbox"
-                                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#C8A24A] focus:ring-[#C8A24A] disabled:opacity-100"
+                                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-gw-accent focus:ring-gw-accent disabled:opacity-100"
                                 :checked="field.filled"
                                 disabled
                                 readonly
@@ -196,7 +196,7 @@
                 <button
                     type="submit"
                     form="profile-completion-form"
-                    class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] disabled:cursor-not-allowed disabled:opacity-60"
+                    class="inline-flex items-center rounded-md border border-transparent bg-gw-primary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-gw-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
                     :disabled="profileSaving"
                 >
                     <span x-show="! profileSaving">Save profile</span>

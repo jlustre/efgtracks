@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <title>Financial Needs Analysis Invite</title>
 </head>
-<body style="font-family: Arial, sans-serif; color: #0B1F3A; line-height: 1.5;">
+<body style="font-family: Arial, sans-serif; color: #2D3E50; line-height: 1.5;">
     <p>Hello {{ $recipientName }},</p>
 
     <p>{{ $agentName }} has invited you to complete your Financial Needs Analysis through a secure online portal.</p>
 
-    <p style="margin-top: 1rem; padding: 12px 14px; border-left: 4px solid #C8A24A; background: #FFF9EA;">
+    <p style="margin-top: 1rem; padding: 12px 14px; border-left: 4px solid #84BB41; background: #F5FAF0;">
         <strong>Your privacy:</strong>
         The information you provide is strictly confidential.
         @if ($cfmName)

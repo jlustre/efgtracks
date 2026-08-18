@@ -48,7 +48,7 @@ class DashboardStatDetailsUrlTest extends TestCase
         $user->syncRoles(['member']);
         $user->profile()->create(array_merge(
             LocationOptions::profileLocationIds('Canada'),
-            ['city' => 'Toronto', 'efg_associate_id' => 'EFG-DASH-VIEW']
+            ['city' => 'Toronto', 'gw_associate_id' => 'GW-DASH-VIEW']
         ));
 
         $dashboard = $this->actingAs($user)->get(route('dashboard'))->assertOk();

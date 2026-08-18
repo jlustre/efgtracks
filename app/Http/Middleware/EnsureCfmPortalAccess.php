@@ -12,7 +12,14 @@ class EnsureCfmPortalAccess
     {
         $user = $request->user();
 
-        if (! $user || ! $user->canAccessCfmPortal()) {
+        if (
+            ! $user
+            || (
+                ! $user->canAccessCfmPortal()
+                && ! $user->can('view apprentices')
+                && ! $user->can('update apprentice progress')
+            )
+        ) {
             abort(403);
         }
 

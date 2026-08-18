@@ -25,11 +25,11 @@
                     $actionUrl = $document->resolvedAccessUrl();
                     $formUrl = $document->formUrl();
                 @endphp
-                <tr class="transition hover:bg-[#FFF9EA]/40">
+                <tr class="transition hover:bg-gw-accent-soft/40">
                     <td class="px-4 py-3">
                         <div class="flex flex-wrap items-center gap-2">
                             @if ($showFeaturedBadge && $document->is_featured)
-                                <span class="rounded-full bg-[#C8A24A]/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-[#8A6A1F]">
+                                <span class="rounded-full bg-gw-accent/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-gw-accent-dark">
                                     Featured
                                 </span>
                             @endif
@@ -37,7 +37,7 @@
                         @if ($document->isInteractiveForm() && $formUrl)
                             <a
                                 href="{{ $formUrl }}"
-                                class="font-semibold text-[#0B1F3A] transition hover:text-[#C8A24A]"
+                                class="font-semibold text-gw-primary transition hover:text-gw-accent"
                             >
                                 {{ $document->title }}
                             </a>
@@ -45,7 +45,7 @@
                             <button
                                 type="button"
                                 @click="openPreview({{ $document->id }})"
-                                class="text-left font-semibold text-[#0B1F3A] transition hover:text-[#C8A24A]"
+                                class="text-left font-semibold text-gw-primary transition hover:text-gw-accent"
                             >
                                 {{ $document->title }}
                             </button>
@@ -57,7 +57,7 @@
                         </span>
                     </td>
                     <td class="hidden sm:table-cell px-4 py-3">
-                        <span class="inline-flex rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-bold text-[#0B1F3A]">
+                        <span class="inline-flex rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-bold text-gw-primary">
                             {{ $format }}
                         </span>
                     </td>
@@ -72,7 +72,7 @@
                             @if ($document->isInteractiveForm() && $formUrl)
                                 <a
                                     href="{{ $formUrl }}"
-                                    class="inline-flex items-center rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#13345f]"
+                                    class="inline-flex items-center rounded-md bg-gw-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#13345f]"
                                 >
                                     Fill Form
                                 </a>
@@ -97,7 +97,7 @@
                                         rel="noopener noreferrer"
                                         title="View PDF"
                                         aria-label="View PDF for {{ $document->title }}"
-                                        class="group efg-icon-btn-danger"
+                                        class="group gw-icon-btn-danger"
                                     >
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
@@ -107,7 +107,7 @@
                                             <path d="M10 9H8" />
                                         </svg>
                                         <span class="sr-only">View PDF</span>
-                                        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-[#0B1F3A] px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">View PDF</span>
+                                        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-gw-primary px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">View PDF</span>
                                     </a>
                                 @elseif ($document->canPreview())
                                     <button
@@ -115,14 +115,14 @@
                                         @click="openPreview({{ $document->id }})"
                                         title="Preview"
                                         aria-label="Preview {{ $document->title }}"
-                                        class="group efg-icon-btn"
+                                        class="group gw-icon-btn"
                                     >
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                                             <circle cx="12" cy="12" r="3" />
                                         </svg>
                                         <span class="sr-only">Preview</span>
-                                        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-[#0B1F3A] px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">Preview</span>
+                                        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-gw-primary px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">Preview</span>
                                     </button>
                                 @endif
 
@@ -131,14 +131,14 @@
                                         href="{{ route('admin.management.edit', ['resources', $document->id]) }}"
                                         title="Edit"
                                         aria-label="Edit {{ $document->title }}"
-                                        class="group efg-icon-btn"
+                                        class="group gw-icon-btn"
                                     >
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                             <path d="M12 20h9" />
                                             <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                                         </svg>
                                         <span class="sr-only">Edit</span>
-                                        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-[#0B1F3A] px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">Edit</span>
+                                        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-gw-primary px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">Edit</span>
                                     </a>
                                 @endif
 
@@ -148,7 +148,7 @@
                                         @if (! $document->hasDownloadableFile()) target="_blank" rel="noopener noreferrer" @endif
                                         title="{{ $document->hasDownloadableFile() ? 'Download' : 'Open' }}"
                                         aria-label="{{ $document->hasDownloadableFile() ? 'Download' : 'Open' }} {{ $document->title }}"
-                                        class="group efg-icon-btn-primary"
+                                        class="group gw-icon-btn-primary"
                                     >
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                             <path d="M12 3v12" />
@@ -156,7 +156,7 @@
                                             <path d="M5 21h14" />
                                         </svg>
                                         <span class="sr-only">{{ $document->hasDownloadableFile() ? 'Download' : 'Open' }}</span>
-                                        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-[#0B1F3A] px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">{{ $document->hasDownloadableFile() ? 'Download' : 'Open' }}</span>
+                                        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-gw-primary px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">{{ $document->hasDownloadableFile() ? 'Download' : 'Open' }}</span>
                                     </a>
                                 @endif
                             @endif

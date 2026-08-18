@@ -258,7 +258,7 @@ class TrainingAcademySeeder extends Seeder
         if (! $instructor) {
             $instructor = \App\Models\User::factory()->create([
                 'name' => 'Academy CFM',
-                'email' => 'academy-cfm@efgtrack.test',
+                'email' => 'academy-cfm@gwtrack.test',
             ]);
             $instructor->assignRole('certified-field-mentor');
         }

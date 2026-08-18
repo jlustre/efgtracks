@@ -30,7 +30,7 @@ class RecognitionComposer extends Component
 
     public function mount(RecognitionService $recognition): void
     {
-        abort_unless(auth()->user()?->can('manage recognition posts'), 403);
+        abort_unless(auth()->user()?->can('manage recognition posts') || auth()->user()?->can('manage recognition'), 403);
         $this->applyTemplate($recognition);
     }
 
@@ -46,7 +46,7 @@ class RecognitionComposer extends Component
 
     public function save(RecognitionService $recognition): void
     {
-        abort_unless(auth()->user()?->can('manage recognition posts'), 403);
+        abort_unless(auth()->user()?->can('manage recognition posts') || auth()->user()?->can('manage recognition'), 403);
 
         $validated = $this->validate([
             'template' => ['required', 'string', 'in:'.implode(',', array_keys(config('communication-hub.recognition_templates', [])))],

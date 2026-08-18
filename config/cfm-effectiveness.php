@@ -33,6 +33,25 @@ return [
         'licensing_completion' => ['label' => 'Licensing Completion'],
         'promotion' => ['label' => 'Promotion Achievement'],
         'ao_requested' => ['label' => 'Agency Owner Requested'],
+        'trainee_requested' => ['label' => 'Trainee CFM Evaluation'],
+    ],
+
+    'mentoring_aspect_categories' => [
+        'onboarding' => ['label' => 'Onboarding & Orientation', 'description' => 'How well the CFM set expectations and welcomed the associate.'],
+        'communication' => ['label' => 'Communication & Availability', 'description' => 'Responsiveness, clarity, and accessibility.'],
+        'coaching' => ['label' => 'Coaching & Skill Building', 'description' => 'Practical teaching, role-play, and field readiness.'],
+        'accountability' => ['label' => 'Accountability & Follow-Through', 'description' => 'Consistency of follow-up and professional standards.'],
+        'systems' => ['label' => 'Systems & GWTrack Guidance', 'description' => 'Help with portal tools, processes, and workflows.'],
+        'development' => ['label' => 'Personal Development & Leadership', 'description' => 'Confidence, growth mindset, and leadership modeling.'],
+        'support' => ['label' => 'Support & Care', 'description' => 'Encouragement, empathy, and problem-solving support.'],
+    ],
+
+    'star_labels' => [
+        1 => 'Poor',
+        2 => 'Fair',
+        3 => 'Good',
+        4 => 'Very good',
+        5 => 'Excellent',
     ],
 
     'ao_scorecard_categories' => [

@@ -14,12 +14,12 @@
     >
         <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Member Profile</p>
-                <h2 id="org-chart-profile-modal-title" class="text-xl font-semibold text-[#0B1F3A]" x-text="selectedProfile?.name"></h2>
+                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Member Profile</p>
+                <h2 id="org-chart-profile-modal-title" class="text-xl font-semibold text-gw-primary" x-text="selectedProfile?.name"></h2>
             </div>
             <button
                 type="button"
-                class="efg-icon-btn-close"
+                class="gw-icon-btn-close"
                 x-on:click="closeProfile()"
                 aria-label="Close profile"
             >
@@ -35,19 +35,19 @@
                     <img
                         :src="selectedProfile.profile_photo_url"
                         :alt="selectedProfile.name + ' profile photo'"
-                        class="h-20 w-20 shrink-0 rounded-full border border-[#C8A24A] object-cover"
+                        class="h-20 w-20 shrink-0 rounded-full border border-gw-accent object-cover"
                     >
                 </template>
                 <template x-if="! selectedProfile?.profile_photo_url">
                     <span
-                        class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-[#C8A24A] bg-[#0B1F3A] text-2xl font-bold text-[#C8A24A]"
+                        class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-gw-accent bg-gw-primary text-2xl font-bold text-gw-accent"
                         x-text="selectedProfile?.avatar"
                     ></span>
                 </template>
                 <div class="min-w-0 flex-1 space-y-2">
                     <p class="text-sm text-slate-600" x-text="selectedProfile?.email"></p>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-flex rounded-full border border-[#C8A24A] bg-[#FFF4CF] px-2.5 py-1 text-xs font-bold text-[#0B1F3A]" x-text="selectedProfile?.rank"></span>
+                        <span class="inline-flex rounded-full border border-gw-accent bg-gw-accent-muted px-2.5 py-1 text-xs font-bold text-gw-primary" x-text="selectedProfile?.rank"></span>
                         <span
                             class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold"
                             :class="selectedProfile?.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'"
@@ -55,7 +55,7 @@
                         ></span>
                     </div>
                     <p class="text-sm text-slate-600">
-                        <span class="font-semibold text-[#0B1F3A]" x-text="selectedProfile?.rank_name"></span>
+                        <span class="font-semibold text-gw-primary" x-text="selectedProfile?.rank_name"></span>
                         <span class="text-slate-400"> · </span>
                         <span x-text="selectedProfile?.role_label"></span>
                     </p>
@@ -65,19 +65,19 @@
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <div class="text-xs font-bold uppercase text-slate-500">Direct Recruits</div>
-                    <div class="mt-1 text-xl font-semibold text-[#0B1F3A]" x-text="selectedProfile?.metrics?.direct_recruits ?? 0"></div>
+                    <div class="mt-1 text-xl font-semibold text-gw-primary" x-text="selectedProfile?.metrics?.direct_recruits ?? 0"></div>
                 </div>
                 <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <div class="text-xs font-bold uppercase text-slate-500">Total Downline</div>
-                    <div class="mt-1 text-xl font-semibold text-[#0B1F3A]" x-text="selectedProfile?.metrics?.total_downline ?? 0"></div>
+                    <div class="mt-1 text-xl font-semibold text-gw-primary" x-text="selectedProfile?.metrics?.total_downline ?? 0"></div>
                 </div>
                 <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <div class="text-xs font-bold uppercase text-slate-500">Active Branch</div>
-                    <div class="mt-1 text-xl font-semibold text-[#0B1F3A]" x-text="selectedProfile?.active_associates ?? 0"></div>
+                    <div class="mt-1 text-xl font-semibold text-gw-primary" x-text="selectedProfile?.active_associates ?? 0"></div>
                 </div>
                 <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <div class="text-xs font-bold uppercase text-slate-500">Licensed</div>
-                    <div class="mt-1 text-xl font-semibold text-[#0B1F3A]" x-text="selectedProfile?.licensed_associates ?? 0"></div>
+                    <div class="mt-1 text-xl font-semibold text-gw-primary" x-text="selectedProfile?.licensed_associates ?? 0"></div>
                 </div>
             </div>
 
@@ -94,11 +94,11 @@
                         <div>
                             <div class="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 <span x-text="item.label"></span>
-                                <span class="text-[#0B1F3A]" x-text="progressLabel(selectedProfile?.progress?.[item.key])"></span>
+                                <span class="text-gw-primary" x-text="progressLabel(selectedProfile?.progress?.[item.key])"></span>
                             </div>
                             <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
                                 <div
-                                    class="h-full rounded-full bg-[#C8A24A]"
+                                    class="h-full rounded-full bg-gw-accent"
                                     :style="'width:' + progressWidth(selectedProfile?.progress?.[item.key]) + '%'"
                                 ></div>
                             </div>
@@ -110,21 +110,21 @@
             <div>
                 <h3 class="text-sm font-bold uppercase tracking-wide text-slate-500">Member Details</h3>
                 <dl class="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-                    <div><dt class="font-bold text-slate-500">Sponsor</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.sponsor"></dd></div>
-                    <div><dt class="font-bold text-slate-500">CFM / Mentor</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.mentor"></dd></div>
-                    <div><dt class="font-bold text-slate-500">Team</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.team"></dd></div>
-                    <div><dt class="font-bold text-slate-500">Country</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.country"></dd></div>
-                    <div><dt class="font-bold text-slate-500">City</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.city"></dd></div>
-                    <div><dt class="font-bold text-slate-500">Province / State</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.province"></dd></div>
-                    <div><dt class="font-bold text-slate-500">Timezone</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.timezone"></dd></div>
-                    <div><dt class="font-bold text-slate-500">Joined</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.joined_at"></dd></div>
-                    <div><dt class="font-bold text-slate-500">Last Activity</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.last_activity"></dd></div>
-                    <div><dt class="font-bold text-slate-500">Pending Licensing</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.pending_licensing ?? 0"></dd></div>
+                    <div><dt class="font-bold text-slate-500">Sponsor</dt><dd class="text-gw-primary" x-text="selectedProfile?.sponsor"></dd></div>
+                    <div><dt class="font-bold text-slate-500">CFM / Mentor</dt><dd class="text-gw-primary" x-text="selectedProfile?.mentor"></dd></div>
+                    <div><dt class="font-bold text-slate-500">Team</dt><dd class="text-gw-primary" x-text="selectedProfile?.team"></dd></div>
+                    <div><dt class="font-bold text-slate-500">Country</dt><dd class="text-gw-primary" x-text="selectedProfile?.country"></dd></div>
+                    <div><dt class="font-bold text-slate-500">City</dt><dd class="text-gw-primary" x-text="selectedProfile?.city"></dd></div>
+                    <div><dt class="font-bold text-slate-500">Province / State</dt><dd class="text-gw-primary" x-text="selectedProfile?.province"></dd></div>
+                    <div><dt class="font-bold text-slate-500">Timezone</dt><dd class="text-gw-primary" x-text="selectedProfile?.timezone"></dd></div>
+                    <div><dt class="font-bold text-slate-500">Joined</dt><dd class="text-gw-primary" x-text="selectedProfile?.joined_at"></dd></div>
+                    <div><dt class="font-bold text-slate-500">Last Activity</dt><dd class="text-gw-primary" x-text="selectedProfile?.last_activity"></dd></div>
+                    <div><dt class="font-bold text-slate-500">Pending Licensing</dt><dd class="text-gw-primary" x-text="selectedProfile?.pending_licensing ?? 0"></dd></div>
                     <template x-if="selectedProfile?.can_see_sensitive">
-                        <div><dt class="font-bold text-slate-500">Phone</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.phone"></dd></div>
+                        <div><dt class="font-bold text-slate-500">Phone</dt><dd class="text-gw-primary" x-text="selectedProfile?.phone"></dd></div>
                     </template>
                     <template x-if="selectedProfile?.can_see_sensitive">
-                        <div><dt class="font-bold text-slate-500">License</dt><dd class="text-[#0B1F3A]" x-text="selectedProfile?.license_number"></dd></div>
+                        <div><dt class="font-bold text-slate-500">License</dt><dd class="text-gw-primary" x-text="selectedProfile?.license_number"></dd></div>
                     </template>
                 </dl>
             </div>
@@ -132,13 +132,13 @@
             <div class="flex flex-wrap gap-2 border-t border-slate-200 pt-4">
                 <a
                     :href="selectedProfile?.member_url"
-                    class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#132F55]"
+                    class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-gw-primary-hover"
                 >
                     Full Profile Page
                 </a>
                 <a
                     :href="selectedProfile?.org_chart_url"
-                    class="rounded-lg border border-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF4CF]"
+                    class="rounded-lg border border-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-muted"
                 >
                     Open Branch
                 </a>

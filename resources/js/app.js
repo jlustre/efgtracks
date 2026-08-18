@@ -22,23 +22,62 @@ window.pipelineStageProspectsModal = pipelineStageProspectsModal;
 
 // Register Alpine data on Livewire's Alpine instance (started by @livewireScripts).
 document.addEventListener('alpine:init', () => {
-    window.Alpine.data('taskManagement', taskManagement);
-    window.Alpine.data('cfmManagement', cfmManagement);
-    window.Alpine.data('profileTableFilter', profileTableFilter);
-    window.Alpine.data('orgChartBoard', orgChartBoard);
-    window.Alpine.data('downlineHierarchyTable', downlineHierarchyTable);
-    window.Alpine.data('profilePhotoUpload', profilePhotoUpload);
-    window.Alpine.data('prospectActivitiesModal', prospectActivitiesModal);
-    window.Alpine.data('pipelineStageProspectsModal', pipelineStageProspectsModal);
-    window.Alpine.data('genealogyTreePan', genealogyTreePan);
-    window.Alpine.data('dashboardStats', dashboardStats);
-    window.Alpine.data('prospectKanbanBoard', prospectKanbanBoard);
-    window.Alpine.data('globalSearch', () => globalSearch(window.__efgSearchSuggestUrl ?? '/search/suggest'));
-    window.Alpine.data('notificationPush', notificationPush);
+    const Alpine = window.Alpine;
+    const media = window.matchMedia('(min-width: 1024px)');
+
+    Alpine.store('shell', {
+        sidebarOpen: false,
+        sidebarCollapsed: localStorage.getItem('gwtrack.sidebarCollapsed') === '1',
+        isDesktop: media.matches,
+        updateViewport() {
+            this.isDesktop = media.matches;
+
+            if (this.isDesktop) {
+                this.sidebarOpen = false;
+            }
+        },
+        toggleSidebar() {
+            if (this.isDesktop) {
+                this.sidebarCollapsed = ! this.sidebarCollapsed;
+                localStorage.setItem('gwtrack.sidebarCollapsed', this.sidebarCollapsed ? '1' : '0');
+
+                return;
+            }
+
+            this.sidebarOpen = ! this.sidebarOpen;
+        },
+        closeMobileSidebar() {
+            this.sidebarOpen = false;
+        },
+    });
+
+    media.addEventListener('change', () => Alpine.store('shell').updateViewport());
+
+    Alpine.data('taskManagement', taskManagement);
+    Alpine.data('cfmManagement', cfmManagement);
+    Alpine.data('profileTableFilter', profileTableFilter);
+    Alpine.data('orgChartBoard', orgChartBoard);
+    Alpine.data('downlineHierarchyTable', downlineHierarchyTable);
+    Alpine.data('profilePhotoUpload', profilePhotoUpload);
+    Alpine.data('prospectActivitiesModal', prospectActivitiesModal);
+    Alpine.data('pipelineStageProspectsModal', pipelineStageProspectsModal);
+    Alpine.data('genealogyTreePan', genealogyTreePan);
+    Alpine.data('dashboardStats', dashboardStats);
+    Alpine.data('prospectKanbanBoard', prospectKanbanBoard);
+    Alpine.data('globalSearch', () => globalSearch(window.__gwSearchSuggestUrl ?? '/search/suggest'));
+    Alpine.data('notificationPush', notificationPush);
 });
 
 document.addEventListener('DOMContentLoaded', () => initSidebarNavigation());
-document.addEventListener('livewire:navigated', () => refreshSidebarNavigation());
+document.addEventListener('livewire:navigated', () => {
+    refreshSidebarNavigation();
+
+    try {
+        window.Alpine?.store('shell')?.closeMobileSidebar();
+    } catch {
+        // Alpine may not be ready on guest layouts.
+    }
+});
 
 // Guest/auth pages load Vite but not @livewireScripts, so Alpine never booted there.
 if (document.querySelector('script[src*="livewire"]') === null) {

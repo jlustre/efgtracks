@@ -1,16 +1,16 @@
 <x-app-layout>
     <div class="mx-auto max-w-6xl space-y-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
-                <h1 class="text-2xl font-semibold text-[#0B1F3A]">Manage User</h1>
-                <p class="mt-2 text-sm text-slate-600">{{ $managedUser->name }} &middot; {{ $managedUser->email }}</p>
-            </div>
-
-            <a href="{{ route('admin.users.index') }}" class="inline-flex items-center justify-center rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-                Back To Users
-            </a>
-        </div>
+        <x-admin.page-hero
+            eyebrow="Admin Management"
+            title="Manage User"
+            :description="$managedUser->name . ' · ' . $managedUser->email"
+        >
+            <x-slot:actions>
+                <a href="{{ route('admin.users.index') }}" class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
+                    Back To Users
+                </a>
+            </x-slot:actions>
+        </x-admin.page-hero>
 
         @if (session('status'))
             <div class="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
@@ -27,19 +27,19 @@
         <section class="grid gap-4 md:grid-cols-4">
             <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
                 <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Role</div>
-                <div class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $managedUser->getRoleNames()->first() ?? 'none' }}</div>
+                <div class="mt-1 text-sm font-semibold text-gw-primary">{{ $managedUser->getRoleNames()->first() ?? 'none' }}</div>
             </div>
             <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
                 <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Rank</div>
-                <div class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $managedUser->rank?->code ?? '-' }}</div>
+                <div class="mt-1 text-sm font-semibold text-gw-primary">{{ $managedUser->rank?->code ?? '-' }}</div>
             </div>
             <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
                 <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Team</div>
-                <div class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $managedUser->team?->name ?? '-' }}</div>
+                <div class="mt-1 text-sm font-semibold text-gw-primary">{{ $managedUser->team?->name ?? '-' }}</div>
             </div>
             <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
                 <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Last Login</div>
-                <div class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $managedUser->last_login_at?->diffForHumans() ?? 'Never' }}</div>
+                <div class="mt-1 text-sm font-semibold text-gw-primary">{{ $managedUser->last_login_at?->diffForHumans() ?? 'Never' }}</div>
             </div>
         </section>
 
@@ -72,12 +72,12 @@
                 ])
 
                 <div class="mt-6 flex items-center justify-end gap-3">
-                    <button type="submit" class="rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#12345f]">Save Changes</button>
+                    <button type="submit" class="rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-gw-primary-hover">Save Changes</button>
                 </div>
             </form>
 
             <section class="rounded-lg border border-amber-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Messaging Access</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">Messaging Access</h2>
                 <p class="mt-2 text-sm text-slate-600">Suspend a member from sending messages when messaging is used for non-business or inappropriate topics.</p>
 
                 @if ($managedUser->isMessagingSuspended())
@@ -108,7 +108,7 @@
                                 name="messaging_suspension_reason"
                                 rows="3"
                                 required
-                                class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                                class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                                 placeholder="Example: Repeated personal/off-topic messages after prior warning."
                             >{{ old('messaging_suspension_reason') }}</textarea>
                             @error('messaging_suspension_reason')

@@ -36,7 +36,7 @@ class CalendarEvent extends Model
 
     public function getDisplayColorAttribute(): string
     {
-        return $this->category?->color ?? $this->color ?? '#C8A24A';
+        return $this->category?->color ?? $this->color ?? '#84BB41';
     }
 
     public function organizer(): BelongsTo

@@ -25,14 +25,14 @@ use Illuminate\Support\Facades\Hash;
  *
  * ┌──────────────────────────────────────────────────────────────────────────┐
  * │ PRIMARY LOGIN                                                            │
- * │   Email:    crm-test@efgtrack.com                                        │
+ * │   Email:    crm-test@gwtrack.com                                        │
  * │   Password: Password123                                                  │
  * ├──────────────────────────────────────────────────────────────────────────┤
  * │ SUPPORTING ACCOUNTS                                                      │
- * │   crm-test-cfm@efgtrack.com      / Password123  (CFM · shared prospects)│
- * │   crm-recruit-onboarding@efgtrack.com / Password123  (direct recruit)    │
- * │   crm-recruit-licensing@efgtrack.com  / Password123  (direct recruit)    │
- * │   crm-recruit-active@efgtrack.com     / Password123  (direct recruit)    │
+ * │   crm-test-cfm@gwtrack.com      / Password123  (CFM · shared prospects)│
+ * │   crm-recruit-onboarding@gwtrack.com / Password123  (direct recruit)    │
+ * │   crm-recruit-licensing@gwtrack.com  / Password123  (direct recruit)    │
+ * │   crm-recruit-active@gwtrack.com     / Password123  (direct recruit)    │
  * └──────────────────────────────────────────────────────────────────────────┘
  *
  * Start at:
@@ -60,14 +60,14 @@ class CrmModuleTestSeeder extends Seeder
         $sfaRankId = (int) (Rank::query()->where('code', 'SFA')->value('id') ?: $faRankId);
 
         $this->cfm = $this->user(
-            'crm-test-cfm@efgtrack.com',
+            'crm-test-cfm@gwtrack.com',
             'CRM Test CFM',
             'certified-field-mentor',
             $sfaRankId,
         );
 
         $this->owner = $this->user(
-            'crm-test@efgtrack.com',
+            'crm-test@gwtrack.com',
             'CRM Test Owner',
             'member',
             $faRankId,
@@ -91,11 +91,11 @@ class CrmModuleTestSeeder extends Seeder
         $this->command?->table(
             ['Account', 'Email', 'Password', 'Use for'],
             [
-                ['Primary CRM owner', 'crm-test@efgtrack.com', 'Password123', 'Sales CRM, recruiting pipeline, invites'],
-                ['CFM collaborator', 'crm-test-cfm@efgtrack.com', 'Password123', 'Shared prospect access'],
-                ['Direct recruit · onboarding', 'crm-recruit-onboarding@efgtrack.com', 'Password123', 'Active recruit journey'],
-                ['Direct recruit · licensing', 'crm-recruit-licensing@efgtrack.com', 'Password123', 'Active recruit journey'],
-                ['Direct recruit · active', 'crm-recruit-active@efgtrack.com', 'Password123', 'Active recruit journey'],
+                ['Primary CRM owner', 'crm-test@gwtrack.com', 'Password123', 'Sales CRM, recruiting pipeline, invites'],
+                ['CFM collaborator', 'crm-test-cfm@gwtrack.com', 'Password123', 'Shared prospect access'],
+                ['Direct recruit · onboarding', 'crm-recruit-onboarding@gwtrack.com', 'Password123', 'Active recruit journey'],
+                ['Direct recruit · licensing', 'crm-recruit-licensing@gwtrack.com', 'Password123', 'Active recruit journey'],
+                ['Direct recruit · active', 'crm-recruit-active@gwtrack.com', 'Password123', 'Active recruit journey'],
             ],
         );
         $this->command?->info('Sales CRM: /team/prospects');
@@ -186,9 +186,9 @@ class CrmModuleTestSeeder extends Seeder
     private function seedDirectRecruits(int $faRankId): void
     {
         $recruits = [
-            ['email' => 'crm-recruit-onboarding@efgtrack.com', 'name' => 'CRM Recruit Onboarding', 'days_ago' => 10],
-            ['email' => 'crm-recruit-licensing@efgtrack.com', 'name' => 'CRM Recruit Licensing', 'days_ago' => 45],
-            ['email' => 'crm-recruit-active@efgtrack.com', 'name' => 'CRM Recruit Active', 'days_ago' => 120],
+            ['email' => 'crm-recruit-onboarding@gwtrack.com', 'name' => 'CRM Recruit Onboarding', 'days_ago' => 10],
+            ['email' => 'crm-recruit-licensing@gwtrack.com', 'name' => 'CRM Recruit Licensing', 'days_ago' => 45],
+            ['email' => 'crm-recruit-active@gwtrack.com', 'name' => 'CRM Recruit Active', 'days_ago' => 120],
         ];
 
         foreach ($recruits as $recruit) {
@@ -377,8 +377,8 @@ class CrmModuleTestSeeder extends Seeder
             ['user_id' => $user->id],
             array_merge([
                 'phone' => '555-'.str_pad((string) $user->id, 4, '0', STR_PAD_LEFT),
-                'efg_associate_id' => 'EFG-CRM-'.$user->id,
-                'is_efg_active_associate' => true,
+                'gw_associate_id' => 'GW-CRM-'.$user->id,
+                'is_gw_active_associate' => true,
                 'recruited_at' => now()->subDays($joinedDaysAgo)->toDateString(),
             ], $locationIds),
         );

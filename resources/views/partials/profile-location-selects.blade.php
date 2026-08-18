@@ -11,7 +11,7 @@
     'countryIdName' => 'country_id',
     'provinceIdName' => 'state_province_id',
     'timezoneIdName' => 'timezone_id',
-    'selectClass' => 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]',
+    'selectClass' => 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gw-accent focus:ring-gw-accent',
     'countryInputId' => 'country_id',
     'provinceInputId' => 'state_province_id',
     'timezoneInputId' => 'timezone_id',

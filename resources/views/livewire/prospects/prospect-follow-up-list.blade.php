@@ -1,21 +1,21 @@
 <div class="space-y-6">
-    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
-        <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
+    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-gw-accent-soft shadow-sm">
+        <div class="flex flex-col gap-4 bg-gw-primary px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Prospect Management</p>
                 <h1 class="mt-2 text-2xl font-semibold">Follow-Up Center</h1>
                 <p class="mt-2 text-sm text-slate-200">Track pending follow-ups, snooze reminders, and jump to prospect profiles.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
-                <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Sales Pipeline</a>
+                <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">Sales Pipeline</a>
             </div>
         </div>
     </div>
 
-    <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-4 shadow-sm">
+    <div class="rounded-lg border border-gw-accent/30 bg-white p-4 shadow-sm">
         <div class="grid gap-4 md:grid-cols-4">
-            <label class="block text-sm font-semibold text-[#0B1F3A]">
+            <label class="block text-sm font-semibold text-gw-primary">
                 Status
                 <select wire:model.live="statusFilter" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
                     <option value="">Pending &amp; Overdue</option>
@@ -25,7 +25,7 @@
                     <option value="cancelled">Cancelled</option>
                 </select>
             </label>
-            <label class="block text-sm font-semibold text-[#0B1F3A]">
+            <label class="block text-sm font-semibold text-gw-primary">
                 Priority
                 <select wire:model.live="priorityFilter" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
                     <option value="">All priorities</option>
@@ -35,21 +35,21 @@
                     <option value="low">Low</option>
                 </select>
             </label>
-            <label class="block text-sm font-semibold text-[#0B1F3A]">
+            <label class="block text-sm font-semibold text-gw-primary">
                 Due from
                 <input type="date" wire:model.live="dueFrom" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
             </label>
-            <label class="block text-sm font-semibold text-[#0B1F3A]">
+            <label class="block text-sm font-semibold text-gw-primary">
                 Due to
                 <input type="date" wire:model.live="dueTo" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
             </label>
         </div>
     </div>
 
-    <div class="overflow-hidden rounded-lg border border-[#C8A24A]/30 bg-white shadow-sm">
+    <div class="overflow-hidden rounded-lg border border-gw-accent/30 bg-white shadow-sm">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
-                <thead class="bg-[#0B1F3A] text-left text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">
+                <thead class="bg-gw-primary text-left text-xs font-semibold uppercase tracking-wide text-gw-accent">
                     <tr>
                         <th class="px-4 py-3">Prospect</th>
                         <th class="px-4 py-3">Type</th>
@@ -62,9 +62,9 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($followUps as $followUp)
-                        <tr wire:key="follow-up-{{ $followUp->id }}" class="hover:bg-[#FFF9EA]/60">
+                        <tr wire:key="follow-up-{{ $followUp->id }}" class="hover:bg-gw-accent-soft/60">
                             <td class="px-4 py-3">
-                                <a href="{{ route('team.prospects.records.show', $followUp->prospect) }}" class="font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">
+                                <a href="{{ route('team.prospects.records.show', $followUp->prospect) }}" class="font-semibold text-gw-primary hover:text-gw-accent-dark">
                                     {{ $followUp->prospect->displayName() }}
                                 </a>
                                 <div class="mt-1 text-xs text-slate-500">{{ str($followUp->prospect->interest_level)->title() }}</div>
@@ -74,7 +74,7 @@
                                 <span @class([
                                     'rounded-full px-2 py-0.5 text-xs font-bold uppercase',
                                     'bg-red-100 text-red-700' => in_array($followUp->priority, ['urgent', 'high'], true),
-                                    'bg-[#FFF4CF] text-[#8A6A1F]' => $followUp->priority === 'medium',
+                                    'bg-gw-accent-muted text-gw-accent-dark' => $followUp->priority === 'medium',
                                     'bg-slate-100 text-slate-600' => $followUp->priority === 'low',
                                 ])>{{ str($followUp->priority)->title() }}</span>
                             </td>

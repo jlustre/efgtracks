@@ -4,11 +4,11 @@
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Private mentor notes</p>
-                <h2 class="mt-1 text-xl font-semibold text-[#0B1F3A]">{{ $center['title'] }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Private mentor notes</p>
+                <h2 class="mt-1 text-xl font-semibold text-gw-primary">{{ $center['title'] }}</h2>
                 <p class="mt-2 max-w-3xl text-sm text-slate-600">{{ $center['description'] }}</p>
             </div>
-            <a href="{{ $center['member_profile_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:border-[#C8A24A] hover:bg-[#FFF9EA]">View profile</a>
+            <a href="{{ $center['member_profile_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-gw-primary hover:border-gw-accent hover:bg-gw-accent-soft">View profile</a>
         </div>
     </div>
 
@@ -28,24 +28,24 @@
     </div>
 
     <div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div class="rounded-xl border border-[#0B1F3A]/20 bg-gradient-to-br from-[#0B1F3A] to-[#102847] p-5 text-white shadow-lg xl:col-span-1">
-            <h3 class="text-sm font-semibold text-[#C8A24A]">{{ $editingNoteId ? 'Edit note' : 'Add coaching note' }}</h3>
+        <div class="rounded-xl border border-gw-primary/20 bg-gradient-to-br from-gw-primary to-[#102847] p-5 text-white shadow-lg xl:col-span-1">
+            <h3 class="text-sm font-semibold text-gw-accent">{{ $editingNoteId ? 'Edit note' : 'Add coaching note' }}</h3>
             <form wire:submit="saveNote" class="mt-4 space-y-3">
                 <div>
                     <label class="text-xs font-semibold text-slate-300">Category</label>
-                    <select wire:model="noteCategory" class="mt-1 w-full rounded-md border-white/20 bg-white/10 text-sm text-white shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                    <select wire:model="noteCategory" class="mt-1 w-full rounded-md border-white/20 bg-white/10 text-sm text-white shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                         @foreach ($center['categories'] as $category)
-                            <option value="{{ $category }}" class="text-[#0B1F3A]">{{ ucfirst($category) }}</option>
+                            <option value="{{ $category }}" class="text-gw-primary">{{ ucfirst($category) }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-300">Note</label>
-                    <textarea wire:model="noteBody" rows="6" class="mt-1 w-full rounded-md border-white/20 bg-white/10 text-sm text-white placeholder:text-slate-400 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Document strengths, gaps, action plans…"></textarea>
+                    <textarea wire:model="noteBody" rows="6" class="mt-1 w-full rounded-md border-white/20 bg-white/10 text-sm text-white placeholder:text-slate-400 shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Document strengths, gaps, action plans…"></textarea>
                     @error('noteBody') <p class="mt-1 text-xs text-red-300">{{ $message }}</p> @enderror
                 </div>
                 <div class="flex gap-2">
-                    <button type="submit" class="flex-1 rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] hover:bg-[#D8B75F]">{{ $editingNoteId ? 'Update note' : 'Save note' }}</button>
+                    <button type="submit" class="flex-1 rounded-lg bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary hover:bg-gw-accent-hover">{{ $editingNoteId ? 'Update note' : 'Save note' }}</button>
                     @if ($editingNoteId)
                         <button type="button" wire:click="cancelNoteEdit" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Cancel</button>
                     @endif
@@ -63,7 +63,7 @@
                             wire:click="$set('noteCategoryFilter', @js($key))"
                             @class([
                                 'rounded-full px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide',
-                                'bg-[#C8A24A] text-[#0B1F3A]' => $noteCategoryFilter === $key,
+                                'bg-gw-accent text-gw-primary' => $noteCategoryFilter === $key,
                                 'bg-slate-100 text-slate-600 hover:bg-slate-200' => $noteCategoryFilter !== $key,
                             ])
                         >
@@ -87,7 +87,7 @@
                                             'bg-emerald-100 text-emerald-800' => $note['category'] === 'strength',
                                             'bg-amber-100 text-amber-800' => in_array($note['category'], ['weakness', 'challenge'], true),
                                             'bg-sky-100 text-sky-800' => $note['category'] === 'opportunity',
-                                            'bg-[#C8A24A]/20 text-[#8A6A1F]' => $note['category'] === 'recommendation',
+                                            'bg-gw-accent/20 text-gw-accent-dark' => $note['category'] === 'recommendation',
                                             'bg-slate-100 text-slate-700' => $note['category'] === 'general',
                                         ])>{{ $note['category_label'] }}</span>
                                         <span class="text-xs text-slate-500">{{ $note['created_at'] }}</span>
@@ -96,7 +96,7 @@
                                     <p class="mt-2 text-xs text-slate-400">By {{ $note['author'] }}</p>
                                 </div>
                                 <div class="flex shrink-0 gap-2">
-                                    <button type="button" wire:click="editNote({{ $note['id'] }})" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:border-[#C8A24A]">Edit</button>
+                                    <button type="button" wire:click="editNote({{ $note['id'] }})" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-gw-primary hover:border-gw-accent">Edit</button>
                                     <button type="button" wire:click="deleteNote({{ $note['id'] }})" wire:confirm="Delete this note?" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50">Delete</button>
                                 </div>
                             </div>

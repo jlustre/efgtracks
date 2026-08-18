@@ -29,7 +29,7 @@
                 }
             };
 
-            window.efgInitRichText = function (textareaId) {
+            window.gwInitRichText = function (textareaId) {
                 if (typeof tinymce === 'undefined') {
                     return;
                 }

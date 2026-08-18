@@ -71,9 +71,9 @@ class RegistrationTest extends TestCase
             ->assertSee($invitation->code)
             ->assertSee($invitation->sponsor->name)
             ->assertSee('Important Before Registering')
-            ->assertSee('You must already be registered with Experior Financial Group before completing EFGTrack registration.')
-            ->assertSee('If you have not finished your Experior enrollment, ask your sponsor how to proceed.')
-            ->assertSee('Your Experior sponsor must be the same person as your EFGTrack sponsor')
+            ->assertSee('You must already be registered with Greatway Financial Group before completing GWTrack registration.')
+            ->assertSee('If you have not finished your Greatway enrollment, ask your sponsor how to proceed.')
+            ->assertSee('Your Greatway sponsor must be the same person as your GWTrack sponsor')
             ->assertSee('If this is not the person who invited you, stop here and ask the correct sponsor to send their invitation link.')
             ->assertDontSee('Verified Sponsor')
             ->assertSee('State / Province')
@@ -111,7 +111,7 @@ class RegistrationTest extends TestCase
         $sponsor->forceFill(['team_id' => $team->id])->save();
 
         $invitation = RegistrationInvitation::factory()->for($sponsor, 'sponsor')->create([
-            'code' => 'ABC123EFG',
+            'code' => 'ABC123GW',
         ]);
 
         $response = $this->post('/register', [
@@ -119,7 +119,7 @@ class RegistrationTest extends TestCase
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'test@example.com',
-            'efg_associate_id' => 'EFG-1001',
+            'gw_associate_id' => 'GW-1001',
             'city' => 'Vancouver',
             ...$this->registrationLocationIds(),
             'sponsor_confirmed' => '1',
@@ -142,7 +142,7 @@ class RegistrationTest extends TestCase
         $this->assertNull($newUser->last_login_ip);
         $this->assertFalse($newUser->is_online);
         $this->assertNull($newUser->email_verified_at);
-        $this->assertSame('EFG-1001', $newUser->profile->efg_associate_id);
+        $this->assertSame('GW-1001', $newUser->profile->gw_associate_id);
         $this->assertSame('Vancouver', $newUser->profile->city);
         $newUser->load('profile.countryRecord', 'profile.stateProvince', 'profile.timezoneRecord');
         $this->assertSame('British Columbia', $newUser->profile->province);
@@ -154,7 +154,7 @@ class RegistrationTest extends TestCase
             $newUser->profile->province,
         ));
         $this->assertSame('Canada Pacific Time', $newUser->profile->timezone);
-        $this->assertTrue($newUser->profile->is_efg_active_associate);
+        $this->assertTrue($newUser->profile->is_gw_active_associate);
         $this->assertDatabaseHas('registration_invitations', [
             'id' => $invitation->id,
             'accepted_by' => $newUser->id,
@@ -217,7 +217,7 @@ class RegistrationTest extends TestCase
             'first_name' => 'Other',
             'last_name' => 'Person',
             'email' => 'someone.else@example.com',
-            'efg_associate_id' => 'EFG-LOCKED-1',
+            'gw_associate_id' => 'GW-LOCKED-1',
             'city' => 'Vancouver',
             ...$this->registrationLocationIds(),
             'sponsor_confirmed' => '1',
@@ -268,7 +268,7 @@ class RegistrationTest extends TestCase
             'first_name' => 'Invited',
             'last_name' => 'Member',
             'email' => 'invited.member@example.com',
-            'efg_associate_id' => 'EFG-LOCKED-2',
+            'gw_associate_id' => 'GW-LOCKED-2',
             'city' => 'Vancouver',
             ...$this->registrationLocationIds(),
             'sponsor_confirmed' => '1',
@@ -292,7 +292,7 @@ class RegistrationTest extends TestCase
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'test@example.com',
-            'efg_associate_id' => 'EFG-1002',
+            'gw_associate_id' => 'GW-1002',
             'city' => 'Vancouver',
             ...$this->registrationLocationIds(),
             'password' => 'password',
@@ -319,7 +319,7 @@ class RegistrationTest extends TestCase
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'test@example.com',
-            'efg_associate_id' => 'EFG-1003',
+            'gw_associate_id' => 'GW-1003',
             'city' => 'Vancouver',
             ...$this->registrationLocationIds(),
             'sponsor_confirmed' => '1',
@@ -343,7 +343,7 @@ class RegistrationTest extends TestCase
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'missing-location@example.com',
-            'efg_associate_id' => 'EFG-1004',
+            'gw_associate_id' => 'GW-1004',
             'city' => 'Vancouver',
             'sponsor_confirmed' => '1',
             'active_associate_confirmed' => '1',

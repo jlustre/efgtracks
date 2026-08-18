@@ -150,7 +150,7 @@ class NotificationPhaseFourTest extends TestCase
             'timezone' => 'UTC',
             'visibility' => 'private',
             'status' => 'scheduled',
-            'color' => '#C8A24A',
+            'color' => '#84BB41',
         ]);
 
         CalendarEventReminder::query()->create([

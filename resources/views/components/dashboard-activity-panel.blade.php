@@ -16,13 +16,13 @@
 
     $notificationTone = function (?string $category): string {
         return match (strtolower((string) $category)) {
-            'mentorship', 'mentor assignment' => 'bg-[#C8A24A]',
+            'mentorship', 'mentor assignment' => 'bg-gw-accent',
             'training' => 'bg-emerald-500',
             'licensing' => 'bg-red-500',
             'event', 'events' => 'bg-sky-500',
             'rank advancement' => 'bg-purple-500',
             'announcement', 'announcements' => 'bg-orange-500',
-            default => 'bg-[#0B1F3A]',
+            default => 'bg-gw-primary',
         };
     };
 @endphp
@@ -30,7 +30,7 @@
 <section class="flex h-full flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">{{ $title }}</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">{{ $title }}</h2>
             @if ($summary)
                 <p class="mt-1 text-xs font-medium text-slate-500">{{ $summary }}</p>
             @endif
@@ -43,7 +43,7 @@
                         @csrf
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-[#C8A24A] hover:bg-[#FFF9EA] hover:text-[#0B1F3A]"
+                            class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-gw-accent hover:bg-gw-accent-soft hover:text-gw-primary"
                         >
                             <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                 <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.32a1 1 0 0 1-1.42.002L3.29 9.776a1 1 0 1 1 1.334-1.49l4.04 3.617 6.62-6.688a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd" />
@@ -56,7 +56,7 @@
                 @if ($route)
                     <a
                         href="{{ route($route) }}"
-                        class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#F7E8B8]"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-gw-accent/50 bg-gw-accent-soft px-3 py-1 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-muted"
                     >
                         View All
                         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -68,7 +68,7 @@
         @elseif ($route && ! $restricted)
             <a
                 href="{{ route($route) }}"
-                class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#F7E8B8]"
+                class="inline-flex items-center gap-1.5 rounded-full border border-gw-accent/50 bg-gw-accent-soft px-3 py-1 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-muted"
             >
                 {{ $routeLabel }}
                 <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -87,7 +87,7 @@
     <div class="min-h-0 flex-1 space-y-3">
         @if ($restricted)
             <div class="rounded-md border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
-                <p class="text-sm font-semibold text-[#0B1F3A]">{{ $title }} unavailable</p>
+                <p class="text-sm font-semibold text-gw-primary">{{ $title }} unavailable</p>
                 <p class="mt-1 text-xs text-slate-500">{{ $emptyMessage }}</p>
             </div>
         @elseif ($key === 'notifications' && filled($models) && $models->isNotEmpty())
@@ -111,7 +111,7 @@
                     <li @class([
                         'rounded-md border px-3 py-2.5 transition',
                         ($item['highlight'] ?? false)
-                            ? 'border-[#C8A24A]/40 bg-[#FFFDF5]'
+                            ? 'border-gw-accent/40 bg-[#FFFDF5]'
                             : 'border-slate-100 bg-slate-50',
                     ])>
                         @if (filled($item['url'] ?? null))
@@ -126,7 +126,7 @@
             </ul>
         @else
             <div class="rounded-md border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
-                <p class="text-sm font-semibold text-[#0B1F3A]">{{ $emptyMessage }}</p>
+                <p class="text-sm font-semibold text-gw-primary">{{ $emptyMessage }}</p>
             </div>
         @endif
     </div>

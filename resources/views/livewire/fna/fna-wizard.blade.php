@@ -1,5 +1,5 @@
 @php
-    $inputClass = 'mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]';
+    $inputClass = 'mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent';
     $labelClass = 'block text-sm font-semibold text-slate-700';
 @endphp
 
@@ -14,14 +14,14 @@
             <div class="flex-wrap gap-1" :class="stepsOpen ? 'flex' : 'hidden sm:flex'">
                 @foreach ($steps as $num => $label)
                     <button type="button" wire:click="goToStep({{ $num }})"
-                        class="rounded-full px-3 py-1 text-xs font-semibold transition {{ $currentStep === $num ? 'bg-[#0B1F3A] text-white' : ($currentStep > $num ? 'bg-[#C8A24A] text-[#0B1F3A]' : 'bg-slate-100 text-slate-600') }}">
+                        class="rounded-full px-3 py-1 text-xs font-semibold transition {{ $currentStep === $num ? 'bg-gw-primary text-white' : ($currentStep > $num ? 'bg-gw-accent text-gw-primary' : 'bg-slate-100 text-slate-600') }}">
                         {{ $num }}
                     </button>
                 @endforeach
             </div>
         </div>
         <div class="text-sm text-slate-600">
-            <span class="font-semibold text-[#0B1F3A]">{{ $completenessScore }}%</span> complete
+            <span class="font-semibold text-gw-primary">{{ $completenessScore }}%</span> complete
             @if ($saveStatus)
                 <span class="ml-2 text-emerald-600">· {{ $saveStatus }}</span>
             @endif
@@ -29,8 +29,8 @@
     </div>
 
     <div class="mb-4 flex gap-2 border-b border-slate-200 pb-2">
-        <button type="button" wire:click="setTab('wizard')" class="px-3 py-1.5 text-sm font-semibold {{ $activeTab === 'wizard' ? 'border-b-2 border-[#C8A24A] text-[#0B1F3A]' : 'text-slate-500' }}">Form Steps</button>
-        <button type="button" wire:click="setTab('dime')" class="px-3 py-1.5 text-sm font-semibold {{ $activeTab === 'dime' ? 'border-b-2 border-[#C8A24A] text-[#0B1F3A]' : 'text-slate-500' }}">DIME Analysis</button>
+        <button type="button" wire:click="setTab('wizard')" class="px-3 py-1.5 text-sm font-semibold {{ $activeTab === 'wizard' ? 'border-b-2 border-gw-accent text-gw-primary' : 'text-slate-500' }}">Form Steps</button>
+        <button type="button" wire:click="setTab('dime')" class="px-3 py-1.5 text-sm font-semibold {{ $activeTab === 'dime' ? 'border-b-2 border-gw-accent text-gw-primary' : 'text-slate-500' }}">DIME Analysis</button>
     </div>
 
     @if ($activeTab === 'dime')
@@ -38,7 +38,7 @@
             <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-6">
                 @include('livewire.fna.partials.dime-inputs')
                 <div class="mt-6 flex gap-2">
-                    <button type="button" wire:click="saveDime" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]">Save DIME to FNA</button>
+                    <button type="button" wire:click="saveDime" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">Save DIME to FNA</button>
                     <button type="button" wire:click="setTab('wizard')" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Back to Form</button>
                 </div>
             </div>
@@ -52,7 +52,7 @@
         </div>
     @else
         <div class="rounded-xl border border-slate-200 bg-white p-6">
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">{{ $steps[$currentStep] ?? 'Step' }}</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">{{ $steps[$currentStep] ?? 'Step' }}</h2>
 
             @if ($currentStep === 1)
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
@@ -97,13 +97,13 @@
                         <div><label class="{{ $labelClass }}">{{ $label }}</label><input type="number" step="0.01" wire:model.live.debounce.750ms="coverage.{{ $key }}" class="{{ $inputClass }}"></div>
                     @endforeach
                     <div class="sm:col-span-2"><label class="{{ $labelClass }}">Beneficiary Information</label><textarea wire:model.live.debounce.750ms="coverage.beneficiary_information" rows="3" class="{{ $inputClass }}"></textarea></div>
-                    <div class="flex items-center gap-2"><input type="checkbox" wire:model.live="coverage.policy_review_needed" class="rounded border-slate-300 text-[#C8A24A]"><label class="text-sm text-slate-700">Policy review needed</label></div>
+                    <div class="flex items-center gap-2"><input type="checkbox" wire:model.live="coverage.policy_review_needed" class="rounded border-slate-300 text-gw-accent"><label class="text-sm text-slate-700">Policy review needed</label></div>
                 </div>
             @elseif ($currentStep === 7)
                 <div class="mt-4 grid gap-3 sm:grid-cols-2">
                     @foreach ($goalOptions as $key => $label)
                         <label class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm">
-                            <input type="checkbox" wire:model.live="selected_goals" value="{{ $key }}" class="rounded border-slate-300 text-[#C8A24A]">
+                            <input type="checkbox" wire:model.live="selected_goals" value="{{ $key }}" class="rounded border-slate-300 text-gw-accent">
                             {{ $label }}
                         </label>
                     @endforeach
@@ -151,14 +151,14 @@
                         <button type="button" wire:click="previousStep" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Previous</button>
                     @endif
                     @if ($currentStep < 9)
-                        <button type="button" wire:click="nextStep" class="rounded-lg border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#12345B]">Next</button>
+                        <button type="button" wire:click="nextStep" class="rounded-lg border border-gw-primary bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover">Next</button>
                     @endif
                 </div>
                 <div class="flex gap-2">
                     <button type="button" wire:click="autosave" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Save Draft</button>
                     @if ($currentStep === 9)
-                        <button type="button" wire:click="markReadyForReview" class="rounded-lg border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#12345B]">Mark Ready for Review</button>
-                        <button type="button" wire:click="$dispatch('open-fna-submit-modal', { fnaId: '{{ $fna->id }}' })" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]">Submit to CFM</button>
+                        <button type="button" wire:click="markReadyForReview" class="rounded-lg border border-gw-primary bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover">Mark Ready for Review</button>
+                        <button type="button" wire:click="$dispatch('open-fna-submit-modal', { fnaId: '{{ $fna->id }}' })" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">Submit to CFM</button>
                     @endif
                 </div>
             </div>

@@ -9,16 +9,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('profiles', function (Blueprint $table) {
-            $table->string('efg_associate_id')->nullable()->unique()->after('license_number');
-            $table->string('efg_invite_link')->nullable()->unique()->after('efg_associate_id');
-            $table->boolean('is_efg_active_associate')->default(false)->after('efg_invite_link');
+            $table->string('gw_associate_id')->nullable()->unique()->after('license_number');
+            $table->string('gw_invite_link')->nullable()->unique()->after('gw_associate_id');
+            $table->boolean('is_gw_active_associate')->default(false)->after('gw_invite_link');
         });
     }
 
     public function down(): void
     {
         Schema::table('profiles', function (Blueprint $table) {
-            $table->dropColumn(['efg_associate_id', 'efg_invite_link', 'is_efg_active_associate']);
+            $table->dropColumn(['gw_associate_id', 'gw_invite_link', 'is_gw_active_associate']);
         });
     }
 };

@@ -1,7 +1,7 @@
 <div class="space-y-6">
     <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div class="border-b border-slate-200 bg-gradient-to-r from-[#0B1F3A] to-[#132F55] px-6 py-5 text-white">
-            <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Calculation settings</p>
+        <div class="border-b border-slate-200 bg-gradient-to-r from-gw-primary to-gw-primary-hover px-6 py-5 text-white">
+            <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Calculation settings</p>
             <h2 class="mt-1 text-xl font-semibold">Planning assumptions</h2>
             <p class="mt-2 max-w-3xl text-sm text-slate-200">
                 Customize how income, production, and activity targets are computed in the Performance Planner, What-If calculator, and Success Blueprints.
@@ -13,7 +13,7 @@
             <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
                 <div class="space-y-8 overflow-visible">
                     <section>
-                        <h3 class="text-sm font-semibold uppercase tracking-wide text-[#8A6A1F]">Income & production</h3>
+                        <h3 class="text-sm font-semibold uppercase tracking-wide text-gw-accent-dark">Income & production</h3>
                         <div class="mt-4 grid gap-5 md:grid-cols-2">
                             <div class="overflow-visible">
                                 <div class="flex items-center gap-2">
@@ -48,7 +48,7 @@
                     </section>
 
                     <section>
-                        <h3 class="text-sm font-semibold uppercase tracking-wide text-[#8A6A1F]">Calendar assumptions</h3>
+                        <h3 class="text-sm font-semibold uppercase tracking-wide text-gw-accent-dark">Calendar assumptions</h3>
                         <div class="mt-4 grid gap-5 md:grid-cols-3">
                             <div class="overflow-visible">
                                 <div class="flex items-center gap-2">
@@ -90,7 +90,7 @@
 
                     @foreach ($editableConversionRates as $funnelKey => $stages)
                         <section wire:key="conversion-section-{{ $funnelKey }}" class="overflow-visible">
-                            <h3 class="text-sm font-semibold uppercase tracking-wide text-[#8A6A1F]">{{ ucfirst($funnelKey) }} funnel conversion rates</h3>
+                            <h3 class="text-sm font-semibold uppercase tracking-wide text-gw-accent-dark">{{ ucfirst($funnelKey) }} funnel conversion rates</h3>
                             <p class="mt-1 text-xs text-slate-500">Percent of the prior stage that advances to the next stage. Hover ? for examples.</p>
                             <div class="mt-4 grid gap-4 md:grid-cols-2">
                                 @foreach ($stages as $stage)
@@ -116,8 +116,8 @@
                 </div>
 
                 <aside class="space-y-4">
-                    <div class="rounded-xl border border-[#C8A24A]/40 bg-[#FFF9EA] p-5">
-                        <h3 class="text-sm font-semibold text-[#0B1F3A]">Live preview</h3>
+                    <div class="rounded-xl border border-gw-accent/40 bg-gw-accent-soft p-5">
+                        <h3 class="text-sm font-semibold text-gw-primary">Live preview</h3>
                         <p class="mt-1 text-xs text-slate-600">See how your assumptions translate from income to production.</p>
 
                         <div class="mt-4">
@@ -131,15 +131,15 @@
                         <dl class="mt-5 space-y-3 text-sm">
                             <div class="rounded-lg bg-white/80 px-3 py-2">
                                 <dt class="text-xs uppercase text-slate-500">Income target</dt>
-                                <dd class="text-lg font-bold text-[#0B1F3A]">${{ number_format($preview['income']) }}</dd>
+                                <dd class="text-lg font-bold text-gw-primary">${{ number_format($preview['income']) }}</dd>
                             </div>
                             <div class="rounded-lg bg-white/80 px-3 py-2">
                                 <dt class="text-xs uppercase text-slate-500">Required production ({{ $preview['commission_percent'] }}%)</dt>
-                                <dd class="text-lg font-bold text-[#0B1F3A]">${{ number_format($preview['production']) }}</dd>
+                                <dd class="text-lg font-bold text-gw-primary">${{ number_format($preview['production']) }}</dd>
                             </div>
                             <div class="rounded-lg bg-white/80 px-3 py-2">
                                 <dt class="text-xs uppercase text-slate-500">Est. applications needed</dt>
-                                <dd class="text-lg font-bold text-[#0B1F3A]">{{ number_format($preview['applications'], 1) }}</dd>
+                                <dd class="text-lg font-bold text-gw-primary">{{ number_format($preview['applications'], 1) }}</dd>
                             </div>
                         </dl>
                     </div>
@@ -153,7 +153,7 @@
             </div>
 
             <div class="mt-8 flex flex-wrap gap-3 border-t border-slate-200 pt-6">
-                <button type="submit" wire:loading.attr="disabled" class="rounded-lg bg-[#0B1F3A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#132F55] disabled:opacity-60">
+                <button type="submit" wire:loading.attr="disabled" class="rounded-lg bg-gw-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gw-primary-hover disabled:opacity-60">
                     <span wire:loading.remove wire:target="save">Save settings</span>
                     <span wire:loading wire:target="save">Saving…</span>
                 </button>

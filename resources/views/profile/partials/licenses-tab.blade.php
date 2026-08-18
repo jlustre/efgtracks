@@ -22,7 +22,7 @@
 <section>
     <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">Insurance Licenses</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">Insurance Licenses</h2>
             <p class="mt-1 max-w-2xl text-sm text-slate-600">
                 @if ($isOwnProfile)
                     Tell us whether you hold a life insurance license and, if so, which jurisdictions apply.
@@ -32,7 +32,7 @@
             </p>
         </div>
         @if ($isOwnProfile && $isLicensedLifeInsuranceValue && $licenseLabels !== [])
-            <span class="rounded-full bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#8A6A1F]">
+            <span class="rounded-full bg-gw-accent-soft px-3 py-1 text-xs font-semibold text-gw-accent-dark">
                 {{ count($licenseLabels) }} {{ str('license')->plural(count($licenseLabels)) }}
             </span>
         @endif
@@ -105,10 +105,10 @@
                             x-model="licensedLifeInsurance"
                             @checked($isLicensedLifeInsuranceValue)
                         @endif
-                        class="mt-1 rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]"
+                        class="mt-1 rounded border-gray-300 text-gw-accent focus:ring-gw-accent"
                     >
                     <span>
-                        <span class="text-sm font-semibold text-[#0B1F3A]">I am licensed in Life Insurance</span>
+                        <span class="text-sm font-semibold text-gw-primary">I am licensed in Life Insurance</span>
                         <span class="mt-1 block text-xs text-slate-500">
                             Check this if you hold an active life insurance license in one or more jurisdictions.
                         </span>
@@ -128,17 +128,17 @@
                     'title' => 'License jurisdictions',
                     'description' => 'Expand each country to select the states or provinces where you are licensed. You can choose multiple regions.',
                     'sectionClass' => 'rounded-lg border border-slate-200 bg-slate-50/80 p-4',
-                    'labelClass' => 'text-sm font-semibold text-[#0B1F3A]',
+                    'labelClass' => 'text-sm font-semibold text-gw-primary',
                     'collapsibleCountries' => true,
                 ])
             </div>
 
             @if ($isLicensedLifeInsuranceValue && $licenseLabels !== [])
-                <div class="rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA]/60 px-4 py-3">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#8A6A1F]">Currently saved</p>
+                <div class="rounded-lg border border-gw-accent/30 bg-gw-accent-soft/60 px-4 py-3">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent-dark">Currently saved</p>
                     <div class="mt-2 flex flex-wrap gap-2">
                         @foreach ($licenseLabels as $label)
-                            <span class="rounded-full border border-[#C8A24A]/40 bg-white px-3 py-1 text-xs font-semibold text-[#0B1F3A]">{{ $label }}</span>
+                            <span class="rounded-full border border-gw-accent/40 bg-white px-3 py-1 text-xs font-semibold text-gw-primary">{{ $label }}</span>
                         @endforeach
                     </div>
                 </div>
@@ -147,7 +147,7 @@
             <div class="flex flex-wrap items-center gap-4">
                 <button
                     type="submit"
-                    class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                    class="inline-flex items-center rounded-md border border-transparent bg-gw-primary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-gw-primary-hover focus:outline-none focus:ring-2 focus:ring-gw-accent focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                     @if ($useLivewire)
                         wire:loading.attr="disabled"
                         wire:target="saveLicenses"
@@ -168,7 +168,7 @@
     @else
         <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
             <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Licensed in Life Insurance</p>
-            <p class="mt-1 text-sm font-semibold text-[#0B1F3A]">
+            <p class="mt-1 text-sm font-semibold text-gw-primary">
                 {{ ($user->profile?->is_licensed_life_insurance ?? false) ? 'Yes' : 'No' }}
             </p>
         </div>
@@ -178,7 +178,7 @@
                 <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">License jurisdictions</p>
                 <div class="flex flex-wrap gap-2">
                     @foreach ($licenseLabels as $label)
-                        <span class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-[#0B1F3A] shadow-sm">{{ $label }}</span>
+                        <span class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-gw-primary shadow-sm">{{ $label }}</span>
                     @endforeach
                 </div>
             </div>

@@ -1,6 +1,6 @@
-# EFGTrack Development Roadmap
+# GWTrack Development Roadmap
 
-This roadmap organizes EFGTrack.com into practical delivery phases. The first priority is a clean Laravel foundation, then progressively adding the business modules around onboarding, licensing, mentorship, apprenticeship, training, assessments, rank advancement, and team visibility.
+This roadmap organizes GWTrack.com into practical delivery phases. The first priority is a clean Laravel foundation, then progressively adding the business modules around onboarding, licensing, mentorship, apprenticeship, training, assessments, rank advancement, and team visibility.
 
 ## Phase 0: Project Setup And Architecture
 
@@ -56,7 +56,7 @@ This roadmap organizes EFGTrack.com into practical delivery phases. The first pr
 - [x] Create RankSeeder.
 - [x] Create RolePermissionSeeder.
 - [x] Convert role names to lowercase dash slugs.
-- [x] Document distinction between Experior ranks and EFGTrack permission roles.
+- [x] Document distinction between Greatway ranks and GWTrack permission roles.
 - [x] Add default `member` role.
 - [x] Add operational `admin` role.
 - [x] Create initial `super-admin` user seeder.
@@ -90,8 +90,8 @@ This roadmap organizes EFGTrack.com into practical delivery phases. The first pr
 - [x] Deactivate invitation codes after successful registration.
 - [x] Hide accepted invitations from the sponsor profile.
 - [x] Allow sponsors to delete active invitations and reinvite if the recipient has not registered.
-- [x] Require EFG Associate ID during registration.
-- [x] Require active Experior Financial Group associate confirmation.
+- [x] Require GW Associate ID during registration.
+- [x] Require active Greatway Financial Group associate confirmation.
 - [x] Require sponsor confirmation on the registration form.
 - [x] Show the sponsor tied to the registration code.
 - [x] Add database-managed invitation email template.
@@ -524,7 +524,7 @@ This roadmap organizes EFGTrack.com into practical delivery phases. The first pr
 - [ ] Add policies for sensitive models.
 - [ ] Add policy tests for sponsorship hierarchy visibility and global information exceptions.
 - [ ] Add policy tests for agency-owner-only CFM assignment.
-- [x] Add validation rules for registration invitation, sponsor confirmation, EFG Associate ID, and profile updates.
+- [x] Add validation rules for registration invitation, sponsor confirmation, GW Associate ID, and profile updates.
 - [ ] Add form request classes for all major write workflows.
 - [ ] Add file upload validation.
 - [ ] Add activity logging in a future-safe way.

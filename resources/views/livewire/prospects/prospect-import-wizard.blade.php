@@ -1,8 +1,8 @@
 <div class="space-y-6">
-    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
-        <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
+    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-gw-accent-soft shadow-sm">
+        <div class="flex flex-col gap-4 bg-gw-primary px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Prospect Management</p>
                 <h1 class="mt-2 text-2xl font-semibold">Import Prospects</h1>
                 <p class="mt-2 text-sm text-slate-200">Upload a CSV, map columns, review duplicates, and import into your private pipeline.</p>
             </div>
@@ -12,7 +12,7 @@
 
     <div class="flex flex-wrap gap-2 text-sm font-semibold">
         @foreach ([1 => 'Upload', 2 => 'Map Columns', 3 => 'Duplicates', 4 => 'Confirm'] as $number => $label)
-            <span class="rounded-full px-3 py-1 {{ $step >= $number ? 'bg-[#0B1F3A] text-[#C8A24A]' : 'bg-slate-100 text-slate-500' }}">
+            <span class="rounded-full px-3 py-1 {{ $step >= $number ? 'bg-gw-primary text-gw-accent' : 'bg-slate-100 text-slate-500' }}">
                 {{ $number }}. {{ $label }}
             </span>
         @endforeach
@@ -26,7 +26,7 @@
             </label>
             @error('csvFile') <p class="mt-2 text-xs text-red-600">{{ $message }}</p> @enderror
             <div wire:loading wire:target="csvFile" class="mt-2 text-xs text-slate-500">Uploading...</div>
-            <button type="submit" class="mt-4 rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">
+            <button type="submit" class="mt-4 rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">
                 Continue to Preview
             </button>
         </form>
@@ -35,7 +35,7 @@
     @if ($step === 2)
         <div class="space-y-6">
             <div class="rounded-lg border border-slate-400 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Column Mapping</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">Column Mapping</h2>
                 <p class="mt-1 text-sm text-slate-600">{{ $totalRows }} rows detected. Previewing first {{ count($previewRows) }}.</p>
                 <div class="mt-4 grid gap-4 md:grid-cols-2">
                     @foreach ($importFields as $field)
@@ -74,7 +74,7 @@
                 </table>
             </div>
 
-            <button type="button" wire:click="proceedToDuplicates" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">
+            <button type="button" wire:click="proceedToDuplicates" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">
                 Check Duplicates
             </button>
         </div>
@@ -106,7 +106,7 @@
                                     <td class="px-4 py-3">{{ $row['email'] ?? '—' }}</td>
                                     <td class="px-4 py-3">{{ $row['phone'] ?? '—' }}</td>
                                     <td class="px-4 py-3">
-                                        <a href="{{ route('team.prospects.records.show', $row['matched_prospect_id']) }}" class="font-semibold text-[#8A6A1F]">
+                                        <a href="{{ route('team.prospects.records.show', $row['matched_prospect_id']) }}" class="font-semibold text-gw-accent-dark">
                                             {{ $row['matched_prospect_name'] }}
                                         </a>
                                         <span class="text-slate-500">({{ $row['matched_on'] }})</span>
@@ -118,7 +118,7 @@
                 </div>
             @endif
 
-            <button type="button" wire:click="proceedToConfirm" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">
+            <button type="button" wire:click="proceedToConfirm" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">
                 Continue to Confirm
             </button>
         </div>
@@ -126,13 +126,13 @@
 
     @if ($step === 4)
         <div class="rounded-lg border border-slate-400 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">Confirm Import</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">Confirm Import</h2>
             <dl class="mt-4 grid gap-3 text-sm md:grid-cols-2">
-                <div><dt class="font-semibold text-slate-500">Total rows</dt><dd class="text-[#0B1F3A]">{{ $totalRows }}</dd></div>
-                <div><dt class="font-semibold text-slate-500">Duplicates (skipped)</dt><dd class="text-[#0B1F3A]">{{ count($duplicates) }}</dd></div>
-                <div><dt class="font-semibold text-slate-500">Rows to import</dt><dd class="text-[#0B1F3A]">{{ max(0, $totalRows - count($duplicates)) }}</dd></div>
+                <div><dt class="font-semibold text-slate-500">Total rows</dt><dd class="text-gw-primary">{{ $totalRows }}</dd></div>
+                <div><dt class="font-semibold text-slate-500">Duplicates (skipped)</dt><dd class="text-gw-primary">{{ count($duplicates) }}</dd></div>
+                <div><dt class="font-semibold text-slate-500">Rows to import</dt><dd class="text-gw-primary">{{ max(0, $totalRows - count($duplicates)) }}</dd></div>
             </dl>
-            <button type="button" wire:click="confirmImport" class="mt-6 rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">
+            <button type="button" wire:click="confirmImport" class="mt-6 rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">
                 Import Prospects
             </button>
         </div>

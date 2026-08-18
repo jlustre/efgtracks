@@ -17,6 +17,13 @@ class AdminTrainingController extends Controller
         return view('admin.training.index');
     }
 
+    public function management(): View
+    {
+        abort_unless(auth()->user()->can('manage training enrollments'), 403);
+
+        return view('admin.training.management');
+    }
+
     public function courses(): View
     {
         abort_unless(auth()->user()->can('manage training'), 403);

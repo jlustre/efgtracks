@@ -15,14 +15,14 @@
         </thead>
         <tbody class="divide-y divide-slate-100 bg-white">
             @forelse ($rows as $row)
-                <tr class="hover:bg-[#FFF9EA]/40">
+                <tr class="hover:bg-gw-accent-soft/40">
                     @foreach ($columns as $column)
                         @php
                             $value = $row[$column['key']] ?? '—';
                             $isStatus = ($column['key'] ?? '') === 'status';
                             $statusKey = $row['status_key'] ?? null;
                         @endphp
-                        <td class="px-4 py-3 text-[#0B1F3A]">
+                        <td class="px-4 py-3 text-gw-primary">
                             @if ($isStatus && $statusKey)
                                 <span @class([
                                     'inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold',

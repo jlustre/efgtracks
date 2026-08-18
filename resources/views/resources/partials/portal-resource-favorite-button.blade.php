@@ -10,7 +10,7 @@
         title="{{ $isFavorited ? 'Remove from My Favorites' : 'Add to My Favorites' }}"
         aria-label="{{ $isFavorited ? 'Remove from My Favorites' : 'Add to My Favorites' }}"
         aria-pressed="{{ $isFavorited ? 'true' : 'false' }}"
-        class="group {{ $isFavorited ? 'efg-icon-btn-favorite-active' : 'efg-icon-btn-favorite' }}"
+        class="group {{ $isFavorited ? 'gw-icon-btn-favorite-active' : 'gw-icon-btn-favorite' }}"
     >
         @if ($isFavorited)
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -22,7 +22,7 @@
             </svg>
         @endif
         <span class="sr-only">{{ $isFavorited ? 'Remove from My Favorites' : 'Add to My Favorites' }}</span>
-        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-[#0B1F3A] px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">
+        <span class="pointer-events-none absolute -top-9 right-0 z-10 whitespace-nowrap rounded-md bg-gw-primary px-2 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">
             {{ $isFavorited ? 'Unfavorite' : 'Favorite' }}
         </span>
     </button>

@@ -35,9 +35,332 @@ class ResourceDocumentsPageTest extends TestCase
             ->get(route('resources.documents'))
             ->assertOk()
             ->assertSee('Documents', false)
+            ->assertSee('GWTrack Welcome Orientation', false)
             ->assertSee('Associate Welcome Packet', false)
             ->assertSee('Featured documents', false)
             ->assertSee('Compliance', false);
+    }
+
+    public function test_welcome_orientation_guide_is_available_from_documents(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $this->assertDatabaseHas('resources', [
+            'title' => 'GWTrack Welcome Orientation',
+            'type' => 'document',
+            'category' => 'guides',
+            'url' => 'resources/welcome-orientation.pdf',
+            'file_format' => 'PDF',
+            'is_published' => true,
+        ]);
+
+        $orientation = PortalResource::query()
+            ->where('title', 'GWTrack Welcome Orientation')
+            ->firstOrFail();
+
+        $this->assertNotNull($orientation->file_path);
+        Storage::disk('public')->assertExists($orientation->file_path);
+        $this->assertSame(url('/resources/welcome-orientation.pdf'), $orientation->inlinePreviewUrl());
+
+        $this->actingAs($user)
+            ->get(route('support.documentation', 'welcome-orientation'))
+            ->assertOk()
+            ->assertSee('GWTrack Welcome Orientation', false)
+            ->assertSee('Portal purpose', false)
+            ->assertSee('Download PDF', false)
+            ->assertSee(route('support.documentation.pdf', 'welcome-orientation'), false);
+
+        $this->actingAs($user)
+            ->get(route('support.documentation.pdf.view', 'welcome-orientation'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->actingAs($user)
+            ->get(route('resources.welcome-orientation'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_application_user_guide_pdf_is_available(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $guide = PortalResource::query()
+            ->where('title', 'GWTrack Application User Guide')
+            ->firstOrFail();
+
+        $this->assertSame('resources/application.pdf', $guide->url);
+        $this->assertSame('PDF', $guide->file_format);
+        $this->assertNotNull($guide->file_path);
+        Storage::disk('public')->assertExists($guide->file_path);
+        $this->assertSame(url('/resources/application.pdf'), $guide->inlinePreviewUrl());
+
+        $this->actingAs($user)
+            ->get(route('support.documentation', 'application'))
+            ->assertOk()
+            ->assertSee('GWTrack Application User Guide', false)
+            ->assertSee('Download PDF', false)
+            ->assertSee(route('support.documentation.pdf', 'application'), false);
+
+        $this->actingAs($user)
+            ->get(route('support.documentation.pdf.view', 'application'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->actingAs($user)
+            ->get(route('resources.application-guide'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_goals_and_performance_guide_pdf_is_available(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $guide = PortalResource::query()
+            ->where('title', 'Goals & Performance User Guide')
+            ->firstOrFail();
+
+        $this->assertSame('resources/goals-and-performance.pdf', $guide->url);
+        $this->assertSame('PDF', $guide->file_format);
+        $this->assertNotNull($guide->file_path);
+        Storage::disk('public')->assertExists($guide->file_path);
+        $this->assertSame(url('/resources/goals-and-performance.pdf'), $guide->inlinePreviewUrl());
+
+        $this->actingAs($user)
+            ->get(route('support.documentation', 'goals-and-performance'))
+            ->assertOk()
+            ->assertSee('Goals & Performance User Guide')
+            ->assertSee('Download PDF', false)
+            ->assertSee(route('support.documentation.pdf', 'goals-and-performance'), false);
+
+        $this->actingAs($user)
+            ->get(route('support.documentation.pdf.view', 'goals-and-performance'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->actingAs($user)
+            ->get(route('resources.goals-guide'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_prospect_sales_funnel_guide_pdf_is_available(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $guide = PortalResource::query()
+            ->where('title', 'Prospects & Sales Funnel User Guide')
+            ->firstOrFail();
+
+        $this->assertSame('resources/prospect-sales-funnel.pdf', $guide->url);
+        $this->assertSame('PDF', $guide->file_format);
+        $this->assertNotNull($guide->file_path);
+        Storage::disk('public')->assertExists($guide->file_path);
+        $this->assertSame(url('/resources/prospect-sales-funnel.pdf'), $guide->inlinePreviewUrl());
+
+        $this->actingAs($user)
+            ->get(route('support.documentation', 'prospect-sales-funnel'))
+            ->assertOk()
+            ->assertSee('Prospects & Sales Funnel User Guide')
+            ->assertSee('Download PDF', false)
+            ->assertSee(route('support.documentation.pdf', 'prospect-sales-funnel'), false);
+
+        $this->actingAs($user)
+            ->get(route('support.documentation.pdf.view', 'prospect-sales-funnel'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->actingAs($user)
+            ->get(route('resources.prospect-sales-funnel-guide'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_fna_management_guide_pdf_is_available(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $guide = PortalResource::query()
+            ->where('title', 'FNA Management User Guide')
+            ->firstOrFail();
+
+        $this->assertSame('resources/fna-management.pdf', $guide->url);
+        $this->assertSame('PDF', $guide->file_format);
+        $this->assertNotNull($guide->file_path);
+        Storage::disk('public')->assertExists($guide->file_path);
+        $this->assertSame(url('/resources/fna-management.pdf'), $guide->inlinePreviewUrl());
+
+        $this->actingAs($user)
+            ->get(route('support.documentation', 'fna-management'))
+            ->assertOk()
+            ->assertSee('FNA Management User Guide', false)
+            ->assertSee('Download PDF', false)
+            ->assertSee(route('support.documentation.pdf', 'fna-management'), false);
+
+        $this->actingAs($user)
+            ->get(route('support.documentation.pdf.view', 'fna-management'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->actingAs($user)
+            ->get(route('resources.fna-management-guide'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_training_academy_guide_pdf_is_available(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $guide = PortalResource::query()
+            ->where('title', 'Training Academy User Guide')
+            ->firstOrFail();
+
+        $this->assertSame('resources/training-academy.pdf', $guide->url);
+        $this->assertSame('PDF', $guide->file_format);
+        $this->assertNotNull($guide->file_path);
+        Storage::disk('public')->assertExists($guide->file_path);
+        $this->assertSame(url('/resources/training-academy.pdf'), $guide->inlinePreviewUrl());
+
+        $this->actingAs($user)
+            ->get(route('support.documentation', 'training-academy'))
+            ->assertOk()
+            ->assertSee('Training Academy User Guide', false)
+            ->assertSee('Download PDF', false)
+            ->assertSee(route('support.documentation.pdf', 'training-academy'), false);
+
+        $this->actingAs($user)
+            ->get(route('support.documentation.pdf.view', 'training-academy'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->actingAs($user)
+            ->get(route('resources.training-academy-guide'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_code_of_conduct_pdf_is_available_at_stable_url(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $document = PortalResource::query()
+            ->where('title', 'Code of Conduct Summary')
+            ->firstOrFail();
+
+        $this->assertSame('resources/code-of-conduct.pdf', $document->url);
+        $this->assertSame('PDF', $document->file_format);
+        $this->assertNotNull($document->file_path);
+        Storage::disk('public')->assertExists($document->file_path);
+        $this->assertSame(url('/resources/code-of-conduct.pdf'), $document->inlinePreviewUrl());
+        $this->assertStringContainsString('Professional conduct', $document->content);
+
+        $this->actingAs($user)
+            ->get(route('resources.documents', [
+                'category' => 'compliance',
+                'search' => 'Code of Conduct',
+            ]))
+            ->assertOk()
+            ->assertSee('href="'.url('/resources/code-of-conduct.pdf').'"', false)
+            ->assertDontSee('example.com/resources/code-of-conduct.pdf', false);
+
+        $this->actingAs($user)
+            ->get(route('resources.code-of-conduct'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_fap_overview_pdf_is_available_at_stable_url(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $document = PortalResource::query()
+            ->where('title', 'Field Apprenticeship Program Overview')
+            ->firstOrFail();
+
+        $this->assertSame('resources/fap-overview.pdf', $document->url);
+        $this->assertSame('PDF', $document->file_format);
+        $this->assertNotNull($document->file_path);
+        Storage::disk('public')->assertExists($document->file_path);
+        $this->assertSame(url('/resources/fap-overview.pdf'), $document->inlinePreviewUrl());
+        $this->assertStringContainsString('Program phases', $document->content);
+        $this->assertStringNotContainsString('example.com/resources/fap-overview.pdf', (string) $document->url);
+
+        $this->actingAs($user)
+            ->get(route('resources.documents', [
+                'category' => 'onboarding',
+                'search' => 'Field Apprenticeship',
+            ]))
+            ->assertOk()
+            ->assertSee('href="'.url('/resources/fap-overview.pdf').'"', false)
+            ->assertDontSee('example.com/resources/fap-overview.pdf', false);
+
+        $this->actingAs($user)
+            ->get(route('resources.fap-overview'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_associate_welcome_packet_pdf_is_available_at_stable_url(): void
+    {
+        $this->seedDocuments();
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $packet = PortalResource::query()
+            ->where('title', 'Associate Welcome Packet')
+            ->firstOrFail();
+
+        $this->assertNotNull($packet->file_path);
+        Storage::disk('public')->assertExists($packet->file_path);
+        $this->assertSame('resources/welcome-packet.pdf', $packet->url);
+        $this->assertSame(url('/resources/welcome-packet.pdf'), $packet->inlinePreviewUrl());
+        $this->assertSame(url('/resources/welcome-packet.pdf'), $packet->resolvedAccessUrl());
+
+        $this->actingAs($user)
+            ->get(route('resources.documents', [
+                'category' => 'onboarding',
+                'search' => 'welcome',
+            ]))
+            ->assertOk()
+            ->assertSee('href="'.url('/resources/welcome-packet.pdf').'"', false)
+            ->assertDontSee('/storage/resources/documents/associate-welcome-packet-', false);
+
+        $this->actingAs($user)
+            ->get(route('resources.welcome-packet'))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->actingAs($user)
+            ->get('/resources/welcome-packet.pdf')
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
     }
 
     public function test_documents_can_be_filtered_by_category(): void
@@ -248,7 +571,7 @@ class ResourceDocumentsPageTest extends TestCase
             'type' => 'document',
             'category' => 'guides',
             'sort_order' => 1,
-            'content' => '<p>Welcome to <strong>EFGTrack</strong>.</p>',
+            'content' => '<p>Welcome to <strong>GWTrack</strong>.</p>',
             'is_published' => true,
         ]);
 
@@ -420,8 +743,9 @@ class ResourceDocumentsPageTest extends TestCase
         $this->actingAs($superAdmin)
             ->get(route('resources.documents'))
             ->assertOk()
-            ->assertSee('aria-label="View PDF for Warm Market Introduction Script"', false)
-            ->assertSee('aria-label="Edit Warm Market Introduction Script"', false);
+            ->assertSee('aria-label="View PDF for Associate Welcome Packet"', false)
+            ->assertSee('aria-label="Edit Associate Welcome Packet"', false)
+            ->assertSee('href="'.url('/resources/welcome-packet.pdf').'"', false);
     }
 
     public function test_member_can_toggle_document_favorite_from_library(): void

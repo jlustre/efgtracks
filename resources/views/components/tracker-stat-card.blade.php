@@ -13,30 +13,30 @@
 @php
     $themes = [
         'gold' => [
-            'article' => 'border-[#C8A24A]/35 bg-gradient-to-br from-[#FFF9EA] via-[#FFF0C9] to-[#F3D98A]',
-            'label' => 'text-[#8A6A1F]',
-            'value' => 'text-[#0B1F3A]',
+            'article' => 'border-gw-accent/35 bg-gradient-to-br from-gw-accent-soft via-[#FFF0C9] to-[#F3D98A]',
+            'label' => 'text-gw-accent-dark',
+            'value' => 'text-gw-primary',
             'subtitle' => 'text-[#5C4A14]',
-            'badge' => 'bg-[#0B1F3A]/10 text-[#0B1F3A]',
+            'badge' => 'bg-gw-primary/10 text-gw-primary',
             'decorations' => <<<'HTML'
-                <div class="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-[#C8A24A]/25 blur-sm" aria-hidden="true"></div>
-                <div class="pointer-events-none absolute bottom-0 left-0 h-10 w-full bg-gradient-to-t from-[#C8A24A]/10 to-transparent" aria-hidden="true"></div>
+                <div class="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-gw-accent/25 blur-sm" aria-hidden="true"></div>
+                <div class="pointer-events-none absolute bottom-0 left-0 h-10 w-full bg-gradient-to-t from-gw-accent/10 to-transparent" aria-hidden="true"></div>
             HTML,
         ],
         'navy' => [
-            'article' => 'border-[#0B1F3A]/15 bg-gradient-to-br from-[#E9EEF5] via-[#D5DEEA] to-[#B8C8DA]',
-            'label' => 'text-[#0B1F3A]/70',
-            'value' => 'text-[#0B1F3A]',
+            'article' => 'border-gw-primary/15 bg-gradient-to-br from-[#E9EEF5] via-[#D5DEEA] to-[#B8C8DA]',
+            'label' => 'text-gw-primary/70',
+            'value' => 'text-gw-primary',
             'subtitle' => 'text-[#334155]',
-            'badge' => 'bg-[#0B1F3A]/10 text-[#0B1F3A]',
+            'badge' => 'bg-gw-primary/10 text-gw-primary',
             'decorations' => <<<'HTML'
-                <div class="pointer-events-none absolute -left-3 top-1/2 h-14 w-14 -translate-y-1/2 rounded-full bg-[#0B1F3A]/10" aria-hidden="true"></div>
+                <div class="pointer-events-none absolute -left-3 top-1/2 h-14 w-14 -translate-y-1/2 rounded-full bg-gw-primary/10" aria-hidden="true"></div>
             HTML,
         ],
         'cyan' => [
             'article' => 'border-cyan-200/80 bg-gradient-to-br from-cyan-50 via-sky-50 to-teal-100',
             'label' => 'text-cyan-800/70',
-            'value' => 'text-[#0B1F3A]',
+            'value' => 'text-gw-primary',
             'subtitle' => 'text-cyan-900/70',
             'badge' => 'bg-cyan-900/10 text-cyan-950',
             'decorations' => <<<'HTML'
@@ -66,7 +66,7 @@
         'slate' => [
             'article' => 'border-slate-200 bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200',
             'label' => 'text-slate-600',
-            'value' => 'text-[#0B1F3A]',
+            'value' => 'text-gw-primary',
             'subtitle' => 'text-slate-600',
             'badge' => 'bg-slate-700/10 text-slate-800',
             'decorations' => <<<'HTML'

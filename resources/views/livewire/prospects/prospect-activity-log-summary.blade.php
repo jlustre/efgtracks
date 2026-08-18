@@ -1,12 +1,12 @@
 <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-    <div class="border-b border-slate-100 bg-gradient-to-r from-[#0B1F3A] to-[#102A4C] px-5 py-4 text-white">
+    <div class="border-b border-slate-100 bg-gradient-to-r from-gw-primary to-[#102A4C] px-5 py-4 text-white">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Activity logs</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Activity logs</p>
                 <h2 class="mt-1 text-lg font-semibold">Prospecting activity summary</h2>
                 <p class="mt-1 text-sm text-slate-300">{{ $rangeLabel }} · grouped {{ $summary['grouping'] }}</p>
             </div>
-            <a href="{{ route('team.prospects.analytics') }}" class="shrink-0 text-sm font-semibold text-[#C8A24A] hover:text-white">
+            <a href="{{ route('team.prospects.analytics') }}" class="shrink-0 text-sm font-semibold text-gw-accent hover:text-white">
                 Full analytics →
             </a>
         </div>
@@ -24,7 +24,7 @@
                     <button
                         type="button"
                         wire:click="applyPreset('{{ $preset }}')"
-                        class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
+                        class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:border-gw-accent/50 hover:bg-gw-accent-soft"
                     >
                         {{ $label }}
                     </button>
@@ -38,7 +38,7 @@
                         id="activity-log-start"
                         type="date"
                         wire:model.live="startDate"
-                        class="rounded-lg border-slate-300 text-sm text-[#0B1F3A]"
+                        class="rounded-lg border-slate-300 text-sm text-gw-primary"
                     />
                 </div>
                 <div>
@@ -47,7 +47,7 @@
                         id="activity-log-end"
                         type="date"
                         wire:model.live="endDate"
-                        class="rounded-lg border-slate-300 text-sm text-[#0B1F3A]"
+                        class="rounded-lg border-slate-300 text-sm text-gw-primary"
                     />
                 </div>
                 <div class="flex rounded-lg border border-slate-200 bg-slate-50 p-1">
@@ -57,8 +57,8 @@
                             wire:click="$set('grouping', '{{ $value }}')"
                             @class([
                                 'rounded-md px-3 py-1.5 text-xs font-bold uppercase tracking-wide transition',
-                                'bg-[#0B1F3A] text-[#C8A24A]' => $grouping === $value,
-                                'text-slate-600 hover:text-[#0B1F3A]' => $grouping !== $value,
+                                'bg-gw-primary text-gw-accent' => $grouping === $value,
+                                'text-slate-600 hover:text-gw-primary' => $grouping !== $value,
                             ])
                         >
                             {{ $label }}
@@ -96,8 +96,8 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 bg-white">
                     @forelse ($summary['buckets'] as $bucket)
-                        <tr wire:key="activity-bucket-{{ $bucket['key'] }}" class="hover:bg-[#FFF9EA]/40">
-                            <td class="sticky left-0 z-10 whitespace-nowrap bg-white px-4 py-3 font-semibold text-[#0B1F3A]">
+                        <tr wire:key="activity-bucket-{{ $bucket['key'] }}" class="hover:bg-gw-accent-soft/40">
+                            <td class="sticky left-0 z-10 whitespace-nowrap bg-white px-4 py-3 font-semibold text-gw-primary">
                                 {{ $bucket['label'] }}
                             </td>
                             @foreach ($metricDefinitions as $metricKey => $definition)
@@ -105,7 +105,7 @@
                                 <td class="px-3 py-3 text-center">
                                     <span @class([
                                         'inline-flex min-w-[2rem] justify-center rounded-full px-2 py-0.5 font-semibold',
-                                        'bg-[#0B1F3A] text-[#C8A24A]' => $value > 0,
+                                        'bg-gw-primary text-gw-accent' => $value > 0,
                                         'text-slate-400' => $value === 0,
                                     ])>
                                         {{ $value }}
@@ -122,11 +122,11 @@
                     @endforelse
                 </tbody>
                 @if (count($summary['buckets']) > 1)
-                    <tfoot class="bg-[#FFF9EA]/60">
+                    <tfoot class="bg-gw-accent-soft/60">
                         <tr>
-                            <td class="sticky left-0 z-10 bg-[#FFF9EA]/60 px-4 py-3 font-bold text-[#0B1F3A]">Total</td>
+                            <td class="sticky left-0 z-10 bg-gw-accent-soft/60 px-4 py-3 font-bold text-gw-primary">Total</td>
                             @foreach ($metricDefinitions as $metricKey => $definition)
-                                <td class="px-3 py-3 text-center font-bold text-[#0B1F3A]">
+                                <td class="px-3 py-3 text-center font-bold text-gw-primary">
                                     {{ number_format($summary['totals'][$metricKey] ?? 0) }}
                                 </td>
                             @endforeach

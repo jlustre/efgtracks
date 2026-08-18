@@ -7,7 +7,7 @@
         'licensing' => ['track' => 'bg-red-100', 'fill' => 'bg-red-500', 'accent' => 'text-red-700'],
         'fap' => ['track' => 'bg-emerald-100', 'fill' => 'bg-emerald-500', 'accent' => 'text-emerald-700'],
         'training' => ['track' => 'bg-violet-100', 'fill' => 'bg-violet-500', 'accent' => 'text-violet-700'],
-        default => ['track' => 'bg-slate-100', 'fill' => 'bg-[#C8A24A]', 'accent' => 'text-[#8A6A1F]'],
+        default => ['track' => 'bg-slate-100', 'fill' => 'bg-gw-accent', 'accent' => 'text-gw-accent-dark'],
     };
 @endphp
 
@@ -23,7 +23,7 @@
             @endphp
 
             @if ($url)
-                <a href="{{ $url }}" class="block h-full rounded-lg transition hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A]">
+                <a href="{{ $url }}" class="block h-full rounded-lg transition hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-gw-accent">
                     @include('dashboard.partials.progress-tracker-card', compact('tracker', 'theme', 'percent', 'restricted'))
                 </a>
             @else

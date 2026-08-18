@@ -212,13 +212,13 @@ class NewsletterGeneratorService
     private function renderHtml(string $title, string $intro, array $sections, string $periodLabel): string
     {
         $sectionLabels = config('communication-hub.newsletter_sections', []);
-        $html = '<div style="font-family:Georgia,serif;color:#0B1F3A;max-width:640px;margin:0 auto;">';
-        $html .= '<div style="background:#0B1F3A;color:#C8A24A;padding:24px;text-align:center;">';
-        $html .= '<p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;">EFGTrack Communication Hub</p>';
-        $html .= '<h1 style="margin:12px 0 0;font-size:24px;color:#FFF9EA;">'.e($title).'</h1>';
-        $html .= '<p style="margin:8px 0 0;font-size:13px;color:#C8A24A;">'.e($periodLabel).'</p>';
+        $html = '<div style="font-family:Georgia,serif;color:#2D3E50;max-width:640px;margin:0 auto;">';
+        $html .= '<div style="background:#2D3E50;color:#84BB41;padding:24px;text-align:center;">';
+        $html .= '<p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;">GWTrack Communication Hub</p>';
+        $html .= '<h1 style="margin:12px 0 0;font-size:24px;color:#F5FAF0;">'.e($title).'</h1>';
+        $html .= '<p style="margin:8px 0 0;font-size:13px;color:#84BB41;">'.e($periodLabel).'</p>';
         $html .= '</div>';
-        $html .= '<div style="padding:24px;background:#FFF9EA;">';
+        $html .= '<div style="padding:24px;background:#F5FAF0;">';
         $html .= '<p style="font-size:15px;line-height:1.6;">'.nl2br(e($intro)).'</p>';
 
         foreach ($sections as $key => $items) {
@@ -227,12 +227,12 @@ class NewsletterGeneratorService
             }
 
             $label = $sectionLabels[$key]['label'] ?? ucfirst($key);
-            $html .= '<h2 style="margin:28px 0 12px;font-size:18px;color:#8A6A1F;border-bottom:2px solid #C8A24A;padding-bottom:6px;">'.e($label).'</h2>';
+            $html .= '<h2 style="margin:28px 0 12px;font-size:18px;color:#74A539;border-bottom:2px solid #84BB41;padding-bottom:6px;">'.e($label).'</h2>';
             $html .= '<ul style="padding-left:18px;margin:0;">';
 
             foreach ($items as $item) {
                 $html .= '<li style="margin-bottom:16px;line-height:1.5;">';
-                $html .= '<strong><a href="'.e($item['url']).'" style="color:#0B1F3A;">'.e($item['title']).'</a></strong>';
+                $html .= '<strong><a href="'.e($item['url']).'" style="color:#2D3E50;">'.e($item['title']).'</a></strong>';
 
                 if ($item['summary']) {
                     $html .= '<br><span style="color:#475569;font-size:14px;">'.e($item['summary']).'</span>';
@@ -244,7 +244,7 @@ class NewsletterGeneratorService
             $html .= '</ul>';
         }
 
-        $html .= '<p style="margin-top:32px;font-size:13px;color:#64748B;">Read the full feed at <a href="'.e(route('communications.index')).'" style="color:#8A6A1F;">'.e(route('communications.index')).'</a>.</p>';
+        $html .= '<p style="margin-top:32px;font-size:13px;color:#64748B;">Read the full feed at <a href="'.e(route('communications.index')).'" style="color:#74A539;">'.e(route('communications.index')).'</a>.</p>';
         $html .= '</div></div>';
 
         return $html;

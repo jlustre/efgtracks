@@ -3,7 +3,7 @@
         <div class="rounded-lg border border-slate-400 bg-gradient-to-br from-[#05070B] via-[#111827] to-[#2A2110] p-6 text-white shadow-sm">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Team</p>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">My Team</p>
                     <h1 class="mt-2 text-2xl font-semibold">All Downlines</h1>
                     <p class="mt-2 text-sm text-slate-300">Search, filter, and review every member in your visible downline.</p>
                 </div>
@@ -12,7 +12,7 @@
                     <a href="{{ route('team.hierarchy') }}" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Hierarchy</a>
                     <a href="{{ route('team.org-chart') }}" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Org Chart</a>
                     @if (auth()->user()->hasAnyPermission(['export team data', 'view all teams']))
-                        <a href="{{ route('team.export', request()->query()) }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Export CSV</a>
+                        <a href="{{ route('team.export', request()->query()) }}" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">Export CSV</a>
                     @endif
                 </div>
             </div>
@@ -38,7 +38,7 @@
             </div>
         </div>
 
-        <form method="GET" class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-5 shadow-sm">
+        <form method="GET" class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft p-5 shadow-sm">
             <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-6">
                 <input name="search" value="{{ request('search') }}" placeholder="Search name, email, phone..." class="h-10 rounded-lg border-slate-300 text-sm xl:col-span-2">
                 <select name="rank_id" class="h-10 rounded-lg border-slate-300 text-sm">
@@ -58,7 +58,7 @@
                     <option value="active" @selected(request('status') === 'active')>Active</option>
                     <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
                 </select>
-                <button class="h-10 rounded-lg bg-[#0B1F3A] px-4 text-sm font-semibold text-white">Apply</button>
+                <button class="h-10 rounded-lg bg-gw-primary px-4 text-sm font-semibold text-white">Apply</button>
             </div>
             <div class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 <input name="joined_from" type="date" value="{{ request('joined_from') }}" class="h-10 rounded-lg border-slate-300 text-sm">
@@ -67,10 +67,10 @@
             </div>
         </form>
 
-        <div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-5 shadow-sm">
+        <div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft p-5 shadow-sm">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Members</h2>
+                    <h2 class="text-lg font-semibold text-gw-primary">Members</h2>
                     <p class="text-sm text-slate-600">{{ $members->total() }} visible records</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-bold">
@@ -110,7 +110,7 @@
                             <tr>
                                 <td class="px-4 py-3"><input type="checkbox" class="rounded border-slate-400"></td>
                                 <td class="px-4 py-3">
-                                    <a href="{{ route('team.member', $member) }}" class="font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">{{ $member->name }}</a>
+                                    <a href="{{ route('team.member', $member) }}" class="font-semibold text-gw-primary hover:text-gw-accent-dark">{{ $member->name }}</a>
                                     <div class="text-xs text-slate-500">{{ $member->email }}</div>
                                 </td>
                                 <td class="px-4 py-3">@include('team.downline.partials.member-badge', ['member' => $member])</td>
@@ -127,9 +127,9 @@
                                 <td class="px-4 py-3 text-slate-600">{{ $member->last_login_at?->diffForHumans() ?? 'No activity' }}</td>
                                 <td class="px-4 py-3">
                                     <div class="flex justify-end gap-2">
-                                        <a href="{{ route('team.member.profile', $member) }}" title="View member profile" class="efg-icon-btn"><span class="sr-only">View member profile</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
-                                        <a href="{{ route('team.member.tree', $member) }}" title="View genealogy" class="efg-icon-btn"><span class="sr-only">View genealogy</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"></path><path d="M5 8h14"></path><path d="M5 16h14"></path></svg></a>
-                                        <a href="{{ route('team.member.org-chart', $member) }}" title="View org branch" class="efg-icon-btn"><span class="sr-only">View org branch</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6V3"></path><path d="M6 21v-3"></path><path d="M18 21v-3"></path><path d="M6 18h12"></path><path d="M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg></a>
+                                        <a href="{{ route('team.member.profile', $member) }}" title="View member profile" class="gw-icon-btn"><span class="sr-only">View member profile</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+                                        <a href="{{ route('team.member.tree', $member) }}" title="View genealogy" class="gw-icon-btn"><span class="sr-only">View genealogy</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"></path><path d="M5 8h14"></path><path d="M5 16h14"></path></svg></a>
+                                        <a href="{{ route('team.member.org-chart', $member) }}" title="View org branch" class="gw-icon-btn"><span class="sr-only">View org branch</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6V3"></path><path d="M6 21v-3"></path><path d="M18 21v-3"></path><path d="M6 18h12"></path><path d="M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg></a>
                                     </div>
                                 </td>
                             </tr>

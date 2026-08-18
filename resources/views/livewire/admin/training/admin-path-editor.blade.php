@@ -3,31 +3,36 @@
         <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">Learning path saved.</div>
     @endif
 
-    <div class="rounded-xl border border-[#C8A24A]/30 bg-gradient-to-br from-[#0B1F3A] via-[#132F55] to-[#0B1F3A] p-6 text-white shadow-lg">
-        <a href="{{ route('admin.training.paths.index') }}" class="text-sm font-semibold text-[#C8A24A] transition hover:text-[#D8B75F]">&larr; All paths</a>
-        <h1 class="mt-2 text-3xl font-semibold">{{ $path->name }}</h1>
-        <p class="mt-2 text-sm text-slate-300">{{ $path->code }} · {{ count($moduleRows) }} courses</p>
-    </div>
+    <x-admin.page-hero
+        eyebrow="Admin · Academy Builder"
+        :title="$path->name"
+        :description="$path->code . ' · ' . count($moduleRows) . ' courses'"
+        class="rounded-xl"
+    >
+        <x-slot:actions>
+            <a href="{{ route('admin.training.paths.index') }}" class="rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">&larr; All paths</a>
+        </x-slot:actions>
+    </x-admin.page-hero>
 
     <div class="grid gap-6 xl:grid-cols-2">
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">Path settings</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">Path settings</h2>
             <form wire:submit="savePath" class="mt-4 space-y-4">
                 <div>
-                    <label class="text-sm font-semibold text-[#0B1F3A]">Name</label>
+                    <label class="text-sm font-semibold text-gw-primary">Name</label>
                     <input type="text" wire:model="name" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
                 </div>
                 <div>
-                    <label class="text-sm font-semibold text-[#0B1F3A]">Code</label>
+                    <label class="text-sm font-semibold text-gw-primary">Code</label>
                     <input type="text" wire:model="code" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
                 </div>
                 <div>
-                    <label class="text-sm font-semibold text-[#0B1F3A]">Description</label>
+                    <label class="text-sm font-semibold text-gw-primary">Description</label>
                     <textarea wire:model="description" rows="4" class="mt-1 w-full rounded-lg border-slate-300 text-sm"></textarea>
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Audience</label>
+                        <label class="text-sm font-semibold text-gw-primary">Audience</label>
                         <select wire:model="audience" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
                             <option value="">General</option>
                             @foreach ($audiences as $key => $label)
@@ -36,20 +41,20 @@
                         </select>
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Sort order</label>
+                        <label class="text-sm font-semibold text-gw-primary">Sort order</label>
                         <input type="number" min="0" wire:model="sortOrder" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
                     </div>
                 </div>
-                <label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="isActive" class="rounded border-slate-300 text-[#C8A24A]"> Active path</label>
-                <button type="submit" class="inline-flex rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55]">Save path</button>
+                <label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="isActive" class="rounded border-slate-300 text-gw-accent"> Active path</label>
+                <button type="submit" class="inline-flex rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover">Save path</button>
             </form>
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">Path courses</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">Path courses</h2>
             <div class="mt-4 flex flex-wrap items-end gap-2">
                 <div class="min-w-[12rem] flex-1">
-                    <label class="text-sm font-semibold text-[#0B1F3A]">Add published course</label>
+                    <label class="text-sm font-semibold text-gw-primary">Add published course</label>
                     <select wire:model="attachModuleId" class="mt-1 w-full rounded-lg border-slate-300 text-sm">
                         <option value="">Select course</option>
                         @foreach ($availableModules as $module)
@@ -57,7 +62,7 @@
                         @endforeach
                     </select>
                 </div>
-                <button type="button" wire:click="addModuleRow" class="inline-flex rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-slate-50">Add</button>
+                <button type="button" wire:click="addModuleRow" class="inline-flex rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-slate-50">Add</button>
             </div>
 
             <div class="mt-4 space-y-3">
@@ -66,7 +71,7 @@
                     <div class="rounded-lg border border-slate-100 bg-slate-50 px-3 py-3 text-sm">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <p class="font-semibold text-[#0B1F3A]">{{ $module?->title ?? 'Course #'.$row['module_id'] }}</p>
+                                <p class="font-semibold text-gw-primary">{{ $module?->title ?? 'Course #'.$row['module_id'] }}</p>
                                 <p class="mt-1 text-xs text-slate-500">{{ $module?->slug }}</p>
                             </div>
                             <button type="button" wire:click="removeModuleRow({{ $index }})" class="text-xs font-semibold text-red-700 underline">Remove</button>
@@ -78,7 +83,7 @@
                             </div>
                             <div class="flex items-end">
                                 <label class="flex items-center gap-2 text-sm">
-                                    <input type="checkbox" wire:model.live="moduleRows.{{ $index }}.is_required" class="rounded border-slate-300 text-[#C8A24A]">
+                                    <input type="checkbox" wire:model.live="moduleRows.{{ $index }}.is_required" class="rounded border-slate-300 text-gw-accent">
                                     Required
                                 </label>
                             </div>

@@ -9,8 +9,8 @@
 <section class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
     <div class="flex items-start justify-between gap-3">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Profile Tracking</p>
-            <h2 class="mt-1 text-lg font-semibold text-[#0B1F3A]">Profile Completion</h2>
+            <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Profile Tracking</p>
+            <h2 class="mt-1 text-lg font-semibold text-gw-primary">Profile Completion</h2>
         </div>
         @if ($completion['is_complete'] ?? false)
             <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Complete</span>
@@ -27,8 +27,8 @@
         <div class="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
             <div class="flex items-end justify-between gap-3">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Completion</p>
-                    <p class="mt-1 text-2xl font-bold text-[#0B1F3A]">{{ $completion['percent'] ?? 0 }}%</p>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Completion</p>
+                    <p class="mt-1 text-2xl font-bold text-gw-primary">{{ $completion['percent'] ?? 0 }}%</p>
                 </div>
                 <p class="text-right text-xs text-slate-500">
                     {{ $completedCount }} of {{ $totalCount }} fields complete
@@ -36,7 +36,7 @@
             </div>
             <div class="mt-3 h-2.5 overflow-hidden rounded-full bg-white">
                 <div
-                    class="h-2.5 rounded-full bg-[#C8A24A] transition-all duration-300"
+                    class="h-2.5 rounded-full bg-gw-accent transition-all duration-300"
                     style="width: {{ max(0, min(100, (int) ($completion['percent'] ?? 0))) }}%"
                 ></div>
             </div>
@@ -78,14 +78,14 @@
                 <button
                     type="button"
                     wire:click="setTab('profile')"
-                    class="mt-5 inline-flex w-full items-center justify-center rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55]"
+                    class="mt-5 inline-flex w-full items-center justify-center rounded-md border border-gw-primary bg-gw-primary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-gw-primary-hover"
                 >
                     Complete profile details
                 </button>
             @else
                 <a
                     href="{{ route('profile.edit', ['tab' => 'profile']) }}"
-                    class="mt-5 inline-flex w-full items-center justify-center rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55]"
+                    class="mt-5 inline-flex w-full items-center justify-center rounded-md border border-gw-primary bg-gw-primary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-gw-primary-hover"
                 >
                     Complete profile details
                 </a>

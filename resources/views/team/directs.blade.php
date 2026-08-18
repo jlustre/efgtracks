@@ -2,7 +2,7 @@
     <section class="space-y-6">
         <div class="overflow-hidden rounded-lg border border-slate-400 bg-[#05070B] shadow-sm">
             <div class="bg-gradient-to-br from-[#05070B] via-[#111827] to-[#2A2110] px-6 py-7 text-white">
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Team</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">My Team</p>
                 <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div>
                         <h1 class="text-2xl font-semibold">My Directs</h1>

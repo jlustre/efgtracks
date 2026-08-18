@@ -46,7 +46,7 @@ class CalendarMutationService
 
         $resolvedCategory = $category ?? $type?->category;
         $categoryId = $resolvedCategory?->id;
-        $color = $resolvedCategory?->color ?? $type?->color ?? '#C8A24A';
+        $color = $resolvedCategory?->color ?? $type?->color ?? '#84BB41';
         $isRecurring = (bool) ($validated['is_recurring'] ?? false);
         $recurrence = $isRecurring ? $this->recurrenceData($validated) : null;
 

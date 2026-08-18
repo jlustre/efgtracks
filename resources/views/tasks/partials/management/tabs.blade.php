@@ -3,7 +3,7 @@
         <button
             type="button"
             @click="activeView = tab.id"
-            :class="activeView === tab.id ? 'bg-[#0B1F3A] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50 hover:text-[#0B1F3A]'"
+            :class="activeView === tab.id ? 'bg-gw-primary text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50 hover:text-gw-primary'"
             class="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition"
             x-text="tab.label"
         ></button>

@@ -23,7 +23,7 @@ class FnaLookupSeeder extends Seeder
                     'calendar_category_id' => $prospectsCategory->id,
                     'name' => $type['name'],
                     'slug' => $type['slug'],
-                    'color' => '#C8A24A',
+                    'color' => '#84BB41',
                     'sort_order' => 500 + (($index + 1) * 10),
                     'is_active' => true,
                 ]

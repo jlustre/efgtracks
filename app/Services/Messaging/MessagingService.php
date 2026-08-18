@@ -283,6 +283,7 @@ class MessagingService
 
     public function deleteForMe(User $user, Message $message): void
     {
+        abort_unless($user->can('delete own messages'), 403);
         $this->ensureMember($user, $message->conversation);
 
         MessageDelete::query()->updateOrCreate(
@@ -295,6 +296,14 @@ class MessagingService
     {
         abort_unless((int) $message->user_id === (int) $user->id, 403);
         $this->ensureMember($user, $message->conversation);
+
+        $message->loadMissing('conversation');
+        abort_unless(
+            $message->conversation?->isGroup()
+                ? $user->can('delete group messages')
+                : $user->can('delete own messages'),
+            403
+        );
 
         $windowMinutes = config('messaging.delete_for_everyone_minutes', 60);
         if ($message->created_at->lt(now()->subMinutes($windowMinutes))) {
@@ -321,6 +330,11 @@ class MessagingService
 
     public function archiveConversation(User $user, Conversation $conversation, bool $archived = true): void
     {
+        abort_unless(
+            $user->can($archived ? 'archive conversations' : 'restore conversations'),
+            403
+        );
+
         $membership = $this->membership($user, $conversation);
         abort_unless($membership, 403);
 

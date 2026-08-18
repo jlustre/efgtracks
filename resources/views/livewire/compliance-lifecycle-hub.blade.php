@@ -1,9 +1,9 @@
 <div class="space-y-6">
     <div class="overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
-        <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-6 text-white">
+        <div class="border-b border-slate-100 bg-gw-primary px-6 py-6 text-white">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Ongoing Compliance</p>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Ongoing Compliance</p>
                     <h1 class="mt-2 text-2xl font-semibold">License & Compliance Lifecycle</h1>
                     <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
                         @if ($hub['is_self'])
@@ -51,11 +51,11 @@
 
     @if ($hub['can_edit'])
         <div class="flex flex-wrap gap-2">
-            <button type="button" wire:click="openCreateForm" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55]">
+            <button type="button" wire:click="openCreateForm" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover">
                 Add compliance record
             </button>
             @if ($hub['is_self'])
-                <button type="button" wire:click="syncLicenses" class="rounded-lg border border-[#C8A24A] bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#8A6A1F] hover:bg-[#F7E8B8]">
+                <button type="button" wire:click="syncLicenses" class="rounded-lg border border-gw-accent bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-accent-dark hover:bg-gw-accent-muted">
                     Sync from profile licenses
                 </button>
             @endif
@@ -64,11 +64,11 @@
 
     @if ($showForm)
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">{{ $editingId ? 'Edit record' : 'Add compliance record' }}</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">{{ $editingId ? 'Edit record' : 'Add compliance record' }}</h2>
             <form wire:submit="saveRecord" class="mt-4 grid gap-4 md:grid-cols-2">
                 <div>
                     <label class="text-xs font-semibold uppercase text-slate-500">Type</label>
-                    <select wire:model.live="complianceType" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                    <select wire:model.live="complianceType" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                         @foreach ($hub['types'] as $key => $type)
                             <option value="{{ $key }}">{{ $type['label'] }}</option>
                         @endforeach
@@ -76,7 +76,7 @@
                 </div>
                 <div>
                     <label class="text-xs font-semibold uppercase text-slate-500">Title</label>
-                    <input type="text" wire:model="title" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="e.g. California Life License renewal">
+                    <input type="text" wire:model="title" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="e.g. California Life License renewal">
                     @error('title') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
                 @if ($typeConfig['tracks_jurisdiction'] ?? false)
@@ -120,7 +120,7 @@
                     <textarea wire:model="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm"></textarea>
                 </div>
                 <div class="flex gap-2 md:col-span-2">
-                    <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55]">Save</button>
+                    <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover">Save</button>
                     <button type="button" wire:click="cancelForm" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
                 </div>
             </form>
@@ -130,7 +130,7 @@
     @forelse ($hub['groups'] as $group)
         <div class="rounded-xl border border-slate-200 bg-white shadow-sm" wire:key="group-{{ $group['type'] }}">
             <div class="border-b border-slate-100 px-6 py-4">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">{{ $group['label'] }}</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">{{ $group['label'] }}</h2>
                 @if ($group['description'])
                     <p class="mt-1 text-sm text-slate-600">{{ $group['description'] }}</p>
                 @endif
@@ -141,7 +141,7 @@
                         <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <p class="font-semibold text-[#0B1F3A]">{{ $item['title'] }}</p>
+                                    <p class="font-semibold text-gw-primary">{{ $item['title'] }}</p>
                                     @php
                                         $badgeClass = match ($item['status']) {
                                             'active' => 'bg-emerald-50 text-emerald-800',
@@ -180,7 +180,7 @@
                             </div>
                             @if ($hub['can_edit'])
                                 <div class="flex flex-wrap gap-2">
-                                    <button type="button" wire:click="editRecord({{ $item['id'] }})" class="text-xs font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">Edit</button>
+                                    <button type="button" wire:click="editRecord({{ $item['id'] }})" class="text-xs font-semibold text-gw-accent-dark hover:text-gw-primary">Edit</button>
                                     @if ($hub['can_manage'] && ! $item['is_verified'])
                                         <button type="button" wire:click="verifyRecord({{ $item['id'] }})" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900">Verify</button>
                                     @endif

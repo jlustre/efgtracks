@@ -66,9 +66,9 @@ class TrainingAcademyDashboardService
         $trainingHours = (int) round($progress->sum('time_spent_seconds') / 3600);
 
         $cards = [
-            ['key' => 'assigned', 'label' => 'Courses Assigned', 'value' => $assignedModules, 'accent' => 'text-[#0B1F3A]'],
+            ['key' => 'assigned', 'label' => 'Courses Assigned', 'value' => $assignedModules, 'accent' => 'text-gw-primary'],
             ['key' => 'completed', 'label' => 'Courses Completed', 'value' => $this->completedModuleCount($user), 'accent' => 'text-emerald-700'],
-            ['key' => 'certifications', 'label' => 'Certifications Earned', 'value' => $certificationsEarned, 'accent' => 'text-[#8A6A1F]'],
+            ['key' => 'certifications', 'label' => 'Certifications Earned', 'value' => $certificationsEarned, 'accent' => 'text-gw-accent-dark'],
             ['key' => 'in_progress', 'label' => 'In Progress', 'value' => $inProgressLessons + $this->activePathCount($user), 'accent' => 'text-sky-700'],
             ['key' => 'overdue', 'label' => 'Overdue Training', 'value' => $overdueAssignments, 'accent' => 'text-red-700'],
             ['key' => 'hours', 'label' => 'Training Hours', 'value' => $trainingHours.'h', 'accent' => 'text-violet-700'],

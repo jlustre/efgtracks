@@ -34,7 +34,7 @@ class RegisteredUserController extends Controller
      */
     public function create(?string $code = null): View
     {
-        abort_if($code === null, 403, 'Registration requires an invitation link from a current EFGTrack member.');
+        abort_if($code === null, 403, 'Registration requires an invitation link from a current GWTrack member.');
 
         $invitation = RegistrationInvitation::query()
             ->with('sponsor')
@@ -69,7 +69,7 @@ class RegisteredUserController extends Controller
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'efg_associate_id' => ['required', 'string', 'max:100', 'unique:profiles,efg_associate_id'],
+            'gw_associate_id' => ['required', 'string', 'max:100', 'unique:profiles,gw_associate_id'],
             'city' => ['required', 'string', 'max:120'],
             'country_id' => ['required', 'integer', 'exists:countries,id'],
             'state_province_id' => ['required', 'integer', 'exists:state_provinces,id'],
@@ -120,7 +120,7 @@ class RegisteredUserController extends Controller
 
             if (User::where('email', $email)->exists()) {
                 throw ValidationException::withMessages([
-                    'email' => 'This email is already registered as an EFGTrack member.',
+                    'email' => 'This email is already registered as a GWTrack member.',
                 ]);
             }
 
@@ -144,12 +144,12 @@ class RegisteredUserController extends Controller
             ];
 
             $user->profile()->create([
-                'efg_associate_id' => $request->string('efg_associate_id')->toString(),
+                'gw_associate_id' => $request->string('gw_associate_id')->toString(),
                 'city' => $request->string('city')->toString(),
                 'country_id' => $locationIds['country_id'],
                 'state_province_id' => $locationIds['state_province_id'],
                 'timezone_id' => $locationIds['timezone_id'],
-                'is_efg_active_associate' => true,
+                'is_gw_active_associate' => true,
             ]);
 
             $user->syncRoles([User::DEFAULT_ROLE]);

@@ -2,15 +2,15 @@
     <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" @click="showProfilePanel = false"></div>
     <div class="absolute right-0 top-0 h-full w-full max-w-2xl overflow-y-auto border-l border-slate-200 bg-white shadow-2xl">
         <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 p-4 backdrop-blur-sm">
-            <h3 class="text-xl font-semibold text-[#0B1F3A]">CFM Profile</h3>
-            <button type="button" @click="showProfilePanel = false" class="text-2xl leading-none text-slate-400 hover:text-[#0B1F3A]">&times;</button>
+            <h3 class="text-xl font-semibold text-gw-primary">CFM Profile</h3>
+            <button type="button" @click="showProfilePanel = false" class="text-2xl leading-none text-slate-400 hover:text-gw-primary">&times;</button>
         </div>
         <div class="space-y-5 p-6" x-show="selectedCfm">
             <div class="flex items-center gap-4">
-                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#C8A24A] to-[#8A6A1F] text-2xl font-bold text-[#0B1F3A]" x-text="selectedCfm?.initials"></div>
+                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-gw-accent to-gw-accent-dark text-2xl font-bold text-gw-primary" x-text="selectedCfm?.initials"></div>
                 <div>
-                    <div class="text-xl font-bold text-[#0B1F3A]" x-text="selectedCfm?.name"></div>
-                    <div class="text-[#8A6A1F]" x-text="selectedCfm?.rank"></div>
+                    <div class="text-xl font-bold text-gw-primary" x-text="selectedCfm?.name"></div>
+                    <div class="text-gw-accent-dark" x-text="selectedCfm?.rank"></div>
                     <div class="mt-1 text-sm" :class="selectedCfm?.inMyHierarchy ? 'text-emerald-700' : 'text-sky-700'" x-text="selectedCfm?.hierarchy"></div>
                 </div>
             </div>
@@ -19,24 +19,24 @@
             <p x-show="selectedCfm?.limitedVisibility" class="text-xs text-slate-500">Limited visibility — apprentice details may be restricted for external CFMs.</p>
 
             <div class="grid grid-cols-2 gap-3 text-sm">
-                <div><span class="text-slate-500">Location:</span> <span class="text-[#0B1F3A]" x-text="selectedCfm?.location"></span></div>
-                <div><span class="text-slate-500">Timezone:</span> <span class="text-[#0B1F3A]" x-text="selectedCfm?.timezone"></span></div>
-                <div><span class="text-slate-500">Agency Owner:</span> <span class="text-[#0B1F3A]" x-text="selectedCfm?.agencyOwner"></span></div>
-                <div><span class="text-slate-500">Certification:</span> <span class="text-[#0B1F3A]" x-text="selectedCfm?.certificationStatus"></span></div>
-                <div class="col-span-2"><span class="text-slate-500">Languages:</span> <span class="text-[#0B1F3A]" x-text="(selectedCfm?.languages || []).join(', ') || '—'"></span></div>
-                <div class="col-span-2"><span class="text-slate-500">Specialty:</span> <span class="text-[#0B1F3A]" x-text="(selectedCfm?.specialties || []).join(', ') || '—'"></span></div>
+                <div><span class="text-slate-500">Location:</span> <span class="text-gw-primary" x-text="selectedCfm?.location"></span></div>
+                <div><span class="text-slate-500">Timezone:</span> <span class="text-gw-primary" x-text="selectedCfm?.timezone"></span></div>
+                <div><span class="text-slate-500">Agency Owner:</span> <span class="text-gw-primary" x-text="selectedCfm?.agencyOwner"></span></div>
+                <div><span class="text-slate-500">Certification:</span> <span class="text-gw-primary" x-text="selectedCfm?.certificationStatus"></span></div>
+                <div class="col-span-2"><span class="text-slate-500">Languages:</span> <span class="text-gw-primary" x-text="(selectedCfm?.languages || []).join(', ') || '—'"></span></div>
+                <div class="col-span-2"><span class="text-slate-500">Specialty:</span> <span class="text-gw-primary" x-text="(selectedCfm?.specialties || []).join(', ') || '—'"></span></div>
                 <div class="col-span-2">
                     <span class="text-slate-500">Licensed jurisdictions:</span>
-                    <span class="text-[#0B1F3A]" x-text="selectedCfm?.licensedJurisdictionsLabel || '—'"></span>
+                    <span class="text-gw-primary" x-text="selectedCfm?.licensedJurisdictionsLabel || '—'"></span>
                 </div>
             </div>
 
             <div class="rounded-xl border border-slate-200 p-4" x-show="selectedCfm">
                 <div class="mb-3 flex items-center justify-between gap-3">
-                    <h4 class="text-sm font-semibold text-[#8A6A1F]">Licensed provinces / states</h4>
+                    <h4 class="text-sm font-semibold text-gw-accent-dark">Licensed provinces / states</h4>
                     <button
                         type="button"
-                        class="text-xs font-semibold text-[#8A6A1F] hover:text-[#C8A24A]"
+                        class="text-xs font-semibold text-gw-accent-dark hover:text-gw-accent"
                         @click="showLicensedEdit ? closeLicensedEdit() : openLicensedEdit()"
                         x-text="showLicensedEdit ? 'Cancel' : 'Edit'"
                     ></button>
@@ -77,13 +77,13 @@
                     <div class="max-h-56 space-y-4 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3 pr-1">
                         <template x-for="country in licensedCountries" :key="'lic-country-' + country">
                             <div>
-                                <p class="mb-2 text-xs font-semibold text-[#8A6A1F]" x-text="country"></p>
+                                <p class="mb-2 text-xs font-semibold text-gw-accent-dark" x-text="country"></p>
                                 <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                     <template x-for="entry in provincesForCountry(country)" :key="entry.key">
                                         <label class="flex cursor-pointer items-start gap-2 text-xs text-slate-700">
                                             <input
                                                 type="checkbox"
-                                                class="mt-0.5 rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]"
+                                                class="mt-0.5 rounded border-gray-300 text-gw-accent focus:ring-gw-accent"
                                                 :checked="licensedDraft.includes(entry.key)"
                                                 @change="toggleLicensedJurisdiction(entry.key, $event.target.checked)"
                                             >
@@ -101,7 +101,7 @@
 
                     <button
                         type="submit"
-                        class="w-full rounded-lg bg-[#C8A24A] py-2.5 font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F] disabled:opacity-60"
+                        class="w-full rounded-lg bg-gw-accent py-2.5 font-bold text-gw-primary transition hover:bg-gw-accent-hover disabled:opacity-60"
                         :disabled="licensedSaving"
                     >
                         <span x-show="! licensedSaving">Save licensed jurisdictions</span>
@@ -113,15 +113,15 @@
             <p class="text-sm leading-relaxed text-slate-600" x-text="selectedCfm?.bio"></p>
 
             <div class="border-t border-slate-200 pt-4">
-                <h4 class="font-semibold text-[#8A6A1F]">Workload &amp; Metrics</h4>
+                <h4 class="font-semibold text-gw-accent-dark">Workload &amp; Metrics</h4>
                 <div class="mt-2 flex flex-wrap gap-4 text-sm text-slate-600">
-                    <span>Active: <strong class="text-[#0B1F3A]" x-text="selectedCfm?.activeApprentices + '/' + selectedCfm?.maxApprentices"></strong></span>
+                    <span>Active: <strong class="text-gw-primary" x-text="selectedCfm?.activeApprentices + '/' + selectedCfm?.maxApprentices"></strong></span>
                     <span>Completion: <strong class="text-emerald-700" x-text="selectedCfm?.completionRate + '%'"></strong></span>
-                    <span>Score: <strong class="text-[#0B1F3A]" x-text="selectedCfm?.score + '/100'"></strong></span>
+                    <span>Score: <strong class="text-gw-primary" x-text="selectedCfm?.score + '/100'"></strong></span>
                     <span class="rounded-full px-2 py-0.5 text-xs" :class="statusBadgeClass(selectedCfm?.statusColor)" x-text="selectedCfm?.recommendationBand"></span>
                 </div>
                 <div class="mt-3 h-2 w-full rounded-full bg-slate-200">
-                    <div class="h-2 rounded-full bg-[#C8A24A]" :style="selectedCfm ? 'width:' + loadWidth(selectedCfm) + '%' : 'width:0%'"></div>
+                    <div class="h-2 rounded-full bg-gw-accent" :style="selectedCfm ? 'width:' + loadWidth(selectedCfm) + '%' : 'width:0%'"></div>
                 </div>
                 <div class="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-500">
                     <span>Calendar busyness: <span class="text-slate-700" x-text="selectedCfm?.calendarBusyness + '%'"></span></span>
@@ -130,9 +130,9 @@
             </div>
 
             <div class="border-t border-slate-200 pt-4" x-show="selectedCfm?.calendarPreview">
-                <h4 class="font-semibold text-[#8A6A1F]">Calendar Preview</h4>
+                <h4 class="font-semibold text-gw-accent-dark">Calendar Preview</h4>
                 <div class="mt-2 space-y-1 text-sm text-slate-600">
-                    <p>Next available: <span class="font-medium text-[#0B1F3A]" x-text="selectedCfm?.nextAvailable"></span></p>
+                    <p>Next available: <span class="font-medium text-gw-primary" x-text="selectedCfm?.nextAvailable"></span></p>
                     <p>Booked this week: <span x-text="selectedCfm?.calendarPreview?.bookedSessions"></span></p>
                     <p>Open slots this week: <span x-text="selectedCfm?.calendarPreview?.slotsThisWeek"></span></p>
                     <p>Upcoming sessions (7d): <span x-text="selectedCfm?.upcomingSessions"></span></p>
@@ -144,29 +144,29 @@
             </div>
 
             <div class="border-t border-slate-200 pt-4">
-                <h4 class="font-semibold text-[#8A6A1F]">Apprentice Breakdown</h4>
+                <h4 class="font-semibold text-gw-accent-dark">Apprentice Breakdown</h4>
                 <dl class="mt-2 grid grid-cols-2 gap-2 text-xs" x-show="selectedCfm?.apprenticeBreakdown">
                     <template x-for="(val, key) in selectedCfm.apprenticeBreakdown" :key="key">
                         <div class="flex justify-between rounded-lg bg-slate-50 px-2 py-1.5">
                             <span class="capitalize text-slate-500" x-text="key.replace(/([A-Z])/g, ' $1')"></span>
-                            <span class="font-medium text-[#0B1F3A]" x-text="val"></span>
+                            <span class="font-medium text-gw-primary" x-text="val"></span>
                         </div>
                     </template>
                 </dl>
             </div>
 
             <div class="border-t border-slate-200 pt-4">
-                <h4 class="font-semibold text-[#8A6A1F]">Active Apprentices</h4>
+                <h4 class="font-semibold text-gw-accent-dark">Active Apprentices</h4>
                 <ul class="mt-2 space-y-1 text-sm text-slate-600">
                     <template x-for="a in selectedCfm?.apprentices || []" :key="a.id">
-                        <li><span class="font-medium text-[#0B1F3A]" x-text="a.name"></span> · <span class="text-slate-500" x-text="a.rank"></span> · <span class="text-xs" x-text="a.status"></span></li>
+                        <li><span class="font-medium text-gw-primary" x-text="a.name"></span> · <span class="text-slate-500" x-text="a.rank"></span> · <span class="text-xs" x-text="a.status"></span></li>
                     </template>
                     <li x-show="!(selectedCfm?.apprentices?.length)" class="text-slate-500">No apprentices assigned</li>
                 </ul>
             </div>
 
             <div class="border-t border-slate-200 pt-4">
-                <h4 class="font-semibold text-[#8A6A1F]">Recent Activity</h4>
+                <h4 class="font-semibold text-gw-accent-dark">Recent Activity</h4>
                 <ul class="mt-2 space-y-1 text-xs text-slate-500">
                     <template x-for="(item, i) in selectedCfm?.activityTimeline || []" :key="'act-' + i">
                         <li><span class="text-slate-700" x-text="item.label"></span> · <span x-text="item.time"></span></li>
@@ -175,7 +175,7 @@
             </div>
 
             <div class="border-t border-slate-200 pt-4">
-                <h4 class="font-semibold text-[#8A6A1F]">Assignment History</h4>
+                <h4 class="font-semibold text-gw-accent-dark">Assignment History</h4>
                 <ul class="mt-2 space-y-1 text-xs text-slate-500">
                     <template x-for="(h, i) in selectedCfm?.assignmentHistory || []" :key="'hist-' + i">
                         <li x-text="h.apprentice + ' — ' + h.status + ' (' + h.date + ')'"></li>
@@ -184,10 +184,10 @@
             </div>
 
             <div class="flex gap-3 pt-2">
-                <button type="button" @click="openAssign(selectedCfm); showProfilePanel = false" class="flex-1 rounded-lg bg-[#C8A24A] py-2.5 font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F]">
+                <button type="button" @click="openAssign(selectedCfm); showProfilePanel = false" class="flex-1 rounded-lg bg-gw-accent py-2.5 font-bold text-gw-primary transition hover:bg-gw-accent-hover">
                     Assign Associate
                 </button>
-                <a :href="selectedCfm?.profileUrl" class="flex-1 rounded-lg border border-slate-300 py-2.5 text-center text-sm font-semibold text-[#0B1F3A] transition hover:bg-slate-50">Full Profile</a>
+                <a :href="selectedCfm?.profileUrl" class="flex-1 rounded-lg border border-slate-300 py-2.5 text-center text-sm font-semibold text-gw-primary transition hover:bg-slate-50">Full Profile</a>
             </div>
         </div>
     </div>

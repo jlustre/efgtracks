@@ -9,8 +9,8 @@
         $activeCategory = $filters['category'];
         $chipClass = fn (bool $active = false) => 'inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-semibold transition '
             .($active
-                ? 'border-[#0B1F3A] bg-[#0B1F3A] text-white'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-[#C8A24A] hover:bg-[#FFF9EA]');
+                ? 'border-gw-primary bg-gw-primary text-white'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-gw-accent hover:bg-gw-accent-soft');
     @endphp
 
     <section
@@ -68,10 +68,10 @@
         @include('resources.partials.hub-quick-nav')
 
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-violet-50/40 shadow-sm">
-            <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-6 text-white">
+            <div class="border-b border-slate-100 bg-gw-primary px-6 py-6 text-white">
                 <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <a href="{{ route('resources.index') }}" class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A] hover:text-white">← Resource Library</a>
+                        <a href="{{ route('resources.index') }}" class="text-xs font-semibold uppercase tracking-wide text-gw-accent hover:text-white">← Resource Library</a>
                         <p class="mt-2 text-sm font-semibold uppercase tracking-wide text-slate-300">Videos</p>
                         <h1 class="mt-1 text-2xl font-semibold">Video library</h1>
                         <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
@@ -121,15 +121,15 @@
                         name="search"
                         value="{{ $filters['search'] }}"
                         placeholder="Search videos..."
-                        class="h-10 min-w-56 rounded-lg border-slate-200 bg-white px-3 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                        class="h-10 min-w-56 rounded-lg border-slate-200 bg-white px-3 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                     >
-                    <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">Search</button>
+                    <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white">Search</button>
                 </form>
             </div>
 
             @if ($featured->isNotEmpty() && ! $filters['search'] && ! $activeCategory)
                 <div class="border-b border-slate-100 px-6 py-5">
-                    <h2 class="text-sm font-semibold uppercase tracking-wide text-[#8A6A1F]">Featured videos</h2>
+                    <h2 class="text-sm font-semibold uppercase tracking-wide text-gw-accent-dark">Featured videos</h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                         @foreach ($featured as $video)
                             @include('resources.partials.video-card', ['video' => $video, 'favoriteResourceIds' => $favoriteResourceIds, 'featured' => true])
@@ -141,7 +141,7 @@
             <div class="px-6 py-5">
                 @if ($videos->count() === 0)
                     <div class="py-10 text-center">
-                        <h2 class="text-lg font-semibold text-[#0B1F3A]">No videos found</h2>
+                        <h2 class="text-lg font-semibold text-gw-primary">No videos found</h2>
                         <p class="mt-2 text-sm text-slate-600">
                             @if ($filters['search'] || $activeCategory)
                                 Try clearing filters or browse another category.
@@ -171,7 +171,7 @@
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wide text-violet-700">Now playing</p>
-                        <h2 class="mt-1 text-lg font-semibold text-[#0B1F3A]" x-text="playerData?.title ?? 'Video'"></h2>
+                        <h2 class="mt-1 text-lg font-semibold text-gw-primary" x-text="playerData?.title ?? 'Video'"></h2>
                     </div>
                     <button type="button" class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" x-on:click="closePlayer()">Close</button>
                 </div>

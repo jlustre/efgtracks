@@ -555,7 +555,7 @@ export default function cfmManagement(initial = {}) {
                 return 'bg-emerald-50 text-emerald-700';
             }
             if (score >= 60) {
-                return 'bg-[#FFF9EA] text-[#8A6A1F]';
+                return 'bg-gw-accent-soft text-gw-accent-dark';
             }
             return 'bg-red-50 text-red-700';
         },

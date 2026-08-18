@@ -7,16 +7,16 @@
     @endphp
 
     <section class="cfm-portal-page space-y-6">
-        <div class="overflow-hidden rounded-xl border border-[#C8A24A]/30 bg-gradient-to-br from-[#0B1F3A] via-[#132F55] to-[#0B1F3A] p-5 text-white shadow-lg sm:p-6">
+        <div class="overflow-hidden rounded-xl border border-gw-accent/30 bg-gradient-to-br from-gw-primary via-gw-primary-hover to-gw-primary p-5 text-white shadow-lg sm:p-6">
             <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-8">
                 <div class="min-w-0">
-                    <a href="{{ route('cfm.portal') }}" class="inline-flex items-center gap-1 text-sm text-slate-300 transition hover:text-[#C8A24A]">
+                    <a href="{{ route('cfm.portal') }}" class="inline-flex items-center gap-1 text-sm text-slate-300 transition hover:text-gw-accent">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="m15 18-6-6 6-6" />
                         </svg>
                         Back to CFM Portal
                     </a>
-                    <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Trainee Mentoring Checklist</p>
+                    <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-gw-accent">Trainee Mentoring Checklist</p>
                     <h1 class="mt-1 text-2xl font-semibold sm:text-3xl">{{ $trainee->name }}</h1>
                     <p class="mt-2 max-w-none text-sm leading-snug text-slate-200 lg:pr-4 xl:max-w-3xl">
                         Track mentoring progress across assignment, orientation, licensing, compliance, training, FAP, and graduation.
@@ -48,35 +48,35 @@
         <div class="grid gap-4 lg:grid-cols-3">
             <a
                 href="#cfm-checklist-phases"
-                class="group rounded-xl border border-[#C8A24A]/30 bg-[#FFF9EA] p-5 shadow-sm transition hover:border-[#C8A24A] hover:shadow-md lg:col-span-1"
+                class="group rounded-xl border border-gw-accent/30 bg-gw-accent-soft p-5 shadow-sm transition hover:border-gw-accent hover:shadow-md lg:col-span-1"
             >
                 <div class="flex items-center justify-between">
-                    <p class="text-sm font-semibold text-[#8A6A1F]">Overall Progress</p>
-                    <span class="rounded-full bg-[#C8A24A]/20 px-2.5 py-1 text-xs font-bold text-[#8A6A1F]">{{ $stats['percent'] }}%</span>
+                    <p class="text-sm font-semibold text-gw-accent-dark">Overall Progress</p>
+                    <span class="rounded-full bg-gw-accent/20 px-2.5 py-1 text-xs font-bold text-gw-accent-dark">{{ $stats['percent'] }}%</span>
                 </div>
-                <div class="mt-3 text-3xl font-semibold text-[#0B1F3A]">{{ $stats['completed'] }}/{{ $stats['total'] }}</div>
+                <div class="mt-3 text-3xl font-semibold text-gw-primary">{{ $stats['completed'] }}/{{ $stats['total'] }}</div>
                 <p class="mt-1 text-sm text-slate-600">Items completed</p>
                 <div class="mt-4 h-3 overflow-hidden rounded-full bg-slate-200">
-                    <div class="h-full rounded-full bg-[#C8A24A] transition-all" style="width: {{ $stats['percent'] }}%"></div>
+                    <div class="h-full rounded-full bg-gw-accent transition-all" style="width: {{ $stats['percent'] }}%"></div>
                 </div>
-                <p class="mt-3 text-xs font-semibold text-[#8A6A1F] opacity-0 transition group-hover:opacity-100">Jump to checklist ↓</p>
+                <p class="mt-3 text-xs font-semibold text-gw-accent-dark opacity-0 transition group-hover:opacity-100">Jump to checklist ↓</p>
             </a>
 
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
-                <h2 class="text-sm font-semibold text-[#0B1F3A]">Phase Overview</h2>
+                <h2 class="text-sm font-semibold text-gw-primary">Phase Overview</h2>
                 <div class="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                     @foreach ($phases as $phase)
                         <a
                             href="#cfm-checklist-phase-{{ $phase['phase_number'] }}"
-                            class="group rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 transition hover:border-[#C8A24A] hover:bg-[#FFF9EA]"
+                            class="group rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 transition hover:border-gw-accent hover:bg-gw-accent-soft"
                         >
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-xs font-semibold text-slate-500">Phase {{ $phase['phase_number'] }}</span>
-                                <span class="text-xs font-bold text-[#8A6A1F]">{{ $phase['percent'] }}%</span>
+                                <span class="text-xs font-bold text-gw-accent-dark">{{ $phase['percent'] }}%</span>
                             </div>
-                            <p class="mt-1 line-clamp-2 text-sm text-[#0B1F3A]">{{ $phase['phase_title'] }}</p>
+                            <p class="mt-1 line-clamp-2 text-sm text-gw-primary">{{ $phase['phase_title'] }}</p>
                             <p class="mt-1 text-xs text-slate-500">{{ $phase['completed'] }}/{{ $phase['total'] }} complete</p>
-                            <p class="mt-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-[#8A6A1F] opacity-0 transition group-hover:opacity-100">View phase ↓</p>
+                            <p class="mt-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-gw-accent-dark opacity-0 transition group-hover:opacity-100">View phase ↓</p>
                         </a>
                     @endforeach
                 </div>
@@ -100,10 +100,10 @@
                     >
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="rounded-full bg-[#FFF9EA] px-2.5 py-0.5 text-xs font-bold text-[#8A6A1F]">Phase {{ $phase['phase_number'] }}</span>
+                                <span class="rounded-full bg-gw-accent-soft px-2.5 py-0.5 text-xs font-bold text-gw-accent-dark">Phase {{ $phase['phase_number'] }}</span>
                                 <span class="text-xs font-semibold text-slate-500">{{ $phase['completed'] }}/{{ $phase['total'] }}</span>
                             </div>
-                            <h2 class="mt-2 text-lg font-semibold text-[#0B1F3A]">{{ $phase['phase_title'] }}</h2>
+                            <h2 class="mt-2 text-lg font-semibold text-gw-primary">{{ $phase['phase_title'] }}</h2>
                             @if ($phase['phase_target'])
                                 <p class="mt-1 text-sm text-slate-500">Target: {{ $phase['phase_target'] }}</p>
                             @endif
@@ -111,7 +111,7 @@
                         <div class="flex shrink-0 items-center gap-3">
                             <div class="hidden w-28 sm:block">
                                 <div class="h-2 overflow-hidden rounded-full bg-slate-200">
-                                    <div class="h-full rounded-full bg-[#C8A24A]" style="width: {{ $phase['percent'] }}%"></div>
+                                    <div class="h-full rounded-full bg-gw-accent" style="width: {{ $phase['percent'] }}%"></div>
                                 </div>
                             </div>
                             <svg class="h-5 w-5 text-slate-400 transition-transform" :class="{ 'rotate-180': open }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -124,15 +124,15 @@
                         @foreach ($phase['sections'] as $section)
                             <div class="border-b border-slate-200 last:border-b-0">
                                 <div class="bg-slate-50 px-6 py-3">
-                                    <h3 class="text-sm font-semibold text-[#8A6A1F]">{{ $section['title'] }}</h3>
+                                    <h3 class="text-sm font-semibold text-gw-accent-dark">{{ $section['title'] }}</h3>
                                 </div>
                                 <div>
                                     @foreach ($section['items'] as $item)
                                         @php($checklistRow++)
                                         <div @class([
-                                            'efg-checklist-item grid gap-4 lg:grid-cols-[auto_1fr_auto] lg:items-start',
-                                            'efg-checklist-item--odd' => $checklistRow % 2 === 1,
-                                            'efg-checklist-item--even' => $checklistRow % 2 === 0,
+                                            'gw-checklist-item grid gap-4 lg:grid-cols-[auto_1fr_auto] lg:items-start',
+                                            'gw-checklist-item--odd' => $checklistRow % 2 === 1,
+                                            'gw-checklist-item--even' => $checklistRow % 2 === 0,
                                         ])>
                                             <form
                                                 method="POST"
@@ -146,7 +146,7 @@
                                                     type="checkbox"
                                                     name="completed"
                                                     value="1"
-                                                    class="h-5 w-5 rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]"
+                                                    class="h-5 w-5 rounded border-gray-300 text-gw-accent focus:ring-gw-accent"
                                                     @checked($item['is_completed'])
                                                     onchange="this.form.submit()"
                                                     aria-label="Mark {{ $item['title'] }} as complete"
@@ -155,14 +155,14 @@
 
                                             <div class="min-w-0">
                                                 <div class="flex flex-wrap items-center gap-2">
-                                                    <p class="font-medium {{ $item['is_completed'] ? 'text-slate-400 line-through' : 'text-[#0B1F3A]' }}">
+                                                    <p class="font-medium {{ $item['is_completed'] ? 'text-slate-400 line-through' : 'text-gw-primary' }}">
                                                         {{ $item['title'] }}
                                                     </p>
                                                     @if (! empty($item['description']))
                                                         <x-checklist-description-help :text="$item['description']" />
                                                     @endif
                                                     @if ($item['is_required'])
-                                                        <span class="rounded-full bg-[#FFF9EA] px-2 py-0.5 text-xs font-bold text-[#8A6A1F]">Required</span>
+                                                        <span class="rounded-full bg-gw-accent-soft px-2 py-0.5 text-xs font-bold text-gw-accent-dark">Required</span>
                                                     @endif
                                                     @if (! empty($item['nth_day']))
                                                         <span class="rounded-full bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-700">Day {{ $item['nth_day'] }}</span>
@@ -179,7 +179,7 @@
                                             <div class="lg:text-right">
                                                 @if (! empty($item['action_url']))
                                                     <a href="{{ $item['action_url'] }}"
-                                                        class="mb-2 inline-flex items-center justify-center rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA] px-3 py-1.5 text-xs font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">
+                                                        class="mb-2 inline-flex items-center justify-center rounded-lg border border-gw-accent/40 bg-gw-accent-soft px-3 py-1.5 text-xs font-semibold text-gw-accent-dark transition hover:bg-gw-accent/20">
                                                         {{ $item['action_label'] ?? 'Open' }}
                                                     </a>
                                                 @endif

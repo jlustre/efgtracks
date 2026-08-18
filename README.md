@@ -1,8 +1,8 @@
-# EFGTrack.com Laravel Scaffolding
+# GWTrack.com Laravel Scaffolding
 
-Private TALL stack portal for an Experior Financial Group team.
+Private TALL stack portal for a Greatway Financial Group team.
 
-Target path requested: `C:\laragon2\www\EFGTrack`
+Target path requested: `C:\laragon2\www\GWTrack`
 
 Note: the scaffold was prepared here because write access to `C:\laragon2\www` was not granted in this session.
 
@@ -12,8 +12,8 @@ Laravel 13 is the current target major version for this scaffold and requires PH
 
 ```bash
 cd C:\laragon2\www
-composer create-project laravel/laravel:^13.0 EFGTrack
-cd EFGTrack
+composer create-project laravel/laravel:^13.0 GWTrack
+cd GWTrack
 
 cp .env.example .env
 php artisan key:generate
@@ -22,13 +22,13 @@ php artisan key:generate
 Configure MySQL in `.env`:
 
 ```env
-APP_NAME=EFGTrack
-APP_URL=http://efgtrack.test
+APP_NAME=GWTrack
+APP_URL=http://gwtrack.test
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=efgtrack
+DB_DATABASE=gwtrack
 DB_USERNAME=root
 DB_PASSWORD=
 ```
@@ -188,10 +188,10 @@ Primary relationships:
 
 Invitation and registration rules:
 
-- EFGTrack is invitation-only; public registration without a valid invitation code is blocked.
+- GWTrack is invitation-only; public registration without a valid invitation code is blocked.
 - Each invitation link includes a tracked registration code and sponsor.
 - New members inherit `sponsor_id` from the member tied to the invitation code.
-- Registration requires EFG Associate ID, active Experior Financial Group associate confirmation, and sponsor confirmation.
+- Registration requires GW Associate ID, active Greatway Financial Group associate confirmation, and sponsor confirmation.
 - If the displayed sponsor is incorrect, the invited person should discontinue registration and request the correct invitation link.
 - The system prevents duplicate active invitations for the same email and prevents invitations to already registered emails.
 - Successful registration deactivates the invitation code.
@@ -214,8 +214,8 @@ Roles:
 
 Rank and role distinction:
 
-- Ranks are Experior Financial Group advancement levels.
-- Roles are EFGTrack access and permission groups.
+- Ranks are Greatway Financial Group advancement levels.
+- Roles are GWTrack access and permission groups.
 - ED and above usually carry the `agency-owner` role.
 - SM usually carries the `team-leader` role.
 - CFM can be granted to SFA and above after successful CFM Training completion and approval.

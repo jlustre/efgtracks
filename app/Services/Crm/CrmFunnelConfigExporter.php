@@ -37,7 +37,7 @@ class CrmFunnelConfigExporter
                     'key' => $pipeline->key,
                     'name' => $pipeline->name,
                     'short_name' => $pipeline->short_name,
-                    'color' => $pipeline->color ?: '#0B1F3A',
+                    'color' => $pipeline->color ?: '#2D3E50',
                     'description' => $pipeline->description,
                     'stages' => $stages,
                     'terminal' => $terminal,

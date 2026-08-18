@@ -258,7 +258,7 @@ class TrainingCertificationService
 
     private function generateCertificateNumber(): string
     {
-        $prefix = config('training-academy.certifications.certificate_prefix', 'EFG');
+        $prefix = config('training-academy.certifications.certificate_prefix', 'GW');
         $year = now()->format('Y');
         $sequence = UserTrainingCertification::query()
             ->whereYear('created_at', $year)

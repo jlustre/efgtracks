@@ -25,7 +25,7 @@ class AssociateParticipationAgreementService
             'full_name' => $user->name ?? '',
             'email' => $user->email ?? '',
             'phone' => $profile?->phone ?? '',
-            'associate_id' => $profile?->efg_associate_id ?? '',
+            'associate_id' => $profile?->gw_associate_id ?? '',
             'address' => '',
             'city' => $profile?->city ?? '',
             'state_province' => $profile?->stateProvince?->name ?? $profile?->province ?? '',

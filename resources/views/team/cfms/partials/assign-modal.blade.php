@@ -8,14 +8,14 @@
         <div class="shrink-0 border-b border-slate-200 px-6 py-4">
             <div class="flex items-start justify-between gap-4">
                 <div class="min-w-0">
-                    <h3 class="text-xl font-semibold text-[#0B1F3A]">Assign New Associate to CFM</h3>
+                    <h3 class="text-xl font-semibold text-gw-primary">Assign New Associate to CFM</h3>
                     <p class="mt-1 text-xs text-slate-500">Select the associate first — only CFMs licensed in that province or state will appear. External hierarchy assignments may require approval.</p>
                 </div>
-                <button type="button" @click="showAssignModal = false" class="shrink-0 text-2xl leading-none text-slate-400 hover:text-[#0B1F3A]">&times;</button>
+                <button type="button" @click="showAssignModal = false" class="shrink-0 text-2xl leading-none text-slate-400 hover:text-gw-primary">&times;</button>
             </div>
 
-            <div x-show="selectedCfm" class="mt-4 rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA] p-3 text-xs text-slate-700">
-                <p class="font-semibold text-[#0B1F3A]" x-text="selectedCfm?.name"></p>
+            <div x-show="selectedCfm" class="mt-4 rounded-lg border border-gw-accent/30 bg-gw-accent-soft p-3 text-xs text-slate-700">
+                <p class="font-semibold text-gw-primary" x-text="selectedCfm?.name"></p>
                 <p x-text="'Load: ' + selectedCfm?.activeApprentices + '/' + selectedCfm?.maxApprentices + ' · ' + selectedCfm?.recommendationBand"></p>
             </div>
         </div>
@@ -31,7 +31,7 @@
                         x-model="assignAssociateId"
                         @change="onAssignAssociateChange()"
                         required
-                        class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                        class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                     >
                         <option value="">Select new associate</option>
                         <template x-for="a in assignableAssociates" :key="'assign-a-' + a.id">
@@ -56,7 +56,7 @@
                         name="cfm_id"
                         x-model="assignCfmId"
                         required
-                        class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                        class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                     >
                         <option value="">Select CFM</option>
                         <template x-for="cfm in assignableCfmsForSelectedAssociate" :key="'assign-cfm-' + cfm.id">
@@ -71,29 +71,29 @@
                     </p>
                 </div>
 
-                <input type="text" name="reason" x-model="assignForm.reason" value="{{ old('reason') }}" placeholder="Assignment reason" class="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <input type="text" name="reason" x-model="assignForm.reason" value="{{ old('reason') }}" placeholder="Assignment reason" class="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
 
                 <div class="grid grid-cols-2 gap-3">
-                    <input type="date" name="start_date" x-model="assignForm.startDate" value="{{ old('start_date') }}" class="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
-                    <input type="date" name="end_date" x-model="assignForm.endDate" value="{{ old('end_date') }}" class="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                    <input type="date" name="start_date" x-model="assignForm.startDate" value="{{ old('start_date') }}" class="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                    <input type="date" name="end_date" x-model="assignForm.endDate" value="{{ old('end_date') }}" class="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                 </div>
 
-                <textarea name="notes" x-model="assignForm.notes" placeholder="Notes" rows="2" class="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">{{ old('notes') }}</textarea>
+                <textarea name="notes" x-model="assignForm.notes" placeholder="Notes" rows="2" class="block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">{{ old('notes') }}</textarea>
 
                 <div class="flex flex-wrap gap-4 text-sm text-slate-700">
                     <label class="flex items-center gap-2">
                         <input type="hidden" name="notify_cfm" value="0">
-                        <input type="checkbox" name="notify_cfm" value="1" x-model="assignForm.notifyCfm" class="rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]" @checked(old('notify_cfm', true))>
+                        <input type="checkbox" name="notify_cfm" value="1" x-model="assignForm.notifyCfm" class="rounded border-gray-300 text-gw-accent focus:ring-gw-accent" @checked(old('notify_cfm', true))>
                         Notify CFM
                     </label>
                     <label class="flex items-center gap-2">
                         <input type="hidden" name="notify_associate" value="0">
-                        <input type="checkbox" name="notify_associate" value="1" x-model="assignForm.notifyAssociate" class="rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]" @checked(old('notify_associate', true))>
+                        <input type="checkbox" name="notify_associate" value="1" x-model="assignForm.notifyAssociate" class="rounded border-gray-300 text-gw-accent focus:ring-gw-accent" @checked(old('notify_associate', true))>
                         Notify associate
                     </label>
                     <label class="flex items-center gap-2">
                         <input type="hidden" name="require_cfm_approval" value="0">
-                        <input type="checkbox" name="require_cfm_approval" value="1" x-model="assignForm.requireApproval" class="rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]" @checked(old('require_cfm_approval', true))>
+                        <input type="checkbox" name="require_cfm_approval" value="1" x-model="assignForm.requireApproval" class="rounded border-gray-300 text-gw-accent focus:ring-gw-accent" @checked(old('require_cfm_approval', true))>
                         Require CFM confirmation
                     </label>
                 </div>
@@ -110,10 +110,10 @@
             </div>
 
             <div class="flex shrink-0 gap-3 border-t border-slate-200 px-6 py-4">
-                <button type="button" @click="showAssignModal = false" class="flex-1 rounded-lg border border-slate-300 py-2.5 text-sm font-semibold text-[#0B1F3A] transition hover:bg-slate-50">Cancel</button>
+                <button type="button" @click="showAssignModal = false" class="flex-1 rounded-lg border border-slate-300 py-2.5 text-sm font-semibold text-gw-primary transition hover:bg-slate-50">Cancel</button>
                 <button
                     type="submit"
-                    class="flex-1 rounded-lg bg-[#C8A24A] py-2.5 font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F] disabled:cursor-not-allowed disabled:opacity-50"
+                    class="flex-1 rounded-lg bg-gw-accent py-2.5 font-bold text-gw-primary transition hover:bg-gw-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
                     :disabled="! canSubmitAssignment"
                 >
                     Submit Assignment

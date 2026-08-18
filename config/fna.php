@@ -152,9 +152,9 @@ return [
     'review_sla_hours' => 48,
 
     'analytics_chart_colors' => [
-        'primary' => '#C8A24A',
-        'secondary' => '#0B1F3A',
-        'accent' => '#8A6A1F',
+        'primary' => '#84BB41',
+        'secondary' => '#2D3E50',
+        'accent' => '#74A539',
         'track' => '#E2E8F0',
     ],
 

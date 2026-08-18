@@ -9,17 +9,17 @@
         aria-labelledby="my-tasks-modal-title"
         @if (! $show) aria-hidden="true" @endif
     >
-        <div class="absolute inset-0 bg-[#0B1F3A]/60" wire:click="close"></div>
+        <div class="absolute inset-0 bg-gw-primary/60" wire:click="close"></div>
 
         <div @class([
-            'relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-[#C8A24A]/40 bg-white shadow-xl',
+            'relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-gw-accent/40 bg-white shadow-xl',
             'h-[92vh]' => ($tasks['count'] ?? 0) > 6 || $showCreateForm || (($assignedByMe['items'] ?? []) !== []),
             'max-h-[72vh]' => ($tasks['count'] ?? 0) <= 6 && ! $showCreateForm && (($assignedByMe['items'] ?? []) === []),
         ])>
             <div class="border-b border-[#0F766E]/40 bg-gradient-to-br from-[#071B33] via-[#0B3A67] to-[#0F766E] px-5 py-3 text-white">
                 <div class="flex items-start justify-between gap-4">
                     <div class="min-w-0">
-                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">My Tasks</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">My Tasks</p>
                         <h3 id="my-tasks-modal-title" class="mt-0.5 text-base font-semibold">Assigned to me</h3>
                         <p class="mt-0.5 text-xs text-slate-300">
                             {{ $tasks['count'] }} open task{{ $tasks['count'] === 1 ? '' : 's' }} waiting on you — from teammates, workflows, and system queues.
@@ -56,13 +56,13 @@
                                 wire:focus="openAssigneePicker"
                                 autocomplete="off"
                                 placeholder="Search member"
-                                class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                                class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                             >
                             @if ($assigneePickerOpen && strlen(trim($assigneeSearch)) >= 3)
                                 <ul class="absolute z-20 mt-1 max-h-44 w-full overflow-y-auto rounded-md border border-slate-300 bg-white py-1 shadow-lg">
                                     @forelse ($assigneeOptions as $assignee)
                                         <li wire:key="my-task-assignee-{{ $assignee->id }}">
-                                            <button type="button" wire:click="selectAssignee({{ $assignee->id }})" class="flex w-full flex-col px-3 py-2 text-left text-xs text-[#0B1F3A] hover:bg-[#FFF9EA]">
+                                            <button type="button" wire:click="selectAssignee({{ $assignee->id }})" class="flex w-full flex-col px-3 py-2 text-left text-xs text-gw-primary hover:bg-gw-accent-soft">
                                                 <span class="font-semibold">{{ $assignee->name }}</span>
                                                 <span class="text-[11px] text-slate-500">{{ $assignee->email }}</span>
                                             </button>
@@ -77,7 +77,7 @@
 
                         <div class="lg:col-span-3">
                             <label for="my-task-category" class="block text-[11px] font-bold uppercase tracking-wide text-slate-500">Category</label>
-                            <select id="my-task-category" wire:model.live="taskCategorySelection" class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                            <select id="my-task-category" wire:model.live="taskCategorySelection" class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                                 <option value="">Select category</option>
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -89,7 +89,7 @@
                                     type="text"
                                     wire:model="newCategoryName"
                                     placeholder="New category name"
-                                    class="mt-2 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                                    class="mt-2 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                                 >
                             @endif
                             @error('taskCategorySelection') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
@@ -102,7 +102,7 @@
                                 id="my-task-template"
                                 wire:model.live="taskTemplateSelection"
                                 @disabled(! $taskCategorySelection)
-                                class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A] disabled:cursor-not-allowed disabled:bg-slate-100"
+                                class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent disabled:cursor-not-allowed disabled:bg-slate-100"
                             >
                                 <option value="">{{ $taskCategorySelection ? 'Select task template' : 'Select a category first' }}</option>
                                 @foreach ($libraryTasks as $libraryTask)
@@ -115,7 +115,7 @@
                                     type="text"
                                     wire:model="newTaskTemplateTitle"
                                     placeholder="New task title"
-                                    class="mt-2 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                                    class="mt-2 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                                 >
                             @endif
                             @error('taskTemplateSelection') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
@@ -124,7 +124,7 @@
 
                         <div class="lg:col-span-2">
                             <label for="my-task-priority" class="block text-[11px] font-bold uppercase tracking-wide text-slate-500">Priority</label>
-                            <select id="my-task-priority" wire:model="priority" class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                            <select id="my-task-priority" wire:model="priority" class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                                 @foreach ($priorities as $value => $label)
                                     <option value="{{ $value }}">{{ $label }}</option>
                                 @endforeach
@@ -133,7 +133,7 @@
 
                         <div class="lg:col-span-2">
                             <label for="my-task-due-date" class="block text-[11px] font-bold uppercase tracking-wide text-slate-500">Due date</label>
-                            <input id="my-task-due-date" type="date" wire:model="dueDate" class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                            <input id="my-task-due-date" type="date" wire:model="dueDate" class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                             @error('dueDate') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
 
@@ -146,7 +146,7 @@
                                 wire:focus="openRelatedPersonPicker"
                                 autocomplete="off"
                                 placeholder="Search prospect, client, or member"
-                                class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                                class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                             >
                             @if ($relatedPersonPickerOpen && strlen(trim($relatedPersonSearch)) >= 3)
                                 <ul class="absolute z-20 mt-1 max-h-44 w-full overflow-y-auto rounded-md border border-slate-300 bg-white py-1 shadow-lg">
@@ -155,7 +155,7 @@
                                             <button
                                                 type="button"
                                                 wire:click="selectRelatedPerson(@js($person->label))"
-                                                class="flex w-full flex-col px-3 py-2 text-left text-xs text-[#0B1F3A] hover:bg-[#FFF9EA]"
+                                                class="flex w-full flex-col px-3 py-2 text-left text-xs text-gw-primary hover:bg-gw-accent-soft"
                                             >
                                                 <span class="font-semibold">{{ $person->label }}</span>
                                                 <span class="text-[11px] text-slate-500">{{ $person->subtitle }}@if ($person->meta) · {{ $person->meta }}@endif</span>
@@ -171,7 +171,7 @@
 
                         <div class="lg:col-span-4">
                             <label for="my-task-related-module" class="block text-[11px] font-bold uppercase tracking-wide text-slate-500">Related module</label>
-                            <select id="my-task-related-module" wire:model.live="relatedModuleSelection" class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                            <select id="my-task-related-module" wire:model.live="relatedModuleSelection" class="mt-1 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                                 <option value="">Select module</option>
                                 @foreach ($relatedModules as $module)
                                     <option value="{{ $module }}">{{ $module }}</option>
@@ -183,7 +183,7 @@
                                     type="text"
                                     wire:model="relatedModuleOther"
                                     placeholder="Custom module name"
-                                    class="mt-2 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                                    class="mt-2 h-9 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                                 >
                             @endif
                             @error('relatedModuleSelection') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
@@ -192,7 +192,7 @@
 
                         <div class="lg:col-span-9">
                             <label for="my-task-notes" class="block text-[11px] font-bold uppercase tracking-wide text-slate-500">Notes</label>
-                            <textarea id="my-task-notes" wire:model="additionalNotes" rows="2" placeholder="Optional context or instructions" class="mt-1 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"></textarea>
+                            <textarea id="my-task-notes" wire:model="additionalNotes" rows="2" placeholder="Optional context or instructions" class="mt-1 w-full rounded-md border-slate-300 text-xs shadow-sm focus:border-gw-accent focus:ring-gw-accent"></textarea>
                             @error('additionalNotes') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
 
@@ -207,7 +207,7 @@
 
                     @if (filled($selectedTaskDescription))
                         <div class="border-t border-slate-200 px-4 py-2 text-xs text-slate-600">
-                            <span class="font-semibold text-[#0B1F3A]">Template:</span> {{ $selectedTaskDescription }}
+                            <span class="font-semibold text-gw-primary">Template:</span> {{ $selectedTaskDescription }}
                         </div>
                     @endif
                 </form>
@@ -226,7 +226,7 @@
                         @class([
                             'mb-2 rounded-md border px-3 py-2 transition',
                             ($task['highlight'] ?? false)
-                                ? 'border-[#C8A24A]/50 bg-[#FFFDF5]'
+                                ? 'border-gw-accent/50 bg-[#FFFDF5]'
                                 : 'border-slate-200 bg-white',
                         ])
                     >
@@ -237,7 +237,7 @@
                                         type="checkbox"
                                         wire:click="completeTask({{ $task['id'] }})"
                                         wire:confirm="Mark this task complete?"
-                                        class="h-4 w-4 rounded border-slate-300 text-[#0B1F3A] focus:ring-[#C8A24A]"
+                                        class="h-4 w-4 rounded border-slate-300 text-gw-primary focus:ring-gw-accent"
                                         aria-label="Mark {{ $task['title'] ?? 'task' }} complete"
                                     >
                                 @else
@@ -253,7 +253,7 @@
 
                             <div class="min-w-0">
                                 <div class="flex min-w-0 items-center gap-2">
-                                    <p class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $task['title'] ?? 'Untitled task' }}</p>
+                                    <p class="truncate text-sm font-semibold text-gw-primary">{{ $task['title'] ?? 'Untitled task' }}</p>
                                     @if (filled($task['category'] ?? null))
                                         <span @class([
                                             'hidden shrink-0 rounded-full border px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-wide sm:inline-flex',
@@ -272,7 +272,7 @@
                                     @if (filled($task['badge'] ?? null))
                                         <span @class([
                                             'rounded-full px-1.5 py-0.5 font-semibold uppercase tracking-wide',
-                                            ($task['highlight'] ?? false) ? 'bg-[#FFF9EA] text-[#8A6A1F]' : 'bg-slate-100 text-slate-600',
+                                            ($task['highlight'] ?? false) ? 'bg-gw-accent-soft text-gw-accent-dark' : 'bg-slate-100 text-slate-600',
                                         ])>{{ $task['badge'] }}</span>
                                     @endif
                                 </div>
@@ -304,7 +304,7 @@
                     </div>
                 @empty
                     <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center">
-                        <p class="text-sm font-semibold text-[#0B1F3A]">You are all caught up</p>
+                        <p class="text-sm font-semibold text-gw-primary">You are all caught up</p>
                         <p class="mt-1 text-xs text-slate-500">When someone assigns a task to you, it will show up in this list with who sent it.</p>
                     </div>
                 @endforelse

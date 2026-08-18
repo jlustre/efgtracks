@@ -23,7 +23,7 @@
 
 <section {{ $attributes->merge(['class' => $sectionClass]) }}>
     <header class="{{ $headerClass }}">
-        <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#0B1F3A]">{{ $title }}</h3>
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-gw-primary">{{ $title }}</h3>
         @if ($description)
             <p class="mt-0.5 text-[11px] leading-tight text-slate-500">{{ $description }}</p>
         @endif

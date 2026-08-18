@@ -4,12 +4,12 @@
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Training Academy</p>
-                <h2 class="mt-1 text-xl font-semibold text-[#0B1F3A]">{{ $center['title'] }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Training Academy</p>
+                <h2 class="mt-1 text-xl font-semibold text-gw-primary">{{ $center['title'] }}</h2>
                 <p class="mt-2 max-w-3xl text-sm text-slate-600">{{ $center['description'] }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <a href="{{ $center['member_profile_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:border-[#C8A24A] hover:bg-[#FFF9EA]">View profile</a>
+                <a href="{{ $center['member_profile_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-gw-primary hover:border-gw-accent hover:bg-gw-accent-soft">View profile</a>
             </div>
         </div>
     </div>
@@ -22,7 +22,7 @@
                 theme="gold"
             />
             <div class="h-2 w-full rounded-full bg-slate-200">
-                <div class="h-2 rounded-full bg-[#C8A24A]" style="width: {{ min(100, (int) ($center['stats']['lesson_completion_percent'] ?? 0)) }}%"></div>
+                <div class="h-2 rounded-full bg-gw-accent" style="width: {{ min(100, (int) ($center['stats']['lesson_completion_percent'] ?? 0)) }}%"></div>
             </div>
         </div>
         @foreach (collect($center['stats']['cards'] ?? [])->take(2) as $index => $card)
@@ -47,7 +47,7 @@
                         <li wire:key="assignment-{{ $assignment['id'] }}" class="px-5 py-4">
                             <div class="flex items-start justify-between gap-3">
                                 <div>
-                                    <p class="font-semibold text-[#0B1F3A]">{{ $assignment['title'] }}</p>
+                                    <p class="font-semibold text-gw-primary">{{ $assignment['title'] }}</p>
                                     <p class="mt-1 text-xs text-slate-500">{{ $assignment['category'] }} · Assigned by {{ $assignment['assigned_by'] }}</p>
                                 </div>
                                 <div class="text-right">
@@ -78,11 +78,11 @@
                         <li wire:key="module-{{ $loop->index }}" class="px-5 py-4">
                             <div class="flex items-center justify-between gap-3">
                                 <div>
-                                    <p class="font-semibold text-[#0B1F3A]">{{ $module['title'] }}</p>
+                                    <p class="font-semibold text-gw-primary">{{ $module['title'] }}</p>
                                     <p class="mt-1 text-xs text-slate-500">{{ $module['category'] }}</p>
                                 </div>
                                 <div class="text-right">
-                                    <p class="text-sm font-bold text-[#8A6A1F]">{{ $module['progress'] }}%</p>
+                                    <p class="text-sm font-bold text-gw-accent-dark">{{ $module['progress'] }}%</p>
                                     <p class="text-xs text-slate-500">{{ $module['completed'] }}/{{ $module['total'] }} lessons</p>
                                 </div>
                             </div>
@@ -105,7 +105,7 @@
                     @foreach ($center['recent_progress'] as $row)
                         <li class="flex items-center justify-between px-5 py-3 text-sm">
                             <div>
-                                <p class="font-medium text-[#0B1F3A]">{{ $row['lesson'] }}</p>
+                                <p class="font-medium text-gw-primary">{{ $row['lesson'] }}</p>
                                 <p class="text-xs text-slate-500">{{ $row['module'] }}</p>
                             </div>
                             <span class="text-xs text-slate-500">{{ $row['updated_at'] }}</span>
@@ -125,7 +125,7 @@
                 <ul class="divide-y divide-slate-200">
                     @foreach ($center['certifications'] as $cert)
                         <li class="flex items-center justify-between px-5 py-3 text-sm">
-                            <span class="font-medium text-[#0B1F3A]">{{ $cert['name'] }}</span>
+                            <span class="font-medium text-gw-primary">{{ $cert['name'] }}</span>
                             <span class="text-xs text-slate-500">{{ $cert['issued_at'] }}</span>
                         </li>
                     @endforeach

@@ -39,8 +39,8 @@ class ProfileCompletionField extends Model
             'country_id' => ['label' => 'Country', 'source' => 'profile'],
             'timezone_id' => ['label' => 'Timezone', 'source' => 'profile'],
             'best_contact_time' => ['label' => 'Best contact time', 'source' => 'profile'],
-            'efg_associate_id' => ['label' => 'EFG associate ID', 'source' => 'profile'],
-            'efg_invite_link' => ['label' => 'EFG invite link', 'source' => 'profile'],
+            'gw_associate_id' => ['label' => 'GW associate ID', 'source' => 'profile'],
+            'gw_invite_link' => ['label' => 'GW invite link', 'source' => 'profile'],
             'bio' => ['label' => 'Member bio', 'source' => 'profile'],
             'profile_photo_path' => ['label' => 'Profile photo', 'source' => 'profile'],
         ];

@@ -32,6 +32,8 @@
 
         'profile' => 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
 
+        'team' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+
         default => 'M13 7l5 5m0 0l-5 5m5-5H6',
 
     };
@@ -41,7 +43,7 @@
     $themeFor = fn (string $icon): array => match ($icon) {
 
         'tasks' => [
-            'card' => 'group flex w-full items-center gap-2 rounded-md border border-[#0F766E]/50 bg-gradient-to-br from-[#071B33] via-[#0B3A67] to-[#0F766E] px-3 py-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#C8A24A] hover:shadow-md',
+            'card' => 'group flex w-full items-center gap-2 rounded-md border border-[#0F766E]/50 bg-gradient-to-br from-[#071B33] via-[#0B3A67] to-[#0F766E] px-3 py-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-gw-accent hover:shadow-md',
             'icon' => 'bg-white/12 text-[#A7F3D0] group-hover:bg-white/20',
             'label' => 'text-white',
             'description' => 'text-cyan-50/85',
@@ -124,8 +126,15 @@
             'description' => 'text-slate-50/85',
         ],
 
+        'team' => [
+            'card' => 'group flex w-full items-center gap-2 rounded-md border border-gw-accent/50 bg-gradient-to-br from-gw-primary via-[#243846] to-[#3d5a40] px-3 py-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-gw-accent hover:shadow-md',
+            'icon' => 'bg-white/12 text-gw-accent group-hover:bg-white/20',
+            'label' => 'text-white',
+            'description' => 'text-slate-50/85',
+        ],
+
         default => [
-            'card' => 'group flex w-full items-center gap-2 rounded-md border border-[#0B1F3A]/50 bg-gradient-to-br from-[#0B1F3A] via-[#132a4d] to-[#334155] px-3 py-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#C8A24A] hover:shadow-md',
+            'card' => 'group flex w-full items-center gap-2 rounded-md border border-gw-primary/50 bg-gradient-to-br from-gw-primary via-[#132a4d] to-[#334155] px-3 py-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-gw-accent hover:shadow-md',
             'icon' => 'bg-white/12 text-[#FDE68A] group-hover:bg-white/20',
             'label' => 'text-white',
             'description' => 'text-slate-50/85',

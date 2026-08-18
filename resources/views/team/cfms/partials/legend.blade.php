@@ -1,5 +1,5 @@
 <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-    <h3 class="text-sm font-semibold text-[#0B1F3A]">Legend</h3>
+    <h3 class="text-sm font-semibold text-gw-primary">Legend</h3>
     <div class="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
         <div>
             <p class="mb-2 font-semibold uppercase tracking-wide text-slate-500">Workload</p>
@@ -29,7 +29,7 @@
             <p class="mb-2 font-semibold uppercase tracking-wide text-slate-500">Score</p>
             <div class="space-y-1.5 text-slate-600">
                 <div><span class="rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700">80+</span> Excellent</div>
-                <div><span class="rounded-full bg-[#FFF9EA] px-2 py-0.5 font-semibold text-[#8A6A1F]">60–79</span> Good</div>
+                <div><span class="rounded-full bg-gw-accent-soft px-2 py-0.5 font-semibold text-gw-accent-dark">60–79</span> Good</div>
                 <div><span class="rounded-full bg-red-50 px-2 py-0.5 font-semibold text-red-700">&lt;60</span> Review</div>
             </div>
         </div>

@@ -3,14 +3,14 @@
     $quote = $home['daily_quote'] ?? null;
 @endphp
 
-<section class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-[#0B1F3A] via-[#0B1F3A] to-[#132d52] text-white shadow-sm">
+<section class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-gw-primary via-gw-primary to-[#132d52] text-white shadow-sm">
     <div class="px-6 py-6 lg:px-8">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div class="flex items-start gap-4">
                 <x-user-avatar :user="$user" size="lg" class="border-white/20 bg-white/10" />
 
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Welcome Message</p>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Welcome Message</p>
                     <h1 class="mt-1 text-2xl font-semibold lg:text-3xl">{{ $welcome['headline'] ?? 'Welcome back.' }}</h1>
                     <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-200">{{ $welcome['message'] ?? '' }}</p>
 
@@ -19,7 +19,7 @@
                             <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold">{{ $welcome['rank'] }}</span>
                         @endif
                         @if (filled($welcome['team'] ?? null))
-                            <span class="rounded-full border border-[#C8A24A]/40 bg-[#C8A24A]/10 px-3 py-1 text-xs font-semibold text-[#F7E8B8]">{{ $welcome['team'] }}</span>
+                            <span class="rounded-full border border-gw-accent/40 bg-gw-accent/10 px-3 py-1 text-xs font-semibold text-gw-accent-muted">{{ $welcome['team'] }}</span>
                         @endif
                     </div>
                 </div>
@@ -45,13 +45,13 @@
                     }"
                 >
                     <div class="flex items-center justify-between gap-3">
-                        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Daily Quote</p>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Daily Quote</p>
                         <template x-if="quotes.length > 1">
                             <div class="flex items-center gap-1">
                                 <button
                                     type="button"
                                     x-on:click="prev()"
-                                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 transition hover:border-[#C8A24A]/60 hover:bg-[#C8A24A]/15 hover:text-white"
+                                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 transition hover:border-gw-accent/60 hover:bg-gw-accent/15 hover:text-white"
                                     aria-label="Previous quote"
                                     title="Previous quote"
                                 >
@@ -63,7 +63,7 @@
                                 <button
                                     type="button"
                                     x-on:click="next()"
-                                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 transition hover:border-[#C8A24A]/60 hover:bg-[#C8A24A]/15 hover:text-white"
+                                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/5 text-slate-200 transition hover:border-gw-accent/60 hover:bg-gw-accent/15 hover:text-white"
                                     aria-label="Next quote"
                                     title="Next quote"
                                 >

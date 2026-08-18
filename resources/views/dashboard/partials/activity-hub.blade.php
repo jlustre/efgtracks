@@ -11,8 +11,8 @@
 
 <section>
     <div class="mb-4">
-        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Daily Activity</p>
-        <h2 class="text-lg font-semibold text-[#0B1F3A]">Tasks, Meetings & Communications</h2>
+        <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Daily Activity</p>
+        <h2 class="text-lg font-semibold text-gw-primary">Tasks, Meetings & Communications</h2>
         <p class="mt-1 text-sm text-slate-500">Live tasks, phone calls, meetings, calendar events, notifications, and messages from your account.</p>
     </div>
 

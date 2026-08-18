@@ -30,7 +30,10 @@ class ChecklistSeeder extends Seeder
                 'checklist_type_id' => $this->typeId($typeCode),
                 'title' => $title,
             ],
-            array_merge(['is_active' => true], $attributes),
+            array_merge([
+                'is_active' => true,
+                'requires_confirmation' => true,
+            ], $attributes),
         );
     }
 
@@ -40,7 +43,7 @@ class ChecklistSeeder extends Seeder
           0 => 
           [
             'title' => 'Email Verified',
-            'description' => 'Check your email to find your EFGTrack verification link and click it.',
+            'description' => 'Check your email to find your GWTrack verification link and click it.',
             'sort_order' => 5,
             'nth_day' => 1,
             'is_required' => true,
@@ -48,8 +51,8 @@ class ChecklistSeeder extends Seeder
           ],
           1 => 
           [
-            'title' => 'First EFGTrack Login Successful',
-            'description' => 'After email verification, try to login using your EFGTrack credentials (email and password) and check this item upon successful login.',
+            'title' => 'First GWTrack Login Successful',
+            'description' => 'After email verification, try to login using your GWTrack credentials (email and password) and check this item upon successful login.',
             'sort_order' => 8,
             'nth_day' => 1,
             'is_required' => true,
@@ -58,7 +61,7 @@ class ChecklistSeeder extends Seeder
           2 => 
           [
             'title' => 'Complete Member Profile',
-            'description' => 'Add contact details, location, phone number, time zone, EFG Associate ID, and basic profile information.',
+            'description' => 'Add contact details, location, phone number, time zone, GW Associate ID, and basic profile information.',
             'sort_order' => 10,
             'nth_day' => 1,
             'is_required' => true,
@@ -75,7 +78,7 @@ class ChecklistSeeder extends Seeder
           ],
           4 => 
           [
-            'title' => 'Watch EFGTrack Welcome Orientation',
+            'title' => 'Watch GWTrack Welcome Orientation',
             'description' => 'Review the portal purpose, dashboard, trackers, resources, communications, and team visibility areas.',
             'sort_order' => 30,
             'nth_day' => 3,
@@ -157,7 +160,7 @@ class ChecklistSeeder extends Seeder
           13 => 
           [
             'title' => 'Complete Starter Training Module',
-            'description' => 'Finish the first training module covering Experior basics, field expectations, products, and client conversations.',
+            'description' => 'Finish the first training module covering Greatway basics, field expectations, products, and client conversations.',
             'sort_order' => 100,
             'nth_day' => 10,
             'is_required' => true,
@@ -212,10 +215,10 @@ class ChecklistSeeder extends Seeder
 
         $responsibleParties =         [
           'Email Verified' => 'Self',
-          'First EFGTrack Login Successful' => 'Self',
+          'First GWTrack Login Successful' => 'Self',
           'Complete Member Profile' => 'Self',
           'Confirm Sponsor And Team Placement' => 'SP, AO',
-          'Watch EFGTrack Welcome Orientation' => 'Self, SP',
+          'Watch GWTrack Welcome Orientation' => 'Self, SP',
           'Join Primary Team Communication Channels' => 'Self, SP',
           'Schedule Sponsor Welcome Call' => 'Self, SP',
           'Receive Certified Field Mentor Assignment' => 'SP, AO',
@@ -234,10 +237,10 @@ class ChecklistSeeder extends Seeder
 
         $notifiedParties =         [
           'Email Verified' => 'SP, TR',
-          'First EFGTrack Login Successful' => 'SP, TR',
+          'First GWTrack Login Successful' => 'SP, TR',
           'Complete Member Profile' => 'SP',
           'Confirm Sponsor And Team Placement' => 'SP, AO, TL',
-          'Watch EFGTrack Welcome Orientation' => 'SP',
+          'Watch GWTrack Welcome Orientation' => 'SP',
           'Join Primary Team Communication Channels' => 'SP, TL',
           'Schedule Sponsor Welcome Call' => 'SP',
           'Receive Certified Field Mentor Assignment' => 'SP, CFM, AO',
@@ -262,6 +265,7 @@ class ChecklistSeeder extends Seeder
                 'responsible_parties' => $responsibleParties[$step['title']] ?? 'Self',
                 'notified_parties' => $notifiedParties[$step['title']] ?? null,
                 'is_required' => $step['is_required'],
+                'requires_confirmation' => $step['requires_confirmation'] ?? true,
                 'country' => $step['country'],
             ]);
         }
@@ -416,6 +420,7 @@ class ChecklistSeeder extends Seeder
                 'responsible_parties' => $responsibleParties[$step['title']] ?? 'Self',
                 'notified_parties' => $notifiedParties[$step['title']] ?? null,
                 'is_required' => $step['is_required'],
+                'requires_confirmation' => $step['requires_confirmation'] ?? true,
             ]);
         }
     }
@@ -582,6 +587,7 @@ class ChecklistSeeder extends Seeder
                 'responsible_parties' => $responsibleParties[$step['title']] ?? 'Self',
                 'notified_parties' => $notifiedParties[$step['title']] ?? null,
                 'is_required' => $step['is_required'],
+                'requires_confirmation' => $step['requires_confirmation'] ?? true,
             ]);
         }
     }
@@ -715,6 +721,7 @@ class ChecklistSeeder extends Seeder
                 'responsible_parties' => $responsibleParties[$step['title']] ?? 'Self',
                 'notified_parties' => $notifiedParties[$step['title']] ?? null,
                 'is_required' => $step['is_required'],
+                'requires_confirmation' => $step['requires_confirmation'] ?? true,
             ]);
         }
     }
@@ -741,6 +748,7 @@ class ChecklistSeeder extends Seeder
                             'section_title' => $sectionTitle,
                             'sort_order' => $sortOrder,
                             'is_required' => true,
+                            'requires_confirmation' => true,
                             'is_active' => true,
                         ],
                     );

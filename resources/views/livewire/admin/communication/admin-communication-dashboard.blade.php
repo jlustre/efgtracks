@@ -31,12 +31,12 @@
     </div>
 
     <div class="grid gap-6 lg:grid-cols-2">
-        <div class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-[#0B1F3A]">Top announcements</h2>
+        <div class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-gw-primary">Top announcements</h2>
             <ul class="mt-4 space-y-2 text-sm text-slate-700">
                 @forelse ($topAnnouncements as $row)
                     <li class="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2">
-                        <a href="{{ route('communications.show', $row['slug']) }}" class="font-medium text-[#0B1F3A] hover:text-[#8A6A1F]">{{ $row['title'] }}</a>
+                        <a href="{{ route('communications.show', $row['slug']) }}" class="font-medium text-gw-primary hover:text-gw-accent-dark">{{ $row['title'] }}</a>
                         <span class="shrink-0 text-xs text-slate-500">{{ number_format($row['views']) }} views · {{ number_format($row['engagement']) }} engaged</span>
                     </li>
                 @empty
@@ -45,8 +45,8 @@
             </ul>
         </div>
 
-        <div class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-[#0B1F3A]">Engagement trend (14d)</h2>
+        <div class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-gw-primary">Engagement trend (14d)</h2>
             <ul class="mt-4 space-y-2 text-sm text-slate-700">
                 @forelse ($trend as $row)
                     <li class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
@@ -60,21 +60,21 @@
         </div>
     </div>
 
-    <div class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
+    <div class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-[#0B1F3A]">Recent broadcasts</h2>
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-gw-primary">Recent broadcasts</h2>
             @can('send broadcast')
-                <a href="{{ route('admin.communications.broadcasts') }}" class="text-sm font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">Send broadcast →</a>
+                <a href="{{ route('admin.communications.broadcasts') }}" class="text-sm font-semibold text-gw-accent-dark hover:text-gw-primary">Send broadcast →</a>
             @endcan
         </div>
         <ul class="mt-4 space-y-2 text-sm text-slate-700">
             @forelse ($recentBroadcasts as $broadcast)
                 <li class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2">
                     <div>
-                        <p class="font-medium text-[#0B1F3A]">{{ $broadcast->title }}</p>
+                        <p class="font-medium text-gw-primary">{{ $broadcast->title }}</p>
                         <p class="text-xs text-slate-500">By {{ $broadcast->sender?->name ?? 'System' }} · {{ $broadcast->sent_at?->diffForHumans() }}</p>
                     </div>
-                    <span class="text-xs font-semibold text-[#8A6A1F]">{{ number_format($broadcast->recipient_count) }} recipients</span>
+                    <span class="text-xs font-semibold text-gw-accent-dark">{{ number_format($broadcast->recipient_count) }} recipients</span>
                 </li>
             @empty
                 <li class="text-slate-500">No broadcasts sent yet.</li>

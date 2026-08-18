@@ -51,9 +51,9 @@ class ProfileTest extends TestCase
             ->assertSee('Recruits', false)
             ->assertSee('Annual Premium', false)
             ->assertSee('Checklists', false)
-            ->assertSee('EFG Details', false)
-            ->assertSee('Experior invite URL', false)
-            ->assertSee('Save EFG Details', false)
+            ->assertSee('GW Details', false)
+            ->assertSee('Greatway invite URL', false)
+            ->assertSee('Save GW Details', false)
             ->assertSee('Profile Completion', false)
             ->assertSee('Profile Tracking', false);
     }
@@ -107,7 +107,7 @@ class ProfileTest extends TestCase
             ->assertOk()
             ->assertSee('Profile Completion', false)
             ->assertSee('Still needed', false)
-            ->assertSee('EFG associate ID', false)
+            ->assertSee('GW associate ID', false)
             ->assertSee('Profile photo', false)
             ->assertSee('Complete profile details', false)
             ->assertSee('Phone number', false);
@@ -124,7 +124,7 @@ class ProfileTest extends TestCase
             TaskScenarioSeeder::class,
         ]);
 
-        $cfm = User::where('email', 'cfm@efgtrack.com')->firstOrFail();
+        $cfm = User::where('email', 'cfm@gwtrack.com')->firstOrFail();
         $this->startChecklistType($cfm, 'onboarding');
 
         $this->actingAs($cfm)
@@ -229,8 +229,8 @@ class ProfileTest extends TestCase
                 'country_id' => LocationOptions::resolveCountryId('Canada'),
                 'timezone_id' => LocationOptions::resolveTimezoneId('Canada Eastern Time'),
                 'best_contact_time' => 'Morning (8am – 12pm)',
-                'efg_associate_id' => 'EFG-2001',
-                'efg_invite_link' => 'https://efg.example.com/invite/2001',
+                'gw_associate_id' => 'GW-2001',
+                'gw_invite_link' => 'https://gw.example.com/invite/2001',
                 'bio' => 'Building a strong financial services team.',
             ]);
 
@@ -268,8 +268,8 @@ class ProfileTest extends TestCase
         $this->assertSame('Canada', $user->profile->country);
         $this->assertSame('Canada Eastern Time', $user->profile->timezone);
         $this->assertSame('Morning (8am – 12pm)', $user->profile->best_contact_time);
-        $this->assertSame('EFG-2001', $user->profile->efg_associate_id);
-        $this->assertSame('https://efg.example.com/invite/2001', $user->profile->efg_invite_link);
+        $this->assertSame('GW-2001', $user->profile->gw_associate_id);
+        $this->assertSame('https://gw.example.com/invite/2001', $user->profile->gw_invite_link);
     }
 
     public function test_member_can_save_multiple_insurance_licenses_on_licenses_tab(): void
@@ -417,43 +417,43 @@ class ProfileTest extends TestCase
         $this->assertNotNull($user->refresh()->email_verified_at);
     }
 
-    public function test_member_can_save_experior_invite_link(): void
+    public function test_member_can_save_greatway_invite_link(): void
     {
         $user = User::factory()->create();
-        $inviteLink = 'https://experiorfinancial.com/invite/abc123';
+        $inviteLink = 'https://greatwayfinancial.com/invite/abc123';
 
         $response = $this
             ->actingAs($user)
             ->patch(route('profile.invite-link.update'), [
-                'efg_associate_id' => 'EFG-2001',
-                'efg_invite_link' => $inviteLink,
+                'gw_associate_id' => 'GW-2001',
+                'gw_invite_link' => $inviteLink,
             ]);
 
         $response
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('profile.edit'))
-            ->assertSessionHas('status', 'efg-invite-link-saved');
+            ->assertSessionHas('status', 'gw-invite-link-saved');
 
         $this->assertDatabaseHas('profiles', [
             'user_id' => $user->id,
-            'efg_associate_id' => 'EFG-2001',
-            'efg_invite_link' => $inviteLink,
+            'gw_associate_id' => 'GW-2001',
+            'gw_invite_link' => $inviteLink,
         ]);
 
         $this->actingAs($user)
             ->get(route('profile.edit'))
             ->assertOk()
-            ->assertSee('EFG Details')
-            ->assertSee('EFG Associate ID', false)
-            ->assertSee('EFG-2001', false)
+            ->assertSee('GW Details')
+            ->assertSee('GW Associate ID', false)
+            ->assertSee('GW-2001', false)
             ->assertSee($inviteLink, false)
-            ->assertSee('Share Experior invite link', false)
+            ->assertSee('Share Greatway invite link', false)
             ->assertSee('Share invite link', false)
             ->assertSee('Copy link', false)
             ->assertSee('Open in email', false);
     }
 
-    public function test_experior_invite_link_must_be_a_valid_url(): void
+    public function test_greatway_invite_link_must_be_a_valid_url(): void
     {
         $user = User::factory()->create();
 
@@ -461,29 +461,29 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->from(route('profile.edit'))
             ->patch(route('profile.invite-link.update'), [
-                'efg_invite_link' => 'not-a-valid-url',
+                'gw_invite_link' => 'not-a-valid-url',
             ]);
 
         $response
             ->assertRedirect(route('profile.edit'))
-            ->assertSessionHasErrors('efg_invite_link')
-            ->assertSessionHas('efg_details_feedback', fn (array $feedback) => $feedback['type'] === 'error')
+            ->assertSessionHasErrors('gw_invite_link')
+            ->assertSessionHas('gw_details_feedback', fn (array $feedback) => $feedback['type'] === 'error')
             ->assertSessionMissing('profile_feedback');
 
         $this->assertDatabaseMissing('profiles', [
             'user_id' => $user->id,
-            'efg_invite_link' => 'not-a-valid-url',
+            'gw_invite_link' => 'not-a-valid-url',
         ]);
     }
 
-    public function test_experior_invite_link_must_be_unique_across_members(): void
+    public function test_greatway_invite_link_must_be_unique_across_members(): void
     {
-        $inviteLink = 'https://experiorfinancialgroup.com/invite?EFG123456';
+        $inviteLink = 'https://greatwayfinancialgroup.com/invite?GW123456';
 
         $existingUser = User::factory()->create();
         Profile::query()->create([
             'user_id' => $existingUser->id,
-            'efg_invite_link' => $inviteLink,
+            'gw_invite_link' => $inviteLink,
         ]);
 
         $user = User::factory()->create();
@@ -491,26 +491,26 @@ class ProfileTest extends TestCase
         $this->actingAs($user)
             ->from(route('profile.edit'))
             ->patch(route('profile.invite-link.update'), [
-                'efg_invite_link' => $inviteLink,
+                'gw_invite_link' => $inviteLink,
             ])
             ->assertRedirect(route('profile.edit'))
-            ->assertSessionHasErrors('efg_invite_link')
-            ->assertSessionHas('efg_details_feedback', fn (array $feedback) => $feedback['type'] === 'error');
+            ->assertSessionHasErrors('gw_invite_link')
+            ->assertSessionHas('gw_details_feedback', fn (array $feedback) => $feedback['type'] === 'error');
 
         $this->assertDatabaseMissing('profiles', [
             'user_id' => $user->id,
-            'efg_invite_link' => $inviteLink,
+            'gw_invite_link' => $inviteLink,
         ]);
     }
 
-    public function test_profile_update_rejects_duplicate_experior_invite_link(): void
+    public function test_profile_update_rejects_duplicate_greatway_invite_link(): void
     {
-        $inviteLink = 'https://experiorfinancialgroup.com/invite?EFG123456';
+        $inviteLink = 'https://greatwayfinancialgroup.com/invite?GW123456';
 
         $existingUser = User::factory()->create();
         Profile::query()->create([
             'user_id' => $existingUser->id,
-            'efg_invite_link' => $inviteLink,
+            'gw_invite_link' => $inviteLink,
         ]);
 
         $user = User::factory()->create();
@@ -520,60 +520,60 @@ class ProfileTest extends TestCase
             ->patch('/profile', [
                 'name' => $user->name,
                 'email' => $user->email,
-                'efg_invite_link' => $inviteLink,
+                'gw_invite_link' => $inviteLink,
                 'bio' => 'Hello I am great',
             ])
             ->assertRedirect(route('profile.edit', ['tab' => 'profile']))
-            ->assertSessionHasErrors('efg_invite_link')
+            ->assertSessionHasErrors('gw_invite_link')
             ->assertSessionHas('profile_feedback', fn (array $feedback) => $feedback['type'] === 'error');
 
         $this->assertDatabaseMissing('profiles', [
             'user_id' => $user->id,
-            'efg_invite_link' => $inviteLink,
+            'gw_invite_link' => $inviteLink,
         ]);
     }
 
-    public function test_member_can_keep_their_own_experior_invite_link(): void
+    public function test_member_can_keep_their_own_greatway_invite_link(): void
     {
-        $inviteLink = 'https://experiorfinancialgroup.com/invite?EFG123456';
+        $inviteLink = 'https://greatwayfinancialgroup.com/invite?GW123456';
         $user = User::factory()->create();
         Profile::query()->create([
             'user_id' => $user->id,
-            'efg_invite_link' => $inviteLink,
+            'gw_invite_link' => $inviteLink,
         ]);
 
         $this->actingAs($user)
             ->patch(route('profile.invite-link.update'), [
-                'efg_invite_link' => $inviteLink,
+                'gw_invite_link' => $inviteLink,
             ])
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('profile.edit'));
 
-        $this->assertSame($inviteLink, $user->fresh()->profile->efg_invite_link);
+        $this->assertSame($inviteLink, $user->fresh()->profile->gw_invite_link);
     }
 
-    public function test_member_can_clear_experior_invite_link(): void
+    public function test_member_can_clear_greatway_invite_link(): void
     {
         $user = User::factory()->create();
         Profile::query()->create([
             'user_id' => $user->id,
-            'efg_invite_link' => 'https://experiorfinancial.com/invite/old',
+            'gw_invite_link' => 'https://greatwayfinancial.com/invite/old',
         ]);
 
         $response = $this
             ->actingAs($user)
             ->patch(route('profile.invite-link.update'), [
-                'efg_invite_link' => '',
+                'gw_invite_link' => '',
             ]);
 
         $response
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('profile.edit'));
 
-        $this->assertNull($user->fresh()->profile->efg_invite_link);
+        $this->assertNull($user->fresh()->profile->gw_invite_link);
     }
 
-    public function test_saving_profile_details_does_not_clear_efg_invite_link(): void
+    public function test_saving_profile_details_does_not_clear_gw_invite_link(): void
     {
         $this->seed([
             CountrySeeder::class,
@@ -584,8 +584,8 @@ class ProfileTest extends TestCase
         $user = User::factory()->create();
         Profile::query()->create(array_merge([
             'user_id' => $user->id,
-            'efg_invite_link' => 'https://experiorfinancial.com/invite/persist-me',
-            'efg_associate_id' => 'EFG-KEEP',
+            'gw_invite_link' => 'https://greatwayfinancial.com/invite/persist-me',
+            'gw_associate_id' => 'GW-KEEP',
         ], LocationOptions::profileLocationIds('Canada', 'Ontario', 'Canada Eastern Time')));
 
         $this->actingAs($user)
@@ -605,8 +605,8 @@ class ProfileTest extends TestCase
 
         $this->assertSame('555-9999', $user->profile->phone);
         $this->assertSame('Ontario', $user->profile->province);
-        $this->assertSame('https://experiorfinancial.com/invite/persist-me', $user->profile->efg_invite_link);
-        $this->assertSame('EFG-KEEP', $user->profile->efg_associate_id);
+        $this->assertSame('https://greatwayfinancial.com/invite/persist-me', $user->profile->gw_invite_link);
+        $this->assertSame('GW-KEEP', $user->profile->gw_associate_id);
     }
 
     public function test_member_can_create_invitation_link_from_profile(): void
@@ -764,7 +764,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join GWTrack',
                 'message' => "Please register here:\n".$invitation->invitationUrl(),
             ]);
 
@@ -796,7 +796,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join GWTrack',
                 'message' => $htmlMessage,
             ]);
 
@@ -823,7 +823,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join GWTrack',
                 'message' => "Please register here:\n".$invitation->invitationUrl(),
             ]);
 
@@ -843,7 +843,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join GWTrack',
                 'message' => 'Please register soon.',
             ]);
 
@@ -856,7 +856,7 @@ class ProfileTest extends TestCase
     {
         $user = User::factory()->create();
         $user->profile()->create([
-            'efg_associate_id' => 'EFG-DELETE-1',
+            'gw_associate_id' => 'GW-DELETE-1',
         ]);
         $invitation = RegistrationInvitation::factory()->for($user, 'sponsor')->create();
 
