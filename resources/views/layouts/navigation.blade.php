@@ -237,14 +237,16 @@
         ],
     ];
 
-    $activeGroup = collect($groups)->first(function ($group) use ($canSee, $isActive) {
-        $visibleItems = collect($group['items'])->filter(fn ($item) => $canSee($item))->values();
+    $visibleGroups = collect($groups)->map(function ($group) use ($canSee) {
+        $group['items'] = collect($group['items'])->filter(fn ($item) => $canSee($item))->values();
 
-        return collect($group['active'] ?? [])->contains(fn ($pattern) => request()->routeIs($pattern))
-            || $visibleItems->contains(fn ($item) => $isActive($item));
-    })['label'] ?? null;
+        return $group;
+    })->filter(fn ($group) => $group['items']->isNotEmpty())->values();
 
-    $activeGroupKey = $activeGroup ? (string) str($activeGroup)->slug() : null;
+    $activeGroup = $visibleGroups->first(fn ($group) => $group['items']->contains(fn ($item) => $isActive($item)))
+        ?? $visibleGroups->first(fn ($group) => collect($group['active'] ?? [])->contains(fn ($pattern) => request()->routeIs($pattern)))
+        ?? $visibleGroups->first();
+    $activeGroupKey = $activeGroup ? (string) str($activeGroup['label'])->slug() : null;
 @endphp
 
 <nav
@@ -254,73 +256,56 @@
 >
     <style>
         .efg-sidebar-group-panel[hidden] { display: none; }
-        .efg-sidebar-group-button[data-open="true"] { background: rgb(255 255 255 / .1); color: #C8A24A; }
-        .efg-sidebar-group-button[data-open="true"] .efg-sidebar-group-icon { background: rgb(200 162 74 / .2); color: #C8A24A; }
-        .efg-sidebar-group-button[data-open="true"] svg { transform: rotate(180deg); }
     </style>
 
-    @foreach ($groups as $group)
+    <label for="sidebar-group-select" class="block px-1 text-xs font-bold uppercase tracking-wide text-slate-300">Menu group</label>
+    <select
+        id="sidebar-group-select"
+        data-sidebar-group-select
+        class="w-full rounded-md border-[#C8A24A] bg-[#FFF2CC] text-sm font-semibold text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+    >
+        @foreach ($visibleGroups as $group)
+            @php $groupKey = (string) str($group['label'])->slug(); @endphp
+            <option value="{{ $groupKey }}" @selected($groupKey === $activeGroupKey)>{{ $group['label'] }}</option>
+        @endforeach
+    </select>
+
+    @foreach ($visibleGroups as $group)
         @php
-            $visibleItems = collect($group['items'])->filter(fn ($item) => $canSee($item))->values();
+            $visibleItems = $group['items'];
             $groupActive = collect($group['active'] ?? [])->contains(fn ($pattern) => request()->routeIs($pattern))
                 || $visibleItems->contains(fn ($item) => $isActive($item));
+            $groupKey = (string) str($group['label'])->slug();
+            $groupId = 'sidebar-group-'.$groupKey;
         @endphp
 
-        @if ($visibleItems->isNotEmpty())
-            @php
-                $groupKey = (string) str($group['label'])->slug();
-                $groupId = 'sidebar-group-'.$groupKey;
-            @endphp
+        <div
+            id="{{ $groupId }}-panel"
+            class="efg-sidebar-group-panel mt-1 space-y-1 border-l border-white/10 pl-3"
+            data-sidebar-group-panel
+            data-sidebar-group="{{ $groupKey }}"
+            data-group-active="{{ $groupActive ? 'true' : 'false' }}"
+            @if ($groupKey !== $activeGroupKey) hidden @endif
+        >
+            @foreach ($visibleItems as $item)
+                @php
+                    $itemKey = $groupKey.'-'.str($item['label'])->slug();
+                @endphp
 
-            <div class="rounded-md">
-                <button
-                    type="button"
-                    id="{{ $groupId }}"
-                    class="efg-sidebar-group-button group flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs font-bold uppercase tracking-wide text-slate-400 transition hover:bg-white/10 hover:text-white"
-                    data-sidebar-group-button
+                <a
+                    href="{{ route($item['route'], $item['params'] ?? []) }}"
+                    wire:navigate
+                    class="{{ $childLinkClass($isActive($item)) }}"
+                    data-sidebar-link
                     data-sidebar-group="{{ $groupKey }}"
-                    data-open="{{ $groupActive ? 'true' : 'false' }}"
-                    aria-expanded="{{ $groupActive ? 'true' : 'false' }}"
-                    aria-controls="{{ $groupId }}-panel"
+                    data-sidebar-item="{{ $itemKey }}"
+                    data-active-strict="{{ $activeIsStrict($item) ? 'true' : 'false' }}"
+                    @if ($isActive($item)) data-server-active-item="{{ $itemKey }}" @endif
                 >
-                    <span>{{ $group['label'] }}</span>
-                    <span
-                        class="efg-sidebar-group-icon flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-slate-300 transition group-hover:bg-white/15 group-hover:text-white"
-                    >
-                        <svg class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
-                        </svg>
-                    </span>
-                </button>
-
-                <div
-                    id="{{ $groupId }}-panel"
-                    class="efg-sidebar-group-panel mt-1 space-y-1 border-l border-white/10 pl-3"
-                    data-sidebar-group-panel
-                    data-sidebar-group="{{ $groupKey }}"
-                    @if (! $groupActive) hidden @endif
-                >
-                    @foreach ($visibleItems as $item)
-                        @php
-                            $itemKey = $groupKey.'-'.str($item['label'])->slug();
-                        @endphp
-
-                        <a
-                            href="{{ route($item['route'], $item['params'] ?? []) }}"
-                            wire:navigate
-                            class="{{ $childLinkClass($isActive($item)) }}"
-                            data-sidebar-link
-                            data-sidebar-group="{{ $groupKey }}"
-                            data-sidebar-item="{{ $itemKey }}"
-                            data-active-strict="{{ $activeIsStrict($item) ? 'true' : 'false' }}"
-                            @if ($isActive($item)) data-server-active-item="{{ $itemKey }}" @endif
-                        >
-                            {{ $item['label'] }}
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-        @endif
+                    {{ $item['label'] }}
+                </a>
+            @endforeach
+        </div>
     @endforeach
 
     @auth

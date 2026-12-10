@@ -1,56 +1,31 @@
-const OPEN_GROUPS_KEY = 'efgtrack.sidebar.openGroups';
-
 const TOP_ACTIVE = ['bg-[#C8A24A]', 'text-[#0B1F3A]'];
 const TOP_INACTIVE = ['text-slate-200', 'hover:bg-white/10', 'hover:text-white'];
 const CHILD_ACTIVE = ['bg-white', 'text-[#0B1F3A]'];
 const CHILD_INACTIVE = ['text-slate-300', 'hover:bg-white/10', 'hover:text-white'];
 
 let documentListenersBound = false;
+let selectedGroup = null;
 
 function getNav() {
     return document.getElementById('efg-sidebar-navigation');
 }
 
-function readSavedOpenGroups() {
-    try {
-        const raw = localStorage.getItem(OPEN_GROUPS_KEY);
+function selectGroup(nav, group) {
+    const select = nav.querySelector('[data-sidebar-group-select]');
+    const panels = [...nav.querySelectorAll('[data-sidebar-group-panel]')];
+    const panel = panels.find((entry) => entry.dataset.sidebarGroup === group);
 
-        return raw ? JSON.parse(raw) : null;
-    } catch {
+    if (! select || ! panel) {
         return null;
     }
-}
 
-function persistOpenGroups(nav) {
-    const open = [...nav.querySelectorAll('[data-sidebar-group-button]')]
-        .filter((button) => button.dataset.open === 'true')
-        .map((button) => button.dataset.sidebarGroup);
+    selectedGroup = group;
+    select.value = group;
+    panels.forEach((entry) => {
+        entry.hidden = entry !== panel;
+    });
 
-    localStorage.setItem(OPEN_GROUPS_KEY, JSON.stringify(open));
-}
-
-function setGroupOpen(nav, group, open) {
-    const button = nav.querySelector(`[data-sidebar-group-button][data-sidebar-group="${group}"]`);
-    const panel = nav.querySelector(`[data-sidebar-group-panel][data-sidebar-group="${group}"]`);
-
-    if (! button || ! panel) {
-        return;
-    }
-
-    button.dataset.open = open ? 'true' : 'false';
-    button.setAttribute('aria-expanded', open ? 'true' : 'false');
-    panel.hidden = ! open;
-}
-
-function toggleGroup(nav, group) {
-    const button = nav.querySelector(`[data-sidebar-group-button][data-sidebar-group="${group}"]`);
-
-    if (! button) {
-        return;
-    }
-
-    setGroupOpen(nav, group, button.dataset.open !== 'true');
-    persistOpenGroups(nav);
+    return panel;
 }
 
 function linkStyleGroups(link) {
@@ -97,29 +72,7 @@ function syncActiveLinkFromUrl(nav) {
         }
     });
 
-    if (matched?.dataset.sidebarGroup) {
-        setGroupOpen(nav, matched.dataset.sidebarGroup, true);
-    }
-
     return matched;
-}
-
-function syncOpenGroups(nav) {
-    const serverActiveGroup = nav.dataset.serverActiveGroup || '';
-    const savedOpenGroups = readSavedOpenGroups();
-    const defaultOpen = [...nav.querySelectorAll('[data-sidebar-group-button][data-open="true"]')]
-        .map((button) => button.dataset.sidebarGroup);
-    let openGroups = savedOpenGroups ?? defaultOpen;
-
-    if (serverActiveGroup && ! openGroups.includes(serverActiveGroup)) {
-        openGroups = [...openGroups, serverActiveGroup];
-    }
-
-    nav.querySelectorAll('[data-sidebar-group-button]').forEach((button) => {
-        setGroupOpen(nav, button.dataset.sidebarGroup, openGroups.includes(button.dataset.sidebarGroup));
-    });
-
-    persistOpenGroups(nav);
 }
 
 function bindDocumentListeners() {
@@ -129,19 +82,30 @@ function bindDocumentListeners() {
 
     documentListenersBound = true;
 
+    document.addEventListener('change', (event) => {
+        const nav = getNav();
+        const select = event.target;
+
+        if (! nav || ! select.matches('[data-sidebar-group-select]') || ! nav.contains(select)) {
+            return;
+        }
+
+        const panel = selectGroup(nav, select.value);
+        const firstLink = panel?.querySelector('[data-sidebar-link]');
+
+        if (firstLink) {
+            if (window.Livewire?.navigate) {
+                window.Livewire.navigate(firstLink.href);
+            } else {
+                window.location.assign(firstLink.href);
+            }
+        }
+    });
+
     document.addEventListener('click', (event) => {
         const nav = getNav();
 
         if (! nav) {
-            return;
-        }
-
-        const button = event.target.closest('[data-sidebar-group-button]');
-
-        if (button && nav.contains(button)) {
-            event.preventDefault();
-            toggleGroup(nav, button.dataset.sidebarGroup || '');
-
             return;
         }
 
@@ -153,12 +117,7 @@ function bindDocumentListeners() {
 
         nav.querySelectorAll('[data-sidebar-link]').forEach((entry) => applyLinkActiveState(entry, entry === link));
 
-        const group = link.dataset.sidebarGroup || '';
-
-        if (group) {
-            setGroupOpen(nav, group, true);
-            persistOpenGroups(nav);
-        }
+        selectedGroup = link.dataset.sidebarGroup || null;
     });
 }
 
@@ -171,7 +130,9 @@ export function initSidebarNavigation() {
         return;
     }
 
-    syncOpenGroups(nav);
+    const selectedPanel = [...nav.querySelectorAll('[data-sidebar-group-panel]')]
+        .find((panel) => panel.dataset.sidebarGroup === selectedGroup && panel.dataset.groupActive === 'true');
+    selectGroup(nav, selectedPanel?.dataset.sidebarGroup || nav.dataset.serverActiveGroup);
     syncActiveLinkFromUrl(nav);
 }
 

@@ -40,7 +40,7 @@
             ></div>
 
             <aside
-                class="fixed inset-y-0 left-0 z-40 w-72 -translate-x-full overflow-hidden bg-[#0B1F3A] text-white transition-all duration-300 lg:static lg:translate-x-0"
+                class="fixed inset-y-0 left-0 z-40 w-72 -translate-x-full overflow-x-hidden overflow-y-auto bg-[#0B1F3A] text-white transition-all duration-300 lg:static lg:translate-x-0"
                 x-bind:style="sidebarCollapsed && isDesktop ? 'width: 0px;' : 'width: 18rem;'"
                 :class="{ 'translate-x-0': sidebarOpen }"
             >

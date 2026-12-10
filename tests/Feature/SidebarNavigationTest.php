@@ -7,12 +7,46 @@ use App\Models\User;
 use Database\Seeders\ProspectFunnelSeeder;
 use Database\Seeders\ProspectLookupSeeder;
 use Database\Seeders\RolePermissionSeeder;
+use DOMDocument;
+use DOMXPath;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class SidebarNavigationTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_group_selector_only_lists_accessible_groups_and_shows_the_active_group(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        Role::findByName('member')->revokePermissionTo('view crm funnels');
+
+        $user = User::factory()->create();
+        $user->assignRole('member');
+        Profile::query()->create(['user_id' => $user->id, 'is_efg_active_associate' => true]);
+
+        $response = $this->actingAs($user)->get(route('dashboard'))->assertOk();
+
+        $document = new DOMDocument;
+        @$document->loadHTML($response->getContent());
+        $xpath = new DOMXPath($document);
+
+        $this->assertSame(1, $xpath->query('//select[@data-sidebar-group-select]/option[@value="my-workspace" and @selected]')->length);
+        $this->assertSame(0, $xpath->query('//select[@data-sidebar-group-select]/option[@value="crm-funnel-system"]')->length);
+        $this->assertSame(1, $xpath->query('//*[@data-sidebar-group-panel and not(@hidden) and @data-sidebar-group="my-workspace"]')->length);
+        $this->assertSame(1, $xpath->query('//*[@data-sidebar-group-panel and not(@hidden)]')->length);
+        $this->assertSame(route('dashboard'), $xpath->query('//*[@data-sidebar-group-panel and @data-sidebar-group="my-workspace"]/a[1]')->item(0)->getAttribute('href'));
+        $this->assertSame(route('onboarding.index'), $xpath->query('//*[@data-sidebar-group-panel and @data-sidebar-group="my-progress"]/a[1]')->item(0)->getAttribute('href'));
+
+        $response = $this->actingAs($user)->get(route('onboarding.index'))->assertOk();
+        @$document->loadHTML($response->getContent());
+        $xpath = new DOMXPath($document);
+
+        $this->assertSame(1, $xpath->query('//select[@data-sidebar-group-select]/option[@value="my-progress" and @selected]')->length);
+        $this->assertSame(1, $xpath->query('//*[@data-sidebar-group-panel and not(@hidden) and @data-sidebar-group="my-progress"]')->length);
+        $this->assertSame(1, $xpath->query('//*[@data-sidebar-group-panel and not(@hidden)]')->length);
+    }
 
     public function test_member_sees_my_dashboard_and_my_messages(): void
     {
@@ -77,6 +111,7 @@ class SidebarNavigationTest extends TestCase
         $this->actingAs($user)
             ->get(route('messages.index'))
             ->assertOk()
+            ->assertSee('value="my-workspace" selected', false)
             ->assertSee('data-server-active-item="my-workspace-my-messages"', false);
     }
 
