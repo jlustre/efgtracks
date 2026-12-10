@@ -20,10 +20,10 @@
         default => 'h-11 w-11 text-sm',
     };
 
-    $ringClasses = $ring ? 'border border-[#C8A24A]/50' : '';
+    $ringClasses = $ring ? 'border border-gw-accent/50' : '';
 @endphp
 
-<span {{ $attributes->merge(['class' => "relative inline-flex shrink-0 overflow-hidden rounded-full bg-[#0B1F3A] {$sizeClasses} {$ringClasses} {$class}"]) }}>
+<span {{ $attributes->merge(['class' => "relative inline-flex shrink-0 overflow-hidden rounded-full bg-gw-primary {$sizeClasses} {$ringClasses} {$class}"]) }}>
     @if ($resolvedPhotoUrl)
         <img
             src="{{ $resolvedPhotoUrl }}"
@@ -36,7 +36,7 @@
     <span
         data-avatar-fallback
         @class([
-            'flex h-full w-full items-center justify-center font-bold text-[#C8A24A]',
+            'flex h-full w-full items-center justify-center font-bold text-gw-accent',
             'hidden' => (bool) $resolvedPhotoUrl,
         ])
     >{{ $initials }}</span>

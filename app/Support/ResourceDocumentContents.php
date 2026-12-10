@@ -11,13 +11,21 @@ class ResourceDocumentContents
 <h1>📘 Associate Welcome Packet</h1>
 <h2>🎉 Welcome to the Team</h2>
 <p><strong>Congratulations and welcome!</strong> You are now part of a community committed to your growth, leadership, and long-term success.</p>
+<<<<<<< HEAD
 <p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>EFGTracks</strong> portal to build a strong foundation.</p>
+=======
+<p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>GWTrack</strong> portal to build a strong foundation.</p>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 <h2>🌟 Our Mission</h2>
 <p>Help families make informed financial decisions while providing associates with <strong>growth, leadership, and business success</strong> through learning, consistency, and mentorship.</p>
 <h2>📅 Your First 30 Days</h2>
 <h3>✅ Week 1: Getting Started</h3>
 <ul>
+<<<<<<< HEAD
 <li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn EFGTracks</li>
+=======
+<li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn GWTrack</li>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 <li><strong>Actions:</strong> Complete profile, upload docs, attend orientation, schedule mentoring</li>
 </ul>
 <div class="tip"><strong>💡 Tip:</strong> Focus on learning, not perfection.</div>
@@ -48,7 +56,11 @@ class ResourceDocumentContents
 <div class="support-card"><strong>Agency Owner</strong> Mentorship &amp; leadership oversight</div>
 <div class="support-card"><strong>Support Team</strong> Admin, compliance, licensing, training</div>
 </div>
+<<<<<<< HEAD
 <h2>💻 EFGTracks Portal &ndash; Quick Guide</h2>
+=======
+<h2>💻 GWTrack Portal &ndash; Quick Guide</h2>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 <table>
 <tbody>
 <tr><th>Section</th><th>Purpose</th></tr>
@@ -75,7 +87,11 @@ class ResourceDocumentContents
 </ul>
 <h2>📌 Daily Habits for Success</h2>
 <ul>
+<<<<<<< HEAD
 <li>Log into <strong>EFGTracks</strong> daily</li>
+=======
+<li>Log into <strong>GWTrack</strong> daily</li>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 <li>Complete assigned tasks</li>
 <li>Attend training &amp; communicate with mentors</li>
 <li>Review goals &amp; track progress</li>
@@ -94,7 +110,11 @@ class ResourceDocumentContents
 </div>
 <h2>💪 Welcome Again</h2>
 <p><strong>Your journey starts today.</strong> Stay committed, stay coachable.</p>
+<<<<<<< HEAD
 <div class="footer"><strong>EFGTracks.com</strong></div>
+=======
+<div class="footer"><strong>GWTrack.com</strong></div>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 <div class="footer">Training, Mentorship &amp; Performance Tracking</div>
 </div>
 HTML;
@@ -105,20 +125,225 @@ HTML;
         return <<<'HTML'
 <div class="packet">
 <h1>Field Apprenticeship Program Overview</h1>
-<p>The Field Apprenticeship Program (FAP) pairs you with a Certified Field Mentor who guides licensing progress, field activity, and milestone completion.</p>
-<h2>Program Phases</h2>
+<p>The <strong>Field Apprenticeship Program (FAP)</strong> is your structured path from new associate to field-ready producer. You are paired with a <strong>Certified Field Mentor (CFM)</strong> who guides licensing progress, training, field activity, and milestone completion inside GWTrack.</p>
+
+<h2>Who this program is for</h2>
+<ul>
+<li>New associates completing onboarding and licensing</li>
+<li>Associates building consistent prospecting and presentation habits</li>
+<li>Trainees preparing for rank advancement and future mentoring roles</li>
+</ul>
+
+<h2>Program goals</h2>
+<ul>
+<li>Complete required FAP checklist milestones with CFM confirmation where needed</li>
+<li>Build licensing readiness and compliance habits</li>
+<li>Practice real-world field activity with mentor coaching</li>
+<li>Establish a sustainable weekly rhythm for growth</li>
+</ul>
+
+<h2>Program phases</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Focus</th>
+<th>Typical outcomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Orientation</strong></td>
+<td>Portal setup, expectations, mentor introduction</td>
+<td>Profile complete, first CFM meeting booked, FAP tracker open</td>
+</tr>
+<tr>
+<td><strong>2. Foundation</strong></td>
+<td>Licensing prep, product basics, compliance fundamentals</td>
+<td>Licensing steps in motion, core training underway</td>
+</tr>
+<tr>
+<td><strong>3. Field Activity</strong></td>
+<td>Prospecting rhythm, presentations, mentor shadowing</td>
+<td>Logged activities, observed presentations, follow-up discipline</td>
+</tr>
+<tr>
+<td><strong>4. Advancement Readiness</strong></td>
+<td>Rank requirements, leadership habits, next-step planning</td>
+<td>FAP milestones complete, clear plan for continued growth</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Your support team</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>How they help</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CFM</strong></td>
+<td>Weekly coaching, checklist confirmation, field guidance, accountability</td>
+</tr>
+<tr>
+<td><strong>Sponsor</strong></td>
+<td>Encouragement, team culture, recruiting context, early support</td>
+</tr>
+<tr>
+<td><strong>Team Leader / Agency Owner</strong></td>
+<td>Oversight, capacity, escalation support when blockers appear</td>
+</tr>
+</tbody>
+</table>
+
+<h2>How progress works in GWTrack</h2>
 <ol>
-<li><strong>Orientation</strong> &mdash; Portal setup, expectations, and mentor introduction.</li>
-<li><strong>Foundation</strong> &mdash; Licensing prep, product basics, and compliance fundamentals.</li>
-<li><strong>Field Activity</strong> &mdash; Prospecting rhythm, presentations, and mentor shadowing.</li>
-<li><strong>Advancement Readiness</strong> &mdash; Rank requirements, leadership habits, and next-step planning.</li>
+<li>Open <strong>Field Apprenticeship</strong> under My Progress.</li>
+<li>Complete each milestone and mark it done when finished.</li>
+<li>If confirmation is required, your CFM (or other notified party) reviews and confirms.</li>
+<li>Track overall FAP progress from your Dashboard widgets.</li>
+<li>Use Training Center, Resources, Calendar, and Appointments to support each phase.</li>
 </ol>
-<h2>Live Support Links</h2>
+
+<h2>Weekly rhythm (recommended)</h2>
+<ul>
+<li><strong>Daily:</strong> Check Dashboard, tasks, and FAP next steps</li>
+<li><strong>Several times per week:</strong> Training lessons and prospecting activity</li>
+<li><strong>Weekly with CFM:</strong> Review blockers, confirmations, and field practice</li>
+<li><strong>Ongoing:</strong> Keep licensing and compliance records current</li>
+</ul>
+
+<h2>Completion expectations</h2>
+<ul>
+<li>Required FAP checklist items must be completed (and confirmed when required)</li>
+<li>Licensing and training milestones should stay current with your CFM plan</li>
+<li>Field activity should show consistent effort, not one-time bursts</li>
+<li>Ask for help early if you fall behind &mdash; your CFM is there to coach, not just evaluate</li>
+</ul>
+
+<h2>Helpful GWTrack links</h2>
+<ul>
+<li><strong>Field Apprenticeship tracker</strong> &mdash; <code>/field-apprenticeship</code></li>
+<li><strong>Training Center</strong> &mdash; <code>/training</code></li>
+<li><strong>Resource Library</strong> &mdash; <code>/resources/documents</code></li>
+<li><strong>My Appointments / Mentor Scheduling</strong> &mdash; book structured CFM time</li>
+<li><strong>My Calendar</strong> &mdash; keep coaching and training sessions visible</li>
+</ul>
+
+<h2>Live support sessions</h2>
 <ul>
 <li><a href="https://zoom.us/j/10000000003">CFM Office Hours</a> &mdash; Ask apprenticeship and field-coaching questions.</li>
 <li><a href="https://zoom.us/j/10000000004">Product Training Room</a> &mdash; Reinforce product knowledge between mentor sessions.</li>
-<li><a href="https://example.com/book/mentor">Mentor Scheduling Page</a> &mdash; Book structured one-on-one mentor time.</li>
+<li><a href="/bookings/my">Mentor Scheduling</a> &mdash; Book one-on-one time with your assigned CFM.</li>
 </ul>
+
+<p><strong>Remember:</strong> FAP is a guided apprenticeship. Stay coachable, complete the next milestone, and communicate early with your CFM.</p>
+</div>
+HTML;
+    }
+
+    public static function codeOfConductSummary(): string
+    {
+        return <<<'HTML'
+<div class="packet">
+<h1>Code of Conduct Summary</h1>
+<p>This summary outlines the conduct, privacy, and regulatory expectations for GWTrack members and Greatway Financial Group associates. It supports a professional, ethical, and compliant culture across the team.</p>
+
+<h2>Purpose</h2>
+<p>Follow these standards when representing yourself, your team, and the agency in client work, recruiting, mentoring, training, and portal use.</p>
+
+<h2>Professional conduct</h2>
+<ul>
+<li>Treat clients, prospects, teammates, mentors, and leaders with respect and honesty.</li>
+<li>Communicate clearly and professionally in messages, calls, meetings, and presentations.</li>
+<li>Do not misrepresent products, compensation, ranks, licensing status, or company affiliations.</li>
+<li>Keep commitments you make to clients, mentees, sponsors, and CFMs.</li>
+<li>Escalate concerns early to your CFM, sponsor, or agency leadership when issues arise.</li>
+</ul>
+
+<h2>Ethics and integrity</h2>
+<ul>
+<li>Put the client's best interest first in every recommendation and conversation.</li>
+<li>Never pressure, deceive, or withhold material information to close a sale or recruit.</li>
+<li>Avoid conflicts of interest, and disclose them when they cannot be avoided.</li>
+<li>Do not falsify activity logs, production entries, checklist completions, or training records.</li>
+<li>Protect the reputation of the team by modeling coachable, accountable behavior.</li>
+</ul>
+
+<h2>Licensing and compliance</h2>
+<ul>
+<li>Only discuss or sell products you are properly licensed and appointed to offer.</li>
+<li>Keep licenses, E&amp;O, AML, CE, and carrier appointments current in GWTrack and with regulators.</li>
+<li>Follow all applicable insurance, privacy, anti-spam, and advertising rules in your jurisdiction.</li>
+<li>Use approved materials, scripts, and disclosures whenever required.</li>
+<li>Report compliance questions or potential violations promptly to leadership.</li>
+</ul>
+
+<h2>Privacy and data protection</h2>
+<ul>
+<li>Collect only the personal information needed to serve a prospect, client, or trainee.</li>
+<li>Store client and prospect data in approved systems &mdash; never in unsecured personal files or public channels.</li>
+<li>Do not share private contact details, FNA data, or account information without authorization.</li>
+<li>Use GWTrack access only for legitimate business purposes within your permission scope.</li>
+<li>Report suspected data breaches or unauthorized access immediately.</li>
+</ul>
+
+<h2>Portal and team systems</h2>
+<ul>
+<li>Keep your GWTrack profile accurate, including contact details, licenses, and photo.</li>
+<li>Use tasks, checklists, CRM, and mentoring tools honestly and on time.</li>
+<li>Do not attempt to access records outside your sponsorship hierarchy or assigned permissions.</li>
+<li>Protect your login credentials and never share your account.</li>
+<li>Treat support tickets, messages, and coaching notes as professional business records.</li>
+</ul>
+
+<h2>Mentoring and leadership expectations</h2>
+<ul>
+<li>CFMs and leaders coach with clarity, fairness, and confidentiality.</li>
+<li>Confirm checklist items only when the work is truly complete.</li>
+<li>Provide constructive feedback and document decisions that affect trainee progress.</li>
+<li>Do not use mentoring authority to pressure personal favors or unethical activity.</li>
+</ul>
+
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Expected standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Client care</strong></td>
+<td>Honest advice, suitable recommendations, respectful follow-up</td>
+</tr>
+<tr>
+<td><strong>Recruiting</strong></td>
+<td>Accurate opportunity framing, no income guarantees, clear next steps</td>
+</tr>
+<tr>
+<td><strong>Training</strong></td>
+<td>Complete assigned learning; no shortcut or false completion</td>
+</tr>
+<tr>
+<td><strong>Records</strong></td>
+<td>Accurate CRM, production, checklist, and compliance entries</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Reporting concerns</h2>
+<ol>
+<li>Talk with your CFM or sponsor first when appropriate.</li>
+<li>Escalate to your team leader or agency owner for unresolved or sensitive issues.</li>
+<li>Use <strong>Help &amp; Support</strong> in GWTrack for system or process problems.</li>
+<li>For serious compliance or ethics concerns, contact agency leadership immediately.</li>
+</ol>
+
+<p><strong>Acknowledgement:</strong> By participating as an active associate in this team portal, you agree to uphold this Code of Conduct Summary and the full policies provided by your agency and Greatway Financial Group.</p>
 </div>
 HTML;
     }
@@ -134,7 +359,11 @@ HTML;
 <li>Complete pre-licensing coursework on schedule.</li>
 <li>Schedule and pass the licensing exam.</li>
 <li>Submit appointment paperwork and background materials.</li>
+<<<<<<< HEAD
 <li>Track approval status in EFGTracks.</li>
+=======
+<li>Track approval status in GWTrack.</li>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 </ol>
 <h2>Helpful Sessions</h2>
 <ul>

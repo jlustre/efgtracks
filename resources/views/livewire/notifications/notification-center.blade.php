@@ -1,8 +1,8 @@
 <div class="space-y-6">
     <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Notification Center</p>
-            <h1 class="text-2xl font-semibold text-[#0B1F3A]">All notifications</h1>
+            <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Notification Center</p>
+            <h1 class="text-2xl font-semibold text-gw-primary">All notifications</h1>
             <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
                 Mentorship, training, licensing, tasks, prospects, goals, messages, and system alerts — all in one place.
             </p>
@@ -11,7 +11,7 @@
         <div class="flex flex-wrap gap-2">
             <a
                 href="{{ route('notifications.preferences') }}"
-                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#C8A24A] hover:bg-[#FFF9EA]"
+                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-gw-accent hover:bg-gw-accent-soft"
             >
                 Preferences
             </a>
@@ -19,7 +19,7 @@
                 type="button"
                 wire:click="markAllRead"
                 @disabled($stats['unread'] === 0)
-                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#C8A24A] hover:bg-[#FFF9EA] disabled:opacity-50"
+                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-gw-accent hover:bg-gw-accent-soft disabled:opacity-50"
             >
                 Mark All Read
             </button>
@@ -28,7 +28,7 @@
                 wire:click="toggleArchived"
                 @class([
                     'rounded-lg px-4 py-2 text-sm font-semibold transition',
-                    $showArchived ? 'bg-[#0B1F3A] text-[#C8A24A]' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+                    $showArchived ? 'bg-gw-primary text-gw-accent' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
                 ])
             >
                 {{ $showArchived ? 'Back to Inbox' : 'Archived' }}
@@ -63,8 +63,8 @@
                     @class([
                         'rounded-t-lg px-3 py-2 text-sm font-semibold transition',
                         $activeTab === $key
-                            ? 'border border-b-white border-slate-200 bg-white text-[#0B1F3A]'
-                            : 'text-slate-500 hover:text-[#0B1F3A]',
+                            ? 'border border-b-white border-slate-200 bg-white text-gw-primary'
+                            : 'text-slate-500 hover:text-gw-primary',
                     ])
                 >
                     {{ $tab['label'] }}
@@ -78,9 +78,9 @@
             type="search"
             wire:model.live.debounce.300ms="search"
             placeholder="Search notifications…"
-            class="w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A] sm:max-w-md"
+            class="w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent sm:max-w-md"
         />
-        <select wire:model.live="priorityFilter" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+        <select wire:model.live="priorityFilter" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
             <option value="">All priorities</option>
             @foreach ($priorities as $code => $meta)
                 <option value="{{ $code }}">{{ $meta['label'] }}</option>
@@ -96,7 +96,7 @@
                     wire:key="center-item-{{ $notification->id }}"
                     @class([
                         'px-5 py-4 transition',
-                        $item['is_read'] ? 'bg-white' : 'border-l-4 border-l-[#C8A24A] bg-[#FFF9EA]/40',
+                        $item['is_read'] ? 'bg-white' : 'border-l-4 border-l-gw-accent bg-gw-accent-soft/40',
                     ])
                 >
                     <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
@@ -104,12 +104,12 @@
                             <span @class(['mt-2 h-3 w-3 shrink-0 rounded-full', $item['tone']])></span>
                             <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-sm font-semibold text-[#0B1F3A]">{{ $item['title'] }}</h3>
+                                    <h3 class="text-sm font-semibold text-gw-primary">{{ $item['title'] }}</h3>
                                     <span class="rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold {{ \App\Support\NotificationPresentation::priorityBadgeClasses($item['priority']) }}">
                                         {{ \App\Support\NotificationPresentation::priorityLabel($item['priority']) }}
                                     </span>
                                     @unless ($item['is_read'])
-                                        <span class="rounded-full bg-[#C8A24A]/20 px-2 py-0.5 text-[0.65rem] font-bold text-[#0B1F3A]">New</span>
+                                        <span class="rounded-full bg-gw-accent/20 px-2 py-0.5 text-[0.65rem] font-bold text-gw-primary">New</span>
                                     @endunless
                                 </div>
                                 <p class="mt-2 text-sm leading-6 text-slate-600">{{ $item['message'] }}</p>
@@ -122,7 +122,7 @@
                                 <button
                                     type="button"
                                     wire:click="openNotification(@js($notification->id))"
-                                    class="rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:bg-[#F7E8B8]"
+                                    class="rounded-lg border border-gw-accent/50 bg-gw-accent-soft px-3 py-1.5 text-xs font-semibold text-gw-primary hover:bg-gw-accent-muted"
                                 >
                                     Open
                                 </button>

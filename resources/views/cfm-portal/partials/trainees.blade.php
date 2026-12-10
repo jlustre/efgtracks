@@ -1,6 +1,6 @@
 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
     <div class="mb-4 flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-[#0B1F3A]">My Trainees</h3>
+        <h3 class="text-lg font-semibold text-gw-primary">My Trainees</h3>
         <span class="text-xs text-slate-500">{{ $profile['activeApprentices'] }} active · {{ $profile['completedApprentices'] }} completed</span>
     </div>
 
@@ -19,13 +19,13 @@
                 <tbody class="divide-y divide-slate-200">
                     @foreach ($profile['apprentices'] as $trainee)
                         <tr>
-                            <td class="py-2.5 font-medium text-[#0B1F3A]">{{ $trainee['name'] }}</td>
+                            <td class="py-2.5 font-medium text-gw-primary">{{ $trainee['name'] }}</td>
                             <td class="py-2.5 text-slate-600">{{ $trainee['rank'] }}</td>
                             <td class="py-2.5">
                                 @if (! empty($trainee['assignmentId']))
                                     <div class="flex items-center gap-2">
                                         <div class="h-1.5 w-16 overflow-hidden rounded-full bg-slate-200">
-                                            <div class="h-full rounded-full bg-[#C8A24A]" style="width: {{ $trainee['checklistPercent'] ?? 0 }}%"></div>
+                                            <div class="h-full rounded-full bg-gw-accent" style="width: {{ $trainee['checklistPercent'] ?? 0 }}%"></div>
                                         </div>
                                         <span class="text-xs text-slate-500">{{ $trainee['checklistPercent'] ?? 0 }}%</span>
                                     </div>
@@ -42,7 +42,7 @@
                                 @if (! empty($trainee['id']))
                                     <a
                                         href="{{ route('team.member.profile', $trainee['id']) }}"
-                                        class="inline-flex rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A] hover:text-[#8A6A1F]"
+                                        class="inline-flex rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:border-gw-accent hover:text-gw-accent-dark"
                                     >
                                         View profile
                                     </a>
@@ -50,14 +50,14 @@
                                 @if (! empty($trainee['assignmentId']))
                                     <button
                                         type="button"
-                                        class="inline-flex rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A] hover:text-[#8A6A1F]"
+                                        class="inline-flex rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:border-gw-accent hover:text-gw-accent-dark"
                                         @click="openTraineeChecklistModal(@js(route('cfm.portal.trainees.checklist', $trainee['assignmentId'])))"
                                     >
                                         View checklist
                                     </button>
                                     <a
                                         href="{{ route('cfm.portal.trainees.checklist', $trainee['assignmentId']) }}"
-                                        class="inline-flex rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A] hover:text-[#8A6A1F]"
+                                        class="inline-flex rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:border-gw-accent hover:text-gw-accent-dark"
                                     >
                                         Track mentoring
                                     </a>
@@ -65,7 +65,7 @@
                                 @if (! empty($trainee['needsFirstContact']) && ! empty($trainee['assignmentId']))
                                     <form method="POST" action="{{ route('cfm.portal.assignments.first-contact', $trainee['assignmentId']) }}" class="inline">
                                         @csrf
-                                        <button type="submit" class="rounded-lg bg-[#C8A24A] px-3 py-1.5 text-xs font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F]">
+                                        <button type="submit" class="rounded-lg bg-gw-accent px-3 py-1.5 text-xs font-bold text-gw-primary transition hover:bg-gw-accent-hover">
                                             Send first email
                                         </button>
                                     </form>
@@ -87,7 +87,7 @@
             @foreach ($profile['apprenticeBreakdown'] as $key => $value)
                 <div class="flex justify-between rounded-lg bg-slate-50 px-2 py-1.5">
                     <span class="text-slate-500">{{ str($key)->headline() }}</span>
-                    <span class="font-medium text-[#0B1F3A]">{{ $value }}</span>
+                    <span class="font-medium text-gw-primary">{{ $value }}</span>
                 </div>
             @endforeach
         </dl>

@@ -263,7 +263,7 @@ The classification service should intersect configured tables with actual databa
 Recommended archive format:
 
 ```text
-efgtrack-backup-20260702-153000.zip
+gwtrack-backup-20260702-153000.zip
   metadata.json
   tables/
     users.json
@@ -1121,7 +1121,11 @@ BACKUP_ENCRYPTION_ENABLED=false
 BACKUP_REQUIRE_MAINTENANCE_MODE=true
 ```
 
+<<<<<<< HEAD
 ## Implementation Notes for EFGTracks
+=======
+## Implementation Notes for GWTrack
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
 - Use the existing `/admin` route group and Spatie role middleware.
 - Prefer Livewire pages over traditional form controllers because this app already uses Livewire heavily for admin-style workflows.

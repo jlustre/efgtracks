@@ -11,7 +11,7 @@
         href="{{ $profileUrl }}"
         title="View profile details"
         aria-label="View profile details for {{ $member->name }}"
-        class="group relative efg-icon-btn"
+        class="group relative gw-icon-btn"
     >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
@@ -23,7 +23,7 @@
         href="{{ $summaryUrl }}"
         title="View member summary"
         aria-label="View member summary for {{ $member->name }}"
-        class="group relative efg-icon-btn"
+        class="group relative gw-icon-btn"
     >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
@@ -37,7 +37,7 @@
         href="{{ $treeUrl }}"
         title="View genealogy branch"
         aria-label="View genealogy branch for {{ $member->name }}"
-        class="group relative efg-icon-btn"
+        class="group relative gw-icon-btn"
     >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 3v18"></path>

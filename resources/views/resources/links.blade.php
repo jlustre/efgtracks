@@ -20,9 +20,9 @@
 
             .($active
 
-                ? 'border-[#0B1F3A] bg-[#0B1F3A] text-white'
+                ? 'border-gw-primary bg-gw-primary text-white'
 
-                : 'border-slate-200 bg-white text-slate-700 hover:border-[#C8A24A] hover:bg-[#FFF9EA]');
+                : 'border-slate-200 bg-white text-slate-700 hover:border-gw-accent hover:bg-gw-accent-soft');
 
     @endphp
 
@@ -38,7 +38,7 @@
 
             init() {
 
-                const saved = localStorage.getItem('efg-links-view');
+                const saved = localStorage.getItem('gw-links-view');
 
                 this.viewMode = saved === 'cards' ? 'cards' : 'table';
 
@@ -48,7 +48,7 @@
 
                 this.viewMode = mode;
 
-                localStorage.setItem('efg-links-view', mode);
+                localStorage.setItem('gw-links-view', mode);
 
             },
 
@@ -60,13 +60,13 @@
 
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
 
-            <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-6 text-white">
+            <div class="border-b border-slate-100 bg-gw-primary px-6 py-6 text-white">
 
                 <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
 
                     <div>
 
-                        <a href="{{ route('resources.index') }}" class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A] hover:text-white">← Resource Library</a>
+                        <a href="{{ route('resources.index') }}" class="text-xs font-semibold uppercase tracking-wide text-gw-accent hover:text-white">← Resource Library</a>
 
                         <p class="mt-2 text-sm font-semibold uppercase tracking-wide text-slate-300">Links</p>
 
@@ -166,7 +166,7 @@
 
                             href="{{ route('admin.management.resource.index', 'resources') }}"
 
-                            class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#F7E8B8]"
+                            class="inline-flex items-center justify-center rounded-md border border-gw-accent bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-muted"
 
                         >
 
@@ -204,11 +204,11 @@
 
                 placeholder="Search by title, description, or URL"
 
-                class="rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
 
             >
 
-            <button class="rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#13345f]">
+            <button class="rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#13345f]">
 
                 Search
 
@@ -224,7 +224,7 @@
 
                 <div class="flex items-center justify-between gap-3">
 
-                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Featured links</h2>
+                    <h2 class="text-lg font-semibold text-gw-primary">Featured links</h2>
 
                     <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Pin to your routine</span>
 
@@ -270,11 +270,11 @@
 
                 <div class="sticky top-24 space-y-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
 
-                    <h2 class="text-sm font-semibold text-[#0B1F3A]">Browse by category</h2>
+                    <h2 class="text-sm font-semibold text-gw-primary">Browse by category</h2>
 
                     <nav class="space-y-2">
 
-                        <a href="{{ route('resources.links', request()->except('category', 'page')) }}" class="block rounded-md px-3 py-2 text-sm font-medium {{ ! $activeCategory ? 'bg-[#0B1F3A] text-white' : 'text-slate-600 hover:bg-slate-50' }}">
+                        <a href="{{ route('resources.links', request()->except('category', 'page')) }}" class="block rounded-md px-3 py-2 text-sm font-medium {{ ! $activeCategory ? 'bg-gw-primary text-white' : 'text-slate-600 hover:bg-slate-50' }}">
 
                             All links
 
@@ -290,7 +290,7 @@
 
                                     href="{{ route('resources.links', array_merge(request()->except('page'), ['category' => $key])) }}"
 
-                                    class="block rounded-md px-3 py-2 text-sm {{ $activeCategory === $key ? 'bg-[#FFF9EA] font-semibold text-[#0B1F3A]' : 'text-slate-600 hover:bg-slate-50' }}"
+                                    class="block rounded-md px-3 py-2 text-sm {{ $activeCategory === $key ? 'bg-gw-accent-soft font-semibold text-gw-primary' : 'text-slate-600 hover:bg-slate-50' }}"
 
                                 >
 
@@ -318,7 +318,7 @@
 
                     <div>
 
-                        <h2 class="text-lg font-semibold text-[#0B1F3A]">
+                        <h2 class="text-lg font-semibold text-gw-primary">
 
                             @if ($activeCategory)
 
@@ -390,7 +390,7 @@
 
                     <div class="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-14 text-center shadow-sm">
 
-                        <h3 class="text-lg font-semibold text-[#0B1F3A]">No links found</h3>
+                        <h3 class="text-lg font-semibold text-gw-primary">No links found</h3>
 
                         <p class="mt-2 text-sm text-slate-600">
 
@@ -408,7 +408,7 @@
 
                         @if (filled($filters['search']) || $activeCategory)
 
-                            <a href="{{ route('resources.links') }}" class="mt-4 inline-flex rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B75F]">
+                            <a href="{{ route('resources.links') }}" class="mt-4 inline-flex rounded-md bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">
 
                                 Clear filters
 

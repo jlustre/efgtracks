@@ -151,7 +151,11 @@ class NewMemberRegistrationService
         return EmailTemplateTokens::merge(array_merge(
             EmailTemplateTokens::forMember($member),
             [
+<<<<<<< HEAD
             'app_name' => config('app.name', 'EFGTracks'),
+=======
+            'app_name' => config('app.name', 'GWTrack'),
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'sponsor_name' => $sponsor?->name ?? 'your sponsor',
             'agency_owner_name' => $agencyOwner?->name ?? $this->memberUpline->agencyOwnerName($member),
             'dashboard_url' => route('dashboard'),

@@ -78,7 +78,7 @@ class AdminManagementTest extends TestCase
             ->assertOk()
             ->assertSee('Ranks')
             ->assertSee('Add Record')
-            ->assertDontSee('id="efg-sidebar-navigation"', false);
+            ->assertDontSee('id="gw-sidebar-navigation"', false);
     }
 
     public function test_member_cannot_open_admin_management(): void
@@ -113,8 +113,9 @@ class AdminManagementTest extends TestCase
                 'notified_parties' => 'SP, TL',
                 'is_active' => 1,
                 'is_required' => 1,
+                'requires_confirmation' => 1,
             ])
-            ->assertRedirect();
+            ->assertRedirect(route('admin.management.resource.index', 'checklists'));
 
         $stepId = DB::table('checklists')->where('title', 'Welcome Call')->value('id');
 
@@ -130,8 +131,9 @@ class AdminManagementTest extends TestCase
                 'notified_parties' => 'SP, TL',
                 'is_active' => 0,
                 'is_required' => 1,
+                'requires_confirmation' => 1,
             ])
-            ->assertRedirect(route('admin.management.edit', ['checklists', $stepId]));
+            ->assertRedirect(route('admin.management.resource.index', 'checklists'));
 
         $this->assertDatabaseHas('checklists', [
             'id' => $stepId,
@@ -156,7 +158,7 @@ class AdminManagementTest extends TestCase
 
         $this->actingAs($admin)
             ->patch(route('admin.management.restore', ['checklists', $stepId]))
-            ->assertRedirect(route('admin.management.edit', ['checklists', $stepId]));
+            ->assertRedirect(route('admin.management.resource.index', 'checklists'));
 
         $this->assertNull(DB::table('checklists')->where('id', $stepId)->value('deleted_at'));
     }
@@ -658,11 +660,11 @@ class AdminManagementTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.management.resource.index', [
                 'daily-quotes',
-                'search' => 'EFG Leadership',
+                'search' => 'GW Leadership',
                 'active' => '1',
             ]))
             ->assertOk()
-            ->assertSee('EFG Leadership', false)
+            ->assertSee('GW Leadership', false)
             ->assertDontSee('Aristotle', false);
 
         $this->actingAs($admin)

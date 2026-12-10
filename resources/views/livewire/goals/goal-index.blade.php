@@ -1,7 +1,7 @@
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
     <div class="flex flex-col gap-4 border-b border-slate-200 p-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">My Goals</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">My Goals</h2>
             <p class="text-sm text-slate-600">Track in-progress goals across all categories (includes off-track).</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -11,20 +11,20 @@
                     wire:click="setViewMode('{{ $key }}')"
                     @class([
                         'rounded-full px-3 py-1 text-xs font-semibold transition',
-                        'bg-[#0B1F3A] text-white' => $viewMode === $key,
-                        'border border-slate-300 text-slate-600 hover:border-[#C8A24A]' => $viewMode !== $key,
+                        'bg-gw-primary text-white' => $viewMode === $key,
+                        'border border-slate-300 text-slate-600 hover:border-gw-accent' => $viewMode !== $key,
                     ])
                 >{{ $label }}</button>
             @endforeach
-            <button type="button" wire:click="refreshProgress" class="rounded-full border border-[#C8A24A] bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#8A6A1F] hover:bg-[#F7E8B8]">
+            <button type="button" wire:click="refreshProgress" class="rounded-full border border-gw-accent bg-gw-accent-soft px-3 py-1 text-xs font-semibold text-gw-accent-dark hover:bg-gw-accent-muted">
                 Sync KPIs
             </button>
         </div>
     </div>
 
     <div class="grid gap-3 border-b border-slate-100 bg-slate-50/80 p-4 md:grid-cols-3">
-        <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search goals…" class="rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
-        <select wire:model.live="statusFilter" class="rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+        <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search goals…" class="rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+        <select wire:model.live="statusFilter" class="rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
             <option value="all">All statuses</option>
             <option value="active">In progress (Active + Off Track)</option>
             @foreach (config('goals.statuses', []) as $key => $label)
@@ -32,7 +32,7 @@
                 <option value="{{ $key }}">{{ $label }}</option>
             @endforeach
         </select>
-        <select wire:model.live="categoryFilter" class="rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+        <select wire:model.live="categoryFilter" class="rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
             <option value="">All categories</option>
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -58,7 +58,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($goals as $goal)
                             <tr wire:key="goal-row-{{ $goal->id }}">
-                                <td class="px-3 py-3 font-semibold text-[#0B1F3A]">{{ $goal->name }}</td>
+                                <td class="px-3 py-3 font-semibold text-gw-primary">{{ $goal->name }}</td>
                                 <td class="px-3 py-3 text-slate-600">{{ $goal->category?->name }}</td>
                                 <td class="px-3 py-3">{{ $goal->formattedActual() }} / {{ $goal->formattedTarget() }} ({{ $goal->progressPercent() }}%)</td>
                                 <td class="px-3 py-3 text-slate-600">{{ $goal->deadline_at?->format('M j, Y') ?? '—' }}</td>
@@ -66,7 +66,7 @@
                                 <td class="px-3 py-3 text-right">
                                     <div class="flex items-center justify-end gap-2">
                                         @can('update', $goal)
-                                            <button type="button" wire:click="editGoal({{ $goal->id }})" class="text-xs font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">Edit</button>
+                                            <button type="button" wire:click="editGoal({{ $goal->id }})" class="text-xs font-semibold text-gw-accent-dark hover:text-gw-primary">Edit</button>
                                         @endcan
                                         @can('delete', $goal)
                                             <button type="button" wire:click="deleteGoal({{ $goal->id }})" wire:confirm="Delete this goal? This cannot be undone." class="text-xs font-semibold text-red-600 hover:text-red-800">Delete</button>
@@ -87,7 +87,7 @@
                         <form wire:submit="saveGoal" class="p-6">
                             <div class="flex items-start justify-between gap-3">
                                 <div>
-                                    <h3 class="text-lg font-semibold text-[#0B1F3A]">Edit goal</h3>
+                                    <h3 class="text-lg font-semibold text-gw-primary">Edit goal</h3>
                                     <p class="mt-1 text-sm text-slate-600">Update details for this goal.</p>
                                 </div>
                                 <button type="button" wire:click="cancelEdit" class="rounded-md px-2 py-1 text-slate-500 hover:bg-slate-100" aria-label="Close">✕</button>
@@ -102,14 +102,14 @@
 
                                 <div>
                                     <x-input-label for="edit_goal_description" value="Description" />
-                                    <textarea id="edit_goal_description" wire:model="editDescription" rows="3" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"></textarea>
+                                    <textarea id="edit_goal_description" wire:model="editDescription" rows="3" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"></textarea>
                                     <x-input-error :messages="$errors->get('editDescription')" class="mt-1" />
                                 </div>
 
                                 <div class="grid gap-4 sm:grid-cols-2">
                                     <div>
                                         <x-input-label for="edit_goal_category" value="Category" />
-                                        <select id="edit_goal_category" wire:model="editGoalCategoryId" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                                        <select id="edit_goal_category" wire:model="editGoalCategoryId" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                                             @foreach ($categories as $category)
                                                 <option value="{{ $category->id }}">{{ $category->name }}</option>
                                             @endforeach
@@ -119,7 +119,7 @@
 
                                     <div>
                                         <x-input-label for="edit_goal_status" value="Status" />
-                                        <select id="edit_goal_status" wire:model="editStatus" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                                        <select id="edit_goal_status" wire:model="editStatus" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                                             @foreach (config('goals.statuses', []) as $key => $label)
                                                 <option value="{{ $key }}">{{ $label }}</option>
                                             @endforeach
@@ -165,7 +165,7 @@
 
                             <div class="mt-6 flex flex-wrap justify-end gap-2">
                                 <button type="button" wire:click="cancelEdit" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-                                <button type="submit" wire:loading.attr="disabled" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55] disabled:opacity-60">
+                                <button type="submit" wire:loading.attr="disabled" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover disabled:opacity-60">
                                     <span wire:loading.remove wire:target="saveGoal">Save changes</span>
                                     <span wire:loading wire:target="saveGoal">Saving…</span>
                                 </button>
@@ -180,13 +180,13 @@
             <div class="grid gap-4 md:grid-cols-3">
                 @foreach (['active' => 'Active', 'off_track' => 'Off Track', 'completed' => 'Completed'] as $status => $label)
                     <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                        <h3 class="text-sm font-semibold text-[#0B1F3A]">{{ $label }}</h3>
+                        <h3 class="text-sm font-semibold text-gw-primary">{{ $label }}</h3>
                         <div class="mt-3 space-y-2">
                             @foreach ($goals->where('status', $status) as $goal)
                                 <div wire:key="kanban-{{ $goal->id }}" class="rounded-lg border border-white bg-white p-3 shadow-sm">
-                                    <p class="font-semibold text-[#0B1F3A]">{{ $goal->name }}</p>
+                                    <p class="font-semibold text-gw-primary">{{ $goal->name }}</p>
                                     <p class="mt-1 text-xs text-slate-500">{{ $goal->category?->name }}</p>
-                                    <div class="mt-2 h-1.5 rounded-full bg-slate-100"><div class="h-1.5 rounded-full bg-[#C8A24A]" style="width: {{ $goal->progressPercent() }}%"></div></div>
+                                    <div class="mt-2 h-1.5 rounded-full bg-slate-100"><div class="h-1.5 rounded-full bg-gw-accent" style="width: {{ $goal->progressPercent() }}%"></div></div>
                                 </div>
                             @endforeach
                         </div>
@@ -196,20 +196,20 @@
             @break
 
         @case('timeline')
-            <div class="relative border-l-2 border-[#C8A24A]/40 pl-6">
+            <div class="relative border-l-2 border-gw-accent/40 pl-6">
                 @forelse ($timelineGoals as $goal)
                     <div wire:key="timeline-{{ $goal->id }}" class="relative mb-8">
-                        <span class="absolute -left-[1.65rem] top-1 flex h-3 w-3 rounded-full bg-[#C8A24A] ring-4 ring-white"></span>
+                        <span class="absolute -left-[1.65rem] top-1 flex h-3 w-3 rounded-full bg-gw-accent ring-4 ring-white"></span>
                         <p class="text-xs font-semibold uppercase text-slate-500">
                             {{ $goal->starts_at?->format('M j, Y') ?? $goal->created_at->format('M j, Y') }}
                             @if ($goal->deadline_at)
                                 → {{ $goal->deadline_at->format('M j, Y') }}
                             @endif
                         </p>
-                        <h3 class="mt-1 text-base font-semibold text-[#0B1F3A]">{{ $goal->name }}</h3>
+                        <h3 class="mt-1 text-base font-semibold text-gw-primary">{{ $goal->name }}</h3>
                         <p class="mt-1 text-sm text-slate-600">{{ $goal->category?->name }} &middot; {{ $goal->progressPercent() }}%</p>
                         <div class="mt-2 h-1.5 max-w-xs rounded-full bg-slate-100">
-                            <div class="h-1.5 rounded-full bg-[#C8A24A]" style="width: {{ $goal->progressPercent() }}%"></div>
+                            <div class="h-1.5 rounded-full bg-gw-accent" style="width: {{ $goal->progressPercent() }}%"></div>
                         </div>
                     </div>
                 @empty
@@ -224,10 +224,10 @@
                     <div wire:key="progress-{{ $goal->id }}" class="rounded-lg border border-slate-200 p-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <p class="font-semibold text-[#0B1F3A]">{{ $goal->name }}</p>
+                                <p class="font-semibold text-gw-primary">{{ $goal->name }}</p>
                                 <p class="text-xs text-slate-500">{{ $goal->category?->name }}</p>
                             </div>
-                            <span class="text-lg font-bold text-[#0B1F3A]">{{ $goal->progressPercent() }}%</span>
+                            <span class="text-lg font-bold text-gw-primary">{{ $goal->progressPercent() }}%</span>
                         </div>
                         <div class="mt-3 h-3 rounded-full bg-slate-100">
                             <div
@@ -235,7 +235,7 @@
                                     'h-3 rounded-full transition-all',
                                     'bg-emerald-500' => $goal->status === 'completed',
                                     'bg-amber-500' => $goal->status === 'off_track',
-                                    'bg-[#C8A24A]' => $goal->status === 'active',
+                                    'bg-gw-accent' => $goal->status === 'active',
                                     'bg-slate-400' => ! in_array($goal->status, ['completed', 'off_track', 'active']),
                                 ])
                                 style="width: {{ $goal->progressPercent() }}%"
@@ -258,7 +258,7 @@
                 $monthDays = range(1, $daysInMonth);
             @endphp
             <div class="mb-4 flex items-center justify-between">
-                <h3 class="text-sm font-semibold text-[#0B1F3A]">{{ $monthStart->format('F Y') }}</h3>
+                <h3 class="text-sm font-semibold text-gw-primary">{{ $monthStart->format('F Y') }}</h3>
                 <p class="text-xs text-slate-500">{{ $calendarEvents->count() }} events</p>
             </div>
             <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase text-slate-500">
@@ -277,11 +277,11 @@
                     @endphp
                     <div
                         wire:key="cal-{{ $dateKey }}"
-                        class="min-h-[4.5rem] rounded-lg border p-1 text-left {{ $dateKey === now()->toDateString() ? 'border-[#C8A24A] bg-[#FFF9EA]/50' : 'border-slate-100 bg-white' }}"
+                        class="min-h-[4.5rem] rounded-lg border p-1 text-left {{ $dateKey === now()->toDateString() ? 'border-gw-accent bg-gw-accent-soft/50' : 'border-slate-100 bg-white' }}"
                     >
                         <span class="text-xs font-semibold text-slate-600">{{ $day }}</span>
                         @foreach ($dayEvents->take(2) as $event)
-                            <p class="mt-0.5 truncate rounded bg-[#0B1F3A]/10 px-1 text-[0.6rem] text-[#0B1F3A]" title="{{ $event['title'] }}">{{ $event['title'] }}</p>
+                            <p class="mt-0.5 truncate rounded bg-gw-primary/10 px-1 text-[0.6rem] text-gw-primary" title="{{ $event['title'] }}">{{ $event['title'] }}</p>
                         @endforeach
                         @if ($dayEvents->count() > 2)
                             <p class="text-[0.6rem] text-slate-500">+{{ $dayEvents->count() - 2 }} more</p>
@@ -294,13 +294,13 @@
         @default
             <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 @forelse ($goals as $goal)
-                    <article wire:key="goal-card-{{ $goal->id }}" class="rounded-xl border border-slate-200 bg-gradient-to-br from-white to-[#FFF9EA]/30 p-5 shadow-sm">
+                    <article wire:key="goal-card-{{ $goal->id }}" class="rounded-xl border border-slate-200 bg-gradient-to-br from-white to-gw-accent-soft/30 p-5 shadow-sm">
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <span class="inline-flex rounded-full border px-2 py-0.5 text-[0.65rem] font-bold uppercase {{ $goal->category?->accent_class ?? 'border-slate-200 bg-slate-50 text-slate-700' }}">
                                     {{ $goal->category?->name }}
                                 </span>
-                                <h3 class="mt-2 text-base font-semibold text-[#0B1F3A]">{{ $goal->name }}</h3>
+                                <h3 class="mt-2 text-base font-semibold text-gw-primary">{{ $goal->name }}</h3>
                             </div>
                             <span @class([
                                 'rounded-full px-2 py-0.5 text-xs font-semibold',
@@ -317,7 +317,7 @@
                                 <span>{{ $goal->progressPercent() }}%</span>
                             </div>
                             <div class="mt-1 h-2 rounded-full bg-slate-100">
-                                <div class="h-2 rounded-full bg-[#C8A24A]" style="width: {{ $goal->progressPercent() }}%"></div>
+                                <div class="h-2 rounded-full bg-gw-accent" style="width: {{ $goal->progressPercent() }}%"></div>
                             </div>
                         </div>
                         <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-500">
@@ -334,7 +334,7 @@
                         <button
                             type="button"
                             wire:click="$dispatch('goals-hub-set-tab', { tab: 'create' })"
-                            class="mt-4 inline-flex rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55]"
+                            class="mt-4 inline-flex rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover"
                         >
                             Create Goal
                         </button>

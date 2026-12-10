@@ -1,6 +1,6 @@
 @php
-    $childLinkClass = fn (bool $active) => 'efg-sidebar-child-link flex items-center rounded-md px-3 py-2 text-sm font-medium transition '.($active
-        ? 'bg-white text-[#0B1F3A]'
+    $childLinkClass = fn (bool $active) => 'gw-sidebar-child-link flex items-center rounded-md px-3 py-2 text-sm font-medium transition '.($active
+        ? 'bg-white text-gw-primary'
         : 'text-slate-300 hover:bg-white/10 hover:text-white');
 
     $activeIsStrict = function (array $item): bool {
@@ -187,7 +187,8 @@
                 ['label' => 'CFM Portal', 'route' => 'cfm.portal', 'access' => 'canAccessCfmPortal', 'active' => ['cfm.portal*']],
                 ['label' => 'CFM Management', 'route' => 'team.cfms', 'access' => 'canAccessCfmManagement', 'active' => ['team.cfms*']],
                 ['label' => 'CFM Effectiveness', 'route' => 'cfm.effectiveness.index', 'permissions' => ['view CFM effectiveness'], 'active' => ['cfm.effectiveness.*']],
-                ['label' => 'My Trainees', 'route' => 'team.trainees', 'permissions' => ['view team'], 'active' => ['team.trainees']],
+                ['label' => 'Trainee CFM Evaluation', 'route' => 'cfm.effectiveness.reviews', 'permissions' => ['view own mentor feedback requests'], 'active' => ['cfm.effectiveness.reviews*']],
+                ['label' => 'My Trainees', 'route' => 'team.trainees', 'access' => 'canAccessCfmPortal', 'active' => ['team.trainees']],
                 ['label' => 'Mentor Scheduling', 'route' => 'bookings.dashboard', 'permissions' => ['view booking dashboard'], 'active' => ['bookings.dashboard', 'bookings.availability', 'bookings.event-types', 'bookings.links', 'bookings.requests', 'bookings.settings']],
             ],
         ],
@@ -230,8 +231,10 @@
                 ['label' => 'Email Templates', 'route' => 'admin.management.resource.index', 'params' => ['email-templates'], 'active_resource' => 'email-templates', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Email Template Tokens', 'route' => 'admin.management.resource.index', 'params' => ['email-template-tokens'], 'active_resource' => 'email-template-tokens', 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Daily Quote Management', 'route' => 'admin.management.resource.index', 'params' => ['daily-quotes'], 'active_resource' => 'daily-quotes', 'roles' => ['super-admin', 'admin']],
-                ['label' => 'Training Setup', 'route' => 'admin.training.index', 'active' => ['admin.training.*'], 'permissions' => ['manage training']],
+                ['label' => 'Training Management', 'route' => 'admin.training.management', 'active' => ['admin.training.management'], 'permissions' => ['manage training enrollments']],
+                ['label' => 'Training Setup', 'route' => 'admin.training.index', 'active' => ['admin.training.index', 'admin.training.courses.*', 'admin.training.paths.*'], 'permissions' => ['manage training']],
                 ['label' => 'CFM Certification', 'route' => 'admin.cfm.index', 'permissions' => ['manage CFM certification']],
+                ['label' => 'CFM Performance Manager', 'route' => 'admin.cfm-performance.index', 'permissions' => ['manage mentor reviews'], 'active' => ['admin.cfm-performance.*']],
                 ['label' => 'All Setup Tables', 'route' => 'admin.management.index', 'active' => ['admin.management.index'], 'roles' => ['super-admin', 'admin']],
                 ['label' => 'Backup Operations', 'route' => 'admin.backups.index', 'active' => ['admin.backups.*'], 'roles' => ['super-admin'], 'permissions' => ['view backups']],
                 ['label' => 'Admin Settings', 'route' => 'admin.settings', 'roles' => ['super-admin', 'admin', 'agency-owner']],
@@ -261,13 +264,20 @@
 @endphp
 
 <nav
-    id="efg-sidebar-navigation"
+    id="gw-sidebar-navigation"
     class="space-y-2 px-3 py-5"
     data-server-active-group="{{ $selectedGroupKey }}"
 >
     <style>
+<<<<<<< HEAD
         .efg-sidebar-group-panel[hidden] { display: none; }
         #efg-sidebar-group-select option { background-color: #ffffff; color: #0B1F3A; }
+=======
+        .gw-sidebar-group-panel[hidden] { display: none; }
+        .gw-sidebar-group-button[data-open="true"] { background: rgb(255 255 255 / .1); color: #84BB41; }
+        .gw-sidebar-group-button[data-open="true"] .gw-sidebar-group-icon { background: rgb(132 187 65 / .2); color: #84BB41; }
+        .gw-sidebar-group-button[data-open="true"] svg { transform: rotate(180deg); }
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
     </style>
 
     <div class="px-1 pb-2">
@@ -302,20 +312,70 @@
                     $itemKey = $groupKey.'-'.str($item['label'])->slug();
                 @endphp
 
+<<<<<<< HEAD
                 <a
                     href="{{ route($item['route'], $item['params'] ?? []) }}"
                     wire:navigate
                     class="{{ $childLinkClass($isActive($item)) }}"
                     data-sidebar-link
+=======
+            <div class="rounded-md">
+                <button
+                    type="button"
+                    id="{{ $groupId }}"
+                    class="gw-sidebar-group-button group flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs font-bold uppercase tracking-wide text-slate-400 transition hover:bg-white/10 hover:text-white"
+                    data-sidebar-group-button
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                     data-sidebar-group="{{ $groupKey }}"
                     data-sidebar-item="{{ $itemKey }}"
                     data-active-strict="{{ $activeIsStrict($item) ? 'true' : 'false' }}"
                     @if ($isActive($item)) data-server-active-item="{{ $itemKey }}" @endif
                 >
+<<<<<<< HEAD
                     {{ $item['label'] }}
                 </a>
             @endforeach
         </div>
+=======
+                    <span>{{ $group['label'] }}</span>
+                    <span
+                        class="gw-sidebar-group-icon flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-slate-300 transition group-hover:bg-white/15 group-hover:text-white"
+                    >
+                        <svg class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+                        </svg>
+                    </span>
+                </button>
+
+                <div
+                    id="{{ $groupId }}-panel"
+                    class="gw-sidebar-group-panel mt-1 space-y-1 border-l border-white/10 pl-3"
+                    data-sidebar-group-panel
+                    data-sidebar-group="{{ $groupKey }}"
+                    @if (! $groupActive) hidden @endif
+                >
+                    @foreach ($visibleItems as $item)
+                        @php
+                            $itemKey = $groupKey.'-'.str($item['label'])->slug();
+                        @endphp
+
+                        <a
+                            href="{{ route($item['route'], $item['params'] ?? []) }}"
+                            wire:navigate.hover
+                            class="{{ $childLinkClass($isActive($item)) }}"
+                            data-sidebar-link
+                            data-sidebar-group="{{ $groupKey }}"
+                            data-sidebar-item="{{ $itemKey }}"
+                            data-active-strict="{{ $activeIsStrict($item) ? 'true' : 'false' }}"
+                            @if ($isActive($item)) data-server-active-item="{{ $itemKey }}" @endif
+                        >
+                            {{ $item['label'] }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
     @endforeach
 
     @auth

@@ -1,9 +1,17 @@
+<<<<<<< HEAD
 # EFGTracks — FNA Management Module
+=======
+# GWTrack — FNA Management Module
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 **User Guide**
 
 **Version:** 1.1  
 **Last updated:** June 2026  
+<<<<<<< HEAD
 **Audience:** Associates, CFMs, team leaders, and agency owners using EFGTracks  
+=======
+**Audience:** Associates, CFMs, team leaders, and agency owners using GWTrack  
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 **Hub URL:** `/team/fna` (sidebar: **FNA Management**)
 
 ---
@@ -67,14 +75,22 @@
 
 ## 1. What this module does
 
+<<<<<<< HEAD
 **FNA (Financial Needs Analysis)** helps you document a client’s or prospect’s financial picture, estimate protection needs, get CFM coaching, and prepare for client meetings — all inside EFGTracks.
+=======
+**FNA (Financial Needs Analysis)** helps you document a client’s or prospect’s financial picture, estimate protection needs, get CFM coaching, and prepare for client meetings — all inside GWTrack.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
 ### What you can do here
 
 - **Collect facts** — nine-step wizard (client info, household, income, debt, assets, insurance, goals, risk, summary)
 - **Quantify needs** — DIME analysis (Debt, Income, Mortgage, Education) with a protection gap estimate
 - **Get mentor sign-off** — submit to your CFM before presenting to clients
+<<<<<<< HEAD
 - **Invite clients online** — secure links so prospects complete the FNA without an EFGTracks account
+=======
+- **Invite clients online** — secure links so prospects complete the FNA without a GWTrack account
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - **Stay organized** — link FNAs to prospects, schedule meetings, export PDFs, track status
 
 > **Compliance reminder**  
@@ -114,7 +130,11 @@ Technical permission names (`manage fna records`, `submit fna for review`, etc.)
 
 ## 3. Module map — pages and URLs
 
+<<<<<<< HEAD
 ### Inside EFGTracks (logged in)
+=======
+### Inside GWTrack (logged in)
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
 | Page | URL | When to use it |
 |---|---|---|
@@ -380,10 +400,17 @@ Open any FNA from My FNAs or the dashboard lists.
 
 ### Before you click Submit
 
+<<<<<<< HEAD
 EFGTracks checks three things:
 
 1. **Completeness ≥ 60%**
 2. **Assigned CFM** — active mentor in EFGTracks
+=======
+GWTrack checks three things:
+
+1. **Completeness ≥ 60%**
+2. **Assigned CFM** — active mentor in GWTrack
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 3. **Eligible status** — Draft, Ready for Review, or Revision Requested
 
 ### Steps
@@ -407,7 +434,11 @@ EFGTracks checks three things:
 
 ## 13. Client portal invites
 
+<<<<<<< HEAD
 Send a **secure link** so a prospect or member completes the FNA online — no EFGTracks login required.
+=======
+Send a **secure link** so a prospect or member completes the FNA online — no GWTrack login required.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
 ### Requirements
 
@@ -625,7 +656,11 @@ Every change is logged under **Status History** on the record.
 
 ## 21. Tasks, checklists, and notifications
 
+<<<<<<< HEAD
 ### Tasks EFGTracks may create
+=======
+### Tasks GWTrack may create
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
 | When… | Task example |
 |---|---|

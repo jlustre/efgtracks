@@ -9,8 +9,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('profiles', function (Blueprint $table): void {
-            if (! Schema::hasColumn('profiles', 'efg_invite_link')) {
-                $table->string('efg_invite_link', 2048)->nullable()->after('efg_associate_id');
+            if (! Schema::hasColumn('profiles', 'gw_invite_link')) {
+                $table->string('gw_invite_link', 2048)->nullable()->after('gw_associate_id');
             }
         });
     }
@@ -18,8 +18,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('profiles', function (Blueprint $table): void {
-            if (Schema::hasColumn('profiles', 'efg_invite_link')) {
-                $table->dropColumn('efg_invite_link');
+            if (Schema::hasColumn('profiles', 'gw_invite_link')) {
+                $table->dropColumn('gw_invite_link');
             }
         });
     }

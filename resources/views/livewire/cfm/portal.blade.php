@@ -126,7 +126,7 @@
                 @include('livewire.cfm.partials.summary-cards')
 
                 <div class="flex justify-end">
-                    <a href="{{ $rosterExportUrl }}" class="inline-flex items-center rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">
+                    <a href="{{ $rosterExportUrl }}" class="inline-flex items-center rounded-lg border border-gw-accent/50 bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-accent-dark transition hover:bg-gw-accent/20">
                         Export full trainee roster (CSV)
                     </a>
                 </div>

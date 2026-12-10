@@ -116,8 +116,31 @@ class PortalResource extends Model
         return Storage::disk('public')->url($this->file_path);
     }
 
+    /**
+     * Prefer an explicit non-storage URL alias (e.g. resources/welcome-packet.pdf)
+     * over generated /storage/... file paths.
+     */
+    public function preferredPublicUrl(): ?string
+    {
+        if (! filled($this->url)) {
+            return null;
+        }
+
+        $relative = ltrim($this->url, '/');
+
+        if (str_starts_with($relative, 'storage/')) {
+            return null;
+        }
+
+        return ResourceUrl::resolve($this->url);
+    }
+
     public function resolvedAccessUrl(): ?string
     {
+        if ($preferred = $this->preferredPublicUrl()) {
+            return $preferred;
+        }
+
         if ($this->hasDownloadableFile()) {
             return route('resources.documents.download', $this);
         }
@@ -199,6 +222,14 @@ class PortalResource extends Model
 
     public function inlinePreviewUrl(): ?string
     {
+        if ($preferred = $this->preferredPublicUrl()) {
+            $path = parse_url($preferred, PHP_URL_PATH) ?? '';
+
+            if (str_ends_with(strtolower($path), '.pdf')) {
+                return $preferred;
+            }
+        }
+
         if ($this->hasDownloadableFile()) {
             return $this->publicFileUrl();
         }

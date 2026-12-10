@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Calendar\Forms;
 
+use App\Models\CalendarCategory;
 use App\Support\LocationOptions;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\Rule;
@@ -70,6 +71,11 @@ class CreateEventForm extends Form
         $this->starts_at = $day->setTime(9, 0)->format('Y-m-d\TH:i');
         $this->ends_at = $day->setTime(10, 0)->format('Y-m-d\TH:i');
         $this->timezone = auth()->user()?->profile?->timezone ?? 'PST';
+        $this->calendar_category_id = CalendarCategory::query()
+            ->where('slug', 'personal')
+            ->whereNull('user_id')
+            ->where('is_active', true)
+            ->value('id');
         $this->visibility = 'private';
         $this->status = 'scheduled';
         $this->recurrence_frequency = 'weekly';

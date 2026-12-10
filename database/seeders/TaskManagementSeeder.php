@@ -14,10 +14,10 @@ class TaskManagementSeeder extends Seeder
     {
         $this->seedSuggestions();
 
-        $agencyOwner = User::where('email', 'agency-owner@efgtrack.com')->first();
-        $cfm = User::where('email', 'cfm@efgtrack.com')->first();
-        $sponsor = User::where('email', 'sponsor@efgtrack.com')->first();
-        $trainer = User::where('email', 'trainer@efgtrack.com')->first();
+        $agencyOwner = User::where('email', 'agency-owner@gwtrack.com')->first();
+        $cfm = User::where('email', 'cfm@gwtrack.com')->first();
+        $sponsor = User::where('email', 'sponsor@gwtrack.com')->first();
+        $trainer = User::where('email', 'trainer@gwtrack.com')->first();
 
         if (! $agencyOwner) {
             return;

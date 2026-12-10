@@ -26,7 +26,7 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
         $member = User::where('sponsor_id', $owner->id)->firstOrFail();
 
         $this->actingAs($owner)
@@ -50,15 +50,15 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
         $member = User::where('sponsor_id', $owner->id)->firstOrFail();
 
         $this->actingAs($owner)
             ->get(route('team.index'))
             ->assertOk()
-            ->assertSee('efg-page-loading', false)
-            ->assertSee('efg-go-to-top', false)
-            ->assertSee('efg-go-to-top__icon', false)
+            ->assertSee('gw-page-loading', false)
+            ->assertSee('gw-go-to-top', false)
+            ->assertSee('gw-go-to-top__icon', false)
             ->assertSee('Team Command Center')
             ->assertSee('Rank Distribution')
             ->assertSee('Visible Team Members', false)
@@ -153,7 +153,7 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
         $directLeader = User::where('sponsor_id', $owner->id)->firstOrFail();
         $deeperMember = User::where('sponsor_id', $directLeader->id)->firstOrFail();
 
@@ -197,7 +197,7 @@ class DownlineManagementModuleTest extends TestCase
 
         app(DownlineHierarchyService::class)->rebuild();
 
-        $arielle = User::where('email', 'agency-owner@efgtrack.com')->firstOrFail();
+        $arielle = User::where('email', 'agency-owner@gwtrack.com')->firstOrFail();
         $aaron = User::where('email', 'aaron.us@example.com')->firstOrFail();
 
         $this->assertSame($arielle->id, $aaron->sponsor_id);
@@ -227,7 +227,7 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
 
         $rows = collect($this->actingAs($owner)->get(route('team.hierarchy'))->assertOk()->viewData('rows'));
 
@@ -251,7 +251,7 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
         $directLeader = User::where('sponsor_id', $owner->id)->firstOrFail();
 
         $ownerSearchTerm = strtok($owner->name, ' ') ?: substr($owner->name, 0, 3);
@@ -293,7 +293,7 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $target = User::where('email', 'avery.stone@efgtrack.com')->firstOrFail();
+        $target = User::where('email', 'avery.stone@gwtrack.com')->firstOrFail();
         $outsider = User::factory()->create(['name' => 'Outside Member']);
         $outsider->assignRole('member');
 
@@ -317,7 +317,7 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
         $directLeader = User::where('sponsor_id', $owner->id)->firstOrFail();
         $deeperMember = User::where('sponsor_id', $directLeader->id)->firstOrFail();
 
@@ -346,7 +346,7 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
         $owner->forceFill(['email_verified_at' => now()])->save();
         $direct = User::where('sponsor_id', $owner->id)->firstOrFail();
         $indirect = User::where('sponsor_id', $direct->id)->firstOrFail();
@@ -386,7 +386,7 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
         $owner->forceFill(['email_verified_at' => now()])->save();
         $direct = User::where('sponsor_id', $owner->id)->firstOrFail();
 
@@ -412,14 +412,14 @@ class DownlineManagementModuleTest extends TestCase
             DownlineManagementSeeder::class,
         ]);
 
-        $owner = User::where('email', 'downline-owner@efgtrack.com')->firstOrFail();
+        $owner = User::where('email', 'downline-owner@gwtrack.com')->firstOrFail();
 
         $this->actingAs($owner)
             ->get(route('team.export'))
             ->assertOk()
             ->assertHeader('content-type', 'text/csv; charset=UTF-8');
 
-        $member = User::where('email', 'genealogy.leaf.dana.01@efgtrack.com')->firstOrFail();
+        $member = User::where('email', 'genealogy.leaf.dana.01@gwtrack.com')->firstOrFail();
 
         $this->actingAs($member)
             ->get(route('team.export'))

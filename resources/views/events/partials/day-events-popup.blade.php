@@ -8,18 +8,18 @@
     aria-modal="true"
     aria-labelledby="day-events-popup-title"
 >
-    <div class="w-full max-w-lg overflow-hidden rounded-xl border border-[#C8A24A]/50 bg-white shadow-2xl">
-        <div class="border-b border-slate-100 bg-gradient-to-r from-[#0B1F3A] via-[#132B4B] to-[#0B1F3A] px-5 py-4 text-white">
+    <div class="w-full max-w-lg overflow-hidden rounded-xl border border-gw-accent/50 bg-white shadow-2xl">
+        <div class="border-b border-slate-100 bg-gradient-to-r from-gw-primary via-[#132B4B] to-gw-primary px-5 py-4 text-white">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Day Schedule</p>
+                    <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Day Schedule</p>
                     <h3 id="day-events-popup-title" class="mt-1 text-lg font-semibold" x-text="dayPopupLabel"></h3>
                     <p class="mt-1 text-xs text-slate-300">
                         <span x-text="dayPopupItems.length"></span>
                         <span x-text="dayPopupItems.length === 1 ? 'item' : 'items'"></span> scheduled
                     </p>
                 </div>
-                <button type="button" x-on:click="dayPopupOpen = false" class="efg-icon-btn-overlay" aria-label="Close day schedule popup">
+                <button type="button" x-on:click="dayPopupOpen = false" class="gw-icon-btn-overlay" aria-label="Close day schedule popup">
                     <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
                     </svg>
@@ -30,7 +30,7 @@
         <div class="max-h-[22rem] space-y-2 overflow-y-auto px-5 py-4">
             <template x-if="dayPopupItems.length === 0">
                 <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
-                    <p class="text-sm font-semibold text-[#0B1F3A]">No events scheduled</p>
+                    <p class="text-sm font-semibold text-gw-primary">No events scheduled</p>
                     <p class="mt-1 text-xs text-slate-500">This day is free. Add an event to get started.</p>
                 </div>
             </template>
@@ -48,19 +48,19 @@
                             window.location = item.url;
                         }
                     "
-                    class="flex w-full items-start gap-3 rounded-lg border border-slate-200 bg-white px-3 py-3 text-left transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]/60"
+                    class="flex w-full items-start gap-3 rounded-lg border border-slate-200 bg-white px-3 py-3 text-left transition hover:border-gw-accent/50 hover:bg-gw-accent-soft/60"
                     x-bind:class="(item.type === 'event' && item.id) || item.url ? 'cursor-pointer' : 'cursor-default'"
                 >
                     <span
                         class="mt-1 h-8 w-1 shrink-0 rounded-full"
-                        x-bind:style="'background-color: ' + (item.color || '#C8A24A')"
+                        x-bind:style="'background-color: ' + (item.color || '#84BB41')"
                     ></span>
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
-                            <p class="truncate text-sm font-semibold text-[#0B1F3A]" x-text="item.title"></p>
+                            <p class="truncate text-sm font-semibold text-gw-primary" x-text="item.title"></p>
                             <span
                                 class="rounded-full px-2 py-0.5 text-[0.65rem] font-bold uppercase"
-                                x-bind:class="item.type === 'block' ? 'bg-slate-100 text-slate-600' : 'bg-[#FFF9EA] text-[#8A6A1F]'"
+                                x-bind:class="item.type === 'block' ? 'bg-slate-100 text-slate-600' : 'bg-gw-accent-soft text-gw-accent-dark'"
                                 x-text="item.type === 'block' ? 'Blocked' : 'Event'"
                             ></span>
                         </div>
@@ -83,7 +83,7 @@
                     }
                     window.location = @js(route('calendar.day', array_merge(request()->query(), ['date' => '__DATE__']))).replace('__DATE__', dayPopupDate);
                 "
-                class="text-sm font-semibold text-[#8A6A1F] hover:underline"
+                class="text-sm font-semibold text-gw-accent-dark hover:underline"
             >
                 Open day view
             </button>
@@ -99,7 +99,7 @@
                     <button
                         type="button"
                         x-on:click="openCreateForDay()"
-                        class="rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] hover:bg-[#D8B75F]"
+                        class="rounded-lg bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary hover:bg-gw-accent-hover"
                     >
                         Add event
                     </button>

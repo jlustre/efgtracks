@@ -42,7 +42,7 @@ class AssociateParticipationAgreementTest extends TestCase
             'city' => 'Toronto',
             'country_id' => $country->id,
             'state_province_id' => $province->id,
-            'efg_associate_id' => 'EFG-12345',
+            'gw_associate_id' => 'GW-12345',
         ]);
 
         $this->actingAs($user)
@@ -51,7 +51,7 @@ class AssociateParticipationAgreementTest extends TestCase
             ->assertSee('Jane Associate', false)
             ->assertSee('jane@example.com', false)
             ->assertSee('555-0100', false)
-            ->assertSee('EFG-12345', false)
+            ->assertSee('GW-12345', false)
             ->assertSee('Toronto', false)
             ->assertSee('Ontario', false)
             ->assertSee('Canada', false)
@@ -75,7 +75,7 @@ class AssociateParticipationAgreementTest extends TestCase
             'user_id' => $user->id,
             'phone' => '555-9999',
             'city' => 'Calgary',
-            'efg_associate_id' => 'EFG-999',
+            'gw_associate_id' => 'GW-999',
         ]);
 
         $this->actingAs($user)
@@ -84,7 +84,7 @@ class AssociateParticipationAgreementTest extends TestCase
                 'full_name' => 'John Doe',
                 'email' => 'john@example.com',
                 'phone' => '555-9999',
-                'associate_id' => 'EFG-999',
+                'associate_id' => 'GW-999',
                 'address' => '123 Main St',
                 'city' => 'Calgary',
                 'state_province' => 'Alberta',
@@ -122,7 +122,7 @@ class AssociateParticipationAgreementTest extends TestCase
             'full_name' => 'John Doe',
             'email' => 'john@example.com',
             'phone' => '555-9999',
-            'associate_id' => 'EFG-999',
+            'associate_id' => 'GW-999',
             'address' => '123 Main St',
             'city' => 'Calgary',
             'state_province' => 'Alberta',
@@ -161,7 +161,7 @@ class AssociateParticipationAgreementTest extends TestCase
                 'full_name' => 'John Doe',
                 'email' => 'john@example.com',
                 'phone' => '555-9999',
-                'associate_id' => 'EFG-999',
+                'associate_id' => 'GW-999',
                 'address' => '123 Main St',
                 'city' => 'Calgary',
                 'state_province' => 'Alberta',

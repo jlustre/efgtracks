@@ -259,7 +259,11 @@ class CfmAssignmentWorkflowService
         return EmailTemplateTokens::merge(array_merge(
             EmailTemplateTokens::forMember($member),
             [
+<<<<<<< HEAD
             'app_name' => config('app.name', 'EFGTracks'),
+=======
+            'app_name' => config('app.name', 'GWTrack'),
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'cfm_name' => $cfm->name,
             'cfm_email' => $cfm->email,
             'sponsor_name' => $sponsor?->name ?? 'the sponsor',

@@ -1,21 +1,21 @@
 <div class="space-y-6">
     <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-            <a href="{{ route('communications.index') }}" class="text-sm font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">← Communication Hub</a>
-            <p class="mt-4 text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Archive</p>
-            <h1 class="text-2xl font-semibold text-[#0B1F3A]">Past announcements</h1>
+            <a href="{{ route('communications.index') }}" class="text-sm font-semibold text-gw-accent-dark hover:text-gw-primary">← Communication Hub</a>
+            <p class="mt-4 text-sm font-semibold uppercase tracking-wide text-gw-accent">Archive</p>
+            <h1 class="text-2xl font-semibold text-gw-primary">Past announcements</h1>
             <p class="mt-2 text-sm text-slate-600">Browse expired and archived announcements with filters.</p>
         </div>
         <button
             type="button"
             wire:click="clearFilters"
-            class="rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]"
+            class="rounded-lg border border-gw-primary/15 px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-soft"
         >
             Clear filters
         </button>
     </div>
 
-    <div class="grid gap-3 rounded-2xl border border-[#0B1F3A]/10 bg-white p-4 shadow-sm md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-3 rounded-2xl border border-gw-primary/10 bg-white p-4 shadow-sm md:grid-cols-2 lg:grid-cols-4">
         <div>
             <label class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Search</label>
             <input type="search" wire:model.live.debounce.300ms="search" placeholder="Keywords..." class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
@@ -79,12 +79,12 @@
     <div class="space-y-3">
         @forelse ($announcements as $announcement)
             @php($priorityMeta = $priorities[$announcement->priority] ?? ['label' => ucfirst($announcement->priority)])
-            <article class="rounded-xl border border-[#0B1F3A]/10 bg-white p-4 shadow-sm">
+            <article class="rounded-xl border border-gw-primary/10 bg-white p-4 shadow-sm">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">{{ $announcement->category?->name ?? 'Announcement' }}</p>
-                        <h2 class="mt-1 text-lg font-semibold text-[#0B1F3A]">
-                            <a href="{{ route('communications.show', $announcement) }}" class="hover:text-[#8A6A1F]">{{ $announcement->title }}</a>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">{{ $announcement->category?->name ?? 'Announcement' }}</p>
+                        <h2 class="mt-1 text-lg font-semibold text-gw-primary">
+                            <a href="{{ route('communications.show', $announcement) }}" class="hover:text-gw-accent-dark">{{ $announcement->title }}</a>
                         </h2>
                         @if ($announcement->summary)
                             <p class="mt-2 text-sm text-slate-600">{{ $announcement->summary }}</p>
@@ -107,7 +107,7 @@
             </article>
         @empty
             <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-12 text-center">
-                <p class="text-sm font-semibold text-[#0B1F3A]">No archived announcements match your filters</p>
+                <p class="text-sm font-semibold text-gw-primary">No archived announcements match your filters</p>
                 <p class="mt-2 text-sm text-slate-500">Try adjusting filters or check back later.</p>
             </div>
         @endforelse

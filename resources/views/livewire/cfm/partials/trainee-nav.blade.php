@@ -6,7 +6,7 @@
                 wire:click="setSection(@js($section['key']))"
                 @class([
                     'rounded-lg px-3 py-2 text-sm font-semibold transition',
-                    'bg-[#0B1F3A] text-[#C8A24A]' => $activeSection === $section['key'],
+                    'bg-gw-primary text-gw-accent' => $activeSection === $section['key'],
                     'text-slate-600 hover:bg-slate-100' => $activeSection !== $section['key'],
                 ])
             >

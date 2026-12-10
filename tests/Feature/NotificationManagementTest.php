@@ -96,7 +96,7 @@ class NotificationManagementTest extends TestCase
                 'name' => 'Recognition Custom',
                 'description' => 'Badge and recognition alerts.',
                 'icon' => 'trophy',
-                'color' => '#C8A24A',
+                'color' => '#84BB41',
                 'sort_order' => 60,
                 'is_active' => 1,
             ])

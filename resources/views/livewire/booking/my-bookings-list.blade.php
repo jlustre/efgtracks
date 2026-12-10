@@ -21,8 +21,8 @@
     <section class="rounded-xl border border-[#516070]/30 bg-white p-4 shadow-sm">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Appointments</p>
-                <h2 class="mt-1 text-lg font-semibold text-[#0B1F3A]">Your mentor sessions</h2>
+                <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Appointments</p>
+                <h2 class="mt-1 text-lg font-semibold text-gw-primary">Your mentor sessions</h2>
                 <p class="mt-1 text-sm text-slate-500">
                     <span wire:loading.remove wire:target="q,status,role,when,dateFrom,dateTo,sort,clearFilters,gotoPage,previousPage,nextPage">
                         {{ number_format($resultCount) }} {{ $resultCount === 1 ? 'appointment' : 'appointments' }}
@@ -37,8 +37,8 @@
                         wire:click="$set('when', '{{ $value }}')"
                         @class([
                             'rounded-full px-3 py-1.5 text-xs font-semibold transition',
-                            'bg-[#0B1F3A] text-white' => $when === $value,
-                            'border border-[#C8A24A]/40 bg-[#FFF9EA] text-[#0B1F3A] hover:bg-[#F7E8B8]' => $when !== $value,
+                            'bg-gw-primary text-white' => $when === $value,
+                            'border border-gw-accent/40 bg-gw-accent-soft text-gw-primary hover:bg-gw-accent-muted' => $when !== $value,
                         ])
                     >
                         {{ $label }}
@@ -48,19 +48,19 @@
         </div>
 
         <div class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-6">
-            <label class="block text-sm font-semibold text-[#0B1F3A] md:col-span-2 xl:col-span-2">
+            <label class="block text-sm font-semibold text-gw-primary md:col-span-2 xl:col-span-2">
                 Search
                 <input
                     type="search"
                     wire:model.live.debounce.300ms="q"
                     placeholder="Session, person, topic, location…"
-                    class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                    class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                 >
             </label>
 
-            <label class="block text-sm font-semibold text-[#0B1F3A]">
+            <label class="block text-sm font-semibold text-gw-primary">
                 Status
-                <select wire:model.live="status" class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select wire:model.live="status" class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">All statuses</option>
                     @foreach ($statusOptions as $option)
                         <option value="{{ $option }}">{{ str($option)->headline() }}</option>
@@ -68,9 +68,9 @@
                 </select>
             </label>
 
-            <label class="block text-sm font-semibold text-[#0B1F3A]">
+            <label class="block text-sm font-semibold text-gw-primary">
                 My role
-                <select wire:model.live="role" class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select wire:model.live="role" class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">Any role</option>
                     <option value="cfm">As CFM</option>
                     <option value="trainee">As trainee</option>
@@ -78,14 +78,14 @@
                 </select>
             </label>
 
-            <label class="block text-sm font-semibold text-[#0B1F3A]">
+            <label class="block text-sm font-semibold text-gw-primary">
                 From
-                <input type="date" wire:model.live="dateFrom" class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <input type="date" wire:model.live="dateFrom" class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
             </label>
 
-            <label class="block text-sm font-semibold text-[#0B1F3A]">
+            <label class="block text-sm font-semibold text-gw-primary">
                 To
-                <input type="date" wire:model.live="dateTo" class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <input type="date" wire:model.live="dateTo" class="mt-1 w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
             </label>
         </div>
 
@@ -104,7 +104,7 @@
     <section class="overflow-hidden rounded-xl border border-[#516070]/30 bg-white shadow-sm" x-data="{ expanded: null }">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
-                <thead class="bg-[#0B1F3A] text-left text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">
+                <thead class="bg-gw-primary text-left text-xs font-semibold uppercase tracking-wide text-gw-accent">
                     <tr>
                         <th class="w-10 px-3 py-3"></th>
                         <th class="px-3 py-3">
@@ -141,12 +141,12 @@
                         @endphp
                         <tr
                             wire:key="appointment-{{ $booking->id }}"
-                            class="align-top hover:bg-[#FFF9EA]/50"
+                            class="align-top hover:bg-gw-accent-soft/50"
                         >
                             <td class="px-3 py-3">
                                 <button
                                     type="button"
-                                    class="efg-icon-btn-close h-8 w-8"
+                                    class="gw-icon-btn-close h-8 w-8"
                                     x-on:click="expanded = expanded === @js($rowKey) ? null : @js($rowKey)"
                                     x-bind:aria-expanded="expanded === @js($rowKey)"
                                     aria-label="Toggle appointment details"
@@ -157,24 +157,24 @@
                                 </button>
                             </td>
                             <td class="px-3 py-3">
-                                <div class="font-semibold text-[#0B1F3A]">{{ $booking->eventType?->title ?? 'Mentor Session' }}</div>
+                                <div class="font-semibold text-gw-primary">{{ $booking->eventType?->title ?? 'Mentor Session' }}</div>
                                 <div class="mt-0.5 text-xs text-slate-500">
                                     {{ $booking->eventType?->duration_minutes ? $booking->eventType->duration_minutes.' min' : '—' }}
                                     · {{ strtoupper(substr((string) $booking->public_id, -8)) }}
                                 </div>
                             </td>
                             <td class="px-3 py-3">
-                                <div class="text-[#0B1F3A]">
+                                <div class="text-gw-primary">
                                     <span class="text-xs font-bold uppercase text-slate-400">CFM</span>
                                     <div class="font-medium">{{ $booking->cfm?->name ?? '—' }}</div>
                                 </div>
-                                <div class="mt-2 text-[#0B1F3A]">
+                                <div class="mt-2 text-gw-primary">
                                     <span class="text-xs font-bold uppercase text-slate-400">Trainee</span>
                                     <div class="font-medium">{{ $booking->trainee?->name ?? 'External invitee' }}</div>
                                 </div>
                             </td>
                             <td class="px-3 py-3 text-slate-700">
-                                <div class="font-semibold text-[#0B1F3A]">{{ $booking->starts_at?->format('D, M j, Y') }}</div>
+                                <div class="font-semibold text-gw-primary">{{ $booking->starts_at?->format('D, M j, Y') }}</div>
                                 <div class="text-xs text-slate-500">
                                     {{ $booking->starts_at?->format('g:i A') }}
                                     @if ($booking->ends_at)
@@ -184,7 +184,7 @@
                                 <div class="mt-0.5 text-[0.65rem] font-medium uppercase tracking-wide text-slate-400">{{ $booking->timezone }}</div>
                             </td>
                             <td class="px-3 py-3 text-slate-600">
-                                <div class="font-medium text-[#0B1F3A]">{{ str($booking->location_type)->headline() }}</div>
+                                <div class="font-medium text-gw-primary">{{ str($booking->location_type)->headline() }}</div>
                                 <div class="mt-0.5 line-clamp-2 text-xs">{{ $booking->location_details ?: '—' }}</div>
                             </td>
                             <td class="px-3 py-3">
@@ -196,7 +196,7 @@
                                 </span>
                             </td>
                             <td class="px-3 py-3">
-                                <span class="rounded-full bg-[#FFF9EA] px-2.5 py-1 text-xs font-semibold text-[#8A6A1F] ring-1 ring-inset ring-[#C8A24A]/40">
+                                <span class="rounded-full bg-gw-accent-soft px-2.5 py-1 text-xs font-semibold text-gw-accent-dark ring-1 ring-inset ring-gw-accent/40">
                                     {{ $yourRole }}
                                 </span>
                             </td>
@@ -205,30 +205,30 @@
                             <td colspan="7" class="bg-[#F8FAFC] px-4 py-4">
                                 <div class="grid gap-4 lg:grid-cols-3">
                                     <div class="rounded-lg border border-[#516070]/15 bg-white p-3">
-                                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Session details</p>
+                                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Session details</p>
                                         <dl class="mt-2 space-y-2 text-sm text-slate-600">
                                             <div>
-                                                <dt class="font-semibold text-[#0B1F3A]">Topics</dt>
+                                                <dt class="font-semibold text-gw-primary">Topics</dt>
                                                 <dd class="mt-0.5 whitespace-pre-line">{{ $booking->topics ?: 'No topics listed.' }}</dd>
                                             </div>
                                             <div>
-                                                <dt class="font-semibold text-[#0B1F3A]">Reason</dt>
+                                                <dt class="font-semibold text-gw-primary">Reason</dt>
                                                 <dd class="mt-0.5 whitespace-pre-line">{{ $booking->reason ?: 'No reason provided.' }}</dd>
                                             </div>
                                         </dl>
                                     </div>
                                     <div class="rounded-lg border border-[#516070]/15 bg-white p-3">
-                                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Meeting</p>
+                                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Meeting</p>
                                         <dl class="mt-2 space-y-2 text-sm text-slate-600">
                                             <div>
-                                                <dt class="font-semibold text-[#0B1F3A]">Location</dt>
+                                                <dt class="font-semibold text-gw-primary">Location</dt>
                                                 <dd class="mt-0.5">{{ $booking->location_details ?: str($booking->location_type)->headline() }}</dd>
                                             </div>
                                             <div>
-                                                <dt class="font-semibold text-[#0B1F3A]">Meeting link</dt>
+                                                <dt class="font-semibold text-gw-primary">Meeting link</dt>
                                                 <dd class="mt-0.5">
                                                     @if ($booking->meeting_link)
-                                                        <a href="{{ $booking->meeting_link }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#8A6A1F] underline break-all">
+                                                        <a href="{{ $booking->meeting_link }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-gw-accent-dark underline break-all">
                                                             {{ $booking->meeting_link }}
                                                         </a>
                                                     @else
@@ -239,11 +239,11 @@
                                         </dl>
                                     </div>
                                     <div class="rounded-lg border border-[#516070]/15 bg-white p-3">
-                                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Attendees</p>
+                                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Attendees</p>
                                         <div class="mt-2 max-h-40 space-y-2 overflow-y-auto">
                                             @forelse ($booking->attendees as $attendee)
                                                 <div class="rounded-md bg-[#F8FAFC] px-3 py-2">
-                                                    <div class="text-sm font-semibold text-[#0B1F3A]">{{ $attendee->name ?: ($attendee->user?->name ?? $attendee->email ?? 'Guest') }}</div>
+                                                    <div class="text-sm font-semibold text-gw-primary">{{ $attendee->name ?: ($attendee->user?->name ?? $attendee->email ?? 'Guest') }}</div>
                                                     <div class="text-xs text-slate-500">
                                                         {{ str($attendee->attendee_type)->headline() }}
                                                         · {{ str($attendee->rsvp_status)->headline() }}
@@ -260,9 +260,9 @@
                     @empty
                         <tr>
                             <td colspan="7" class="px-4 py-12 text-center">
-                                <p class="text-sm font-semibold text-[#0B1F3A]">No appointments match your filters</p>
+                                <p class="text-sm font-semibold text-gw-primary">No appointments match your filters</p>
                                 <p class="mt-1 text-sm text-slate-500">Try clearing filters or switching to All appointments.</p>
-                                <button type="button" wire:click="clearFilters" class="mt-4 rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] hover:bg-[#D8B75F]">
+                                <button type="button" wire:click="clearFilters" class="mt-4 rounded-lg bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary hover:bg-gw-accent-hover">
                                     Clear filters
                                 </button>
                             </td>

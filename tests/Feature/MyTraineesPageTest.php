@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Livewire\Team\MyTrainees;
+<<<<<<< HEAD
 use App\Models\Booking;
 use App\Models\BookingEventType;
 use App\Models\CfmTask;
@@ -12,6 +13,18 @@ use App\Services\CfmPortal\CfmPortalDashboardService;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
+=======
+use App\Models\User;
+use Database\Seeders\CfmManagementSeeder;
+use Database\Seeders\ChecklistSeeder;
+use Database\Seeders\ChecklistTypeSeeder;
+use Database\Seeders\CountrySeeder;
+use Database\Seeders\RolePermissionSeeder;
+use Database\Seeders\StateProvinceSeeder;
+use Database\Seeders\TaskScenarioSeeder;
+use Database\Seeders\TimezoneSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -19,6 +32,7 @@ class MyTraineesPageTest extends TestCase
 {
     use RefreshDatabase;
 
+<<<<<<< HEAD
     public function test_cfm_roster_is_scoped_and_can_be_filtered_sorted_and_switched_to_cards(): void
     {
         $this->seed(RolePermissionSeeder::class);
@@ -120,5 +134,51 @@ class MyTraineesPageTest extends TestCase
             ->assertSee('Select a CFM to view their roster.');
 
         Livewire::actingAs($admin)->test(MyTrainees::class)->set('cfmId', $member->id)->assertNotFound();
+=======
+    public function test_cfm_can_open_my_trainees_roster(): void
+    {
+        $this->seed([
+            RolePermissionSeeder::class,
+            CountrySeeder::class,
+            StateProvinceSeeder::class,
+            TimezoneSeeder::class,
+            TaskScenarioSeeder::class,
+            ChecklistTypeSeeder::class,
+            ChecklistSeeder::class,
+            CfmManagementSeeder::class,
+        ]);
+
+        $cfm = User::where('email', 'cfm@gwtrack.com')->firstOrFail();
+
+        $this->actingAs($cfm)
+            ->get(route('team.trainees'))
+            ->assertOk()
+            ->assertSee('My Trainees', false)
+            ->assertSee('Trainee roster', false)
+            ->assertSee('Coaching priorities', false)
+            ->assertSee('Maya Chen', false);
+
+        Livewire::actingAs($cfm)
+            ->test(MyTrainees::class)
+            ->set('statusFilter', 'at_risk')
+            ->assertSet('statusFilter', 'at_risk')
+            ->call('setViewMode', 'cards')
+            ->assertSet('viewMode', 'cards')
+            ->call('clearFilters')
+            ->assertSet('statusFilter', 'all')
+            ->assertSee('Maya Chen', false);
+    }
+
+    public function test_regular_member_cannot_open_my_trainees(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $member = User::factory()->create();
+        $member->assignRole('member');
+
+        $this->actingAs($member)
+            ->get(route('team.trainees'))
+            ->assertForbidden();
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
     }
 }

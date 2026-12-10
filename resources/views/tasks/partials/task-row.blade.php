@@ -29,9 +29,9 @@
 
     <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
-            <h3 class="font-semibold text-[#0B1F3A]">{{ $task['title'] }}</h3>
+            <h3 class="font-semibold text-gw-primary">{{ $task['title'] }}</h3>
             <span class="rounded-full {{ $task['priority'] === 'High' ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-700' }} px-2 py-0.5 text-xs font-bold">{{ $task['priority'] }}</span>
-            <span class="rounded-full bg-[#C8A24A]/15 px-2 py-0.5 text-xs font-bold text-[#8A6A1F]">{{ $task['type'] }}</span>
+            <span class="rounded-full bg-gw-accent/15 px-2 py-0.5 text-xs font-bold text-gw-accent-dark">{{ $task['type'] }}</span>
         </div>
         <p class="mt-1 text-sm font-medium text-slate-700">{{ $task['subtitle'] }}</p>
         @if ($task['description'])
@@ -56,20 +56,20 @@
                     id="task_review_comments_{{ $task['id'] }}"
                     name="review_comments"
                     rows="2"
-                    class="block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                    class="block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                     placeholder="Add confirmation notes..."
                 ></textarea>
                 <div class="grid grid-cols-2 gap-2">
                     <button name="decision" value="rejected" class="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-100">Reject</button>
-                    <button name="decision" value="confirmed" class="rounded-md bg-[#C8A24A] px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B75F]">Confirm</button>
+                    <button name="decision" value="confirmed" class="rounded-md bg-gw-accent px-3 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">Confirm</button>
                 </div>
             </form>
-            <a href="{{ $task['action_url'] }}" class="inline-flex w-full items-center justify-center rounded-md border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#C8A24A] hover:text-[#0B1F3A]">
+            <a href="{{ $task['action_url'] }}" class="inline-flex w-full items-center justify-center rounded-md border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-gw-accent hover:text-gw-primary">
                 Open source page
             </a>
         @else
             <div class="flex items-center gap-2 lg:justify-end">
-                <a href="{{ $task['action_url'] }}" class="inline-flex items-center justify-center rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                <a href="{{ $task['action_url'] }}" class="inline-flex items-center justify-center rounded-md bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover">
                     {{ $task['action_label'] }}
                 </a>
             </div>

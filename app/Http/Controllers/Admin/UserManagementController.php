@@ -239,20 +239,20 @@ class UserManagementController extends Controller
             'best_contact_time' => ['nullable', 'string', Rule::in(array_keys(LocationOptions::contactTimes()))],
             'bio' => ['nullable', 'string', 'max:1000'],
             'license_number' => ['nullable', 'string', 'max:120'],
-            'efg_associate_id' => [
+            'gw_associate_id' => [
                 'nullable',
                 'string',
                 'max:100',
-                Rule::unique('profiles', 'efg_associate_id')->ignore($profileId),
+                Rule::unique('profiles', 'gw_associate_id')->ignore($profileId),
             ],
-            'efg_invite_link' => [
+            'gw_invite_link' => [
                 'nullable',
                 'string',
                 'max:2048',
                 'url',
-                Rule::unique('profiles', 'efg_invite_link')->ignore($profileId),
+                Rule::unique('profiles', 'gw_invite_link')->ignore($profileId),
             ],
-            'is_efg_active_associate' => ['nullable', 'boolean'],
+            'is_gw_active_associate' => ['nullable', 'boolean'],
             'recruited_at' => ['nullable', 'date'],
             'is_licensed_life_insurance' => ['nullable', 'boolean'],
             'insurance_licenses' => [
@@ -263,9 +263,9 @@ class UserManagementController extends Controller
             ],
             'insurance_licenses.*' => ['string', 'max:120'],
         ], [
-            'efg_invite_link.url' => 'Enter a valid Experior invite URL (including https://).',
-            'efg_invite_link.unique' => 'This Experior invite link is already in use by another member.',
-            'efg_associate_id.unique' => 'This EFG Associate ID is already in use by another member.',
+            'gw_invite_link.url' => 'Enter a valid Greatway invite URL (including https://).',
+            'gw_invite_link.unique' => 'This Greatway invite link is already in use by another member.',
+            'gw_associate_id.unique' => 'This GW Associate ID is already in use by another member.',
         ]);
 
         $countryId = filled($validated['country_id'] ?? null) ? (int) $validated['country_id'] : null;
@@ -287,9 +287,9 @@ class UserManagementController extends Controller
 
         $validated['is_active'] = (bool) ($validated['is_active'] ?? false);
         $validated['is_licensed_life_insurance'] = $isLicensed;
-        $validated['is_efg_active_associate'] = $request->boolean('is_efg_active_associate');
-        $validated['efg_associate_id'] = filled($validated['efg_associate_id'] ?? null) ? $validated['efg_associate_id'] : null;
-        $validated['efg_invite_link'] = filled($validated['efg_invite_link'] ?? null) ? $validated['efg_invite_link'] : null;
+        $validated['is_gw_active_associate'] = $request->boolean('is_gw_active_associate');
+        $validated['gw_associate_id'] = filled($validated['gw_associate_id'] ?? null) ? $validated['gw_associate_id'] : null;
+        $validated['gw_invite_link'] = filled($validated['gw_invite_link'] ?? null) ? $validated['gw_invite_link'] : null;
         $validated['insurance_licenses'] = $isLicensed
             ? LocationOptions::normalizeLicensedJurisdictionKeys($validated['insurance_licenses'] ?? [])
             : [];
@@ -313,9 +313,9 @@ class UserManagementController extends Controller
                 'best_contact_time' => $validated['best_contact_time'] ?? null,
                 'bio' => $validated['bio'] ?? null,
                 'license_number' => $validated['license_number'] ?? null,
-                'efg_associate_id' => $validated['efg_associate_id'] ?? null,
-                'efg_invite_link' => $validated['efg_invite_link'] ?? null,
-                'is_efg_active_associate' => (bool) ($validated['is_efg_active_associate'] ?? false),
+                'gw_associate_id' => $validated['gw_associate_id'] ?? null,
+                'gw_invite_link' => $validated['gw_invite_link'] ?? null,
+                'is_gw_active_associate' => (bool) ($validated['is_gw_active_associate'] ?? false),
                 'recruited_at' => $validated['recruited_at'] ?? null,
                 'is_licensed_life_insurance' => (bool) ($validated['is_licensed_life_insurance'] ?? false),
                 'insurance_licenses' => $validated['insurance_licenses'] ?? [],

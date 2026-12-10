@@ -21,8 +21,8 @@ class MyAppointmentsSeeder extends Seeder
      * Seed a rich set of mentor appointments for My Appointments testing.
      *
      * Login:
-     *   booking-trainee@efgtrack.com / password  (trainee view)
-     *   booking-cfm@efgtrack.com / password      (CFM view)
+     *   booking-trainee@gwtrack.com / password  (trainee view)
+     *   booking-cfm@gwtrack.com / password      (CFM view)
      *
      * Run:
      *   php artisan db:seed --class=MyAppointmentsSeeder
@@ -37,9 +37,9 @@ class MyAppointmentsSeeder extends Seeder
             BookingSchedulingSeeder::class,
         ]);
 
-        $cfm = User::query()->where('email', 'booking-cfm@efgtrack.com')->firstOrFail();
-        $trainee = User::query()->where('email', 'booking-trainee@efgtrack.com')->firstOrFail();
-        $guest = User::query()->where('email', 'calendar-member@efgtrack.com')->first()
+        $cfm = User::query()->where('email', 'booking-cfm@gwtrack.com')->firstOrFail();
+        $trainee = User::query()->where('email', 'booking-trainee@gwtrack.com')->firstOrFail();
+        $guest = User::query()->where('email', 'calendar-member@gwtrack.com')->first()
             ?? User::query()->whereKeyNot([$cfm->id, $trainee->id])->first();
 
         $schedule = AvailabilitySchedule::query()
@@ -61,18 +61,18 @@ class MyAppointmentsSeeder extends Seeder
 
         $category = CalendarCategory::query()->firstOrCreate(
             ['slug' => 'cfm-mentor-sessions'],
-            ['name' => 'CFM Mentor Sessions', 'color' => '#C8A24A', 'icon' => 'award', 'sort_order' => 75, 'is_active' => true]
+            ['name' => 'CFM Mentor Sessions', 'color' => '#84BB41', 'icon' => 'award', 'sort_order' => 75, 'is_active' => true]
         );
 
         $calendarType = CalendarEventType::query()->firstOrCreate(
             ['slug' => 'cfm-booking-session'],
-            ['calendar_category_id' => $category->id, 'name' => 'CFM Booking Session', 'color' => '#C8A24A', 'sort_order' => 75, 'is_active' => true]
+            ['calendar_category_id' => $category->id, 'name' => 'CFM Booking Session', 'color' => '#84BB41', 'sort_order' => 75, 'is_active' => true]
         );
 
         $scenarios = [
             ['confirmed', now()->subDays(21)->setTime(9, 0), 'Past confirmed weekly review', 'Reviewed FAP checklist and next prospect list.'],
             ['completed', now()->subDays(18)->setTime(11, 30), 'Completed licensing study block', 'Finished chapter review and practice questions.'],
-            ['completed', now()->subDays(14)->setTime(15, 0), 'Completed practice presentation', 'Presented Experior story; coaching notes attached.'],
+            ['completed', now()->subDays(14)->setTime(15, 0), 'Completed practice presentation', 'Presented Greatway story; coaching notes attached.'],
             ['no_show', now()->subDays(12)->setTime(10, 0), 'Trainee no-show', 'Trainee did not join Zoom; follow-up required.'],
             ['cancelled', now()->subDays(10)->setTime(16, 0), 'Cancelled prospect support', 'Prospect rescheduled; session cancelled by trainee.'],
             ['declined', now()->subDays(8)->setTime(13, 0), 'Declined rank coaching', 'CFM unavailable; trainee asked to rebook.'],
@@ -114,7 +114,7 @@ class MyAppointmentsSeeder extends Seeder
         }
 
         $this->command?->info("My Appointments seeder ready ({$created} scenario appointments).");
-        $this->command?->info('Login as booking-trainee@efgtrack.com or booking-cfm@efgtrack.com (password: password)');
+        $this->command?->info('Login as booking-trainee@gwtrack.com or booking-cfm@gwtrack.com (password: password)');
         $this->command?->info('Open: '.url('/bookings/my-appointments'));
     }
 
@@ -152,7 +152,7 @@ class MyAppointmentsSeeder extends Seeder
                     'meeting_link' => $type->meeting_link,
                     'visibility' => 'shared_team',
                     'status' => $status === 'completed' ? 'completed' : 'scheduled',
-                    'color' => $type->color ?? '#C8A24A',
+                    'color' => $type->color ?? '#84BB41',
                     'related_apprentice_id' => $trainee->id,
                     'notes' => 'Generated from MyAppointmentsSeeder.',
                 ]
@@ -182,7 +182,7 @@ class MyAppointmentsSeeder extends Seeder
                 'timezone' => 'America/Vancouver',
                 'location_type' => $type->location_type ?: 'zoom',
                 'location_details' => $type->location_type === 'zoom' ? 'Zoom mentor room' : 'Office meeting room',
-                'meeting_link' => $type->meeting_link ?: 'https://zoom.us/j/efgtrack-cfm',
+                'meeting_link' => $type->meeting_link ?: 'https://zoom.us/j/gwtrack-cfm',
                 'reason' => $reason,
                 'topics' => $topics,
                 'confirmed_at' => in_array($status, ['confirmed', 'completed'], true) ? $startsAt->copy()->subDay() : null,

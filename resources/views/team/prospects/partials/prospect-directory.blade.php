@@ -6,7 +6,7 @@
     <div class="border-b border-slate-100 px-5 py-4">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">All Prospects</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">All Prospects</h2>
                 <p class="mt-1 text-sm text-slate-600">{{ $allProspects->total() }} total · search, filter, and manage your CRM records</p>
             </div>
             <div class="flex flex-wrap items-center justify-end gap-2">
@@ -21,7 +21,7 @@
                     <button
                         type="button"
                         x-on:click="showQuickAddProspect = false; showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))"
-                        class="inline-flex items-center justify-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]"
+                        class="inline-flex items-center justify-center rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gw-primary-hover"
                     >
                         Add prospect
                     </button>
@@ -29,13 +29,13 @@
                 @can('import prospects')
                     <a
                         href="{{ route('team.prospects.import') }}"
-                        class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
+                        class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-gw-primary transition hover:border-gw-accent/50 hover:bg-gw-accent-soft"
                     >
                         Import CSV
                     </a>
                     <a
                         href="{{ route('team.prospects.import-template') }}"
-                        class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
+                        class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-gw-accent/50 hover:bg-gw-accent-soft"
                     >
                         Download template
                     </a>
@@ -59,7 +59,7 @@
                 x-show="showCreateProspect"
                 x-ref="prospectCreatePanel"
                 x-transition
-                class="mt-4 rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA]/30 p-2 sm:p-2.5"
+                class="mt-4 rounded-lg border border-gw-accent/40 bg-gw-accent-soft/30 p-2 sm:p-2.5"
             >
                 <livewire:prospects.prospect-create :embedded="true" />
             </div>
@@ -73,12 +73,12 @@
                     name="prospect_search"
                     value="{{ request('prospect_search') }}"
                     placeholder="Search name, email, phone, city..."
-                    class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                    class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                 >
             </label>
             <label class="block">
                 <span class="sr-only">Status</span>
-                <select name="prospect_status" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select name="prospect_status" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">All statuses</option>
                     @foreach ($prospectStatuses as $status)
                         <option value="{{ $status }}" @selected(request('prospect_status') === $status)>{{ str($status)->title() }}</option>
@@ -87,7 +87,7 @@
             </label>
             <label class="block">
                 <span class="sr-only">Pipeline stage</span>
-                <select name="prospect_stage" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select name="prospect_stage" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">All stages</option>
                     @foreach ($pipelineStages as $stage)
                         <option value="{{ $stage->id }}" @selected((string) request('prospect_stage') === (string) $stage->id)>{{ $stage->name }}</option>
@@ -96,7 +96,7 @@
             </label>
             <label class="block">
                 <span class="sr-only">Source</span>
-                <select name="prospect_source" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select name="prospect_source" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">All sources</option>
                     @foreach ($prospectSources as $source)
                         <option value="{{ $source->id }}" @selected((string) request('prospect_source') === (string) $source->id)>{{ $source->name }}</option>
@@ -105,7 +105,7 @@
             </label>
             <label class="block">
                 <span class="sr-only">Interest</span>
-                <select name="prospect_interest" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select name="prospect_interest" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">All interest</option>
                     @foreach (['cold', 'warm', 'hot'] as $interest)
                         <option value="{{ $interest }}" @selected(request('prospect_interest') === $interest)>{{ str($interest)->title() }}</option>
@@ -114,7 +114,7 @@
             </label>
             <label class="block">
                 <span class="sr-only">Priority</span>
-                <select name="prospect_priority" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select name="prospect_priority" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">All priorities</option>
                     @foreach (['low', 'medium', 'high', 'urgent'] as $priority)
                         <option value="{{ $priority }}" @selected(request('prospect_priority') === $priority)>{{ str($priority)->title() }}</option>
@@ -123,7 +123,7 @@
             </label>
             <label class="block">
                 <span class="sr-only">Pipeline</span>
-                <select name="prospect_funnel" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <select name="prospect_funnel" class="block h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     <option value="">All pipelines</option>
                     @foreach (config('prospects.pipeline_labels', []) as $key => $label)
                         @if (in_array($key, config('prospects.sales_funnel_types', []), true))
@@ -133,10 +133,10 @@
                 </select>
             </label>
             <div class="flex gap-2 xl:col-span-6">
-                <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]">
+                <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gw-primary-hover">
                     Apply filters
                 </button>
-                <a href="{{ $directoryRoute }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#C8A24A] hover:bg-[#FFF9EA]">
+                <a href="{{ $directoryRoute }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-gw-accent hover:bg-gw-accent-soft">
                     Reset
                 </a>
             </div>
@@ -158,9 +158,9 @@
             </thead>
             <tbody class="divide-y divide-slate-100">
                 @forelse ($allProspects as $prospect)
-                    <tr class="transition hover:bg-[#FFF9EA]/40">
+                    <tr class="transition hover:bg-gw-accent-soft/40">
                         <td class="px-4 py-3">
-                            <a href="{{ route('team.prospects.records.show', $prospect) }}" class="font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">
+                            <a href="{{ route('team.prospects.records.show', $prospect) }}" class="font-semibold text-gw-primary hover:text-gw-accent-dark">
                                 {{ $prospect->first_name }} {{ $prospect->last_name }}
                             </a>
                             <p class="text-xs text-slate-500">{{ $prospect->city ?? 'City not set' }} · {{ str($prospect->status)->title() }}</p>
@@ -232,7 +232,7 @@
                         <td colspan="7" class="px-4 py-10 text-center text-sm text-slate-500">
                             No prospects match your filters.
                             @can('create', \App\Models\Prospect::class)
-                                <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="ml-1 font-semibold text-[#8A6A1F] hover:underline">Add your first prospect</button>
+                                <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="ml-1 font-semibold text-gw-accent-dark hover:underline">Add your first prospect</button>
                             @endcan
                         </td>
                     </tr>

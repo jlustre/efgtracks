@@ -85,6 +85,7 @@ class CfmPortalDashboardService
             ->unique('apprentice_id')
             ->keyBy('apprentice_id');
 
+<<<<<<< HEAD
         $taskCounts = CfmTask::query()
             ->where('cfm_id', $cfm->id)
             ->whereIn('trainee_id', $traineeIds)
@@ -94,25 +95,65 @@ class CfmPortalDashboardService
             ->groupBy('trainee_id')
             ->get()
             ->keyBy('trainee_id');
+=======
+        $openTaskCounts = CfmTask::query()
+            ->where('cfm_id', $cfm->id)
+            ->whereIn('trainee_id', $traineeIds)
+            ->whereIn('status', ['open', 'in_progress'])
+            ->selectRaw('trainee_id, COUNT(*) as aggregate')
+            ->groupBy('trainee_id')
+            ->pluck('aggregate', 'trainee_id');
+
+        $overdueTaskCounts = CfmTask::query()
+            ->where('cfm_id', $cfm->id)
+            ->whereIn('trainee_id', $traineeIds)
+            ->whereIn('status', ['open', 'in_progress'])
+            ->whereNotNull('due_date')
+            ->whereDate('due_date', '<', now()->toDateString())
+            ->selectRaw('trainee_id, COUNT(*) as aggregate')
+            ->groupBy('trainee_id')
+            ->pluck('aggregate', 'trainee_id');
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
         $nextMeetings = Booking::query()
             ->where('cfm_id', $cfm->id)
             ->whereIn('trainee_id', $traineeIds)
+<<<<<<< HEAD
             ->whereIn('status', ['confirmed', 'pending_approval'])
             ->where('starts_at', '>=', now())
             ->whereNull('cancelled_at')
             ->with('eventType:id,title')
+=======
+            ->where('starts_at', '>=', now())
+            ->whereNull('cancelled_at')
+            ->with('eventType:id,name')
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             ->orderBy('starts_at')
             ->get(['id', 'trainee_id', 'starts_at', 'booking_event_type_id'])
             ->unique('trainee_id')
             ->keyBy('trainee_id');
 
+<<<<<<< HEAD
         return $traineeUsers->map(function (User $trainee) use ($fapIds, $licensingIds, $onboardingIds, $assignments, $taskCounts, $nextMeetings): array {
+=======
+        return $traineeUsers->map(function (User $trainee) use (
+            $fapIds,
+            $licensingIds,
+            $onboardingIds,
+            $assignments,
+            $openTaskCounts,
+            $overdueTaskCounts,
+            $nextMeetings,
+        ): array {
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             $fapPercent = $this->checklists->checklistPercent($fapIds, $trainee->id);
             $licensingPercent = $this->checklists->checklistPercent($licensingIds, $trainee->id);
             $onboardingPercent = $this->checklists->checklistPercent($onboardingIds, $trainee->id);
             $assignment = $assignments->get($trainee->id);
+<<<<<<< HEAD
             $tasks = $taskCounts->get($trainee->id);
+=======
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             $nextMeeting = $nextMeetings->get($trainee->id);
 
             $joinedAt = $trainee->joined_at ?? $trainee->created_at;
@@ -145,12 +186,18 @@ class CfmPortalDashboardService
                 $status = 'fap';
             }
 
+            $overallPercent = (int) round(($fapPercent + $licensingPercent + $onboardingPercent) / 3);
+
             return [
                 'id' => $trainee->id,
                 'assignment_id' => $assignment?->id,
                 'name' => MemberDisplayName::for($trainee),
                 'email' => $trainee->email,
+<<<<<<< HEAD
                 'phone' => $trainee->profile?->phone,
+=======
+                'phone' => $trainee->profile?->phone ?: null,
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                 'rank' => $trainee->rank?->code ?? 'FA',
                 'rank_name' => $trainee->rank?->name ?? 'Field Associate',
                 'photo_url' => $trainee->profilePhotoUrl(),
@@ -159,7 +206,11 @@ class CfmPortalDashboardService
                 'fap_percent' => $fapPercent,
                 'licensing_percent' => $licensingPercent,
                 'onboarding_percent' => $onboardingPercent,
+<<<<<<< HEAD
                 'overall_percent' => (int) round(($fapPercent + $licensingPercent + $onboardingPercent) / 3),
+=======
+                'overall_percent' => $overallPercent,
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                 'status' => $status,
                 'status_label' => $this->statusLabel($status),
                 'is_active' => (bool) $trainee->is_active,
@@ -168,6 +219,7 @@ class CfmPortalDashboardService
                 'is_promotion_ready' => $isPromotionReady,
                 'joined_at' => $joinedAt?->format('M j, Y') ?? '—',
                 'joined_raw' => $joinedAt?->toDateString(),
+<<<<<<< HEAD
                 'province' => $trainee->profile?->province ?? '—',
                 'location' => collect([$trainee->profile?->city, $trainee->profile?->province])->filter()->implode(', ') ?: '—',
                 'days_idle' => $daysSinceActivity,
@@ -175,7 +227,26 @@ class CfmPortalDashboardService
                 'overdue_tasks' => (int) ($tasks->overdue_count ?? 0),
                 'next_meeting_at' => $nextMeeting?->starts_at?->format('M j, g:ia'),
                 'next_meeting_title' => $nextMeeting?->eventType?->title,
+=======
+                'city' => $trainee->profile?->city ?? null,
+                'province' => $trainee->profile?->province ?? '—',
+                'location' => collect([
+                    $trainee->profile?->city,
+                    $trainee->profile?->province,
+                ])->filter()->implode(', ') ?: '—',
+                'days_idle' => $daysSinceActivity,
+                'last_activity_label' => $daysSinceActivity >= 999
+                    ? 'No activity'
+                    : ($daysSinceActivity === 0 ? 'Today' : $daysSinceActivity.'d ago'),
+                'open_tasks' => (int) ($openTaskCounts[$trainee->id] ?? 0),
+                'overdue_tasks' => (int) ($overdueTaskCounts[$trainee->id] ?? 0),
+                'next_meeting_at' => $nextMeeting?->starts_at?->format('M j, g:ia'),
+                'next_meeting_title' => $nextMeeting?->eventType?->name ?? 'Mentor session',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                 'needs_first_contact' => $assignment && ! $assignment->first_contact_sent_at,
+                'assignment_started_at' => $assignment?->started_at
+                    ? Carbon::parse($assignment->started_at)->format('M j, Y')
+                    : null,
             ];
         })->values();
     }

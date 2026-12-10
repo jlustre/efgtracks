@@ -77,7 +77,7 @@
     @endphp
 
     <div>
-        <label for="{{ $fieldId }}" class="block text-sm font-semibold text-[#0B1F3A]">{{ $field['label'] }}</label>
+        <label for="{{ $fieldId }}" class="block text-sm font-semibold text-gw-primary">{{ $field['label'] }}</label>
         @if (! empty($field['help']))
             <p class="mt-1 text-xs leading-5 text-slate-500">{{ $field['help'] }}</p>
         @endif
@@ -87,7 +87,7 @@
                 id="{{ $fieldId }}"
                 name="{{ $field['name'] }}"
                 rows="{{ $field['rows'] ?? ($field['name'] === 'body' ? 8 : 4) }}"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >{{ $value }}</textarea>
         @endif
 
@@ -97,7 +97,7 @@
                 name="{{ $field['name'] }}"
                 rows="{{ $field['rows'] ?? 14 }}"
                 data-rich-text
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >{{ $value }}</textarea>
         @endif
 
@@ -107,7 +107,7 @@
                 name="{{ $field['name'] }}"
                 rows="6"
                 placeholder='{"label":"Open item","url":"/dashboard"}'
-                class="mt-2 block w-full rounded-md border-slate-300 font-mono text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 font-mono text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >{{ $value }}</textarea>
             <p class="mt-2 text-xs leading-5 text-slate-500">Enter valid JSON.</p>
         @endif
@@ -116,7 +116,7 @@
             <select
                 id="{{ $fieldId }}"
                 name="{{ $field['name'] }}"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
                 <option value="1" @selected((string) $value === '1' || $value === true || $value === null)>Yes</option>
                 <option value="0" @selected((string) $value === '0')>No</option>
@@ -127,7 +127,7 @@
             <select
                 id="{{ $fieldId }}"
                 name="{{ $field['name'] }}"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
                 @foreach ($field['options'] as $optionValue => $optionLabel)
                     <option value="{{ $optionValue }}" @selected((string) $value === (string) $optionValue)>{{ $optionLabel }}</option>
@@ -142,7 +142,7 @@
                 type="text"
                 value="{{ $value ?: 'Self' }}"
                 placeholder="Self, SP, AO, TL, CFM, TR"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
             <p class="mt-2 text-xs leading-5 text-slate-500">
                 Use comma-separated codes: Self, SP, AO, TL, CFM, TR.
@@ -156,7 +156,7 @@
                 type="text"
                 value="{{ $value }}"
                 placeholder="SP, AO, TL, CFM, TR"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
             <p class="mt-2 text-xs leading-5 text-slate-500">
                 Optional. These people are notified when the item is completed. Use comma-separated codes: SP, AO, TL, CFM, TR.
@@ -167,7 +167,7 @@
             <select
                 id="{{ $fieldId }}"
                 name="{{ $field['name'] }}"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
                 <option value="">No user selected</option>
                 @foreach ($options['users'] as $user)
@@ -180,7 +180,7 @@
             <select
                 id="{{ $fieldId }}"
                 name="{{ $field['name'] }}"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
                 <option value="">No team selected</option>
                 @foreach ($options['teams'] as $team)
@@ -199,7 +199,7 @@
                 name="{{ $field['name'] }}[]"
                 multiple
                 size="7"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
                 @foreach ($options['checklist_types'] as $option)
                     @if (($resource ?? null) === 'checklist-types' && (string) ($record->id ?? '') === (string) $option->id)
@@ -233,7 +233,7 @@
             <select
                 id="{{ $fieldId }}"
                 name="{{ $field['name'] }}"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
                 @if ($type === 'training_module_optional' || (($field['optional'] ?? false) && $type === 'checklist_type'))
                     <option value="">None</option>
@@ -251,7 +251,7 @@
                 name="{{ $field['name'] }}"
                 type="{{ $type }}"
                 value="{{ $value }}"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
         @endif
 
@@ -261,7 +261,7 @@
                 name="{{ $field['name'] }}"
                 type="text"
                 value="{{ $value }}"
-                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
         @endif
 

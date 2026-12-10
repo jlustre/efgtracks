@@ -13,7 +13,7 @@ return [
     'priorities' => [
         'info' => ['label' => 'Info', 'color' => '#64748B'],
         'low' => ['label' => 'Low', 'color' => '#94A3B8'],
-        'medium' => ['label' => 'Medium', 'color' => '#C8A24A'],
+        'medium' => ['label' => 'Medium', 'color' => '#84BB41'],
         'high' => ['label' => 'High', 'color' => '#F59E0B'],
         'urgent' => ['label' => 'Urgent', 'color' => '#EA580C'],
         'critical' => ['label' => 'Critical', 'color' => '#DC2626'],
@@ -65,7 +65,11 @@ return [
     'sms' => [
         'enabled' => env('NOTIFICATIONS_SMS_ENABLED', env('APP_ENV') === 'local'),
         'driver' => env('NOTIFICATIONS_SMS_DRIVER', 'log'),
+<<<<<<< HEAD
         'from' => env('NOTIFICATIONS_SMS_FROM', 'EFGTracks'),
+=======
+        'from' => env('NOTIFICATIONS_SMS_FROM', 'GWTrack'),
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
         'max_length' => 160,
         'twilio' => [
             'sid' => env('TWILIO_ACCOUNT_SID'),
@@ -78,7 +82,7 @@ return [
         'enabled' => env('NOTIFICATIONS_PUSH_ENABLED', env('APP_ENV') === 'local'),
         'driver' => env('NOTIFICATIONS_PUSH_DRIVER', 'log'),
         'vapid' => [
-            'subject' => env('NOTIFICATIONS_PUSH_VAPID_SUBJECT', env('APP_URL', 'mailto:admin@efgtrack.com')),
+            'subject' => env('NOTIFICATIONS_PUSH_VAPID_SUBJECT', env('APP_URL', 'mailto:admin@gwtrack.com')),
             'public_key' => env('NOTIFICATIONS_PUSH_VAPID_PUBLIC_KEY'),
             'private_key' => env('NOTIFICATIONS_PUSH_VAPID_PRIVATE_KEY'),
         ],

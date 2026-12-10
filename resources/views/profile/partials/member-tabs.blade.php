@@ -1,8 +1,8 @@
 @php
     $isOwnProfile = $isOwnProfile ?? true;
     $useLivewire = $useLivewire ?? false;
-    $hasNonEfgValidationErrors = $errors->any() && collect($errors->keys())->contains(
-        fn (string $key): bool => ! in_array($key, ['efg_associate_id', 'efg_invite_link', 'efgAssociateId', 'efgInviteLink'], true)
+    $hasNonGwValidationErrors = $errors->any() && collect($errors->keys())->contains(
+        fn (string $key): bool => ! in_array($key, ['gw_associate_id', 'gw_invite_link', 'gwAssociateId', 'gwInviteLink'], true)
             && ! str_starts_with($key, 'insurance_licenses')
             && ! str_starts_with($key, 'insuranceLicenses')
     );
@@ -66,7 +66,7 @@
             @elseif ($productionFeedback || collect($errors->keys())->intersect(['productionDescription', 'productionPolicyReference', 'productionAnnualPremium', 'productionPostedAt'])->isNotEmpty())
                 activeTab = 'annual-premium';
                 $nextTick(() => document.getElementById('member-production-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-            @elseif ($profileFeedback || $hasNonEfgValidationErrors)
+            @elseif ($profileFeedback || $hasNonGwValidationErrors)
                 activeTab = 'profile';
                 $nextTick(() => document.getElementById('member-profile-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
             @endif
@@ -77,7 +77,7 @@
             @elseif (session('production_feedback') || collect($errors->keys())->intersect(['description', 'policy_reference', 'annual_premium', 'posted_at'])->isNotEmpty())
                 activeTab = 'annual-premium';
                 $nextTick(() => document.getElementById('member-production-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-            @elseif (session('profile_feedback') || $hasNonEfgValidationErrors)
+            @elseif (session('profile_feedback') || $hasNonGwValidationErrors)
                 activeTab = 'profile';
                 $nextTick(() => document.getElementById('member-profile-feedback')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
             @endif
@@ -92,15 +92,15 @@
                     type="button"
                     @click="setActiveTab(@js($key))"
                     :class="activeTab === @js($key)
-                        ? 'border-[#C8A24A] bg-white text-[#0B1F3A] shadow-sm'
-                        : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-[#0B1F3A]'"
+                        ? 'border-gw-accent bg-white text-gw-primary shadow-sm'
+                        : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-gw-primary'"
                     class="rounded-t-lg border px-4 py-2.5 text-sm font-semibold transition"
                 >
                     {{ $label }}
                     @if ($key === 'annual-premium')
-                        <span class="ml-1 rounded-full bg-[#C8A24A]/20 px-2 py-0.5 text-xs text-[#8A6A1F]">${{ number_format($memberTabs['annualPremiumTotal']) }}</span>
+                        <span class="ml-1 rounded-full bg-gw-accent/20 px-2 py-0.5 text-xs text-gw-accent-dark">${{ number_format($memberTabs['annualPremiumTotal']) }}</span>
                     @elseif ($key === 'licenses' && ($user->profile?->is_licensed_life_insurance ?? false))
-                        <span class="ml-1 rounded-full bg-[#C8A24A]/20 px-2 py-0.5 text-xs text-[#8A6A1F]">{{ count($user->profile->insurance_licenses ?? []) }}</span>
+                        <span class="ml-1 rounded-full bg-gw-accent/20 px-2 py-0.5 text-xs text-gw-accent-dark">{{ count($user->profile->insurance_licenses ?? []) }}</span>
                     @endif
                 </button>
             @endforeach
@@ -140,18 +140,18 @@
         <div x-show="activeTab === 'recruits'" x-cloak>
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Recruits</h2>
+                    <h2 class="text-lg font-semibold text-gw-primary">Recruits</h2>
                     <p class="mt-1 text-sm text-slate-600">
                         Your downline by sponsorship level. Level 1 members are your direct recruits.
                     </p>
-                    <p class="mt-2 text-sm font-semibold text-[#0B1F3A]">
+                    <p class="mt-2 text-sm font-semibold text-gw-primary">
                         Total recruits: {{ number_format($memberTabs['recruitsTotal']) }}
                         @if ($memberTabs['recruitsDirectTotal'] > 0)
                             <span class="font-normal text-slate-600">({{ number_format($memberTabs['recruitsDirectTotal']) }} at Level 1)</span>
                         @endif
                     </p>
                 </div>
-                <a href="{{ route('team.tree') }}" class="text-sm font-semibold text-[#8A6A1F] hover:underline">View Genealogy →</a>
+                <a href="{{ route('team.tree') }}" class="text-sm font-semibold text-gw-accent-dark hover:underline">View Genealogy →</a>
             </div>
             @include('profile.partials.tab-table-filterable', [
                 'tableKey' => 'recruits',
@@ -202,7 +202,7 @@
         <div x-show="activeTab === 'annual-premium'" x-cloak>
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Annual Premium</h2>
+                    <h2 class="text-lg font-semibold text-gw-primary">Annual Premium</h2>
                     <p class="mt-1 text-sm text-slate-600">
                         @if ($isOwnProfile)
                             Current-year production attributed to your milestones, team growth, and recorded entries.
@@ -211,7 +211,7 @@
                         @endif
                     </p>
                 </div>
-                <div class="rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">
+                <div class="rounded-lg border border-gw-accent/30 bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-primary">
                     YTD Total: ${{ number_format($memberTabs['annualPremiumTotal']) }}
                 </div>
             </div>

@@ -9,7 +9,7 @@
     <x-slot name="trigger">
         <button
             type="button"
-            class="efg-icon-btn-lg relative"
+            class="gw-icon-btn-lg relative"
             title="{{ $total > 0 ? $total.' items scheduled today' : 'Today\'s schedule' }}"
         >
             <span class="sr-only">Today's schedule summary</span>
@@ -27,7 +27,7 @@
     <x-slot name="content">
         <div class="w-80 max-w-[calc(100vw-2rem)]">
             <div class="border-b border-slate-100 bg-gradient-to-br from-[#083344] via-[#155E75] to-[#0F766E] px-4 py-3 text-white">
-                <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Today's Schedule</p>
+                <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Today's Schedule</p>
                 <p class="mt-0.5 text-sm font-semibold">{{ $summary['date_label'] ?? now()->format('l, M j') }}</p>
                 <p class="mt-1 text-xs text-cyan-100/90">Scheduled touchpoints and tasks due today.</p>
             </div>
@@ -35,10 +35,10 @@
             <div class="divide-y divide-slate-100 px-4 py-2">
                 @forelse ($buckets as $bucket)
                     <div class="flex items-center justify-between py-2.5">
-                        <span class="text-sm font-medium text-[#0B1F3A]">{{ $bucket['label'] }}</span>
+                        <span class="text-sm font-medium text-gw-primary">{{ $bucket['label'] }}</span>
                         <span @class([
                             'inline-flex min-w-[1.75rem] items-center justify-center rounded-full px-2 py-0.5 text-xs font-bold',
-                            'bg-[#FFF4CF] text-[#0B1F3A]' => ($bucket['count'] ?? 0) > 0,
+                            'bg-gw-accent-muted text-gw-primary' => ($bucket['count'] ?? 0) > 0,
                             'bg-slate-100 text-slate-500' => ($bucket['count'] ?? 0) === 0,
                         ])>
                             {{ $bucket['count'] ?? 0 }}
@@ -49,10 +49,10 @@
                 @endforelse
 
                 <div class="flex items-center justify-between py-2.5">
-                    <span class="text-sm font-medium text-[#0B1F3A]">{{ $tasks['label'] ?? 'Tasks Due Today' }}</span>
+                    <span class="text-sm font-medium text-gw-primary">{{ $tasks['label'] ?? 'Tasks Due Today' }}</span>
                     <span @class([
                         'inline-flex min-w-[1.75rem] items-center justify-center rounded-full px-2 py-0.5 text-xs font-bold',
-                        'bg-[#FFF4CF] text-[#0B1F3A]' => ($tasks['count'] ?? 0) > 0,
+                        'bg-gw-accent-muted text-gw-primary' => ($tasks['count'] ?? 0) > 0,
                         'bg-slate-100 text-slate-500' => ($tasks['count'] ?? 0) === 0,
                     ])>
                         {{ $tasks['count'] ?? 0 }}
@@ -64,7 +64,7 @@
                 @if (! empty($summary['calendar_url']))
                     <a
                         href="{{ $summary['calendar_url'] }}"
-                        class="flex items-center justify-between rounded-md px-3 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-white"
+                        class="flex items-center justify-between rounded-md px-3 py-2 text-sm font-semibold text-gw-primary transition hover:bg-white"
                     >
                         <span>Open Calendar</span>
                         <svg class="h-4 w-4 text-[#0F766E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">

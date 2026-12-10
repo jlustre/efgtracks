@@ -20,7 +20,11 @@ class MemberInvitationService
 
     public function createInvitation(User $sponsor, ?string $email = null): RegistrationInvitation
     {
+<<<<<<< HEAD
         abort_unless($this->canCreateInvitation($sponsor), 403, 'Only active EFGTracks members can send registration invitations.');
+=======
+        abort_unless($this->canCreateInvitation($sponsor), 403, 'Only active GWTrack members can send registration invitations.');
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
         $normalizedEmail = filled($email) ? strtolower(trim($email)) : null;
 
@@ -48,15 +52,24 @@ class MemberInvitationService
             ->first();
 
         $tokens = EmailTemplateTokens::merge([
+<<<<<<< HEAD
             'app_name' => config('app.name', 'EFGTracks'),
             'sponsor_name' => $invitation->sponsor?->name ?? 'An EFGTracks member',
+=======
+            'app_name' => config('app.name', 'GWTrack'),
+            'sponsor_name' => $invitation->sponsor?->name ?? 'A GWTrack member',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'registration_link' => $invitation->invitationUrl(),
             'registration_code' => $invitation->code,
             'expires_at' => $invitation->expires_at?->format('F j, Y') ?? 'the expiration date',
         ], EmailTemplateTokens::pathFromUrl($invitation->invitationUrl()));
 
         return [
+<<<<<<< HEAD
             'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'EFGTracks'),
+=======
+            'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'GWTrack'),
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'body' => $template?->renderBody($tokens) ?? $invitation->invitationUrl(),
         ];
     }
@@ -108,7 +121,11 @@ class MemberInvitationService
 
         if (User::where('email', $email)->exists()) {
             throw ValidationException::withMessages([
+<<<<<<< HEAD
                 $currentInvitation ? 'recipient_email' : 'email' => 'This email is already registered as an EFGTracks member.',
+=======
+                $currentInvitation ? 'recipient_email' : 'email' => 'This email is already registered as a GWTrack member.',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             ]);
         }
 

@@ -13,12 +13,12 @@ class RecognitionBadgeSeeder extends Seeder
         $badges = [
             ['name' => 'New Recruit', 'slug' => 'new-recruit', 'icon' => '🌱', 'color' => '#22C55E', 'description' => 'Welcomed a new recruit to the team.'],
             ['name' => 'New License', 'slug' => 'new-license', 'icon' => '📜', 'color' => '#2563EB', 'description' => 'Earned a new insurance license.'],
-            ['name' => 'First Sale', 'slug' => 'first-sale', 'icon' => '🏆', 'color' => '#C8A24A', 'description' => 'Closed a first production sale.'],
+            ['name' => 'First Sale', 'slug' => 'first-sale', 'icon' => '🏆', 'color' => '#84BB41', 'description' => 'Closed a first production sale.'],
             ['name' => 'Promotion', 'slug' => 'promotion', 'icon' => '⬆️', 'color' => '#7C3AED', 'description' => 'Advanced to a new rank or role.'],
             ['name' => 'FAP Graduate', 'slug' => 'fap-graduate', 'icon' => '🎓', 'color' => '#0F766E', 'description' => 'Completed the Field Apprenticeship Program.'],
-            ['name' => 'Top Producer', 'slug' => 'top-producer', 'icon' => '⭐', 'color' => '#C8A24A', 'description' => 'Recognized as a top producer.'],
+            ['name' => 'Top Producer', 'slug' => 'top-producer', 'icon' => '⭐', 'color' => '#84BB41', 'description' => 'Recognized as a top producer.'],
             ['name' => 'Top Recruiter', 'slug' => 'top-recruiter', 'icon' => '🤝', 'color' => '#0891B2', 'description' => 'Recognized as a top recruiter.'],
-            ['name' => 'Leadership Milestone', 'slug' => 'leadership-milestone', 'icon' => '🏛️', 'color' => '#0B1F3A', 'description' => 'Achieved a leadership milestone.'],
+            ['name' => 'Leadership Milestone', 'slug' => 'leadership-milestone', 'icon' => '🏛️', 'color' => '#2D3E50', 'description' => 'Achieved a leadership milestone.'],
         ];
 
         foreach ($badges as $badge) {

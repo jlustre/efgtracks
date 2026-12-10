@@ -11,7 +11,11 @@ The requested direction is to develop this phase by phase while making Calendar 
 
 ## Current App Fit
 
+<<<<<<< HEAD
 EFGTracks already has a strong foundation for this blueprint. The current app is not starting from zero; it already contains:
+=======
+GWTrack already has a strong foundation for this blueprint. The current app is not starting from zero; it already contains:
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
 - Prospect CRM routes under `/team/prospects`.
 - Recruiting Pipeline route under `/team/recruiting`.

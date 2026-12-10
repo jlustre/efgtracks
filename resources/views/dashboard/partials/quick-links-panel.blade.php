@@ -27,7 +27,7 @@
             @if ($libraryUrl)
                 <a
                     href="{{ $libraryUrl }}"
-                    class="inline-flex items-center gap-1 text-sm font-semibold text-[#0B1F3A] transition hover:text-[#C8A24A]"
+                    class="inline-flex items-center gap-1 text-sm font-semibold text-gw-primary transition hover:text-gw-accent"
                 >
                     View all links
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -46,14 +46,14 @@
                     $linkHost = $linkUrl ? parse_url($linkUrl, PHP_URL_HOST) : null;
                     $theme = $rainbowGradients[$loop->index % count($rainbowGradients)];
                     $darkText = $theme['darkText'];
-                    $titleClass = $darkText ? 'text-[#0B1F3A]' : 'text-white';
-                    $bodyClass = $darkText ? 'text-[#0B1F3A]/80' : 'text-white/90';
-                    $iconWrapClass = $darkText ? 'bg-[#0B1F3A]/10 text-[#0B1F3A]' : 'bg-white/20 text-white';
+                    $titleClass = $darkText ? 'text-gw-primary' : 'text-white';
+                    $bodyClass = $darkText ? 'text-gw-primary/80' : 'text-white/90';
+                    $iconWrapClass = $darkText ? 'bg-gw-primary/10 text-gw-primary' : 'bg-white/20 text-white';
                     $badgeClass = $darkText
-                        ? 'border-[#0B1F3A]/20 bg-white/55 text-[#0B1F3A]'
+                        ? 'border-gw-primary/20 bg-white/55 text-gw-primary'
                         : 'border-white/35 bg-white/20 text-white';
                     $featuredClass = $darkText
-                        ? 'bg-[#0B1F3A]/10 text-[#0B1F3A]'
+                        ? 'bg-gw-primary/10 text-gw-primary'
                         : 'bg-white/25 text-white';
                 @endphp
 

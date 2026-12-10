@@ -19,6 +19,7 @@ class RolePermissionSeeder extends Seeder
             'manage roles',
             'manage ranks',
             'manage training',
+            'manage training enrollments',
             'manage assessments',
             'manage resources',
             'manage onboarding',
@@ -305,6 +306,7 @@ class RolePermissionSeeder extends Seeder
                 'view apprentices',
                 'update apprentice progress',
                 'manage resources',
+                'manage training enrollments',
                 'view team',
                 'view own team',
                 'view direct downline',
@@ -358,6 +360,7 @@ class RolePermissionSeeder extends Seeder
             'trainer' => [
                 'view dashboard',
                 'manage training',
+                'manage training enrollments',
                 'manage assessments',
                 'manage resources',
                 'view own team',

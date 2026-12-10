@@ -17,18 +17,18 @@
         @if (! $isOwnProfile)
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Team Member Profile</p>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Team Member Profile</p>
                     <p class="mt-1 text-sm text-slate-600">Viewing {{ $user->name }}&rsquo;s profile and progress tabs.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
                     @can('create', \App\Models\FnaClientInvite::class)
                         @if (auth()->user()->profile?->license_number)
-                            <button type="button" onclick="Livewire.dispatch('open-fna-client-invite-member-modal', { memberUserId: {{ $user->id }} })" class="inline-flex items-center rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]">
+                            <button type="button" onclick="Livewire.dispatch('open-fna-client-invite-member-modal', { memberUserId: {{ $user->id }} })" class="inline-flex items-center rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">
                                 Send FNA Link
                             </button>
                         @endif
                     @endcan
-                    <a href="{{ route('team.index') }}" class="inline-flex items-center rounded-lg border border-[#C8A24A] bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#F7E8B8]">
+                    <a href="{{ route('team.index') }}" class="inline-flex items-center rounded-lg border border-gw-accent bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-muted">
                         Back to Team Command Center
                     </a>
                 </div>
@@ -38,7 +38,7 @@
         @include('profile.partials.member-header', [
             'user' => $user,
             'badge' => $isOwnProfile ? 'Member Profile' : 'Team Member Profile',
-            'showEfgDetails' => $isOwnProfile,
+            'showGwDetails' => $isOwnProfile,
         ])
 
         <div class="grid gap-6 {{ $isOwnProfile ? 'xl:grid-cols-3' : '' }}">
@@ -48,13 +48,13 @@
 
             @if ($isOwnProfile)
             <aside class="space-y-6">
-                <section class="rounded-lg border border-[#C8A24A]/40 bg-white p-6 shadow-sm">
+                <section class="rounded-lg border border-gw-accent/40 bg-white p-6 shadow-sm">
                     <div class="flex items-start justify-between gap-4">
                         <div>
-                            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Invite A Member</p>
-                            <h2 class="mt-1 text-xl font-semibold text-[#0B1F3A]">Registration Link</h2>
+                            <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Invite A Member</p>
+                            <h2 class="mt-1 text-xl font-semibold text-gw-primary">Registration Link</h2>
                         </div>
-                        <span class="rounded-full bg-[#0B1F3A] px-3 py-1 text-xs font-semibold text-white">Sponsor</span>
+                        <span class="rounded-full bg-gw-primary px-3 py-1 text-xs font-semibold text-white">Sponsor</span>
                     </div>
 
                     <p class="mt-3 text-sm leading-6 text-slate-600">
@@ -64,21 +64,21 @@
                     <div class="mt-4 flex flex-wrap gap-2">
                         <a
                             href="{{ route('invites.index') }}"
-                            class="rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-3 py-2 text-sm font-semibold text-white hover:bg-[#132F55]"
+                            class="rounded-md border border-gw-primary bg-gw-primary px-3 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover"
                         >
                             My Invites
                             @if ($invitationHistory->isNotEmpty())
-                                <span class="ml-1 rounded-full bg-[#C8A24A] px-2 py-0.5 text-xs text-[#0B1F3A]">{{ $invitationHistory->count() }}</span>
+                                <span class="ml-1 rounded-full bg-gw-accent px-2 py-0.5 text-xs text-gw-primary">{{ $invitationHistory->count() }}</span>
                             @endif
                         </a>
                         <button
                             type="button"
-                            class="rounded-md border border-[#C8A24A] bg-[#FFF9EA] px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#F7E8B8]"
+                            class="rounded-md border border-gw-accent bg-gw-accent-soft px-3 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-muted"
                             wire:click="openInvitationHistory"
                         >
                             View Invitation Log
                             @if ($invitationHistory->isNotEmpty())
-                                <span class="ml-1 rounded-full bg-[#0B1F3A] px-2 py-0.5 text-xs text-[#C8A24A]">{{ $invitationHistory->count() }}</span>
+                                <span class="ml-1 rounded-full bg-gw-primary px-2 py-0.5 text-xs text-gw-accent">{{ $invitationHistory->count() }}</span>
                             @endif
                         </button>
                     </div>
@@ -92,7 +92,7 @@
 
                         <button
                             type="submit"
-                            class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] focus:bg-[#132F55] focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2 disabled:opacity-60"
+                            class="inline-flex items-center rounded-md border border-transparent bg-gw-primary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-gw-primary-hover focus:bg-gw-primary-hover focus:outline-none focus:ring-2 focus:ring-gw-accent focus:ring-offset-2 disabled:opacity-60"
                             wire:loading.attr="disabled"
                             wire:target="createInvitation"
                         >
@@ -102,18 +102,18 @@
                     </form>
 
                     @if ($latestInvitationUrl)
-                        <div x-data="{ copied: false, mailOpen: false, link: @js($latestInvitationUrl) }" class="mt-5 rounded-md border border-[#C8A24A]/40 bg-[#C8A24A]/10 p-4">
-                            <div class="text-sm font-semibold text-[#0B1F3A]">New invitation link</div>
+                        <div x-data="{ copied: false, mailOpen: false, link: @js($latestInvitationUrl) }" class="mt-5 rounded-md border border-gw-accent/40 bg-gw-accent/10 p-4">
+                            <div class="text-sm font-semibold text-gw-primary">New invitation link</div>
                             <div class="mt-3 break-all rounded-md bg-white p-3 text-sm text-slate-700">{{ $latestInvitationUrl }}</div>
 
                             <div class="mt-3 flex flex-wrap gap-2">
-                                <button type="button" class="rounded-md bg-[#0B1F3A] px-3 py-2 text-sm font-semibold text-white hover:bg-[#132F55]" x-on:click="navigator.clipboard.writeText(link); copied = true; setTimeout(() => copied = false, 2000)">
+                                <button type="button" class="rounded-md bg-gw-primary px-3 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover" x-on:click="navigator.clipboard.writeText(link); copied = true; setTimeout(() => copied = false, 2000)">
                                     <span x-show="! copied">Copy Link</span>
                                     <span x-show="copied">Copied</span>
                                 </button>
 
                                 @if ($newInvitation && $newInvitationEmail)
-                                    <button type="button" class="rounded-md bg-[#C8A24A] px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D5B765]" x-on:click="mailOpen = true">
+                                    <button type="button" class="rounded-md bg-gw-accent px-3 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover" x-on:click="mailOpen = true">
                                         Mail Link
                                     </button>
                                 @endif
@@ -145,10 +145,10 @@
 
                 </section>
 
-                @include('profile.partials.efg-details-panel', [
+                @include('profile.partials.gw-details-panel', [
                     'user' => $user,
                     'profile' => $profile,
-                    'efgDetailsFeedback' => $efgDetailsFeedback,
+                    'gwDetailsFeedback' => $gwDetailsFeedback,
                     'useLivewire' => true,
                 ])
 

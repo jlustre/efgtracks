@@ -51,7 +51,7 @@ class RecognitionCenter extends Component
             'posts' => $posts,
             'postsWithContext' => $postsWithContext,
             'recentAwards' => $recognition->recentAwards(8),
-            'canCreate' => $user->can('manage recognition posts'),
+            'canCreate' => $user->can('manage recognition posts') || $user->can('manage recognition'),
         ])->layout('layouts.app');
     }
 }

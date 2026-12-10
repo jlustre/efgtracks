@@ -9,13 +9,13 @@
         aria-labelledby="todays-agenda-modal-title"
         @if (! $show) aria-hidden="true" @endif
     >
-        <div class="absolute inset-0 bg-[#0B1F3A]/60" wire:click="close"></div>
+        <div class="absolute inset-0 bg-gw-primary/60" wire:click="close"></div>
 
-        <div class="relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-[#C8A24A]/40 bg-white shadow-xl">
+        <div class="relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-gw-accent/40 bg-white shadow-xl">
             <div class="shrink-0 border-b border-[#0F766E]/40 bg-gradient-to-br from-[#071B33] via-[#0B3A67] to-[#0F766E] px-5 py-4 text-white">
                 <div class="flex items-start justify-between gap-4">
                     <div class="min-w-0">
-                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Today's Agenda</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Today's Agenda</p>
                         <h3 id="todays-agenda-modal-title" class="mt-0.5 text-xl font-semibold">{{ $agenda['date_label'] ?? now()->format('l, M j') }}</h3>
                         <p class="mt-1 text-sm text-slate-200">
                             @if (($agenda['total'] ?? 0) > 0)
@@ -49,14 +49,14 @@
                                     <div class="flex min-w-0 items-center gap-2.5">
                                         @include('livewire.dashboard.partials.todays-agenda-section-icon', ['icon' => $section['icon'] ?? 'calendar'])
                                         <div class="min-w-0">
-                                            <h4 class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $section['label'] }}</h4>
+                                            <h4 class="truncate text-sm font-semibold text-gw-primary">{{ $section['label'] }}</h4>
                                             <p class="text-xs text-slate-500">{{ $itemCount > 0 ? $itemCount.' open' : 'Nothing open' }}</p>
                                         </div>
                                     </div>
                                     <div class="flex shrink-0 items-center gap-2">
                                         <span @class([
                                             'inline-flex min-w-[1.75rem] items-center justify-center rounded-full px-2 py-0.5 text-xs font-bold',
-                                            'bg-[#FFF4CF] text-[#0B1F3A]' => $itemCount > 0,
+                                            'bg-gw-accent-muted text-gw-primary' => $itemCount > 0,
                                             'bg-slate-100 text-slate-500' => $itemCount === 0,
                                         ])>{{ $itemCount }}</span>
                                         <svg
@@ -83,7 +83,7 @@
                                             @foreach ($section['items'] as $item)
                                                 <li wire:key="{{ $item['id'] ?? $loop->index }}">
                                                     @if (filled($item['url'] ?? null))
-                                                        <a href="{{ $item['url'] }}" class="group block px-4 py-3 transition hover:bg-[#FFF9EA]" wire:click="close">
+                                                        <a href="{{ $item['url'] }}" class="group block px-4 py-3 transition hover:bg-gw-accent-soft" wire:click="close">
                                                             @include('dashboard.partials.activity-item-content', ['item' => $item])
                                                         </a>
                                                     @else
@@ -130,7 +130,7 @@
                         </section>
                     @empty
                         <div class="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-6 py-10 text-center">
-                            <p class="text-sm font-semibold text-[#0B1F3A]">No agenda categories available</p>
+                            <p class="text-sm font-semibold text-gw-primary">No agenda categories available</p>
                             <p class="mt-1 text-sm text-slate-500">Your role may not have scheduled items configured yet.</p>
                         </div>
                     @endforelse

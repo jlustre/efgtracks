@@ -12,7 +12,11 @@ class BackupDashboard extends Component
 {
     public function mount(): void
     {
-        abort_unless(auth()->user()?->hasRole('super-admin') && auth()->user()?->can('view backups'), 403);
+        abort_unless(
+            auth()->user()?->hasRole('super-admin')
+            && auth()->user()?->hasAnyPermission(['view backups', 'manage backups', 'manage backup schedules']),
+            403
+        );
     }
 
     public function render(): View

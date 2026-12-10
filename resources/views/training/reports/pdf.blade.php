@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <title>{{ $period_label }} Training Report — {{ $viewer->name }}</title>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #0B1F3A; }
+        body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #2D3E50; }
         h1 { font-size: 18px; margin: 0 0 4px; }
-        h2 { font-size: 13px; margin: 16px 0 6px; border-bottom: 1px solid #C8A24A; padding-bottom: 3px; }
+        h2 { font-size: 13px; margin: 16px 0 6px; border-bottom: 1px solid #84BB41; padding-bottom: 3px; }
         .meta { color: #64748b; font-size: 10px; margin-bottom: 12px; }
         table { width: 100%; border-collapse: collapse; margin-top: 6px; }
         th, td { border: 1px solid #e2e8f0; padding: 5px 6px; text-align: left; }
         th { background: #f8fafc; font-size: 9px; text-transform: uppercase; }
         .stat-grid { width: 100%; margin: 10px 0; }
-        .stat-grid td { border: 1px solid #e2e8f0; padding: 6px; background: #FFF9EA; text-align: center; width: 12.5%; }
-        .stat-value { font-size: 14px; font-weight: bold; color: #0B1F3A; }
+        .stat-grid td { border: 1px solid #e2e8f0; padding: 6px; background: #F5FAF0; text-align: center; width: 12.5%; }
+        .stat-value { font-size: 14px; font-weight: bold; color: #2D3E50; }
         .stat-label { font-size: 8px; color: #64748b; text-transform: uppercase; }
     </style>
 </head>

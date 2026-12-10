@@ -2,17 +2,17 @@
     <div class="rounded-lg border border-slate-200 bg-slate-50 p-5 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h2 class="text-sm font-semibold text-[#0B1F3A]">Available merge tokens</h2>
+                <h2 class="text-sm font-semibold text-gw-primary">Available merge tokens</h2>
                 <p class="mt-2 text-sm leading-6 text-slate-600">
                     Insert tokens in the subject or body using
-                    <code class="rounded bg-white px-1 py-0.5 text-xs text-[#0B1F3A]">&#123;&#123; token_name &#125;&#125;</code>
+                    <code class="rounded bg-white px-1 py-0.5 text-xs text-gw-primary">&#123;&#123; token_name &#125;&#125;</code>
                     (spaces optional). They are replaced when the email is sent. The body supports HTML formatting.
                 </p>
             </div>
             @if (auth()->user()?->hasAnyRole(['super-admin', 'admin']))
                 <a
                     href="{{ route('admin.management.resource.index', 'email-template-tokens') }}"
-                    class="inline-flex items-center rounded-md border border-[#C8A24A] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#C8A24A]/10"
+                    class="inline-flex items-center rounded-md border border-gw-accent bg-white px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent/10"
                 >
                     Manage tokens
                 </a>
@@ -29,7 +29,7 @@
                 @endphp
                 <div class="rounded-md border border-slate-200 bg-white p-3">
                     <div class="flex flex-wrap items-center gap-2">
-                        <code class="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-[#0B1F3A]">&#123;&#123; {{ $tokenKey }} &#125;&#125;</code>
+                        <code class="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-gw-primary">&#123;&#123; {{ $tokenKey }} &#125;&#125;</code>
                         <span class="text-xs font-medium text-slate-500">{{ $tokenName }}</span>
                     </div>
                     @if ($tokenDescription)

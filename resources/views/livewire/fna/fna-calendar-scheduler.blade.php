@@ -12,9 +12,9 @@
     @endif
 
     @if ($canSchedule)
-        <form wire:submit="schedule" class="space-y-4 rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA] p-4">
+        <form wire:submit="schedule" class="space-y-4 rounded-lg border border-gw-accent/40 bg-gw-accent-soft p-4">
             <div>
-                <h3 class="text-sm font-semibold text-[#0B1F3A]">Schedule Client FNA Review</h3>
+                <h3 class="text-sm font-semibold text-gw-primary">Schedule Client FNA Review</h3>
                 <p class="mt-1 text-xs text-slate-600">Creates a calendar event and updates the linked prospect timeline.</p>
             </div>
 
@@ -50,7 +50,7 @@
                 </label>
             </div>
 
-            <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132d52]">
+            <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-[#132d52]">
                 {{ $fna->calendar_event_id ? 'Update Meeting' : 'Schedule Meeting' }}
             </button>
         </form>
@@ -58,10 +58,10 @@
 
     @if ($fna->calendarEvent)
         <div class="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm">
-            <p class="font-semibold text-[#0B1F3A]">Scheduled Meeting</p>
+            <p class="font-semibold text-gw-primary">Scheduled Meeting</p>
             <p class="mt-1 text-slate-700">{{ $fna->calendarEvent->starts_at?->format('M j, Y g:i A') }} · {{ $fna->calendarEvent->type?->name ?? 'FNA Meeting' }}</p>
             @if ($fna->calendarEvent->meeting_link)
-                <p class="mt-1 text-xs text-[#8A6A1F]">{{ $fna->calendarEvent->meeting_link }}</p>
+                <p class="mt-1 text-xs text-gw-accent-dark">{{ $fna->calendarEvent->meeting_link }}</p>
             @elseif ($fna->calendarEvent->location)
                 <p class="mt-1 text-xs text-slate-600">{{ $fna->calendarEvent->location }}</p>
             @endif

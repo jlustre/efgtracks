@@ -1,4 +1,5 @@
 <div class="space-y-6">
+<<<<<<< HEAD
     <section class="relative overflow-hidden rounded-2xl bg-[#0B1F3A] px-6 py-10 text-white shadow-lg sm:px-10">
         <div class="pointer-events-none absolute inset-0">
             <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C8A24A]/20 blur-3xl"></div>
@@ -15,6 +16,14 @@
                 </p>
                 <h1 class="mt-3 text-3xl font-bold tracking-tight">Multi-Pipeline Dashboard</h1>
                 <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-300">
+=======
+    <section class="gw-page-hero overflow-hidden rounded-lg border border-gw-primary bg-gw-primary px-6 py-6 text-white shadow-sm">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">CRM Funnel System</p>
+                <h1 class="mt-2 text-2xl font-semibold text-white">Multi-Pipeline Dashboard</h1>
+                <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                     Each funnel is independent. A member can be active in several pipelines at the same time without one replacing another.
                 </p>
             </div>
@@ -30,6 +39,7 @@
                     Consultant Tracker
                 </a>
                 @can('manage crm funnels')
+<<<<<<< HEAD
                     <a
                         href="{{ route('admin.crm.pipelines') }}"
                         wire:navigate
@@ -38,6 +48,9 @@
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.53 1.53 0 0 1-2.28.95c-1.37-.84-2.95.74-2.11 2.11.53.86.02 1.98-.95 2.28-1.56.38-1.56 2.6 0 2.98a1.53 1.53 0 0 1 .95 2.28c-.84 1.37.74 2.95 2.11 2.11a1.53 1.53 0 0 1 2.28.95c.38 1.56 2.6 1.56 2.98 0a1.53 1.53 0 0 1 2.28-.95c1.37.84 2.95-.74 2.11-2.11a1.53 1.53 0 0 1 .95-2.28c1.56-.38 1.56-2.6 0-2.98a1.53 1.53 0 0 1-.95-2.28c.84-1.37-.74-2.95-2.11-2.11a1.53 1.53 0 0 1-2.28-.95ZM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd" />
                         </svg>
+=======
+                    <a href="{{ route('admin.crm.pipelines') }}" class="rounded-md border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                         Manage Pipelines
                     </a>
                 @endcan
@@ -86,6 +99,7 @@
             @php $color = $row['pipeline']->color ?: '#0B1F3A'; @endphp
             <a
                 href="{{ route('crm.funnels.show', $row['pipeline']->key) }}"
+<<<<<<< HEAD
                 wire:navigate
                 class="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl"
             >
@@ -129,6 +143,23 @@
                             {{ number_format($row['active_count']) }} active
                         </span>
                     </div>
+=======
+                class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:border-gw-accent"
+            >
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                            {{ $row['pipeline']->short_name ?: $row['pipeline']->name }}
+                        </p>
+                        <h2 class="mt-1 text-lg font-semibold text-gw-primary">{{ $row['pipeline']->name }}</h2>
+                    </div>
+                    <span class="h-3 w-3 rounded-full" style="background: {{ $row['pipeline']->color }}"></span>
+                </div>
+                <p class="mt-3 text-xs leading-5 text-slate-600">{{ $row['pipeline']->description }}</p>
+                <div class="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span>{{ $row['stage_count'] }} stages</span>
+                    <span class="text-gw-primary">{{ number_format($row['active_count']) }} active</span>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                 </div>
             </a>
         @endforeach

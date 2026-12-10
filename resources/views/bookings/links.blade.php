@@ -9,11 +9,11 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($links as $link)
                             <tr>
-                                <td class="px-3 py-2 font-semibold text-[#0B1F3A]">{{ $link->name }}</td>
+                                <td class="px-3 py-2 font-semibold text-gw-primary">{{ $link->name }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ str($link->link_type)->headline() }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ $link->eventType?->title ?? 'Personal page' }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ $link->uses_count }}{{ $link->max_uses ? ' / '.$link->max_uses : '' }}</td>
-                                <td class="px-3 py-2"><a class="font-semibold text-[#8A6A1F]" href="{{ route('bookings.invite', $link->token) }}">Open</a></td>
+                                <td class="px-3 py-2"><a class="font-semibold text-gw-accent-dark" href="{{ route('bookings.invite', $link->token) }}">Open</a></td>
                             </tr>
                         @empty
                             <tr><td colspan="5" class="px-3 py-6 text-center text-slate-500">No booking links yet.</td></tr>

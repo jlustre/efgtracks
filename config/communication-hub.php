@@ -4,7 +4,7 @@ return [
 
     'priorities' => [
         'informational' => ['label' => 'Informational', 'color' => '#64748B', 'notification' => 'info'],
-        'important' => ['label' => 'Important', 'color' => '#C8A24A', 'notification' => 'medium'],
+        'important' => ['label' => 'Important', 'color' => '#84BB41', 'notification' => 'medium'],
         'high' => ['label' => 'High Priority', 'color' => '#F59E0B', 'notification' => 'high'],
         'critical' => ['label' => 'Critical', 'color' => '#DC2626', 'notification' => 'critical'],
         'emergency' => ['label' => 'Emergency', 'color' => '#991B1B', 'notification' => 'critical'],
@@ -39,7 +39,11 @@ return [
             'label' => 'New Recruit',
             'badge_slug' => 'new-recruit',
             'title' => 'Welcome {{honoree_name}} to the team!',
+<<<<<<< HEAD
             'summary' => 'Join us in welcoming a new recruit to EFGTracks.',
+=======
+            'summary' => 'Join us in welcoming a new recruit to GWTrack.',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'body' => "Please join us in welcoming {{honoree_name}} to the organization.\n\nTheir energy and commitment are already making an impact. Reach out, introduce yourself, and help them succeed in onboarding and licensing.\n\nCongratulations, {{honoree_name}} — we are glad you are here.",
         ],
         'new_license' => [

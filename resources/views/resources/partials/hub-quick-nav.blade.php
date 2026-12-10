@@ -1,6 +1,6 @@
 <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
     <div class="border-b border-slate-100 px-4 py-3">
-        <p class="text-xs font-semibold uppercase tracking-wide text-[#8A6A1F]">Quick navigation</p>
+        <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent-dark">Quick navigation</p>
     </div>
     <div class="flex gap-2 overflow-x-auto p-3">
         @foreach ([
@@ -15,8 +15,8 @@
                 href="{{ $url }}"
                 @class([
                     'shrink-0 rounded-lg border px-3 py-2 text-sm font-semibold transition',
-                    'border-[#0B1F3A] bg-[#0B1F3A] text-white' => $active,
-                    'border-slate-200 bg-slate-50 text-[#0B1F3A] hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]' => ! $active,
+                    'border-gw-primary bg-gw-primary text-white' => $active,
+                    'border-slate-200 bg-slate-50 text-gw-primary hover:border-gw-accent/50 hover:bg-gw-accent-soft' => ! $active,
                 ])
             >
                 {{ $label }}

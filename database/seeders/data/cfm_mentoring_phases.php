@@ -37,7 +37,11 @@ return [
       'Orientation Meeting' => 
       [
         0 => 'Conduct orientation session',
+<<<<<<< HEAD
         1 => 'Explain EFGTracks portal',
+=======
+        1 => 'Explain GWTrack portal',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
         2 => 'Review onboarding process',
         3 => 'Review FAP requirements',
         4 => 'Review licensing process',
@@ -52,7 +56,11 @@ return [
         2 => 'Discuss business goals',
         3 => 'Set first 30-day goals',
         4 => 'Set first 90-day goals',
+<<<<<<< HEAD
         5 => 'Document goals in EFGTracks',
+=======
+        5 => 'Document goals in GWTrack',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
       ],
     ],
   ],

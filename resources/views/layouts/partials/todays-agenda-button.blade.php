@@ -5,7 +5,7 @@
 
 <button
     type="button"
-    class="efg-icon-btn-lg relative"
+    class="gw-icon-btn-lg relative"
     title="{{ $total > 0 ? $total.' items for today' : 'Today\'s agenda' }}"
     onclick="Livewire.dispatch('open-todays-agenda-modal')"
 >

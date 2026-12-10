@@ -9,17 +9,17 @@
         aria-labelledby="dashboard-prospects-modal-title"
         @if (! $show) aria-hidden="true" @endif
     >
-        <div class="absolute inset-0 bg-[#0B1F3A]/60" wire:click="close"></div>
+        <div class="absolute inset-0 bg-gw-primary/60" wire:click="close"></div>
 
         <div @class([
-            'relative z-10 flex w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[#C8A24A]/40 bg-white shadow-xl',
+            'relative z-10 flex w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-gw-accent/40 bg-white shadow-xl',
             'h-[92vh]' => $showQuickAdd,
             'max-h-[88vh]' => ! $showQuickAdd,
         ])>
             <div class="border-b border-[#0E7490]/40 bg-gradient-to-br from-[#083344] via-[#155E75] to-[#0E7490] px-5 py-3 text-white">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div class="min-w-0">
-                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Prospects</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Prospects</p>
                         <h3 id="dashboard-prospects-modal-title" class="mt-0.5 text-base font-semibold">Your prospect directory</h3>
                         <p class="mt-0.5 text-xs text-cyan-50/85">
                             {{ $prospects->total() }} prospect{{ $prospects->total() === 1 ? '' : 's' }} · search, view, edit, or quick add from here.
@@ -38,7 +38,7 @@
                         <a
                             href="{{ $summaryUrl }}"
                             wire:click="close"
-                            class="inline-flex items-center gap-1 rounded-md border border-[#C8A24A]/60 bg-[#C8A24A]/20 px-3 py-1.5 text-xs font-bold text-[#FFF9EA] transition hover:bg-[#C8A24A]/30"
+                            class="inline-flex items-center gap-1 rounded-md border border-gw-accent/60 bg-gw-accent/20 px-3 py-1.5 text-xs font-bold text-gw-accent-soft transition hover:bg-gw-accent/30"
                         >
                             Prospect Summary
                             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -76,7 +76,7 @@
                     type="search"
                     wire:model.live.debounce.300ms="search"
                     placeholder="Search name, email, phone, or city..."
-                    class="h-9 w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                    class="h-9 w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                 >
             </div>
 
@@ -94,9 +94,9 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($prospects as $prospect)
-                            <tr wire:key="dashboard-prospect-{{ $prospect->id }}" class="transition hover:bg-[#FFF9EA]/40">
+                            <tr wire:key="dashboard-prospect-{{ $prospect->id }}" class="transition hover:bg-gw-accent-soft/40">
                                 <td class="px-4 py-2.5">
-                                    <p class="font-semibold text-[#0B1F3A]">{{ $prospect->displayName() }}</p>
+                                    <p class="font-semibold text-gw-primary">{{ $prospect->displayName() }}</p>
                                     <p class="text-xs text-slate-500">{{ $prospect->city ?? 'City not set' }} · {{ str($prospect->status)->title() }}</p>
                                 </td>
                                 <td class="hidden px-4 py-2.5 text-slate-600 sm:table-cell">
@@ -143,7 +143,7 @@
                         @empty
                             <tr>
                                 <td colspan="6" class="px-4 py-10 text-center">
-                                    <p class="text-sm font-semibold text-[#0B1F3A]">No prospects found</p>
+                                    <p class="text-sm font-semibold text-gw-primary">No prospects found</p>
                                     <p class="mt-1 text-xs text-slate-500">
                                         @if ($search !== '')
                                             Try a different search or clear the filter.

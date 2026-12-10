@@ -151,7 +151,7 @@ class AuthenticationTest extends TestCase
             ->assertViewHas('forceProfileCompletionModal', false);
     }
 
-    public function test_profile_completion_modal_persists_province_and_efg_fields(): void
+    public function test_profile_completion_modal_persists_province_and_gw_fields(): void
     {
         $this->seed([
             RolePermissionSeeder::class,
@@ -176,8 +176,8 @@ class AuthenticationTest extends TestCase
                 'country_id' => LocationOptions::resolveCountryId('Canada'),
                 'state_province_id' => LocationOptions::resolveStateProvinceId('Canada', 'Ontario'),
                 'timezone_id' => LocationOptions::resolveTimezoneId('Canada Eastern Time'),
-                'efg_associate_id' => 'EFG-MODAL-1',
-                'efg_invite_link' => 'https://experiorfinancial.com/invite/modal-1',
+                'gw_associate_id' => 'GW-MODAL-1',
+                'gw_invite_link' => 'https://greatwayfinancial.com/invite/modal-1',
             ])
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('dashboard'));
@@ -185,8 +185,8 @@ class AuthenticationTest extends TestCase
         $user->refresh()->load('profile.stateProvince');
 
         $this->assertSame('Ontario', $user->profile->province);
-        $this->assertSame('EFG-MODAL-1', $user->profile->efg_associate_id);
-        $this->assertSame('https://experiorfinancial.com/invite/modal-1', $user->profile->efg_invite_link);
+        $this->assertSame('GW-MODAL-1', $user->profile->gw_associate_id);
+        $this->assertSame('https://greatwayfinancial.com/invite/modal-1', $user->profile->gw_invite_link);
 
         $ontarioId = LocationOptions::resolveStateProvinceId('Canada', 'Ontario');
 
@@ -226,11 +226,11 @@ class AuthenticationTest extends TestCase
                 'country_id' => LocationOptions::resolveCountryId('Canada'),
                 'state_province_id' => LocationOptions::resolveStateProvinceId('Canada', 'Ontario'),
                 'timezone_id' => LocationOptions::resolveTimezoneId('Canada Eastern Time'),
-                'efg_associate_id' => 'EFG-MODAL-1',
-                'efg_invite_link' => 'not-a-valid-url',
+                'gw_associate_id' => 'GW-MODAL-1',
+                'gw_invite_link' => 'not-a-valid-url',
                 'photo' => $photo,
             ])
-            ->assertSessionHasErrors('efg_invite_link')
+            ->assertSessionHasErrors('gw_invite_link')
             ->assertRedirect(route('dashboard'));
 
         $this->actingAs($user)
@@ -239,7 +239,7 @@ class AuthenticationTest extends TestCase
             ->assertSee('Complete your profile', false)
             ->assertSee('416-555-0100', false)
             ->assertSee('Toronto', false)
-            ->assertSee('EFG-MODAL-1', false)
+            ->assertSee('GW-MODAL-1', false)
             ->assertSee('not-a-valid-url', false);
 
         $stagedPath = session('profile_completion_staged_photo_path');
@@ -260,8 +260,8 @@ class AuthenticationTest extends TestCase
                 'country_id' => LocationOptions::resolveCountryId('Canada'),
                 'state_province_id' => LocationOptions::resolveStateProvinceId('Canada', 'Ontario'),
                 'timezone_id' => LocationOptions::resolveTimezoneId('Canada Eastern Time'),
-                'efg_associate_id' => 'EFG-MODAL-1',
-                'efg_invite_link' => 'https://experiorfinancial.com/invite/modal-1',
+                'gw_associate_id' => 'GW-MODAL-1',
+                'gw_invite_link' => 'https://greatwayfinancial.com/invite/modal-1',
             ])
             ->assertSessionHasNoErrors()
             ->assertRedirect(route('dashboard'));

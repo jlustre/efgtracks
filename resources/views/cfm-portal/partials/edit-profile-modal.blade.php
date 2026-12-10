@@ -4,7 +4,7 @@
         $editForm = $portal['editForm'];
         $selectedLicensed = $editForm['licensed_jurisdictions'] ?? [];
         $profileFeedback = session('profile_feedback');
-        $inputClass = 'mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]';
+        $inputClass = 'mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent';
         $inputErrorClass = 'border-red-400';
         $inputOkClass = 'border-gray-300';
     @endphp
@@ -18,10 +18,10 @@
         <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 shadow-xl" @click.stop>
             <div class="mb-4 flex items-center justify-between">
                 <div>
-                    <h3 class="text-xl font-semibold text-[#0B1F3A]">Edit CFM Profile</h3>
+                    <h3 class="text-xl font-semibold text-gw-primary">Edit CFM Profile</h3>
                     <p class="mt-1 text-xs text-slate-500">Update your contact details and mentor information</p>
                 </div>
-                <button type="button" @click="showEditProfileModal = false" class="text-2xl leading-none text-slate-400 hover:text-[#0B1F3A]" :disabled="profileSaving">&times;</button>
+                <button type="button" @click="showEditProfileModal = false" class="text-2xl leading-none text-slate-400 hover:text-gw-primary" :disabled="profileSaving">&times;</button>
             </div>
 
             <form
@@ -151,7 +151,7 @@
                         name="manual_unavailable"
                         value="1"
                         @checked($editForm['manual_unavailable'])
-                        class="rounded border-gray-300 text-[#C8A24A] focus:ring-[#C8A24A]"
+                        class="rounded border-gray-300 text-gw-accent focus:ring-gw-accent"
                     >
                     Mark me as temporarily unavailable for new assignments
                 </label>
@@ -163,14 +163,14 @@
                     <button
                         type="button"
                         @click="showEditProfileModal = false"
-                        class="flex-1 rounded-lg border border-slate-300 py-2.5 text-sm font-semibold text-[#0B1F3A] transition hover:bg-slate-50 disabled:opacity-50"
+                        class="flex-1 rounded-lg border border-slate-300 py-2.5 text-sm font-semibold text-gw-primary transition hover:bg-slate-50 disabled:opacity-50"
                         :disabled="profileSaving"
                     >
                         Cancel
                     </button>
                     <button
                         type="submit"
-                        class="flex-1 rounded-lg bg-[#C8A24A] py-2.5 font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F] disabled:cursor-not-allowed disabled:opacity-60"
+                        class="flex-1 rounded-lg bg-gw-accent py-2.5 font-bold text-gw-primary transition hover:bg-gw-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
                         :disabled="profileSaving"
                     >
                         <span x-show="! profileSaving">Save Profile</span>

@@ -30,8 +30,8 @@ class BookingSchedulingSeeder extends Seeder
         $rank = Rank::query()->where('code', 'SFA')->first() ?? Rank::query()->first();
         $team = Team::query()->first();
 
-        $cfm = $this->member('booking-cfm@efgtrack.com', 'Booking Certified Field Mentor', 'certified-field-mentor', $team?->id, $rank?->id);
-        $trainee = $this->member('booking-trainee@efgtrack.com', 'Booking Apprentice Trainee', 'member', $team?->id, $rank?->id, $cfm->id);
+        $cfm = $this->member('booking-cfm@gwtrack.com', 'Booking Certified Field Mentor', 'certified-field-mentor', $team?->id, $rank?->id);
+        $trainee = $this->member('booking-trainee@gwtrack.com', 'Booking Apprentice Trainee', 'member', $team?->id, $rank?->id, $cfm->id);
 
         MentorAssignment::updateOrCreate(
             ['mentor_id' => $cfm->id, 'apprentice_id' => $trainee->id, 'status' => 'active'],
@@ -40,12 +40,12 @@ class BookingSchedulingSeeder extends Seeder
 
         $category = CalendarCategory::query()->firstOrCreate(
             ['slug' => 'cfm-mentor-sessions'],
-            ['name' => 'CFM Mentor Sessions', 'color' => '#C8A24A', 'icon' => 'award', 'sort_order' => 75, 'is_active' => true]
+            ['name' => 'CFM Mentor Sessions', 'color' => '#84BB41', 'icon' => 'award', 'sort_order' => 75, 'is_active' => true]
         );
 
         $calendarType = CalendarEventType::query()->firstOrCreate(
             ['slug' => 'cfm-booking-session'],
-            ['calendar_category_id' => $category->id, 'name' => 'CFM Booking Session', 'color' => '#C8A24A', 'sort_order' => 75, 'is_active' => true]
+            ['calendar_category_id' => $category->id, 'name' => 'CFM Booking Session', 'color' => '#84BB41', 'sort_order' => 75, 'is_active' => true]
         );
 
         $schedule = AvailabilitySchedule::query()->updateOrCreate(
@@ -84,7 +84,7 @@ class BookingSchedulingSeeder extends Seeder
             ['Initial Mentor Call', 'initial-mentor-call', 30, 'mentor_session', false, 'Start the mentor relationship, clarify expectations, and confirm the apprentice first-week action plan.'],
             ['Field Apprenticeship Session', 'field-apprenticeship-session', 60, 'field_apprenticeship', true, 'Structured FAP working session connected to apprentice checklist progress.'],
             ['Prospect Call Support', 'prospect-call-support', 45, 'prospect_support', true, 'Prepare for or receive support on a prospect conversation.'],
-            ['Practice Presentation', 'practice-presentation', 45, 'mentor_session', false, 'Practice the Experior story, scripts, and presentation flow before field activity.'],
+            ['Practice Presentation', 'practice-presentation', 45, 'mentor_session', false, 'Practice the Greatway story, scripts, and presentation flow before field activity.'],
             ['Licensing Study Session', 'licensing-study-session', 60, 'licensing', false, 'Focused study support for licensing readiness and exam preparation.'],
             ['Rank Advancement Coaching', 'rank-advancement-coaching', 45, 'rank_coaching', true, 'Review rank requirements, activity, and next actions for advancement.'],
             ['Weekly Progress Review', 'weekly-progress-review', 30, 'mentor_session', false, 'Weekly accountability review for progress, blockers, and next commitments.'],
@@ -103,11 +103,11 @@ class BookingSchedulingSeeder extends Seeder
                     'duration_minutes' => $duration,
                     'event_category' => $eventCategory,
                     'location_type' => 'zoom',
-                    'meeting_link' => 'https://zoom.us/j/efgtrack-cfm',
+                    'meeting_link' => 'https://zoom.us/j/gwtrack-cfm',
                     'approval_required' => $approvalRequired,
                     'is_active' => true,
                     'visibility' => 'assigned_apprentices',
-                    'color' => '#C8A24A',
+                    'color' => '#84BB41',
                     'buffer_before_minutes' => 10,
                     'buffer_after_minutes' => 10,
                     'minimum_notice_minutes' => 720,

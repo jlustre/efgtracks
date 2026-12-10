@@ -42,6 +42,10 @@ class ProspectPolicy
 
     public function share(User $user, Prospect $prospect): bool
     {
+        if (! $user->can('share prospects') && ! $user->hasAnyRole(['super-admin', 'admin'])) {
+            return false;
+        }
+
         return (int) $prospect->owner_id === $user->id || $user->hasAnyRole(['super-admin', 'admin']);
     }
 

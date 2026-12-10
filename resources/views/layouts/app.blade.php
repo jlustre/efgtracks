@@ -5,7 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
+<<<<<<< HEAD
         <title>{{ config('app.name', 'EFGTracks') }}</title>
+=======
+        <title>{{ $title ?? config('app.name', 'GWTrack') }}</title>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -15,14 +19,31 @@
         @livewireStyles
     </head>
     <body class="min-h-screen bg-[#F5F7FA] font-sans text-[#172033] antialiased">
+<<<<<<< HEAD
         @include('layouts.partials.page-chrome')
         <div class="min-h-screen lg:flex">
             <div
                 id="sidebar-backdrop"
+=======
+        {{-- Persisted chrome: reused across Livewire wire:navigate visits (no sidebar/topbar remount). --}}
+        @persist('page-chrome')
+            <div id="gw-page-chrome">
+                @include('layouts.partials.page-chrome')
+            </div>
+        @endpersist
+
+        <div id="gw-app-shell" class="min-h-screen lg:flex">
+            <div
+                x-data
+                x-show="$store.shell.sidebarOpen && ! $store.shell.isDesktop"
+                x-transition.opacity
+                x-on:click="$store.shell.closeMobileSidebar()"
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                 class="fixed inset-0 z-30 bg-slate-900/50"
                 style="display: none;"
             ></div>
 
+<<<<<<< HEAD
             <aside
                 id="main-sidebar"
                 class="fixed inset-y-0 left-0 z-40 w-72 -translate-x-full overflow-hidden bg-[#0B1F3A] text-white transition-all duration-300 lg:static lg:translate-x-0"
@@ -33,11 +54,31 @@
                         <div class="text-xs uppercase text-[#C8A24A]">Experior Team Portal</div>
                     </a>
                 </div>
+=======
+            @persist('sidebar')
+                <aside
+                    id="gw-sidebar-aside"
+                    class="fixed inset-y-0 left-0 z-40 flex h-screen w-72 -translate-x-full flex-col overflow-hidden bg-gw-primary text-white transition-all duration-300 lg:sticky lg:top-0 lg:translate-x-0 lg:self-start"
+                    x-data
+                    x-bind:style="$store.shell.sidebarCollapsed && $store.shell.isDesktop ? 'width: 0px;' : 'width: 18rem;'"
+                    x-bind:class="{ 'translate-x-0': $store.shell.sidebarOpen }"
+                >
+                    <div class="flex h-16 shrink-0 items-center border-b border-white/10 px-6">
+                        <a href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}" wire:navigate.hover>
+                            <div class="text-lg font-semibold tracking-wide">GWTrack</div>
+                            <div class="text-xs uppercase text-gw-accent">Greatway Team Portal</div>
+                        </a>
+                    </div>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
-                @include('layouts.navigation')
-            </aside>
+                    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain" wire:scroll>
+                        @include('layouts.navigation')
+                    </div>
+                </aside>
+            @endpersist
 
             <div class="flex min-w-0 flex-1 flex-col">
+<<<<<<< HEAD
                 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 shadow-sm lg:px-8">
                     @php
                         $user = auth()->user();
@@ -273,23 +314,20 @@
                                 <a href="{{ route('login') }}" wire:navigate class="efg-button-primary">Login</a>
                             @endauth
                         </div>
+=======
+                @persist('topbar')
+                    <div id="gw-topbar">
+                        @include('layouts.partials.topbar')
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                     </div>
-                </header>
+                @endpersist
 
-                @auth
-                    <livewire:notifications.critical-alert-banner />
-                    <livewire:communication.communication-critical-banner />
-                    <livewire:tasks.assign-task-modal />
-                    <livewire:dashboard.my-tasks-modal />
-                    <livewire:dashboard.todays-agenda-modal />
-                    <livewire:dashboard.dashboard-prospects-modal />
-                    <livewire:dashboard.dashboard-log-activity-modal />
-                    <livewire:dashboard.dashboard-schedule-phone-call-modal />
-                    <livewire:members.invite-member-modal />
-                    <livewire:prospects.prospect-quick-log-modal />
-                @endauth
+                @persist('shell-overlays')
+                    @include('layouts.partials.shell-overlays')
+                @endpersist
 
-                <main class="flex-1 px-4 py-6 lg:px-8">
+                {{-- Only this region swaps on wire:navigate --}}
+                <main id="gw-main" class="flex-1 px-4 py-6 lg:px-8">
                     {{ $slot ?? '' }}
                     @yield('content')
                 </main>

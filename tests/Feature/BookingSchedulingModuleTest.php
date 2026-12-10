@@ -38,7 +38,7 @@ class BookingSchedulingModuleTest extends TestCase
     {
         $this->seedScheduling();
 
-        $cfm = User::where('email', 'booking-cfm@efgtrack.com')->firstOrFail();
+        $cfm = User::where('email', 'booking-cfm@gwtrack.com')->firstOrFail();
 
         foreach ([
             'bookings.dashboard' => 'dashboard',
@@ -71,7 +71,7 @@ class BookingSchedulingModuleTest extends TestCase
     {
         $this->seedScheduling();
 
-        $cfm = User::where('email', 'booking-cfm@efgtrack.com')->firstOrFail();
+        $cfm = User::where('email', 'booking-cfm@gwtrack.com')->firstOrFail();
 
         Livewire::actingAs($cfm)
             ->test(BookingsHub::class)
@@ -92,7 +92,7 @@ class BookingSchedulingModuleTest extends TestCase
     {
         $this->seedScheduling();
 
-        $trainee = User::where('email', 'booking-trainee@efgtrack.com')->firstOrFail();
+        $trainee = User::where('email', 'booking-trainee@gwtrack.com')->firstOrFail();
 
         $this->assertSame(url('/bookings/my-appointments'), route('bookings.my'));
 
@@ -116,7 +116,7 @@ class BookingSchedulingModuleTest extends TestCase
     {
         $this->seedScheduling();
 
-        $trainee = User::where('email', 'booking-trainee@efgtrack.com')->firstOrFail();
+        $trainee = User::where('email', 'booking-trainee@gwtrack.com')->firstOrFail();
         $confirmed = Booking::query()->where('status', 'confirmed')->firstOrFail();
 
         Livewire::actingAs($trainee)
@@ -155,7 +155,7 @@ class BookingSchedulingModuleTest extends TestCase
     {
         $this->seedScheduling();
 
-        $admin = User::where('email', 'calendar-owner@efgtrack.com')->firstOrFail();
+        $admin = User::where('email', 'calendar-owner@gwtrack.com')->firstOrFail();
         $admin->assignRole('admin');
 
         foreach (['booking-event-types', 'booking-links', 'bookings'] as $resource) {

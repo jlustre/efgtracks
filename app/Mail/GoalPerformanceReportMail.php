@@ -22,7 +22,11 @@ class GoalPerformanceReportMail extends Mailable
         $label = $this->reportData['period_label'] ?? 'Performance';
 
         return new Envelope(
+<<<<<<< HEAD
             subject: "{$label} Goal Performance Report — EFGTracks",
+=======
+            subject: "{$label} Goal Performance Report — GWTrack",
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
         );
     }
 

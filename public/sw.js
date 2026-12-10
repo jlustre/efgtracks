@@ -1,6 +1,10 @@
 self.addEventListener('push', (event) => {
     let payload = {
+<<<<<<< HEAD
         title: 'EFGTracks',
+=======
+        title: 'GWTrack',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
         body: 'You have a new notification.',
         data: {},
     };
@@ -13,7 +17,11 @@ self.addEventListener('push', (event) => {
         }
     }
 
+<<<<<<< HEAD
     const title = payload.title || 'EFGTracks';
+=======
+    const title = payload.title || 'GWTrack';
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
     const options = {
         body: payload.body || '',
         icon: '/favicon.ico',

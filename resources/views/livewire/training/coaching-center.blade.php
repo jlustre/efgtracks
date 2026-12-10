@@ -13,23 +13,23 @@
         @php $trainee = $hub['trainee']; @endphp
         <div class="grid gap-6 lg:grid-cols-3">
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">My FAP Progress</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">My FAP Progress</h2>
                 <p class="mt-1 text-xs text-slate-500">Field Apprenticeship Program development tracker</p>
 
                 <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p class="text-4xl font-bold text-[#0B1F3A]">{{ $trainee['fap_percent'] }}%</p>
+                        <p class="text-4xl font-bold text-gw-primary">{{ $trainee['fap_percent'] }}%</p>
                         <p class="mt-1 text-sm text-slate-600">
                             {{ $trainee['fap_started'] ? 'Checklist in progress' : 'FAP not started yet' }}
                         </p>
                     </div>
-                    <a href="{{ route('apprenticeship.index') }}" class="inline-flex rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]">
+                    <a href="{{ route('apprenticeship.index') }}" class="inline-flex rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gw-primary-hover">
                         Open FAP checklist
                     </a>
                 </div>
 
                 <div class="mt-4 h-3 rounded-full bg-slate-200">
-                    <div class="h-3 rounded-full bg-[#C8A24A]" style="width: {{ $trainee['fap_percent'] }}%"></div>
+                    <div class="h-3 rounded-full bg-gw-accent" style="width: {{ $trainee['fap_percent'] }}%"></div>
                 </div>
 
                 @if ($trainee['fap_signoff'])
@@ -40,8 +40,8 @@
                 @endif
             </div>
 
-            <div class="rounded-xl border border-[#C8A24A]/30 bg-[#FFF9EA] p-5 shadow-sm">
-                <h3 class="font-semibold text-[#0B1F3A]">Your CFM</h3>
+            <div class="rounded-xl border border-gw-accent/30 bg-gw-accent-soft p-5 shadow-sm">
+                <h3 class="font-semibold text-gw-primary">Your CFM</h3>
                 @if ($trainee['mentor'])
                     <p class="mt-2 text-sm text-slate-700">{{ $trainee['mentor']->name }}</p>
                     <p class="mt-1 text-xs text-slate-500">{{ $trainee['mentor']->email }}</p>
@@ -52,20 +52,20 @@
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">Coaching feedback</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">Coaching feedback</h2>
             <div class="mt-4 space-y-3">
                 @forelse ($trainee['reviews'] as $review)
                     <div class="rounded-lg border border-slate-100 bg-slate-50/80 px-4 py-3">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <p class="font-semibold text-[#0B1F3A]">{{ config('training-academy.coaching.review_types.'.$review->review_type, str($review->review_type)->title()) }}</p>
+                                <p class="font-semibold text-gw-primary">{{ config('training-academy.coaching.review_types.'.$review->review_type, str($review->review_type)->title()) }}</p>
                                 <p class="mt-1 text-xs text-slate-500">{{ $review->mentor?->name }} · {{ $review->created_at?->format('M j, Y') }}</p>
                                 @if ($review->feedback)
                                     <p class="mt-2 text-sm text-slate-600">{{ $review->feedback }}</p>
                                 @endif
                             </div>
                             @if ($review->score !== null)
-                                <span class="rounded-full bg-[#0B1F3A] px-2 py-0.5 text-[0.65rem] font-bold text-[#C8A24A]">{{ $review->score }}%</span>
+                                <span class="rounded-full bg-gw-primary px-2 py-0.5 text-[0.65rem] font-bold text-gw-accent">{{ $review->score }}%</span>
                             @endif
                         </div>
                     </div>
@@ -79,16 +79,16 @@
     @if ($hub['is_mentor'] && $hub['mentor'])
         <div class="grid gap-6 xl:grid-cols-2">
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">My Trainees</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">My Trainees</h2>
                 <div class="mt-4 space-y-3">
                     @forelse ($hub['mentor']['trainees'] as $row)
                         <div class="rounded-lg border border-slate-100 bg-slate-50/80 px-4 py-3">
                             <div class="flex items-start justify-between gap-3">
                                 <div>
-                                    <p class="font-semibold text-[#0B1F3A]">{{ $row['trainee']->name }}</p>
+                                    <p class="font-semibold text-gw-primary">{{ $row['trainee']->name }}</p>
                                     <p class="mt-1 text-xs text-slate-500">FAP {{ $row['fap_percent'] }}%</p>
                                     <div class="mt-2 h-1.5 max-w-xs rounded-full bg-slate-200">
-                                        <div class="h-1.5 rounded-full bg-[#C8A24A]" style="width: {{ $row['fap_percent'] }}%"></div>
+                                        <div class="h-1.5 rounded-full bg-gw-accent" style="width: {{ $row['fap_percent'] }}%"></div>
                                     </div>
                                 </div>
                                 <div class="flex flex-col gap-2">
@@ -109,11 +109,11 @@
             </div>
 
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Submit coaching review</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">Submit coaching review</h2>
                 <form wire:submit="submitReview" class="mt-4 space-y-4">
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Trainee</label>
-                        <select wire:model="traineeId" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                        <label class="text-sm font-semibold text-gw-primary">Trainee</label>
+                        <select wire:model="traineeId" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                             <option value="">Select trainee</option>
                             @foreach ($mentorTrainees as $trainee)
                                 <option value="{{ $trainee->id }}">{{ $trainee->name }}</option>
@@ -122,8 +122,8 @@
                         @error('traineeId') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Review type</label>
-                        <select wire:model="reviewType" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                        <label class="text-sm font-semibold text-gw-primary">Review type</label>
+                        <select wire:model="reviewType" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                             @foreach ($hub['review_types'] as $key => $label)
                                 @if ($key !== 'fap_signoff')
                                     <option value="{{ $key }}">{{ $label }}</option>
@@ -132,14 +132,14 @@
                         </select>
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Score (optional)</label>
-                        <input type="number" min="0" max="100" wire:model="score" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                        <label class="text-sm font-semibold text-gw-primary">Score (optional)</label>
+                        <input type="number" min="0" max="100" wire:model="score" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Feedback</label>
-                        <textarea wire:model="feedback" rows="4" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Coaching notes, observations, next steps..."></textarea>
+                        <label class="text-sm font-semibold text-gw-primary">Feedback</label>
+                        <textarea wire:model="feedback" rows="4" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Coaching notes, observations, next steps..."></textarea>
                     </div>
-                    <button type="submit" class="inline-flex rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                    <button type="submit" class="inline-flex rounded-md bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover">
                         Submit review
                     </button>
                 </form>
@@ -150,8 +150,8 @@
     <div class="grid gap-6 xl:grid-cols-2">
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Upcoming coaching sessions</h2>
-                <a href="{{ route('training.sessions.index') }}" class="text-sm font-semibold text-[#C8A24A] transition hover:text-[#D8B75F]">All live sessions &rarr;</a>
+                <h2 class="text-lg font-semibold text-gw-primary">Upcoming coaching sessions</h2>
+                <a href="{{ route('training.sessions.index') }}" class="text-sm font-semibold text-gw-accent transition hover:text-gw-accent-hover">All live sessions &rarr;</a>
             </div>
             <div class="mt-4 space-y-3">
                 @forelse ($hub['sessions'] as $row)
@@ -159,7 +159,7 @@
                     <div class="rounded-lg border border-slate-100 bg-slate-50/80 px-4 py-3">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <a href="{{ route('training.sessions.show', $session) }}" class="font-semibold text-[#0B1F3A] transition hover:text-[#C8A24A]">{{ $session->title }}</a>
+                                <a href="{{ route('training.sessions.show', $session) }}" class="font-semibold text-gw-primary transition hover:text-gw-accent">{{ $session->title }}</a>
                                 <p class="mt-1 text-xs text-slate-500">
                                     {{ $session->starts_at?->format('M j, Y g:i A') }}
                                     · {{ config('training-academy.coaching.session_types.'.$session->session_type, $session->session_type) }}
@@ -168,7 +168,7 @@
                                     <p class="mt-1 text-xs text-slate-500">Led by {{ $session->instructor->name }}</p>
                                 @endif
                                 @if ($row['calendar_url'])
-                                    <a href="{{ $row['calendar_url'] }}" class="mt-2 inline-flex text-xs font-semibold text-[#C8A24A] underline">View in calendar</a>
+                                    <a href="{{ $row['calendar_url'] }}" class="mt-2 inline-flex text-xs font-semibold text-gw-accent underline">View in calendar</a>
                                 @endif
                             </div>
                             @if ($row['registered'])
@@ -176,7 +176,7 @@
                             @elseif ($row['seats_remaining'] === 0)
                                 <span class="rounded-full bg-slate-200 px-2 py-0.5 text-[0.65rem] font-bold uppercase text-slate-600">Full</span>
                             @else
-                                <button type="button" wire:click="registerSession({{ $session->id }})" class="inline-flex rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:bg-white">
+                                <button type="button" wire:click="registerSession({{ $session->id }})" class="inline-flex rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-gw-primary hover:bg-white">
                                     Register
                                 </button>
                             @endif
@@ -190,35 +190,35 @@
 
         @if ($hub['is_mentor'])
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-semibold text-[#0B1F3A]">Schedule a session</h2>
+                <h2 class="text-lg font-semibold text-gw-primary">Schedule a session</h2>
                 <form wire:submit="createSession" class="mt-4 space-y-4">
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Title</label>
-                        <input type="text" wire:model="sessionTitle" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                        <label class="text-sm font-semibold text-gw-primary">Title</label>
+                        <input type="text" wire:model="sessionTitle" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                         @error('sessionTitle') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Type</label>
-                        <select wire:model="sessionType" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                        <label class="text-sm font-semibold text-gw-primary">Type</label>
+                        <select wire:model="sessionType" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                             @foreach (config('training-academy.coaching.session_types', []) as $key => $label)
                                 <option value="{{ $key }}">{{ $label }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Starts at</label>
-                        <input type="datetime-local" wire:model="sessionStartsAt" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                        <label class="text-sm font-semibold text-gw-primary">Starts at</label>
+                        <input type="datetime-local" wire:model="sessionStartsAt" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                         @error('sessionStartsAt') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Capacity (optional)</label>
-                        <input type="number" min="1" wire:model="sessionCapacity" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                        <label class="text-sm font-semibold text-gw-primary">Capacity (optional)</label>
+                        <input type="number" min="1" wire:model="sessionCapacity" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-[#0B1F3A]">Description</label>
-                        <textarea wire:model="sessionDescription" rows="3" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"></textarea>
+                        <label class="text-sm font-semibold text-gw-primary">Description</label>
+                        <textarea wire:model="sessionDescription" rows="3" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"></textarea>
                     </div>
-                    <button type="submit" class="inline-flex rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]">
+                    <button type="submit" class="inline-flex rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gw-primary-hover">
                         Create session
                     </button>
                 </form>

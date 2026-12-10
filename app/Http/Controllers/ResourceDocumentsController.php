@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\PortalResource;
+use App\Services\DocumentationPdfService;
 use App\Services\ResourceDocumentSeederExporter;
 use App\Services\ResourceDocumentService;
+use App\Services\ResourcePdfService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,6 +20,8 @@ class ResourceDocumentsController extends Controller
     public function __construct(
         private readonly ResourceDocumentService $documents,
         private readonly ResourceDocumentSeederExporter $documentSeederExporter,
+        private readonly ResourcePdfService $resourcePdf,
+        private readonly DocumentationPdfService $documentationPdf,
     ) {}
 
     public function index(Request $request): View
@@ -135,6 +139,116 @@ class ResourceDocumentsController extends Controller
         $filename = basename($portalResource->file_path) ?: str($portalResource->title)->slug().'.'.$portalResource->resolvedFormat();
 
         return $disk->download($portalResource->file_path, $filename);
+    }
+
+    public function welcomePacketPdf(): BinaryFileResponse
+    {
+        $resource = $this->resourcePdf->ensureAssociateWelcomePacketPdf();
+
+        abort_unless($resource && $resource->is_published && $resource->isDocumentLibraryItem(), 404);
+        abort_unless($resource->hasDownloadableFile(), 404);
+
+        $disk = Storage::disk('public');
+        abort_unless($disk->exists($resource->file_path), 404);
+
+        return response()->file(
+            $disk->path($resource->file_path),
+            [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="welcome-packet.pdf"',
+            ],
+        );
+    }
+
+    public function fapOverviewPdf(): BinaryFileResponse
+    {
+        $resource = $this->resourcePdf->ensureFapOverviewPdf();
+
+        abort_unless($resource && $resource->is_published && $resource->isDocumentLibraryItem(), 404);
+        abort_unless($resource->hasDownloadableFile(), 404);
+
+        $disk = Storage::disk('public');
+        abort_unless($disk->exists($resource->file_path), 404);
+
+        return response()->file(
+            $disk->path($resource->file_path),
+            [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="fap-overview.pdf"',
+            ],
+        );
+    }
+
+    public function codeOfConductPdf(): BinaryFileResponse
+    {
+        $resource = $this->resourcePdf->ensureCodeOfConductPdf();
+
+        abort_unless($resource && $resource->is_published && $resource->isDocumentLibraryItem(), 404);
+        abort_unless($resource->hasDownloadableFile(), 404);
+
+        $disk = Storage::disk('public');
+        abort_unless($disk->exists($resource->file_path), 404);
+
+        return response()->file(
+            $disk->path($resource->file_path),
+            [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="code-of-conduct.pdf"',
+            ],
+        );
+    }
+
+    public function welcomeOrientationPdf(): BinaryFileResponse
+    {
+        return $this->documentationGuidePdf('welcome-orientation');
+    }
+
+    public function applicationGuidePdf(): BinaryFileResponse
+    {
+        return $this->documentationGuidePdf('application');
+    }
+
+    public function goalsGuidePdf(): BinaryFileResponse
+    {
+        return $this->documentationGuidePdf('goals-and-performance');
+    }
+
+    public function prospectSalesFunnelGuidePdf(): BinaryFileResponse
+    {
+        return $this->documentationGuidePdf('prospect-sales-funnel');
+    }
+
+    public function fnaManagementGuidePdf(): BinaryFileResponse
+    {
+        return $this->documentationGuidePdf('fna-management');
+    }
+
+    public function trainingAcademyGuidePdf(): BinaryFileResponse
+    {
+        return $this->documentationGuidePdf('training-academy');
+    }
+
+    public function documentationGuidePdf(string $slug): BinaryFileResponse
+    {
+        $entry = $this->documentationPdf->entry($slug);
+        $title = $this->documentationPdf->titleFor($entry);
+        $stableUrl = 'resources/'.str($slug)->slug().'.pdf';
+
+        $resource = $this->documentationPdf->ensurePortalResource($slug, $title, $stableUrl);
+
+        abort_unless($resource && $resource->is_published && $resource->isDocumentLibraryItem(), 404);
+        abort_unless($resource->hasDownloadableFile(), 404);
+
+        $disk = Storage::disk('public');
+        abort_unless($disk->exists($resource->file_path), 404);
+
+        return response()->file(
+            $disk->path($resource->file_path),
+            [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="'.str($slug)->slug().'.pdf"',
+            ],
+        );
     }
 
     private function ensurePublishedDocument(PortalResource $portalResource): void

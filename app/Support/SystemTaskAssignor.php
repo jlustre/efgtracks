@@ -8,7 +8,7 @@ class SystemTaskAssignor
 
     public const NAME = 'System';
 
-    public const EMAIL = 'system@efgtrack.com';
+    public const EMAIL = 'system@gwtrack.com';
 
     public static function id(): int
     {

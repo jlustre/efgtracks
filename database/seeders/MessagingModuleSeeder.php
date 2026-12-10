@@ -16,8 +16,8 @@ class MessagingModuleSeeder extends Seeder
     {
         $this->seedTemplates();
 
-        $member = User::where('email', 'calendar-member@efgtrack.com')->first();
-        $cfm = User::where('email', 'calendar-cfm@efgtrack.com')->first();
+        $member = User::where('email', 'calendar-member@gwtrack.com')->first();
+        $cfm = User::where('email', 'calendar-cfm@gwtrack.com')->first();
 
         if (! $member || ! $cfm) {
             return;
@@ -34,7 +34,11 @@ class MessagingModuleSeeder extends Seeder
         Message::create([
             'conversation_id' => $conversation->id,
             'user_id' => $cfm->id,
+<<<<<<< HEAD
             'body' => 'Welcome to EFGTracks messaging! Use this thread for mentoring questions, licensing support, and FAP coaching.',
+=======
+            'body' => 'Welcome to GWTrack messaging! Use this thread for mentoring questions, licensing support, and FAP coaching.',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'message_type' => 'text',
             'created_at' => now()->subHour(),
         ]);
@@ -78,7 +82,11 @@ class MessagingModuleSeeder extends Seeder
     private function seedTemplates(): void
     {
         $templates = [
+<<<<<<< HEAD
             ['welcome-message', 'Welcome Message', 'welcome', "Welcome to EFGTracks! I'm excited to support you through onboarding, licensing, and your Field Apprenticeship journey."],
+=======
+            ['welcome-message', 'Welcome Message', 'welcome', "Welcome to GWTrack! I'm excited to support you through onboarding, licensing, and your Field Apprenticeship journey."],
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             ['mentorship-intro', 'Mentorship Introduction', 'mentoring', "Hi! I'm your Certified Field Mentor. Let's schedule our first coaching session and review your onboarding checklist."],
             ['licensing-reminder', 'Licensing Reminder', 'licensing', 'Friendly reminder to complete your next licensing milestone. Let me know if you need study support.'],
             ['fap-reminder', 'FAP Reminder', 'fap', 'Please update your Field Apprenticeship activity log and share any blockers before our next review.'],

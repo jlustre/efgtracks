@@ -66,6 +66,6 @@ class MessagingAuthorizationService
 
     public function canViewAnalytics(User $user): bool
     {
-        return $user->hasPermissionTo('view communication analytics');
+        return $user->hasAnyPermission(['view communication analytics', 'view analytics']);
     }
 }

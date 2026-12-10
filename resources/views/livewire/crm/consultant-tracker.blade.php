@@ -21,6 +21,7 @@
 @endphp
 
 <div class="space-y-6">
+<<<<<<< HEAD
     <section class="relative overflow-hidden rounded-2xl bg-[#0B1F3A] px-6 py-8 text-white shadow-lg sm:px-10">
         <div class="pointer-events-none absolute inset-0">
             <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C8A24A]/20 blur-3xl"></div>
@@ -37,6 +38,14 @@
                 </p>
                 <h1 class="mt-3 text-3xl font-bold tracking-tight">Consultant Pipeline Tracker</h1>
                 <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-300">
+=======
+    <section class="gw-page-hero rounded-lg border border-gw-primary bg-gw-primary px-6 py-6 text-white shadow-sm">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">CRM Funnel System</p>
+                <h1 class="mt-2 text-2xl font-semibold text-white">Consultant Pipeline Tracker</h1>
+                <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                     Select a member consultant to see where they are on every independent pipeline at once.
                 </p>
             </div>
@@ -78,6 +87,7 @@
                         type="button"
                         wire:click="selectMember({{ $member->id }})"
                         @class([
+<<<<<<< HEAD
                             'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition',
                             'border border-[#C8A24A] bg-[#FFF9EA] shadow-sm' => $selected,
                             'border border-transparent hover:border-slate-200 hover:bg-slate-50' => ! $selected,
@@ -96,6 +106,15 @@
                             <p class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $member->name }}</p>
                             <p class="truncate text-[11px] text-slate-500">{{ $member->email }}</p>
                         </span>
+=======
+                            'w-full rounded-md px-3 py-2 text-left transition',
+                            'bg-gw-accent-soft border border-gw-accent' => $memberId === $member->id,
+                            'hover:bg-slate-50 border border-transparent' => $memberId !== $member->id,
+                        ])
+                    >
+                        <p class="text-sm font-semibold text-gw-primary">{{ $member->name }}</p>
+                        <p class="text-[11px] text-slate-500">{{ $member->email }}</p>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                     </button>
                 @empty
                     <div class="px-2 py-10 text-center">
@@ -116,8 +135,17 @@
                             {{ $initials($overview['member']->name) }}
                         </span>
                         <div>
+<<<<<<< HEAD
                             <h2 class="text-xl font-semibold text-[#0B1F3A]">{{ $overview['member']->name }}</h2>
                             <p class="mt-0.5 text-sm text-slate-500">{{ $overview['member']->email }}</p>
+=======
+                            <h2 class="text-xl font-semibold text-gw-primary">{{ $overview['member']->name }}</h2>
+                            <p class="mt-1 text-sm text-slate-600">{{ $overview['member']->email }}</p>
+                        </div>
+                        <div class="flex gap-2 text-xs font-semibold">
+                            <span class="rounded-full bg-sky-100 px-3 py-1 text-sky-800">{{ $overview['active_count'] }} active</span>
+                            <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-800">{{ $overview['completed_count'] }} completed</span>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                         </div>
                     </div>
                     <div class="flex gap-2 text-xs font-semibold">
@@ -147,8 +175,13 @@
 
                             <div class="flex items-start justify-between gap-3">
                                 <div>
+<<<<<<< HEAD
                                     <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{{ $row['short_name'] }}</p>
                                     <h3 class="mt-1 text-base font-semibold text-[#0B1F3A]">{{ $row['name'] }}</h3>
+=======
+                                    <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ $row['short_name'] }}</p>
+                                    <h3 class="mt-1 text-base font-semibold text-gw-primary">{{ $row['name'] }}</h3>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                                 </div>
                                 <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold {{ $indicatorClasses[$row['indicator']] ?? $indicatorClasses['gray'] }}">
                                     <span class="h-1.5 w-1.5 rounded-full {{ $indicatorDotClasses[$row['indicator']] ?? $indicatorDotClasses['gray'] }}"></span>
@@ -185,7 +218,11 @@
                                         <button
                                             type="button"
                                             wire:click="enroll('{{ $row['key'] }}')"
+<<<<<<< HEAD
                                             class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0B1F3A] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#132a4d]"
+=======
+                                            class="w-full rounded-md border border-gw-primary bg-gw-primary px-3 py-2 text-xs font-semibold text-white"
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                                         >
                                             <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                                 <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
@@ -208,16 +245,22 @@
                                 </div>
                             @endcan
 
+<<<<<<< HEAD
                             <a href="{{ route('crm.funnels.show', $row['key']) }}" wire:navigate class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8A6A1F] transition hover:gap-1.5 hover:text-[#C8A24A]">
                                 Open {{ $row['short_name'] }} board
                                 <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
                                 </svg>
+=======
+                            <a href="{{ route('crm.funnels.show', $row['key']) }}" class="mt-3 inline-flex text-xs font-semibold text-gw-accent-dark hover:underline">
+                                Open {{ $row['short_name'] }} board →
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                             </a>
                         </div>
                     @endforeach
                 </div>
             @else
+<<<<<<< HEAD
                 <div class="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center shadow-sm">
                     <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF9EA] text-[#C8A24A]">
                         <svg class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -226,6 +269,11 @@
                     </span>
                     <p class="mt-4 text-lg font-semibold text-[#0B1F3A]">Select a member consultant</p>
                     <p class="mt-2 max-w-sm text-sm text-slate-500">Choose someone from the list on the left to view their status across every CRM funnel.</p>
+=======
+                <div class="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm">
+                    <p class="text-lg font-semibold text-gw-primary">Select a member consultant</p>
+                    <p class="mt-2 text-sm text-slate-600">Choose someone from the list to view their status across every CRM funnel.</p>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                 </div>
             @endif
         </section>

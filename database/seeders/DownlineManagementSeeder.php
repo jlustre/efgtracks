@@ -14,15 +14,15 @@ use Illuminate\Support\Facades\Hash;
 /**
  * Seeds a sponsorship genealogy for tree / hierarchy testing (realistic names, stable emails).
  *
- * Login: downline-owner@efgtrack.com / Password123
+ * Login: downline-owner@gwtrack.com / Password123
  *
  * Minimum depth from root: 4 levels (root → leader → … → member).
  * Branches: wide (Avery), deep chain (Bianca), mixed legs (Caleb), captains + leaves (Dana).
  *
  * Stable test emails:
- * - genealogy.leaf.dana.01@efgtrack.com (leaf, no downline)
- * - genealogy.deep.bianca.l8@efgtrack.com (deepest chain node)
- * - genealogy.wide.avery.01@efgtrack.com (wide branch entry)
+ * - genealogy.leaf.dana.01@gwtrack.com (leaf, no downline)
+ * - genealogy.deep.bianca.l8@gwtrack.com (deepest chain node)
+ * - genealogy.wide.avery.01@gwtrack.com (wide branch entry)
  */
 class DownlineManagementSeeder extends Seeder
 {
@@ -71,13 +71,17 @@ class DownlineManagementSeeder extends Seeder
 
         $this->team = Team::firstOrCreate(
             ['name' => 'Wealth Legacy Alliance'],
+<<<<<<< HEAD
             ['description' => 'Default downline team for EFGTracks demo hierarchy.', 'is_active' => true]
+=======
+            ['description' => 'Default downline team for GWTrack demo hierarchy.', 'is_active' => true]
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
         );
 
         $this->rankIds = Rank::query()->pluck('id', 'code')->all();
 
         $this->root = $this->seedUser(
-            email: 'downline-owner@efgtrack.com',
+            email: 'downline-owner@gwtrack.com',
             name: 'Morgan Executive',
             rankCode: 'ED',
             role: 'agency-owner',
@@ -86,10 +90,10 @@ class DownlineManagementSeeder extends Seeder
         );
 
         $leaders = [
-            $this->seedUser('avery.stone@efgtrack.com', 'Avery Stone', 'SM', 'team-leader', $this->root, 28),
-            $this->seedUser('bianca.reyes@efgtrack.com', 'Bianca Reyes', 'SFA', 'certified-field-mentor', $this->root, 26),
-            $this->seedUser('caleb.morgan@efgtrack.com', 'Caleb Morgan', 'SM', 'team-leader', $this->root, 24),
-            $this->seedUser('dana.chen@efgtrack.com', 'Dana Chen', 'SFA', 'trainer', $this->root, 22),
+            $this->seedUser('avery.stone@gwtrack.com', 'Avery Stone', 'SM', 'team-leader', $this->root, 28),
+            $this->seedUser('bianca.reyes@gwtrack.com', 'Bianca Reyes', 'SFA', 'certified-field-mentor', $this->root, 26),
+            $this->seedUser('caleb.morgan@gwtrack.com', 'Caleb Morgan', 'SM', 'team-leader', $this->root, 24),
+            $this->seedUser('dana.chen@gwtrack.com', 'Dana Chen', 'SFA', 'trainer', $this->root, 22),
         ];
 
         $this->defaultMentor = $leaders[1];
@@ -108,7 +112,7 @@ class DownlineManagementSeeder extends Seeder
     {
         for ($i = 1; $i <= 14; $i++) {
             $email = $i === 1
-                ? "genealogy.wide.{$prefix}.01@efgtrack.com"
+                ? "genealogy.wide.{$prefix}.01@gwtrack.com"
                 : $this->nextEmail("wide.{$prefix}");
 
             $direct = $this->seedUser(
@@ -139,8 +143,8 @@ class DownlineManagementSeeder extends Seeder
 
         for ($level = 1; $level <= $levels; $level++) {
             $email = match (true) {
-                $level === 1 => "genealogy.deep.{$prefix}.l1@efgtrack.com",
-                $level === $levels => "genealogy.deep.{$prefix}.l{$level}@efgtrack.com",
+                $level === 1 => "genealogy.deep.{$prefix}.l1@gwtrack.com",
+                $level === $levels => "genealogy.deep.{$prefix}.l{$level}@gwtrack.com",
                 default => $this->nextEmail("deep.{$prefix}.mid"),
             };
 
@@ -174,7 +178,7 @@ class DownlineManagementSeeder extends Seeder
         for ($leg = 1; $leg <= 3; $leg++) {
             $legRoot = $this->seedUser(
                 email: $leg === 1
-                    ? "genealogy.mixed.{$prefix}.leg-root@efgtrack.com"
+                    ? "genealogy.mixed.{$prefix}.leg-root@gwtrack.com"
                     : $this->nextEmail("mixed.{$prefix}.leg"),
                 name: $this->randomName(),
                 rankCode: 'FA',
@@ -209,7 +213,7 @@ class DownlineManagementSeeder extends Seeder
 
             for ($leaf = 1; $leaf <= 6; $leaf++) {
                 $email = ($captain === 1 && $leaf === 1)
-                    ? "genealogy.leaf.{$prefix}.01@efgtrack.com"
+                    ? "genealogy.leaf.{$prefix}.01@gwtrack.com"
                     : $this->nextEmail("leaf.{$prefix}");
 
                 $this->seedUser(
@@ -293,7 +297,7 @@ class DownlineManagementSeeder extends Seeder
     {
         $this->memberSequence++;
 
-        return sprintf('genealogy.%s.%05d@efgtrack.com', $branch, $this->memberSequence);
+        return sprintf('genealogy.%s.%05d@gwtrack.com', $branch, $this->memberSequence);
     }
 
     private function seedUser(
@@ -351,9 +355,9 @@ class DownlineManagementSeeder extends Seeder
                         'city' => $city,
                         'country_id' => LocationOptions::resolveCountryId($countryName),
                         'timezone_id' => LocationOptions::resolveTimezoneId($timezoneCode),
-                        'license_number' => $index % 3 === 0 ? 'LIC-'.$user->id.'-EFG' : null,
-                        'efg_associate_id' => 'EFG-'.$user->id,
-                        'is_efg_active_associate' => true,
+                        'license_number' => $index % 3 === 0 ? 'LIC-'.$user->id.'-GW' : null,
+                        'gw_associate_id' => 'GW-'.$user->id,
+                        'is_gw_active_associate' => true,
                         'recruited_at' => $user->joined_at,
                     ])
                 );

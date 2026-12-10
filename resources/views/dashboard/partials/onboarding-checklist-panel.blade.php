@@ -12,7 +12,7 @@
 <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h2 class="text-lg font-semibold text-[#0B1F3A]">Onboarding Checklist</h2>
+            <h2 class="text-lg font-semibold text-gw-primary">Onboarding Checklist</h2>
             @if ($started && $total > 0)
                 <p class="mt-1 text-xs font-medium text-slate-500">
                     {{ $completed }} of {{ $total }} items complete · {{ $percent }}%
@@ -29,7 +29,7 @@
         @if ($route && $total > 0)
             <a
                 href="{{ route($route) }}"
-                class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#F7E8B8]"
+                class="inline-flex items-center gap-1.5 rounded-full border border-gw-accent/50 bg-gw-accent-soft px-3 py-1 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-muted"
             >
                 View complete list
                 @if ($hasMore)
@@ -45,7 +45,7 @@
     @if ($started && $total > 0)
         <div class="mb-4">
             <div class="h-2 overflow-hidden rounded-full bg-slate-100">
-                <div class="h-2 rounded-full bg-[#C8A24A] transition-all duration-300" style="width: {{ max(0, min(100, $percent)) }}%"></div>
+                <div class="h-2 rounded-full bg-gw-accent transition-all duration-300" style="width: {{ max(0, min(100, $percent)) }}%"></div>
             </div>
         </div>
     @endif
@@ -56,7 +56,7 @@
                 <span @class([
                     'min-w-0 text-sm font-medium',
                     'text-slate-500 line-through' => $item['is_completed'] ?? false,
-                    'text-[#0B1F3A]' => ! ($item['is_completed'] ?? false),
+                    'text-gw-primary' => ! ($item['is_completed'] ?? false),
                 ])>{{ $item['title'] }}</span>
                 <span @class([
                     'shrink-0 rounded-full px-2 py-0.5 text-[0.68rem] font-semibold uppercase tracking-wide',
@@ -64,12 +64,12 @@
                     'bg-amber-50 text-amber-700' => in_array($item['status'] ?? '', ['Pending review', 'Ready for review', 'Submitted', 'In progress', 'Pending'], true),
                     'bg-red-50 text-red-700' => ($item['status'] ?? '') === 'Needs revision',
                     'bg-slate-100 text-slate-600' => ($item['status'] ?? '') === 'Not started',
-                    'bg-[#FFF9EA] text-[#8A6A1F]' => ! in_array($item['status'] ?? '', ['Completed', 'Pending review', 'Ready for review', 'Submitted', 'In progress', 'Pending', 'Needs revision', 'Not started'], true),
+                    'bg-gw-accent-soft text-gw-accent-dark' => ! in_array($item['status'] ?? '', ['Completed', 'Pending review', 'Ready for review', 'Submitted', 'In progress', 'Pending', 'Needs revision', 'Not started'], true),
                 ])>{{ $item['status'] }}</span>
             </li>
         @empty
             <li class="rounded-md border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
-                <p class="text-sm font-semibold text-[#0B1F3A]">No checklist items yet</p>
+                <p class="text-sm font-semibold text-gw-primary">No checklist items yet</p>
                 <p class="mt-1 text-xs text-slate-500">Onboarding steps will appear here once they are configured for your account.</p>
             </li>
         @endforelse

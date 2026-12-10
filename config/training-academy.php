@@ -2,7 +2,11 @@
 
 return [
     'brand' => [
+<<<<<<< HEAD
         'name' => 'EFGTracks Academy',
+=======
+        'name' => 'GWTrack Academy',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
         'tagline' => 'Learn, certify, lead, and grow your financial services career.',
     ],
 
@@ -95,7 +99,7 @@ return [
     ],
 
     'certifications' => [
-        'certificate_prefix' => 'EFG',
+        'certificate_prefix' => 'GW',
         'validity_years' => null,
     ],
 

@@ -11,8 +11,8 @@
 
 <section class="mt-6">
     <div class="mb-4">
-        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Member Development</p>
-        <h2 class="text-lg font-semibold text-[#0B1F3A]">Your Development Journey</h2>
+        <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Member Development</p>
+        <h2 class="text-lg font-semibold text-gw-primary">Your Development Journey</h2>
         <p class="mt-1 text-sm text-slate-500">Track onboarding, compliance, training, team communications, performance, and rank advancement in one place.</p>
     </div>
 
@@ -29,8 +29,8 @@
             <ul class="space-y-2">
                 @forelse ($onboarding['next_steps'] ?? [] as $step)
                     <li class="flex items-center justify-between gap-3 rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
-                        <span class="text-sm font-medium text-[#0B1F3A]">{{ $step['title'] }}</span>
-                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-[#C8A24A]">{{ $step['status'] }}</span>
+                        <span class="text-sm font-medium text-gw-primary">{{ $step['title'] }}</span>
+                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-gw-accent">{{ $step['status'] }}</span>
                     </li>
                 @empty
                     <li class="rounded-md border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-center text-xs text-slate-500">
@@ -53,8 +53,8 @@
             <ul class="space-y-2">
                 @forelse ($licensing['next_steps'] ?? [] as $step)
                     <li class="flex items-center justify-between gap-3 rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
-                        <span class="text-sm font-medium text-[#0B1F3A]">{{ $step['title'] }}</span>
-                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-[#C8A24A]">{{ $step['status'] }}</span>
+                        <span class="text-sm font-medium text-gw-primary">{{ $step['title'] }}</span>
+                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-gw-accent">{{ $step['status'] }}</span>
                     </li>
                 @empty
                     <li class="rounded-md border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-center text-xs text-slate-500">
@@ -77,8 +77,8 @@
             <ul class="space-y-2">
                 @forelse ($fap['next_steps'] ?? [] as $step)
                     <li class="flex items-center justify-between gap-3 rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
-                        <span class="text-sm font-medium text-[#0B1F3A]">{{ $step['title'] }}</span>
-                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-[#C8A24A]">{{ $step['status'] }}</span>
+                        <span class="text-sm font-medium text-gw-primary">{{ $step['title'] }}</span>
+                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-gw-accent">{{ $step['status'] }}</span>
                     </li>
                 @empty
                     <li class="rounded-md border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-center text-xs text-slate-500">
@@ -99,22 +99,22 @@
         >
             <ul class="space-y-2">
                 @if (! empty($training['cfm_training']['show']))
-                    <li class="rounded-md border border-[#C8A24A]/30 bg-[#FFF9EA] px-3 py-2 text-sm">
+                    <li class="rounded-md border border-gw-accent/30 bg-gw-accent-soft px-3 py-2 text-sm">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-medium text-[#0B1F3A]">CFM training modules</span>
-                            <span class="text-xs font-semibold text-[#0B1F3A]">{{ $training['cfm_training']['percent'] }}%</span>
+                            <span class="font-medium text-gw-primary">CFM training modules</span>
+                            <span class="text-xs font-semibold text-gw-primary">{{ $training['cfm_training']['percent'] }}%</span>
                         </div>
                         <p class="mt-1 text-xs text-slate-600">
                             {{ $training['cfm_training']['completed'] }} of {{ $training['cfm_training']['total'] }} modules complete.
                             @if (! empty($training['cfm_training']['route']))
-                                <a href="{{ route($training['cfm_training']['route']) }}" class="font-semibold text-[#C8A24A] hover:underline">Open CFM training</a>
+                                <a href="{{ route($training['cfm_training']['route']) }}" class="font-semibold text-gw-accent hover:underline">Open CFM training</a>
                             @endif
                         </p>
                     </li>
                 @endif
 
                 @if (! is_null($training['assessments_count'] ?? null))
-                    <li class="rounded-md border border-slate-100 bg-slate-50 px-3 py-2 text-sm text-[#0B1F3A]">
+                    <li class="rounded-md border border-slate-100 bg-slate-50 px-3 py-2 text-sm text-gw-primary">
                         <span class="font-medium">{{ $training['assessments_count'] }}</span>
                         <span class="text-slate-600"> assessment{{ ($training['assessments_count'] ?? 0) === 1 ? '' : 's' }} available</span>
                     </li>
@@ -122,8 +122,8 @@
 
                 @forelse ($training['next_steps'] ?? [] as $step)
                     <li class="flex items-center justify-between gap-3 rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
-                        <span class="text-sm font-medium text-[#0B1F3A]">{{ $step['title'] }}</span>
-                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-[#C8A24A]">{{ $step['status'] }}</span>
+                        <span class="text-sm font-medium text-gw-primary">{{ $step['title'] }}</span>
+                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-gw-accent">{{ $step['status'] }}</span>
                     </li>
                 @empty
                     @if (empty($training['cfm_training']['show']) && is_null($training['assessments_count'] ?? null))
@@ -143,7 +143,7 @@
             col-span="md:col-span-2 xl:col-span-1"
         >
             <div class="mb-4 grid gap-3 sm:grid-cols-2">
-                <div class="rounded-md bg-[#0B1F3A] p-4 text-white">
+                <div class="rounded-md bg-gw-primary p-4 text-white">
                     <div class="text-xs uppercase tracking-wide text-slate-300">Certified Field Mentor</div>
                     <div class="mt-1 text-lg font-semibold">{{ $communications['mentor']['name'] ?? 'Unassigned' }}</div>
                     @if (! empty($communications['mentor']['email']))
@@ -156,16 +156,16 @@
                     <dl class="mt-2 space-y-2 text-sm">
                         <div>
                             <dt class="text-xs text-slate-500">Sponsor</dt>
-                            <dd class="font-medium text-[#0B1F3A]">{{ $communications['sponsor']['name'] ?? 'Not assigned' }}</dd>
+                            <dd class="font-medium text-gw-primary">{{ $communications['sponsor']['name'] ?? 'Not assigned' }}</dd>
                         </div>
                         <div>
                             <dt class="text-xs text-slate-500">Team</dt>
-                            <dd class="font-medium text-[#0B1F3A]">{{ $communications['team_name'] ?? 'Not assigned' }}</dd>
+                            <dd class="font-medium text-gw-primary">{{ $communications['team_name'] ?? 'Not assigned' }}</dd>
                         </div>
                         <div>
                             <dt class="text-xs text-slate-500">Open tasks</dt>
                             <dd>
-                                <a href="{{ route($communications['tasks_route'] ?? 'tasks.index') }}" class="font-semibold text-[#C8A24A] hover:underline">
+                                <a href="{{ route($communications['tasks_route'] ?? 'tasks.index') }}" class="font-semibold text-gw-accent hover:underline">
                                     {{ $communications['open_tasks'] ?? 0 }} open task{{ ($communications['open_tasks'] ?? 0) === 1 ? '' : 's' }}
                                 </a>
                             </dd>
@@ -176,9 +176,9 @@
 
             <div class="mb-4">
                 <div class="mb-2 flex items-center justify-between gap-2">
-                    <h4 class="text-sm font-semibold text-[#0B1F3A]">Latest announcements</h4>
+                    <h4 class="text-sm font-semibold text-gw-primary">Latest announcements</h4>
                     @if (! empty($communications['announcements_route']))
-                        <a href="{{ route($communications['announcements_route']) }}" class="text-xs font-semibold text-[#C8A24A] hover:underline">
+                        <a href="{{ route($communications['announcements_route']) }}" class="text-xs font-semibold text-gw-accent hover:underline">
                             @if (($communications['announcements_unread_count'] ?? 0) > 0)
                                 {{ $communications['announcements_unread_count'] }} unread ·
                             @endif
@@ -219,22 +219,22 @@
                 <ul class="space-y-2">
                     @forelse ($communications['announcements'] ?? [] as $announcement)
                         <li @class([
-                            'rounded-md border px-3 py-2 transition hover:border-[#C8A24A]/40',
-                            'border-[#C8A24A]/30 bg-[#FFF9EA]' => $announcement['is_unread'] ?? false,
+                            'rounded-md border px-3 py-2 transition hover:border-gw-accent/40',
+                            'border-gw-accent/30 bg-gw-accent-soft' => $announcement['is_unread'] ?? false,
                             'border-slate-100 bg-slate-50' => ! ($announcement['is_unread'] ?? false),
                         ])>
                             @if (! empty($announcement['slug']))
                                 <a href="{{ route('communications.show', $announcement['slug']) }}" class="block">
                                     <div class="flex items-start justify-between gap-2">
-                                        <div class="text-sm font-semibold text-[#0B1F3A]">{{ $announcement['title'] }}</div>
+                                        <div class="text-sm font-semibold text-gw-primary">{{ $announcement['title'] }}</div>
                                         @if ($announcement['is_unread'] ?? false)
-                                            <span class="shrink-0 rounded-full bg-[#C8A24A] px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wide text-[#0B1F3A]">New</span>
+                                            <span class="shrink-0 rounded-full bg-gw-accent px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wide text-gw-primary">New</span>
                                         @endif
                                     </div>
                                     <p class="mt-0.5 text-xs text-slate-500">{{ $announcement['meta'] }}</p>
                                 </a>
                             @else
-                                <div class="text-sm font-semibold text-[#0B1F3A]">{{ $announcement['title'] }}</div>
+                                <div class="text-sm font-semibold text-gw-primary">{{ $announcement['title'] }}</div>
                                 <p class="mt-0.5 text-xs text-slate-500">{{ $announcement['meta'] }}</p>
                             @endif
                         </li>
@@ -249,9 +249,9 @@
             @if (! empty($upcomingEvents['items']) || ! empty($upcomingEvents['note']))
                 <div>
                     <div class="mb-2 flex items-center justify-between gap-2">
-                        <h4 class="text-sm font-semibold text-[#0B1F3A]">Upcoming events</h4>
+                        <h4 class="text-sm font-semibold text-gw-primary">Upcoming events</h4>
                         @if (! empty($upcomingEvents['route']))
-                            <a href="{{ route($upcomingEvents['route']) }}" class="text-xs font-semibold text-[#C8A24A] hover:underline">View calendar</a>
+                            <a href="{{ route($upcomingEvents['route']) }}" class="text-xs font-semibold text-gw-accent hover:underline">View calendar</a>
                         @endif
                     </div>
 
@@ -261,14 +261,14 @@
                         <ul class="space-y-2">
                             @foreach ($upcomingEvents['items'] as $event)
                                 <li class="flex gap-3 rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
-                                    <div class="flex h-10 w-12 shrink-0 items-center justify-center rounded-md bg-[#0B1F3A] text-center text-[0.65rem] font-bold uppercase leading-tight text-[#C8A24A]">
+                                    <div class="flex h-10 w-12 shrink-0 items-center justify-center rounded-md bg-gw-primary text-center text-[0.65rem] font-bold uppercase leading-tight text-gw-accent">
                                         {{ $event['date_label'] }}
                                     </div>
                                     <div class="min-w-0">
                                         @if (! empty($event['url']))
-                                            <a href="{{ $event['url'] }}" class="text-sm font-semibold text-[#0B1F3A] hover:text-[#C8A24A]">{{ $event['title'] }}</a>
+                                            <a href="{{ $event['url'] }}" class="text-sm font-semibold text-gw-primary hover:text-gw-accent">{{ $event['title'] }}</a>
                                         @else
-                                            <div class="text-sm font-semibold text-[#0B1F3A]">{{ $event['title'] }}</div>
+                                            <div class="text-sm font-semibold text-gw-primary">{{ $event['title'] }}</div>
                                         @endif
                                         <p class="text-xs text-slate-500">{{ $event['time_label'] }}</p>
                                     </div>
@@ -291,15 +291,15 @@
             <dl class="grid grid-cols-2 gap-3">
                 <div class="rounded-md border border-slate-100 bg-slate-50 px-3 py-3">
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Prospects</dt>
-                    <dd class="mt-1 text-xl font-bold text-[#0B1F3A]">{{ $performance['prospects'] ?? 0 }}</dd>
+                    <dd class="mt-1 text-xl font-bold text-gw-primary">{{ $performance['prospects'] ?? 0 }}</dd>
                 </div>
                 <div class="rounded-md border border-slate-100 bg-slate-50 px-3 py-3">
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Recruits</dt>
-                    <dd class="mt-1 text-xl font-bold text-[#0B1F3A]">{{ $performance['recruits'] ?? 0 }}</dd>
+                    <dd class="mt-1 text-xl font-bold text-gw-primary">{{ $performance['recruits'] ?? 0 }}</dd>
                 </div>
-                <div class="col-span-2 rounded-md border border-[#C8A24A]/30 bg-[#FFF9EA] px-3 py-3">
+                <div class="col-span-2 rounded-md border border-gw-accent/30 bg-gw-accent-soft px-3 py-3">
                     <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">Annual production</dt>
-                    <dd class="mt-1 text-xl font-bold text-[#0B1F3A]">{{ $performance['production'] ?? '$0' }}</dd>
+                    <dd class="mt-1 text-xl font-bold text-gw-primary">{{ $performance['production'] ?? '$0' }}</dd>
                 </div>
             </dl>
         </x-journey-hub-section>
@@ -316,11 +316,11 @@
             col-span="md:col-span-2"
         >
             <div class="mb-4 flex flex-wrap items-center gap-2">
-                <span class="rounded-full bg-[#0B1F3A] px-3 py-1 text-xs font-semibold text-white">
+                <span class="rounded-full bg-gw-primary px-3 py-1 text-xs font-semibold text-white">
                     Current: {{ $career['current_rank']['code'] ?? 'New Recruit' }}
                 </span>
                 @if (! empty($career['next_rank']))
-                    <span class="rounded-full border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#0B1F3A]">
+                    <span class="rounded-full border border-gw-accent/50 bg-gw-accent-soft px-3 py-1 text-xs font-semibold text-gw-primary">
                         Next: {{ $career['next_rank']['code'] }} — {{ $career['next_rank']['name'] }}
                     </span>
                 @endif
@@ -329,8 +329,8 @@
             <ul class="space-y-2">
                 @forelse ($career['requirements'] ?? [] as $requirement)
                     <li class="flex items-center justify-between gap-3 rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
-                        <span class="text-sm font-medium text-[#0B1F3A]">{{ $requirement['title'] }}</span>
-                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-[#C8A24A]">{{ $requirement['status'] }}</span>
+                        <span class="text-sm font-medium text-gw-primary">{{ $requirement['title'] }}</span>
+                        <span class="shrink-0 text-[0.68rem] font-semibold uppercase text-gw-accent">{{ $requirement['status'] }}</span>
                     </li>
                 @empty
                     <li class="rounded-md border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-center text-xs text-slate-500">

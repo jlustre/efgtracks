@@ -1,6 +1,6 @@
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
     <div class="border-b border-slate-200 p-4">
-        <h2 class="text-lg font-semibold text-[#0B1F3A]">Performance Reports</h2>
+        <h2 class="text-lg font-semibold text-gw-primary">Performance Reports</h2>
         <p class="text-sm text-slate-600">Download or email PDF summaries of your goal progress.</p>
     </div>
 
@@ -10,7 +10,7 @@
             <select
                 id="report-period"
                 wire:model.live="periodType"
-                class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
             >
                 <option value="weekly">Last week</option>
                 <option value="monthly">Last month</option>
@@ -22,7 +22,7 @@
         <a
             href="{{ route('goals.reports.download', ['period' => $periodType]) }}"
             wire:key="download-{{ $periodType }}"
-            class="inline-flex items-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55]"
+            class="inline-flex items-center rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover"
         >
             Download PDF
         </a>
@@ -32,7 +32,7 @@
             <input type="hidden" name="period" value="{{ $periodType }}">
             <button
                 type="submit"
-                class="rounded-lg border border-[#C8A24A] bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#8A6A1F] hover:bg-[#F7E8B8]"
+                class="rounded-lg border border-gw-accent bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-accent-dark hover:bg-gw-accent-muted"
             >
                 Email report
             </button>
@@ -75,7 +75,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($preview['goals'] as $goal)
                             <tr>
-                                <td class="px-3 py-2 font-medium text-[#0B1F3A]">{{ $goal->name }}</td>
+                                <td class="px-3 py-2 font-medium text-gw-primary">{{ $goal->name }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ $goal->category?->name ?? '—' }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ $goal->progressPercent() }}%</td>
                                 <td class="px-3 py-2 text-slate-600">{{ config('goals.statuses.'.$goal->status, $goal->status) }}</td>

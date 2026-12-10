@@ -7,9 +7,15 @@
 
     <section class="space-y-6">
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+<<<<<<< HEAD
             <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-6 text-white">
                 <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Portal Search</p>
                 <h1 class="mt-2 text-2xl font-semibold">Search EFGTracks</h1>
+=======
+            <div class="border-b border-slate-100 bg-gw-primary px-6 py-6 text-white">
+                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Portal Search</p>
+                <h1 class="mt-2 text-2xl font-semibold">Search GWTrack</h1>
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                 <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
                     Find team members, prospects, resources, videos, training, tasks, events, and announcements from one place.
                 </p>
@@ -25,13 +31,13 @@
                             type="search"
                             value="{{ $query }}"
                             placeholder="Search members, training, resources, prospects..."
-                            class="h-11 w-full rounded-lg border-slate-200 bg-slate-50 pl-4 pr-4 text-sm shadow-sm focus:border-[#C8A24A] focus:bg-white focus:ring-[#C8A24A]"
+                            class="h-11 w-full rounded-lg border-slate-200 bg-slate-50 pl-4 pr-4 text-sm shadow-sm focus:border-gw-accent focus:bg-white focus:ring-gw-accent"
                         >
                     </div>
                     @if ($activeType)
                         <input type="hidden" name="type" value="{{ $activeType }}">
                     @endif
-                    <button type="submit" class="rounded-lg bg-[#C8A24A] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B75F]">
+                    <button type="submit" class="rounded-lg bg-gw-accent px-5 py-2.5 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">
                         Search
                     </button>
                 </div>
@@ -52,25 +58,25 @@
                 </div>
             @elseif ($total === 0)
                 <div class="px-6 py-10 text-center">
-                    <h2 class="text-lg font-semibold text-[#0B1F3A]">No results for "{{ $query }}"</h2>
+                    <h2 class="text-lg font-semibold text-gw-primary">No results for "{{ $query }}"</h2>
                     <p class="mt-2 text-sm text-slate-600">Try a different keyword, check spelling, or browse the resource library and team tools directly.</p>
                     <div class="mt-5 flex flex-wrap justify-center gap-3">
-                        <a href="{{ route('resources.index') }}" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">Resource library</a>
-                        <a href="{{ route('team.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Team command center</a>
+                        <a href="{{ route('resources.index') }}" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white">Resource library</a>
+                        <a href="{{ route('team.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-gw-primary">Team command center</a>
                     </div>
                 </div>
             @else
                 <div class="border-b border-slate-100 bg-slate-50 px-6 py-3 text-sm text-slate-600">
-                    {{ $total }} {{ str('result')->plural($total) }} for <span class="font-semibold text-[#0B1F3A]">"{{ $query }}"</span>
+                    {{ $total }} {{ str('result')->plural($total) }} for <span class="font-semibold text-gw-primary">"{{ $query }}"</span>
                 </div>
 
                 @if (! $activeType)
                     <div class="flex flex-wrap gap-2 border-b border-slate-100 px-6 py-3">
-                        <a href="{{ route('search.index', ['q' => $query]) }}" class="rounded-full border border-[#0B1F3A] bg-[#0B1F3A] px-3 py-1 text-xs font-semibold text-white">All</a>
+                        <a href="{{ route('search.index', ['q' => $query]) }}" class="rounded-full border border-gw-primary bg-gw-primary px-3 py-1 text-xs font-semibold text-white">All</a>
                         @foreach ($sections as $section)
                             <a
                                 href="{{ route('search.index', ['q' => $query, 'type' => $section['key']]) }}"
-                                class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-[#C8A24A]"
+                                class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-gw-accent"
                             >
                                 {{ $section['label'] }} ({{ $section['count'] }})
                             </a>
@@ -82,15 +88,15 @@
                     @foreach ($sections as $section)
                         <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                             <div class="border-b border-slate-100 px-5 py-4">
-                                <h2 class="text-base font-semibold text-[#0B1F3A]">{{ $section['label'] }}</h2>
+                                <h2 class="text-base font-semibold text-gw-primary">{{ $section['label'] }}</h2>
                                 <p class="mt-1 text-xs text-slate-500">{{ $section['count'] }} {{ str('match')->plural($section['count']) }}</p>
                             </div>
                             <ul class="divide-y divide-slate-100">
                                 @foreach ($section['results'] as $result)
                                     <li>
-                                        <a href="{{ $result['url'] }}" class="flex flex-col gap-1 px-5 py-4 transition hover:bg-[#FFF9EA] sm:flex-row sm:items-center sm:justify-between">
+                                        <a href="{{ $result['url'] }}" class="flex flex-col gap-1 px-5 py-4 transition hover:bg-gw-accent-soft sm:flex-row sm:items-center sm:justify-between">
                                             <div>
-                                                <p class="font-semibold text-[#0B1F3A]">{{ $result['title'] }}</p>
+                                                <p class="font-semibold text-gw-primary">{{ $result['title'] }}</p>
                                                 <p class="mt-1 text-sm text-slate-600">{{ $result['subtitle'] }}</p>
                                             </div>
                                             @if (! empty($result['meta']))

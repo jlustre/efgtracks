@@ -3,7 +3,7 @@
         @include('profile.partials.member-header', [
             'user' => $user,
             'badge' => 'Help & Support',
-            'showEfgDetails' => false,
+            'showGwDetails' => false,
         ])
 
         @if (session('support_status'))

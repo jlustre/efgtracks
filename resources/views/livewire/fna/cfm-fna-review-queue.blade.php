@@ -2,7 +2,7 @@
     <div class="mb-4 flex flex-wrap gap-2">
         @foreach (['pending' => 'Awaiting Review', 'revision' => 'Revision Requested', 'approved' => 'Approved', 'all' => 'All'] as $value => $label)
             <button type="button" wire:click="$set('statusFilter', '{{ $value }}')"
-                class="rounded-full px-3 py-1 text-xs font-semibold {{ $statusFilter === $value ? 'bg-[#0B1F3A] text-white' : 'bg-slate-100 text-slate-600' }}">
+                class="rounded-full px-3 py-1 text-xs font-semibold {{ $statusFilter === $value ? 'bg-gw-primary text-white' : 'bg-slate-100 text-slate-600' }}">
                 {{ $label }}
             </button>
         @endforeach
@@ -34,7 +34,7 @@
                             <td class="px-4 py-3">{{ $record->completeness_score }}%</td>
                             <td class="px-4 py-3 text-xs text-amber-700">{{ $missing ? implode(', ', array_slice($missing, 0, 2)).(count($missing) > 2 ? '…' : '') : '—' }}</td>
                             <td class="px-4 py-3">{{ $record->submitted_at?->format('M j, Y') ?? '—' }}</td>
-                            <td class="px-4 py-3"><a href="{{ route('team.fna.show', $record) }}" class="text-[#8A6A1F] hover:underline">Review</a></td>
+                            <td class="px-4 py-3"><a href="{{ route('team.fna.show', $record) }}" class="text-gw-accent-dark hover:underline">Review</a></td>
                         </tr>
                     @empty
                         <tr><td colspan="8" class="px-4 py-8 text-center text-slate-600">No records in this queue.</td></tr>

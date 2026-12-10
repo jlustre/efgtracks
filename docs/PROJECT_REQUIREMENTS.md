@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EFGTracks Business Rules & Project Requirements
 
 This is the living requirements file for EFGTracks.com. Update it whenever business rules, access rules, workflows, or module decisions change.
@@ -5,6 +6,15 @@ This is the living requirements file for EFGTracks.com. Update it whenever busin
 ## Project Purpose
 
 EFGTracks.com is a private Experior Financial Group team portal for tracking new recruits, associates, onboarding, licensing, mentorship, training, assessments, resources, motivation, recognition, and rank advancement.
+=======
+# GWTrack Business Rules & Project Requirements
+
+This is the living requirements file for GWTrack.com. Update it whenever business rules, access rules, workflows, or module decisions change.
+
+## Project Purpose
+
+GWTrack.com is a private Greatway Financial Group team portal for tracking new recruits, associates, onboarding, licensing, mentorship, training, assessments, resources, motivation, recognition, and rank advancement.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
 ## Core Product Goals
 
@@ -39,8 +49,13 @@ EFGTracks.com is a private Experior Financial Group team portal for tracking new
 
 ## Rank And Role Distinction
 
+<<<<<<< HEAD
 - Ranks are Experior Financial Group advancement levels.
 - Roles are EFGTracks access and permission groups.
+=======
+- Ranks are Greatway Financial Group advancement levels.
+- Roles are GWTrack access and permission groups.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - ED and above usually carry the `agency-owner` role.
 - SM usually carries the `team-leader` role.
 - CFM can be granted to SFA and above after successful CFM Training completion and approval.
@@ -75,14 +90,22 @@ EFGTracks.com is a private Experior Financial Group team portal for tracking new
 
 ## Global Business Rules
 
+<<<<<<< HEAD
 - EFGTracks is a private portal. Users must be authenticated to access core features.
+=======
+- GWTrack is a private portal. Users must be authenticated to access core features.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - Users must be active to access the portal.
 - Role-based access control is handled through Spatie Laravel Permission.
 - A user may have one or more roles.
 - A user belongs to one current rank.
 - A user may belong to a team.
 - A user may have a sponsor.
+<<<<<<< HEAD
 - A prospective member may only register through an invitation link from a current EFGTracks member.
+=======
+- A prospective member may only register through an invitation link from a current GWTrack member.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - Each invitation link must include a tracked registration code.
 - A newly registered member must receive `sponsor_id` from the sponsoring member tied to the registration code.
 - A newly registered member receives the default `member` role.
@@ -91,8 +114,8 @@ EFGTracks.com is a private Experior Financial Group team portal for tracking new
 - Only users with `super-admin`, `admin`, or `agency-owner` roles may change a user's role, rank, or team after registration.
 - Unless information is explicitly tagged global, users may only see records inside their sponsorship hierarchy.
 - Sponsorship hierarchy visibility includes direct recruits and all downline recruits under them.
-- Only active Experior Financial Group associates may complete registration.
-- Registration must collect the invited person's EFG Associate ID.
+- Only active Greatway Financial Group associates may complete registration.
+- Registration must collect the invited person's GW Associate ID.
 - Registration must show the sponsor tied to the invitation code and require the invited person to confirm that sponsor before continuing.
 - If the displayed sponsor is not the correct sponsor, the invited person should discontinue registration and request a new invitation link from the correct sponsor.
 - A user may have an assigned Certified Field Mentor.
@@ -110,7 +133,11 @@ EFGTracks.com is a private Experior Financial Group team portal for tracking new
 - Invitation links are tracked through `registration_invitations`.
 - Invitation links are single-use by default.
 - The system must prevent a new active invitation when the same email already has an active invitation.
+<<<<<<< HEAD
 - The system must prevent invitations to emails that already belong to registered EFGTracks users.
+=======
+- The system must prevent invitations to emails that already belong to registered GWTrack users.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - A sponsor may preview and edit the invitation email before sending.
 - The invitation email body must include the registration link.
 - The invitation email popup must display this reminder below the message field: "The registration link must remain in the message. Add the recipient name before sending."
@@ -340,9 +367,13 @@ new-recruit:
 - 2026-05-31: Added baseline seeders for Licensing checklist, Field Apprenticeship Program checklist, and CFM Training modules.
 - 2026-05-31: Built Licensing, Field Apprenticeship, and CFM Training tracker pages with progress cards, progress graphs, collapsible checklist rows, pending confirmation, reviewer comments, and confirm/reject workflow.
 - 2026-05-31: Added strict sponsorship hierarchy visibility rules, global information exception, agency-owner-only CFM assignment, and cross-agency CFM profile visibility exception.
+<<<<<<< HEAD
 - 2026-05-31: Clarified that Experior ranks and EFGTracks roles are separate, with eligibility expectations for agency-owner, team-leader, certified-field-mentor, and trainer roles.
+=======
+- 2026-05-31: Clarified that Greatway ranks and GWTrack roles are separate, with eligibility expectations for agency-owner, team-leader, certified-field-mentor, and trainer roles.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - 2026-05-31: Added global and country-specific onboarding checklist applicability rules.
-- 2026-05-31: Added invitation-only registration business rules for duplicate prevention, active EFG associate confirmation, sponsor confirmation, email preview/editing, sponsor sender identity, accepted invitation hiding, and invitation deletion/recreation.
+- 2026-05-31: Added invitation-only registration business rules for duplicate prevention, active GW associate confirmation, sponsor confirmation, email preview/editing, sponsor sender identity, accepted invitation hiding, and invitation deletion/recreation.
 - 2026-05-31: Added default registration assignment rules for `member` role, FA rank, sponsor team inheritance, and `super-admin`/`agency-owner`-only role/rank/team changes.
 - 2026-05-31: Added grouped sidebar navigation, responsive topbar search, notification bell dropdown, avatar menu, My Tasks, Prospect Management, resource category pages, and Admin Management grouping.
 - 2026-05-30: Initial business rules and project requirements file created.

@@ -1,8 +1,16 @@
+<<<<<<<< HEAD:docs/EFGTRACKS_APPLICATION_USER_GUIDE.md
 # EFGTracks — Application User Guide
 
 **Version:** 1.0  
 **Last updated:** June 2026  
 **Audience:** All EFGTracks users — associates, trainees, CFMs, team leaders, agency owners, and administrators
+========
+# GWTrack — Application User Guide
+
+**Version:** 1.0  
+**Last updated:** June 2026  
+**Audience:** All GWTrack users — associates, trainees, CFMs, team leaders, agency owners, and administrators
+>>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822:docs/GWTRACK_APPLICATION_USER_GUIDE.md
 
 ---
 
@@ -41,6 +49,7 @@
 
 # 1. Getting started
 
+<<<<<<<< HEAD:docs/EFGTRACKS_APPLICATION_USER_GUIDE.md
 ## What is EFGTracks?
 
 EFGTracks is your agency operating system. It connects the work you do every day — prospecting, FNAs, licensing, training, mentoring, and production — into one place so you, your CFM, and your leadership can see progress and take action.
@@ -48,6 +57,15 @@ EFGTracks is your agency operating system. It connects the work you do every day
 ## Signing in
 
 1. Open your agency’s EFGTracks URL (for example `https://your-agency.efgtrack.com`).
+========
+## What is GWTrack?
+
+GWTrack is your agency operating system. It connects the work you do every day — prospecting, FNAs, licensing, training, mentoring, and production — into one place so you, your CFM, and your leadership can see progress and take action.
+
+## Signing in
+
+1. Open your agency’s GWTrack URL (for example `https://your-agency.gwtrack.com`).
+>>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822:docs/GWTRACK_APPLICATION_USER_GUIDE.md
 2. Sign in with the email and password provided at registration.
 3. Complete email verification if prompted.
 4. On first login, you may see a **profile completion** prompt. Fill in required fields so your team can support you.
@@ -195,7 +213,11 @@ Everything below matches the **left sidebar**. Items you do not see are hidden b
 | **Compliance & Renewals** | `/compliance` | Ongoing licenses, E&O, AML, CE, carrier appointments |
 | **Field Apprenticeship** | `/field-apprenticeship` | FAP program checklist (trainees) |
 | **CFM Training** | `/cfm-training` | CFM certification checklist |
+<<<<<<<< HEAD:docs/EFGTRACKS_APPLICATION_USER_GUIDE.md
 | **Training Center** | `/training` | EFGTracks Academy — courses, paths, certifications |
+========
+| **Training Center** | `/training` | GWTrack Academy — courses, paths, certifications |
+>>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822:docs/GWTRACK_APPLICATION_USER_GUIDE.md
 | **Production Dashboard** | `/team/production` | Posted production, trends; agency rollups for leaders |
 | **Goals & Performance** | `/goals` | SMART goals, planner, scorecard, team visibility |
 | **Assessments** | `/assessments` | Knowledge checks linked to training |
@@ -337,7 +359,11 @@ Checklist for associates pursuing **Certified Field Mentor** certification. Sepa
 
 ## Training Center (`/training`)
 
+<<<<<<<< HEAD:docs/EFGTRACKS_APPLICATION_USER_GUIDE.md
 The **EFGTracks Academy** — self-paced learning.
+========
+The **GWTrack Academy** — self-paced learning.
+>>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822:docs/GWTRACK_APPLICATION_USER_GUIDE.md
 
 | Area | URL | Purpose |
 |---|---|---|

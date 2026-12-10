@@ -1,7 +1,7 @@
-<div class="rounded-xl border border-[#C8A24A]/30 bg-[#FFF9EA] p-5 shadow-sm">
+<div class="rounded-xl border border-gw-accent/30 bg-gw-accent-soft p-5 shadow-sm">
     <div class="mb-4 flex items-center justify-between">
         <div>
-            <h3 class="text-sm font-semibold uppercase tracking-wide text-[#8A6A1F]">Awaiting CFM review</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-gw-accent-dark">Awaiting CFM review</h3>
             <p class="mt-1 text-xs text-slate-600">{{ count($center['pending_reviews']) }} item(s) submitted for confirmation.</p>
         </div>
     </div>
@@ -11,7 +11,7 @@
             <div wire:key="review-{{ $review['progress_id'] }}" class="rounded-lg border border-slate-200 bg-white p-4">
                 <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                     <div>
-                        <p class="font-semibold text-[#0B1F3A]">{{ $review['title'] }}</p>
+                        <p class="font-semibold text-gw-primary">{{ $review['title'] }}</p>
                         @if ($review['description'])
                             <p class="mt-1 text-sm text-slate-600">{{ $review['description'] }}</p>
                         @endif
@@ -22,13 +22,13 @@
                             wire:model="reviewComments"
                             rows="2"
                             placeholder="Optional review notes…"
-                            class="w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+                            class="w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
                         ></textarea>
                         <div class="flex gap-2">
                             <button
                                 type="button"
                                 wire:click="reviewChecklistItem({{ $review['progress_id'] }}, 'confirmed')"
-                                class="flex-1 rounded-lg bg-[#C8A24A] px-3 py-2 text-xs font-bold text-[#0B1F3A] hover:bg-[#D8B75F]"
+                                class="flex-1 rounded-lg bg-gw-accent px-3 py-2 text-xs font-bold text-gw-primary hover:bg-gw-accent-hover"
                             >
                                 Approve
                             </button>

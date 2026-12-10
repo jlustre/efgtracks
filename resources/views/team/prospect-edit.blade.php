@@ -1,9 +1,9 @@
 <x-app-layout>
     <section class="space-y-6">
-        <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
-            <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
+        <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-gw-accent-soft shadow-sm">
+            <div class="flex flex-col gap-4 bg-gw-primary px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Prospect Management</p>
                     <h1 class="mt-2 text-2xl font-semibold">Edit Prospect</h1>
                     <p class="mt-2 text-sm text-slate-200">{{ $prospect->displayName() }}</p>
                 </div>
@@ -25,7 +25,7 @@
         <form
             method="POST"
             action="{{ route('team.prospects.records.update', $prospect) }}"
-            class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-4 shadow-sm sm:p-5"
+            class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft p-4 shadow-sm sm:p-5"
         >
             @csrf
             @method('PATCH')
@@ -41,7 +41,7 @@
 
             <div class="mt-4 flex justify-end gap-2">
                 <a href="{{ route('team.prospects.records.show', $prospect) }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</a>
-                <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#12345B]">Save Changes</button>
+                <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover">Save Changes</button>
             </div>
         </form>
     </section>

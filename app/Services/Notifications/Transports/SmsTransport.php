@@ -23,7 +23,11 @@ class SmsTransport
         }
 
         $driver = (string) config('notifications.sms.driver', 'log');
+<<<<<<< HEAD
         $fromLabel = $from ?? (string) config('notifications.sms.from', 'EFGTracks');
+=======
+        $fromLabel = $from ?? (string) config('notifications.sms.from', 'GWTrack');
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 
         return match ($driver) {
             'twilio' => $this->sendViaTwilio($phone, $body, $fromLabel),

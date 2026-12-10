@@ -41,7 +41,7 @@
         method="POST"
         action="{{ $formAction }}"
     @endif
-    class="mb-6 rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA]/40 p-4"
+    class="mb-6 rounded-lg border border-gw-accent/30 bg-gw-accent-soft/40 p-4"
 >
     @unless ($useLivewire)
         @csrf
@@ -49,7 +49,7 @@
 
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h3 class="text-sm font-semibold text-[#0B1F3A]">
+            <h3 class="text-sm font-semibold text-gw-primary">
                 @if ($isOwnProfile)
                     Record production
                 @else
@@ -77,7 +77,7 @@
                 required
                 maxlength="255"
                 placeholder="Policy or case description"
-                class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:outline-none focus:ring-1 focus:ring-[#C8A24A]"
+                class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-gw-primary shadow-sm focus:border-gw-accent focus:outline-none focus:ring-1 focus:ring-gw-accent"
             />
         </div>
 
@@ -90,7 +90,7 @@
                 value="{{ $useLivewire ? '' : old('policy_reference') }}"
                 maxlength="255"
                 placeholder="Optional"
-                class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:outline-none focus:ring-1 focus:ring-[#C8A24A]"
+                class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-gw-primary shadow-sm focus:border-gw-accent focus:outline-none focus:ring-1 focus:ring-gw-accent"
             />
         </div>
 
@@ -107,7 +107,7 @@
                     value="{{ $useLivewire ? '' : old('annual_premium') }}"
                     required
                     placeholder="0.00"
-                    class="block w-full rounded-lg border border-slate-300 py-2 pl-7 pr-3 text-sm text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:outline-none focus:ring-1 focus:ring-[#C8A24A]"
+                    class="block w-full rounded-lg border border-slate-300 py-2 pl-7 pr-3 text-sm text-gw-primary shadow-sm focus:border-gw-accent focus:outline-none focus:ring-1 focus:ring-gw-accent"
                 />
             </div>
         </div>
@@ -120,7 +120,7 @@
                 type="date"
                 value="{{ $useLivewire ? $productionPostedAt : old('posted_at', now()->toDateString()) }}"
                 max="{{ now()->toDateString() }}"
-                class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:outline-none focus:ring-1 focus:ring-[#C8A24A]"
+                class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-gw-primary shadow-sm focus:border-gw-accent focus:outline-none focus:ring-1 focus:ring-gw-accent"
             />
         </div>
     </div>
@@ -128,7 +128,7 @@
     <div class="mt-4 flex justify-end">
         <button
             type="submit"
-            class="inline-flex items-center rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#D8B85F]"
+            class="inline-flex items-center rounded-lg bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary transition hover:bg-gw-accent-hover"
             @if ($useLivewire)
                 wire:loading.attr="disabled"
                 wire:target="storeProduction"

@@ -103,7 +103,11 @@ return [
         'trainee' => 'My trainee(s)',
         'team' => 'My team',
         'agency' => 'Whole agency',
+<<<<<<< HEAD
         'all' => 'Everyone on EFGTracks',
+=======
+        'all' => 'Everyone on GWTrack',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
         'unknown' => 'Not sure',
     ],
 

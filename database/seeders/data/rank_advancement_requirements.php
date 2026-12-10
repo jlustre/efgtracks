@@ -3,7 +3,7 @@
 /**
  * Placeholder rank advancement requirements.
  *
- * Replace titles, descriptions, and categories with your official EFG qualifications.
+ * Replace titles, descriptions, and categories with your official GW qualifications.
  * Requirements are keyed by target rank code (the rank a member is advancing toward).
  */
 return [

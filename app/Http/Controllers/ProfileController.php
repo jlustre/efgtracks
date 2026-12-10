@@ -190,11 +190,11 @@ class ProfileController extends Controller
         $request->user()->profile()->updateOrCreate(
             ['user_id' => $request->user()->id],
             [
-                'efg_associate_id' => filled($validated['efg_associate_id'] ?? null)
-                    ? $validated['efg_associate_id']
+                'gw_associate_id' => filled($validated['gw_associate_id'] ?? null)
+                    ? $validated['gw_associate_id']
                     : null,
-                'efg_invite_link' => filled($validated['efg_invite_link'] ?? null)
-                    ? $validated['efg_invite_link']
+                'gw_invite_link' => filled($validated['gw_invite_link'] ?? null)
+                    ? $validated['gw_invite_link']
                     : null,
             ],
         );
@@ -202,10 +202,10 @@ class ProfileController extends Controller
         $this->validatedTasks->completeProfileTaskIfOpen($request->user()->fresh(['profile']));
 
         return Redirect::route('profile.edit')
-            ->with('status', 'efg-invite-link-saved')
-            ->with('efg_details_feedback', [
+            ->with('status', 'gw-invite-link-saved')
+            ->with('gw_details_feedback', [
                 'type' => 'success',
-                'message' => 'Your EFG details were saved.',
+                'message' => 'Your GW details were saved.',
             ]);
     }
 
@@ -327,15 +327,24 @@ class ProfileController extends Controller
             ->first();
 
         $tokens = EmailTemplateTokens::merge([
+<<<<<<< HEAD
             'app_name' => config('app.name', 'EFGTracks'),
             'sponsor_name' => $invitation->sponsor?->name ?? 'An EFGTracks member',
+=======
+            'app_name' => config('app.name', 'GWTrack'),
+            'sponsor_name' => $invitation->sponsor?->name ?? 'A GWTrack member',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'registration_link' => $invitation->invitationUrl(),
             'registration_code' => $invitation->code,
             'expires_at' => $invitation->expires_at?->format('F j, Y') ?? 'the expiration date',
         ], EmailTemplateTokens::pathFromUrl($invitation->invitationUrl()));
 
         return [
+<<<<<<< HEAD
             'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'EFGTracks'),
+=======
+            'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'GWTrack'),
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'body' => $template?->renderBody($tokens) ?? $invitation->invitationUrl(),
         ];
     }
@@ -373,15 +382,15 @@ class ProfileController extends Controller
             }
         }
 
-        if ($request->has('efg_associate_id')) {
-            $attributes['efg_associate_id'] = filled($validated['efg_associate_id'] ?? null)
-                ? $validated['efg_associate_id']
+        if ($request->has('gw_associate_id')) {
+            $attributes['gw_associate_id'] = filled($validated['gw_associate_id'] ?? null)
+                ? $validated['gw_associate_id']
                 : null;
         }
 
-        if ($request->has('efg_invite_link')) {
-            $attributes['efg_invite_link'] = filled($validated['efg_invite_link'] ?? null)
-                ? $validated['efg_invite_link']
+        if ($request->has('gw_invite_link')) {
+            $attributes['gw_invite_link'] = filled($validated['gw_invite_link'] ?? null)
+                ? $validated['gw_invite_link']
                 : null;
         }
 

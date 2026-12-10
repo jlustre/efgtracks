@@ -20,7 +20,7 @@ class CrmFunnelSeeder extends Seeder
                     'name' => $pipelineData['name'],
                     'short_name' => $pipelineData['short_name'] ?? null,
                     'description' => $pipelineData['description'] ?? null,
-                    'color' => $pipelineData['color'] ?? '#0B1F3A',
+                    'color' => $pipelineData['color'] ?? '#2D3E50',
                     'sort_order' => ($index + 1) * 10,
                     'is_active' => true,
                 ],

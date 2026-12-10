@@ -1,11 +1,19 @@
 {
   "resources/css/app.css": {
+<<<<<<< HEAD
     "file": "assets/app-CVzH8NH8.css",
+=======
+    "file": "assets/app-CBPrbXcO.css",
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
+<<<<<<< HEAD
     "file": "assets/app-BQjBjAUc.js",
+=======
+    "file": "assets/app-CDvUBhdK.js",
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

@@ -526,11 +526,11 @@
 
         <x-prospects.form-section title="Qualification Traits" description="Check all that apply." :compact="$compact" class="xl:col-span-2" :innerClass="$traitsGrid">
             @foreach ($traitOptions as $key => $label)
-                <label class="flex items-center gap-2 rounded border border-slate-100 bg-slate-50/50 px-2 py-1.5 text-xs text-[#0B1F3A]">
+                <label class="flex items-center gap-2 rounded border border-slate-100 bg-slate-50/50 px-2 py-1.5 text-xs text-gw-primary">
                     @if ($useLivewire)
-                        <input type="checkbox" wire:model="qualification_traits" value="{{ $key }}" class="rounded border-slate-300 text-[#C8A24A] focus:ring-[#C8A24A]">
+                        <input type="checkbox" wire:model="qualification_traits" value="{{ $key }}" class="rounded border-slate-300 text-gw-accent focus:ring-gw-accent">
                     @else
-                        <input type="checkbox" name="qualification_traits[]" value="{{ $key }}" @checked(in_array($key, is_array($selectedTraits) ? $selectedTraits : [], true)) class="rounded border-slate-300 text-[#C8A24A] focus:ring-[#C8A24A]">
+                        <input type="checkbox" name="qualification_traits[]" value="{{ $key }}" @checked(in_array($key, is_array($selectedTraits) ? $selectedTraits : [], true)) class="rounded border-slate-300 text-gw-accent focus:ring-gw-accent">
                     @endif
                     <span class="leading-tight">{{ $label }}</span>
                 </label>

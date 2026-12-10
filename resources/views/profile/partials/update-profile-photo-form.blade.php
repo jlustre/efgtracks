@@ -15,7 +15,7 @@
 
     <div class="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start">
         <div class="flex flex-col items-center gap-2">
-            <div class="relative h-24 w-24 overflow-hidden rounded-full border border-[#C8A24A]/50 bg-[#0B1F3A]">
+            <div class="relative h-24 w-24 overflow-hidden rounded-full border border-gw-accent/50 bg-gw-primary">
                 <img
                     x-show="previewUrl && ! imageFailed"
                     x-cloak
@@ -28,7 +28,7 @@
                     x-show="! previewUrl || imageFailed"
                     x-cloak
                     x-text="initials"
-                    class="flex h-24 w-24 items-center justify-center text-xl font-bold text-[#C8A24A]"
+                    class="flex h-24 w-24 items-center justify-center text-xl font-bold text-gw-accent"
                 ></span>
             </div>
             <p class="text-xs text-slate-500">Preview</p>
@@ -60,7 +60,7 @@
                         @endif
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
-                        class="mt-1 block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-[#0B1F3A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#C8A24A] hover:file:bg-[#132F55]"
+                        class="mt-1 block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-gw-primary file:px-4 file:py-2 file:text-sm file:font-semibold file:text-gw-accent hover:file:bg-gw-primary-hover"
                         x-ref="photoInput"
                         x-on:change="onFileSelected($event)"
                     >
@@ -75,7 +75,7 @@
                     @if ($useLivewire)
                         <button
                             type="submit"
-                            class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] focus:bg-[#132F55] focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2 disabled:opacity-60"
+                            class="inline-flex items-center rounded-md border border-transparent bg-gw-primary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-gw-primary-hover focus:bg-gw-primary-hover focus:outline-none focus:ring-2 focus:ring-gw-accent focus:ring-offset-2 disabled:opacity-60"
                             wire:loading.attr="disabled"
                             wire:target="uploadPhoto,photo"
                         >
@@ -87,7 +87,7 @@
                     @endif
                     <button
                         type="button"
-                        class="text-sm font-medium text-slate-600 hover:text-[#0B1F3A]"
+                        class="text-sm font-medium text-slate-600 hover:text-gw-primary"
                         x-show="$refs.photoInput?.files?.length"
                         x-cloak
                         x-on:click="clearPreview()"

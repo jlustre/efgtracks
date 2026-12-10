@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EFGTracks Business Rules And Workflows
 
 This document defines the operating rules and primary workflows for EFGTracks.com. It should be treated as the source of truth for how users, teams, onboarding, licensing, mentorship, apprenticeship, training, assessments, resources, recognition, events, and rank advancement behave inside the portal.
@@ -5,13 +6,26 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 ## Portal Rules
 
 - EFGTracks is a private portal for an Experior Financial Group team.
+=======
+# GWTrack Business Rules And Workflows
+
+This document defines the operating rules and primary workflows for GWTrack.com. It should be treated as the source of truth for how users, teams, onboarding, licensing, mentorship, apprenticeship, training, assessments, resources, recognition, events, and rank advancement behave inside the portal.
+
+## Portal Rules
+
+- GWTrack is a private portal for a Greatway Financial Group team.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - Users must be authenticated before accessing the portal.
 - Users must have an active account status to access protected areas.
 - Access is controlled by role and permission using Spatie Laravel Permission.
 - A user may have multiple roles when needed.
 - A user may belong to one primary team.
 - A user may have one sponsor.
+<<<<<<< HEAD
 - A visitor may only register as an EFGTracks member through an invitation link from a current EFGTracks member.
+=======
+- A visitor may only register as a GWTrack member through an invitation link from a current GWTrack member.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - Every invitation link must include a tracked registration code.
 - Registration codes are stored and audited so the portal can identify who sponsored each new member.
 - A newly registered member must receive `sponsor_id` from the sponsoring member tied to the invitation code.
@@ -19,8 +33,8 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 - A newly registered member receives the default `FA` rank.
 - A newly registered member is assigned to the same team as their sponsor.
 - Only users with `super-admin`, `admin`, or `agency-owner` roles may change a user's role, rank, or team after registration.
-- Only active Experior Financial Group associates may complete registration.
-- Registration must collect the user's EFG Associate ID.
+- Only active Greatway Financial Group associates may complete registration.
+- Registration must collect the user's GW Associate ID.
 - The invited person must confirm that the displayed sponsor is the person who invited them before registration can continue.
 - If the displayed sponsor is not correct, the invited person should discontinue registration and request the correct invitation link from the correct sponsor.
 - A user may have one active Certified Field Mentor assignment.
@@ -52,9 +66,15 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 
 ## Rank And Role Distinction
 
+<<<<<<< HEAD
 - Ranks are Experior Financial Group advancement levels and represent business progression.
 - Roles are EFGTracks application access groups and determine portal permissions.
 - Rank changes do not automatically equal role changes unless an EFGTracks workflow explicitly grants the corresponding role.
+=======
+- Ranks are Greatway Financial Group advancement levels and represent business progression.
+- Roles are GWTrack application access groups and determine portal permissions.
+- Rank changes do not automatically equal role changes unless a GWTrack workflow explicitly grants the corresponding role.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 - ED, SED, NED, and EP rank members usually qualify for the `agency-owner` role.
 - SM rank members usually qualify for the `team-leader` role.
 - The `certified-field-mentor` role may be granted to members at SFA rank and above after successfully completing CFM training and approval.
@@ -145,7 +165,11 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 
 ## User Lifecycle Workflow
 
+<<<<<<< HEAD
 1. A current EFGTracks member creates or provides an invitation link with a tracked registration code.
+=======
+1. A current GWTrack member creates or provides an invitation link with a tracked registration code.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 2. The invited person opens the invitation link and completes registration.
 3. The system validates that the invitation code is active, not revoked, not expired, and has available uses.
 4. The new user's `sponsor_id` is set to the sponsoring member tied to the invitation code.
@@ -161,10 +185,17 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 
 ## Invitation Registration Workflow
 
+<<<<<<< HEAD
 1. A current active EFGTracks member sponsors a prospective member.
 2. The system creates a registration invitation with a unique registration code.
 3. The system must not create a new active invitation for an email address that already has an active invitation.
 4. The system must not create or send an invitation to an email address that already belongs to a registered EFGTracks user.
+=======
+1. A current active GWTrack member sponsors a prospective member.
+2. The system creates a registration invitation with a unique registration code.
+3. The system must not create a new active invitation for an email address that already has an active invitation.
+4. The system must not create or send an invitation to an email address that already belongs to a registered GWTrack user.
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
 5. The sponsor may preview and edit the invitation email before sending it.
 6. The invitation email message must keep the registration link in the body.
 7. The invitation email popup must remind the sender to add the recipient name before sending.
@@ -175,7 +206,7 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 12. Open registration without a valid invitation code is blocked.
 13. The registration form shows the sponsor tied to the registration code.
 14. The prospective member must confirm the sponsor before continuing.
-15. The prospective member must enter an EFG Associate ID and confirm that they are an active Experior Financial Group associate.
+15. The prospective member must enter an GW Associate ID and confirm that they are an active Greatway Financial Group associate.
 16. When the form is submitted, the system validates the code, sponsor status, invited email when present, expiry, revocation status, and usage count.
 17. The new member account is created with `sponsor_id` set to the sponsor's user ID.
 18. The new member account receives the `member` role, `FA` rank, and the sponsor's current team.

@@ -289,7 +289,11 @@ class Portal extends Component
 
         session()->flash('profile_feedback', [
             'type' => 'success',
+<<<<<<< HEAD
             'message' => 'Message sent to '.$trainee->name.' via EFGTracks messaging.',
+=======
+            'message' => 'Message sent to '.$trainee->name.' via GWTrack messaging.',
+>>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
         ]);
     }
 
