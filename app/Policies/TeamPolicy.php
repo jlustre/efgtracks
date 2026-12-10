@@ -21,9 +21,4 @@ class TeamPolicy
     {
         return $viewer->hasAnyPermission(['manage team members', 'manage team', 'view all teams']);
     }
-
-    public function create(User $viewer): bool
-    {
-        return app(\App\Services\Teams\CreateMyTeamService::class)->userMayCreate($viewer);
-    }
 }

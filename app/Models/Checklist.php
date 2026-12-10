@@ -19,7 +19,6 @@ class Checklist extends Model
         'sort_order',
         'nth_day',
         'is_required',
-        'requires_confirmation',
         'responsible_parties',
         'notified_parties',
         'country',
@@ -40,7 +39,6 @@ class Checklist extends Model
             'sort_order' => 'integer',
             'nth_day' => 'integer',
             'is_required' => 'boolean',
-            'requires_confirmation' => 'boolean',
             'is_active' => 'boolean',
             'phase_number' => 'integer',
         ];

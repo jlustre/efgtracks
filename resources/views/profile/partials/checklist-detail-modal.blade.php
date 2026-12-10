@@ -12,15 +12,9 @@
         <div class="relative z-10 mx-auto w-full max-w-3xl rounded-lg bg-white shadow-xl">
             <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-4 py-3">
                 <div class="min-w-0">
-<<<<<<< HEAD
                     <p class="text-[10px] font-semibold uppercase tracking-wide text-[#C8A24A]">Checklist Details</p>
                     <h3 id="checklist-detail-title" class="mt-0.5 text-base font-semibold text-[#0B1F3A]" x-text="activeSummary?.name ?? 'Checklist'"></h3>
-                    <p class="mt-0.5 text-xs text-slate-600" x-show="activeSummary" x-text="activeSummary ? `${activeSummary.completed} of ${activeSummary.total} complete (${activeSummary.percent}%)` : ''"></p>
-=======
-                    <p class="text-[10px] font-semibold uppercase tracking-wide text-gw-accent">Checklist Details</p>
-                    <h3 id="checklist-detail-title" class="mt-0.5 text-base font-semibold text-gw-primary" x-text="activeSummary?.name ?? 'Checklist'"></h3>
                     <p class="mt-0.5 text-xs text-slate-600" x-show="activeSummary" x-text="`${activeSummary.completed} of ${activeSummary.total} complete (${activeSummary.percent}%)`"></p>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
                 </div>
                 <button type="button" class="shrink-0 rounded-md p-1 text-slate-500 hover:bg-slate-100" x-on:click="closeChecklist()" aria-label="Close">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -35,10 +29,10 @@
                         <div class="mb-3">
                             <div class="mb-1 flex items-center justify-between text-[11px] font-semibold text-slate-600">
                                 <span>Progress</span>
-                                <span class="text-gw-primary" x-text="`${activeSummary.percent}%`"></span>
+                                <span class="text-[#0B1F3A]" x-text="`${activeSummary.percent}%`"></span>
                             </div>
                             <div class="h-1.5 rounded-full bg-slate-100">
-                                <div class="h-1.5 rounded-full bg-gw-accent" :style="`width: ${activeSummary.percent}%`"></div>
+                                <div class="h-1.5 rounded-full bg-[#C8A24A]" :style="`width: ${activeSummary.percent}%`"></div>
                             </div>
                         </div>
 
@@ -76,10 +70,10 @@
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 bg-white">
                                     <template x-for="row in activeSummary.items" :key="row.item + row.status + row.due_at">
-                                        <tr class="hover:bg-gw-accent-soft/40">
-                                            <td class="max-w-[12rem] px-2 py-1.5 text-gw-primary" x-text="row.item"></td>
-                                            <td class="max-w-[6rem] truncate px-2 py-1.5 text-gw-primary" x-text="row.category"></td>
-                                            <td class="whitespace-nowrap px-2 py-1.5 text-gw-primary" x-text="row.required"></td>
+                                        <tr class="hover:bg-[#FFF9EA]/40">
+                                            <td class="max-w-[12rem] px-2 py-1.5 text-[#0B1F3A]" x-text="row.item"></td>
+                                            <td class="max-w-[6rem] truncate px-2 py-1.5 text-[#0B1F3A]" x-text="row.category"></td>
+                                            <td class="whitespace-nowrap px-2 py-1.5 text-[#0B1F3A]" x-text="row.required"></td>
                                             <td
                                                 class="whitespace-nowrap px-2 py-1.5 tabular-nums"
                                                 :class="row.due_at !== '—' && row.is_due_overdue ? 'font-semibold text-red-600' : 'text-slate-700'"
@@ -97,8 +91,8 @@
                                                     x-text="row.status"
                                                 ></span>
                                             </td>
-                                            <td class="whitespace-nowrap px-2 py-1.5 tabular-nums text-gw-primary" x-text="row.submitted_at"></td>
-                                            <td class="whitespace-nowrap px-2 py-1.5 tabular-nums text-gw-primary" x-text="row.completed_at"></td>
+                                            <td class="whitespace-nowrap px-2 py-1.5 tabular-nums text-[#0B1F3A]" x-text="row.submitted_at"></td>
+                                            <td class="whitespace-nowrap px-2 py-1.5 tabular-nums text-[#0B1F3A]" x-text="row.completed_at"></td>
                                         </tr>
                                     </template>
                                 </tbody>

@@ -1,22 +1,23 @@
 <div class="mx-auto max-w-7xl space-y-6" wire:poll.10s>
-    <x-admin.page-hero
-        eyebrow="Backup operations"
-        title="Backup history"
-    >
-        <x-slot:actions>
-            <a href="{{ route('admin.backups.create') }}" class="rounded-md border border-gw-accent/40 bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent/90">Create backup</a>
-            <a href="{{ route('admin.backups.restore') }}" class="rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Restore</a>
-        </x-slot:actions>
-    </x-admin.page-hero>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#C8A24A]">Backup operations</p>
+            <h1 class="mt-1 text-2xl font-semibold text-[#0B1F3A]">Backup history</h1>
+        </div>
+        <div class="flex gap-2">
+            <a href="{{ route('admin.backups.create') }}" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132a4d]">Create backup</a>
+            <a href="{{ route('admin.backups.restore') }}" class="rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">Restore</a>
+        </div>
+    </div>
 
     @if (session('backup_status'))
         <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ session('backup_status') }}</div>
     @endif
 
-    <section class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
+    <section class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
         <div class="grid gap-3 md:grid-cols-3">
-            <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search filename or creator" class="rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
-            <select wire:model.live="type" class="rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search filename or creator" class="rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+            <select wire:model.live="type" class="rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All types</option>
                 <option value="structural">Structural</option>
                 <option value="transactional">Transactional</option>
@@ -24,7 +25,7 @@
                 <option value="full">Full</option>
                 <option value="pre_restore">Pre-restore</option>
             </select>
-            <select wire:model.live="status" class="rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select wire:model.live="status" class="rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All statuses</option>
                 <option value="pending">Pending</option>
                 <option value="processing">Processing</option>
@@ -49,7 +50,7 @@
                     @forelse ($backups as $backup)
                         <tr>
                             <td class="px-3 py-3">
-                                <p class="font-semibold text-gw-primary">{{ $backup->filename }}</p>
+                                <p class="font-semibold text-[#0B1F3A]">{{ $backup->filename }}</p>
                                 <p class="text-xs text-slate-500">{{ $backup->created_at?->toDayDateTimeString() }}</p>
                                 @if ($backup->error_message)
                                     <p class="mt-1 max-w-md text-xs text-red-600">{{ $backup->error_message }}</p>
@@ -64,7 +65,7 @@
                                     <button type="button" wire:click="showMetadata({{ $backup->id }})" class="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Metadata</button>
                                     @if ($backup->status === 'completed')
                                         <a href="{{ route('admin.backups.download', $backup) }}" class="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Download</a>
-                                        <a href="{{ route('admin.backups.restore', ['backup' => $backup->id]) }}" class="rounded-md border border-gw-accent/50 bg-gw-accent-soft px-3 py-1.5 text-xs font-semibold text-gw-accent-dark hover:bg-gw-accent/20">Restore</a>
+                                        <a href="{{ route('admin.backups.restore', ['backup' => $backup->id]) }}" class="rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1.5 text-xs font-semibold text-[#8A6A1F] hover:bg-[#C8A24A]/20">Restore</a>
                                     @endif
                                     @can('delete backups')
                                         <button type="button" wire:click="deleteBackup({{ $backup->id }})" wire:confirm="Delete this backup file and history record?" class="rounded-md border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50">Delete</button>
@@ -83,10 +84,10 @@
     </section>
 
     @if ($metadataBackup)
-        <section class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
+        <section class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-sm font-semibold uppercase tracking-wide text-gw-primary">Metadata: {{ $metadataBackup->filename }}</h2>
-                <button type="button" wire:click="$set('metadataBackupId', null)" class="text-sm font-semibold text-slate-500 hover:text-gw-primary">Close</button>
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#0B1F3A]">Metadata: {{ $metadataBackup->filename }}</h2>
+                <button type="button" wire:click="$set('metadataBackupId', null)" class="text-sm font-semibold text-slate-500 hover:text-[#0B1F3A]">Close</button>
             </div>
             <pre class="mt-4 max-h-96 overflow-auto rounded-xl bg-slate-950 p-4 text-xs text-slate-100">{{ json_encode($metadataBackup->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
         </section>

@@ -1,25 +1,10 @@
 let initialized = false;
-let spaNavigationInFlight = false;
-
-const GUEST_PATH_PREFIXES = [
-    '/login',
-    '/register',
-    '/forgot-password',
-    '/reset-password',
-    '/confirm-password',
-    '/verify-email',
-    '/fna/client',
-];
 
 function getOverlay() {
-    return document.getElementById('gw-page-loading');
+    return document.getElementById('efg-page-loading');
 }
 
 function showLoading() {
-    if (spaNavigationInFlight) {
-        return;
-    }
-
     const overlay = getOverlay();
 
     if (! overlay) {
@@ -63,26 +48,12 @@ function shouldHandleLink(anchor) {
     }
 }
 
-function isGuestPath(pathname) {
-    return GUEST_PATH_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
-}
-
-function hasWireNavigate(anchor) {
-    return Array.from(anchor.attributes).some((attribute) => attribute.name === 'wire:navigate' || attribute.name.startsWith('wire:navigate.'));
-}
-
-function canUseLivewireNavigate() {
-    return typeof window.Livewire?.navigate === 'function' && document.getElementById('gw-sidebar-navigation');
-}
-
 function initGoToTop() {
-    const goTop = document.getElementById('gw-go-to-top');
+    const goTop = document.getElementById('efg-go-to-top');
 
-    if (! goTop || goTop.dataset.gwBound === '1') {
+    if (! goTop) {
         return;
     }
-
-    goTop.dataset.gwBound = '1';
 
     const scrollPosition = () => Math.max(
         window.scrollY || 0,
@@ -91,7 +62,7 @@ function initGoToTop() {
     );
 
     const updateGoTop = () => {
-        goTop.classList.toggle('gw-go-to-top--visible', scrollPosition() > 100);
+        goTop.classList.toggle('efg-go-to-top--visible', scrollPosition() > 100);
     };
 
     const scrollToTop = () => {
@@ -138,51 +109,6 @@ function initGoToTop() {
     updateGoTop();
 }
 
-function bindSpaLinkNavigation() {
-    document.addEventListener('click', (event) => {
-        if (event.defaultPrevented || event.button !== 0) {
-            return;
-        }
-
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-            return;
-        }
-
-        const link = event.target.closest('a[href]');
-
-        if (! shouldHandleLink(link) || link.hasAttribute('data-no-navigate')) {
-            return;
-        }
-
-        // Livewire already handles explicit wire:navigate links.
-        if (hasWireNavigate(link)) {
-            return;
-        }
-
-        if (! canUseLivewireNavigate()) {
-            return;
-        }
-
-        let url;
-
-        try {
-            url = new URL(link.href, window.location.href);
-        } catch {
-            return;
-        }
-
-        // Leaving the authenticated shell (guest/public layouts) should be a full reload.
-        if (isGuestPath(url.pathname)) {
-            return;
-        }
-
-        event.preventDefault();
-        spaNavigationInFlight = true;
-        hideLoading();
-        window.Livewire.navigate(url.pathname + url.search + url.hash);
-    });
-}
-
 export function initPageChrome() {
     if (initialized) {
         return;
@@ -209,16 +135,7 @@ export function initPageChrome() {
         }
     });
 
-    document.addEventListener('livewire:navigating', () => {
-        spaNavigationInFlight = true;
-        hideLoading();
-    });
-
-    document.addEventListener('livewire:navigated', () => {
-        spaNavigationInFlight = false;
-        hideLoading();
-        initGoToTop();
-    });
+    document.addEventListener('livewire:navigated', hideWhenReady);
 
     document.addEventListener('click', (event) => {
         const link = event.target.closest('a[href]');
@@ -229,22 +146,6 @@ export function initPageChrome() {
 
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
             return;
-        }
-
-        // SPA navigations use Livewire's progress bar instead of the full-page overlay.
-        if (hasWireNavigate(link) || (canUseLivewireNavigate() && ! link.hasAttribute('data-no-navigate'))) {
-            try {
-                const url = new URL(link.href, window.location.href);
-
-                if (! isGuestPath(url.pathname)) {
-                    spaNavigationInFlight = true;
-                    hideLoading();
-
-                    return;
-                }
-            } catch {
-                // Fall through to full-page loader.
-            }
         }
 
         showLoading();
@@ -270,7 +171,7 @@ export function initPageChrome() {
         window.setTimeout(hideLoading, 15000);
     });
 
-    bindSpaLinkNavigation();
+    window.addEventListener('beforeunload', showLoading);
     initGoToTop();
 }
 

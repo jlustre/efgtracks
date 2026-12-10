@@ -21,11 +21,11 @@
                     $linkUrl = $link->resolvedAccessUrl();
                     $linkHost = $linkUrl ? parse_url($linkUrl, PHP_URL_HOST) : null;
                 @endphp
-                <tr class="transition hover:bg-gw-accent-soft/40" x-data="{ copied: false, copyLink() { if (! @js($linkUrl)) return; navigator.clipboard.writeText(@js($linkUrl)).then(() => { this.copied = true; setTimeout(() => this.copied = false, 2000); }); } }">
+                <tr class="transition hover:bg-[#FFF9EA]/40" x-data="{ copied: false, copyLink() { if (! @js($linkUrl)) return; navigator.clipboard.writeText(@js($linkUrl)).then(() => { this.copied = true; setTimeout(() => this.copied = false, 2000); }); } }">
                     <td class="px-4 py-3">
                         <div class="flex flex-wrap items-center gap-2">
                             @if ($showFeaturedBadge && $link->is_featured)
-                                <span class="rounded-full bg-gw-accent/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-gw-accent-dark">
+                                <span class="rounded-full bg-[#C8A24A]/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-[#8A6A1F]">
                                     Featured
                                 </span>
                             @endif
@@ -35,12 +35,12 @@
                                 href="{{ $linkUrl }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="font-semibold text-gw-primary transition hover:text-gw-accent"
+                                class="font-semibold text-[#0B1F3A] transition hover:text-[#C8A24A]"
                             >
                                 {{ $link->title }}
                             </a>
                         @else
-                            <span class="font-semibold text-gw-primary">{{ $link->title }}</span>
+                            <span class="font-semibold text-[#0B1F3A]">{{ $link->title }}</span>
                         @endif
                         @if ($linkHost)
                             <div class="mt-0.5 truncate text-xs text-slate-500">{{ $linkHost }}</div>
@@ -63,7 +63,7 @@
                                 <button
                                     type="button"
                                     @click="copyLink()"
-                                    class="inline-flex items-center rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-gw-primary transition hover:border-gw-accent hover:bg-gw-accent-soft"
+                                    class="inline-flex items-center rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A] hover:bg-[#FFF9EA]"
                                 >
                                     <span x-text="copied ? 'Copied' : 'Copy'"></span>
                                 </button>
@@ -71,7 +71,7 @@
                                     href="{{ $linkUrl }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="inline-flex items-center rounded-md bg-gw-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#13345f]"
+                                    class="inline-flex items-center rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#13345f]"
                                 >
                                     Open
                                 </a>

@@ -28,6 +28,7 @@ return [
         'profile' => 'My Profile',
         'team_hierarchy' => 'Team hierarchy',
         'downline_tree' => 'Downline tree',
+        'org_chart' => 'Org chart',
         'cfm' => 'CFM portal',
         'fap' => 'Field Apprenticeship (FAP)',
         'training' => 'Training academy',
@@ -103,11 +104,7 @@ return [
         'trainee' => 'My trainee(s)',
         'team' => 'My team',
         'agency' => 'Whole agency',
-<<<<<<< HEAD
-        'all' => 'Everyone on EFGTracks',
-=======
-        'all' => 'Everyone on GWTrack',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+        'all' => 'Everyone on EFGTrack',
         'unknown' => 'Not sure',
     ],
 

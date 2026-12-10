@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <title>{{ $payload['report_type_label'] ?? 'CFM Effectiveness Report' }} — {{ $payload['cfm']['name'] ?? '' }}</title>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #2D3E50; }
+        body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #0B1F3A; }
         h1 { font-size: 20px; margin: 0 0 4px; }
-        h2 { font-size: 14px; margin: 20px 0 8px; border-bottom: 1px solid #84BB41; padding-bottom: 4px; }
+        h2 { font-size: 14px; margin: 20px 0 8px; border-bottom: 1px solid #C8A24A; padding-bottom: 4px; }
         .meta { color: #64748b; font-size: 11px; margin-bottom: 16px; }
         table { width: 100%; border-collapse: collapse; margin-top: 8px; }
         th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
         th { background: #f8fafc; font-size: 10px; text-transform: uppercase; }
         .stat-grid { width: 100%; margin: 12px 0; }
-        .stat-grid td { border: none; padding: 8px; background: #F5FAF0; text-align: center; width: 25%; }
-        .stat-value { font-size: 18px; font-weight: bold; color: #2D3E50; }
+        .stat-grid td { border: none; padding: 8px; background: #FFF9EA; text-align: center; width: 25%; }
+        .stat-value { font-size: 18px; font-weight: bold; color: #0B1F3A; }
         .stat-label { font-size: 10px; color: #64748b; text-transform: uppercase; }
         ul { margin: 8px 0; padding-left: 18px; }
         .risk-high { color: #b91c1c; }

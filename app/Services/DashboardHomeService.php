@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Services\Goals\GoalDashboardService;
-use App\Services\Teams\CreateMyTeamService;
 use App\Support\ResourceLinkCategories;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
@@ -17,7 +16,6 @@ class DashboardHomeService
         private readonly DashboardStatsService $stats,
         private readonly GoalDashboardService $goals,
         private readonly ResourceLinksService $resourceLinks,
-        private readonly CreateMyTeamService $createMyTeam,
     ) {}
 
     /**
@@ -53,13 +51,8 @@ class DashboardHomeService
         $teamLabel = $user->team?->name;
 
         $message = filled($teamLabel)
-<<<<<<< HEAD
-            ? "Welcome back to EFGTracks. You're on {$teamLabel} as {$rankLabel} — here's your command center for today."
-            : "Welcome back to EFGTracks. You're currently ranked {$rankLabel} — here's your command center for today.";
-=======
-            ? "Welcome back to GWTrack. You're on {$teamLabel} as {$rankLabel} — here's your command center for today."
-            : "Welcome back to GWTrack. You're currently ranked {$rankLabel} — here's your command center for today.";
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            ? "Welcome back to EFGTrack. You're on {$teamLabel} as {$rankLabel} — here's your command center for today."
+            : "Welcome back to EFGTrack. You're currently ranked {$rankLabel} — here's your command center for today.";
 
         return [
             'greeting' => $greeting,
@@ -140,13 +133,6 @@ class DashboardHomeService
                 'icon' => 'tasks',
             ],
             [
-                'label' => 'Create My Team',
-                'description' => 'Name your team and move your recruit hierarchy onto it.',
-                'action' => 'open-create-my-team-modal',
-                'icon' => 'team',
-                'visible' => fn (User $actor): bool => $this->createMyTeam->userMayCreate($actor),
-            ],
-            [
                 'label' => 'Prospects',
                 'description' => 'Manage your CRM pipeline.',
                 'action' => 'open-dashboard-prospects-modal',
@@ -222,10 +208,6 @@ class DashboardHomeService
                     if (! $user->can($permission)) {
                         return false;
                     }
-                }
-
-                if (isset($action['visible']) && is_callable($action['visible']) && ! $action['visible']($user)) {
-                    return false;
                 }
 
                 return true;

@@ -1,7 +1,7 @@
 <section class="rounded-lg border border-[#516070] bg-white/90 p-4 shadow-sm">
     <div class="flex items-center justify-between">
-        <h2 class="text-lg font-semibold text-gw-primary">Availability Schedules</h2>
-        <span class="rounded-full border border-gw-accent bg-gw-accent-muted px-3 py-1 text-xs font-bold text-gw-primary">{{ $schedules->count() }}</span>
+        <h2 class="text-lg font-semibold text-[#0B1F3A]">Availability Schedules</h2>
+        <span class="rounded-full border border-[#C8A24A] bg-[#FFF4CF] px-3 py-1 text-xs font-bold text-[#0B1F3A]">{{ $schedules->count() }}</span>
     </div>
     <div class="mt-4 overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
@@ -11,7 +11,7 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($schedules as $schedule)
                     <tr wire:key="schedule-{{ $schedule->id }}">
-                        <td class="px-3 py-2 font-semibold text-gw-primary">{{ $schedule->name }}</td>
+                        <td class="px-3 py-2 font-semibold text-[#0B1F3A]">{{ $schedule->name }}</td>
                         <td class="px-3 py-2 text-slate-600">{{ $schedule->timezone }}</td>
                         <td class="px-3 py-2 text-slate-600">{{ $schedule->rules->count() }}</td>
                         <td class="px-3 py-2 text-slate-600">{{ $schedule->overrides->count() }}</td>

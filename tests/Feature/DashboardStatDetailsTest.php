@@ -326,7 +326,7 @@ class DashboardStatDetailsTest extends TestCase
             LocationOptions::profileLocationIds('Canada'),
             [
                 'city' => 'Toronto',
-                'gw_associate_id' => 'GW-'.$user->id,
+                'efg_associate_id' => 'EFG-'.$user->id,
             ]
         ));
 

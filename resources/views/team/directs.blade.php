@@ -2,7 +2,7 @@
     <section class="space-y-6">
         <div class="overflow-hidden rounded-lg border border-slate-400 bg-[#05070B] shadow-sm">
             <div class="bg-gradient-to-br from-[#05070B] via-[#111827] to-[#2A2110] px-6 py-7 text-white">
-                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">My Team</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Team</p>
                 <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div>
                         <h1 class="text-2xl font-semibold">My Directs</h1>
@@ -11,9 +11,9 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <a href="{{ route('team.index') }}" wire:navigate class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Team Dashboard</a>
-                        <a href="{{ route('team.tree') }}" wire:navigate class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Genealogy Tree</a>
-                        <a href="{{ route('team.downlines') }}" wire:navigate class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">All Downlines</a>
+                        <a href="{{ route('team.index') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Team Dashboard</a>
+                        <a href="{{ route('team.tree') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Genealogy Tree</a>
+                        <a href="{{ route('team.downlines') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">All Downlines</a>
                     </div>
                 </div>
             </div>

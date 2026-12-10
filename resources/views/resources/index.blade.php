@@ -24,15 +24,15 @@
                     @include('resources.partials.hub-category-panels')
                 @endif
 
-                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-gw-primary to-gw-primary-hover p-5 text-white shadow-sm">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Need something added?</p>
+                <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-[#0B1F3A] to-[#132F55] p-5 text-white shadow-sm">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Need something added?</p>
                     <p class="mt-2 text-sm leading-6 text-slate-200">
                         Documents and links are managed in Admin Management. Star favorites in the document library for quick access here.
                     </p>
                     @if ($canManageDocuments)
                         <a
                             href="{{ route('admin.management.resource.index', 'resources') }}"
-                            class="mt-4 inline-flex items-center justify-center rounded-lg bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover"
+                            class="mt-4 inline-flex items-center justify-center rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
                         >
                             Manage resources
                         </a>

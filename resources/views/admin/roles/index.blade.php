@@ -1,4 +1,3 @@
-{{-- Legacy shell kept for reference; route now serves RolesPermissionsManager Livewire page. --}}
 <x-app-layout>
-    <livewire:admin.roles.roles-permissions-manager />
+    <x-page-placeholder title="Roles & Permissions" subtitle="Spatie Permission management scaffold." />
 </x-app-layout>

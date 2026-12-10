@@ -11,13 +11,12 @@ class UserCalendarPreferenceSeeder extends Seeder
 {
     public function run(): void
     {
-        $personalId = CalendarCategory::query()
-            ->where('slug', 'personal')
-            ->whereNull('user_id')
+        $defaultCalendarIds = CalendarCategory::query()
             ->where('is_active', true)
-            ->value('id');
-
-        $defaultCalendarIds = $personalId ? [(int) $personalId] : [];
+            ->orderBy('sort_order')
+            ->pluck('id')
+            ->values()
+            ->all();
 
         User::query()
             ->whereNull('deleted_at')

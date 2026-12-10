@@ -11,7 +11,7 @@
             </p>
         </div>
         @can('manage prospects')
-            <a href="{{ route('team.prospects.appointments') }}" wire:navigate class="rounded-md bg-gradient-to-br from-gw-primary via-[#1E3A8A] to-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white hover:brightness-110">
+            <a href="{{ route('team.prospects.appointments') }}" wire:navigate class="rounded-md bg-gradient-to-br from-[#0B1F3A] via-[#1E3A8A] to-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white hover:brightness-110">
                 Manage
             </a>
         @endcan
@@ -28,11 +28,11 @@
                     <div class="flex flex-wrap items-start justify-between gap-2">
                         <div class="min-w-0">
                             @if ($appointment->prospect)
-                                <a href="{{ route('team.prospects.records.show', $appointment->prospect) }}" wire:navigate class="text-sm font-semibold text-gw-primary hover:text-[#1D4ED8]">
+                                <a href="{{ route('team.prospects.records.show', $appointment->prospect) }}" wire:navigate class="text-sm font-semibold text-[#0B1F3A] hover:text-[#1D4ED8]">
                                     {{ $appointment->prospect->displayName() }}
                                 </a>
                             @else
-                                <p class="text-sm font-semibold text-gw-primary">Prospect appointment</p>
+                                <p class="text-sm font-semibold text-[#0B1F3A]">Prospect appointment</p>
                             @endif
                             <p class="mt-0.5 text-xs text-slate-500">
                                 {{ $appointment->type?->name ?? 'Appointment' }} · {{ $appointment->scheduled_at->format('M j, g:i A') }}

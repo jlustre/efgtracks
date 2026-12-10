@@ -5,7 +5,7 @@
         'day' => 'Day',
         'agenda' => 'Agenda',
     ];
-    $chip = fn ($active = false) => 'inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition '.($active ? 'bg-gw-primary text-white' : 'border border-gw-accent/50 bg-gw-accent-soft text-gw-primary hover:bg-gw-accent-muted');
+    $chip = fn ($active = false) => 'inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition '.($active ? 'bg-[#0B1F3A] text-white' : 'border border-[#C8A24A]/50 bg-[#FFF8E5] text-[#0B1F3A] hover:bg-[#F7E8B8]');
     $panel = 'rounded-lg border border-[#516070] bg-white/90 shadow-sm';
     $eventCard = 'rounded-md border px-2.5 py-2 text-left shadow-sm transition hover:shadow-md';
 @endphp
@@ -45,21 +45,16 @@
     @endif
 
     <div wire:loading.flex class="fixed inset-x-0 top-16 z-40 justify-center">
-        <div class="rounded-full border border-gw-accent/40 bg-white px-4 py-1.5 text-xs font-semibold text-gw-primary shadow">
+        <div class="rounded-full border border-[#C8A24A]/40 bg-white px-4 py-1.5 text-xs font-semibold text-[#0B1F3A] shadow">
             Updating calendar…
         </div>
     </div>
 
-        <section class="rounded-xl border border-[#516070] bg-gradient-to-r from-gw-primary via-[#132B4B] to-gw-primary p-5 text-white shadow-sm">
+        <section class="rounded-xl border border-[#516070] bg-gradient-to-r from-[#0B1F3A] via-[#132B4B] to-[#0B1F3A] p-5 text-white shadow-sm">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-<<<<<<< HEAD
                     <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Calendar & Events</p>
-                    <h1 class="mt-1 text-2xl font-semibold">EFGTracks Calendar</h1>
-=======
-                    <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Calendar & Events</p>
-                    <h1 class="mt-1 text-2xl font-semibold">GWTrack Calendar</h1>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                    <h1 class="mt-1 text-2xl font-semibold">EFGTrack Calendar</h1>
                     <p class="mt-1 max-w-3xl text-sm text-slate-200">
                         Coordinate team trainings, mentor sessions, prospect appointments, rank reviews, licensing deadlines, and organization-wide events.
                     </p>
@@ -84,10 +79,10 @@
                 <div class="shrink-0 border-b border-[#516070]/20 bg-[#F6F8FB] px-4 py-3">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Create</p>
-                            <h2 class="text-sm font-semibold text-gw-primary">Schedule Event</h2>
+                            <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Create</p>
+                            <h2 class="text-sm font-semibold text-[#0B1F3A]">Schedule Event</h2>
                         </div>
-                        <button type="button" wire:click="openCreateModal" class="gw-icon-btn-accent" title="Create event">
+                        <button type="button" wire:click="openCreateModal" class="efg-icon-btn-accent" title="Create event">
                             <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" /></svg>
                         </button>
                     </div>
@@ -97,7 +92,7 @@
                     <div class="shrink-0 space-y-4 p-4 pb-0">
                     <div>
                         <div class="mb-2 flex items-center justify-between">
-                            <div class="text-sm font-semibold text-gw-primary">{{ $currentDate->format('F Y') }}</div>
+                            <div class="text-sm font-semibold text-[#0B1F3A]">{{ $currentDate->format('F Y') }}</div>
                             <div class="text-xs font-semibold text-slate-500">{{ $viewLabels[$viewMode] ?? 'Month' }}</div>
                         </div>
                         <div class="grid grid-cols-7 text-center text-[0.65rem] font-bold uppercase text-slate-400">
@@ -110,7 +105,7 @@
                                 <button
                                     type="button"
                                     wire:click="goToDate('{{ $day->toDateString() }}', 'day')"
-                                    class="rounded-md py-1.5 font-semibold transition {{ $day->isSameDay($currentDate) ? 'bg-gw-accent text-gw-primary' : ($day->month === $currentDate->month ? 'text-gw-primary hover:bg-gw-accent-soft' : 'text-slate-300 hover:bg-slate-50') }}"
+                                    class="rounded-md py-1.5 font-semibold transition {{ $day->isSameDay($currentDate) ? 'bg-[#C8A24A] text-[#0B1F3A]' : ($day->month === $currentDate->month ? 'text-[#0B1F3A] hover:bg-[#FFF8E5]' : 'text-slate-300 hover:bg-slate-50') }}"
                                 >
                                     {{ $day->day }}
                                 </button>
@@ -132,12 +127,12 @@
                     <form wire:submit.prevent="applyFilters" class="space-y-3">
                         <div>
                             <label for="calendar-search" class="text-xs font-bold uppercase tracking-wide text-slate-500">Search</label>
-                            <input id="calendar-search" wire:model="q" class="mt-1 w-full rounded-md border-[#516070]/30 bg-white text-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Event, place, person">
+                            <input id="calendar-search" wire:model="q" class="mt-1 w-full rounded-md border-[#516070]/30 bg-white text-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Event, place, person">
                         </div>
 
                         <div>
                             <label for="calendar-type" class="text-xs font-bold uppercase tracking-wide text-slate-500">Type</label>
-                            <select id="calendar-type" wire:model="type" class="mt-1 w-full rounded-md border-[#516070]/30 bg-white text-sm focus:border-gw-accent focus:ring-gw-accent">
+                            <select id="calendar-type" wire:model="type" class="mt-1 w-full rounded-md border-[#516070]/30 bg-white text-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                                 <option value="">All event types</option>
                                 @foreach ($types as $eventType)
                                     <option value="{{ $eventType->id }}">{{ $eventType->name }}</option>
@@ -145,7 +140,7 @@
                             </select>
                         </div>
 
-                        <button type="submit" class="w-full rounded-md bg-gw-primary px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#132B4B]">Apply Filters</button>
+                        <button type="submit" class="w-full rounded-md bg-[#0B1F3A] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#132B4B]">Apply Filters</button>
                     </form>
                     </div>
 
@@ -155,13 +150,13 @@
                                 <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Public Holidays</p>
                                 <div class="space-y-2">
                                     @foreach ($holidayCategories as $category)
-                                        <label class="flex items-center justify-between rounded-md border border-[#516070]/20 bg-[#F8FAFC] px-3 py-2 text-sm font-medium text-gw-primary">
+                                        <label class="flex items-center justify-between rounded-md border border-[#516070]/20 bg-[#F8FAFC] px-3 py-2 text-sm font-medium text-[#0B1F3A]">
                                             <span class="flex min-w-0 items-center gap-2">
                                                 <input
                                                     type="checkbox"
                                                     value="{{ $category->id }}"
                                                     wire:model.live="selectedCalendarIds"
-                                                    class="rounded border-[#516070] text-gw-accent focus:ring-gw-accent"
+                                                    class="rounded border-[#516070] text-[#C8A24A] focus:ring-[#C8A24A]"
                                                 >
                                                 <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: {{ $category->color }}"></span>
                                                 <span class="truncate">{{ $category->name }}</span>
@@ -177,7 +172,7 @@
                             <button
                                 type="button"
                                 wire:click="openAddCategoryModal"
-                                class="inline-flex items-center gap-1 rounded-md border border-gw-accent/50 bg-gw-accent-soft px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-gw-primary transition hover:bg-gw-accent-muted"
+                                class="inline-flex items-center gap-1 rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-[#0B1F3A] transition hover:bg-[#F7E8B8]"
                                 title="Add personal calendar"
                             >
                                 <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" /></svg>
@@ -191,12 +186,12 @@
                                 <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Shared Mentor Calendars</p>
                                 <div class="space-y-2">
                                     @foreach ($sharedMentorCalendars as $mentor)
-                                        <div class="flex items-center justify-between rounded-md border border-gw-accent/30 bg-gw-accent-soft px-3 py-2 text-sm text-gw-primary">
+                                        <div class="flex items-center justify-between rounded-md border border-[#C8A24A]/30 bg-[#FFF9EA] px-3 py-2 text-sm text-[#0B1F3A]">
                                             <div class="min-w-0">
                                                 <p class="truncate font-semibold">{{ $mentor->name }}</p>
                                                 <p class="text-[0.65rem] font-medium uppercase tracking-wide text-slate-500">CFM Calendar</p>
                                             </div>
-                                            <span class="ml-2 rounded-full bg-white px-2 py-0.5 text-[0.6rem] font-bold uppercase text-gw-primary">Shared</span>
+                                            <span class="ml-2 rounded-full bg-white px-2 py-0.5 text-[0.6rem] font-bold uppercase text-[#0B1F3A]">Shared</span>
                                         </div>
                                     @endforeach
                                 </div>
@@ -208,7 +203,7 @@
                                 <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Shared Availability</p>
                                 <div class="space-y-2">
                                     @foreach ($sharedScheduleBlockOwners as $owner)
-                                        <div class="rounded-md border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-gw-primary">
+                                        <div class="rounded-md border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-[#0B1F3A]">
                                             <p class="truncate font-semibold">{{ $owner->name }}</p>
                                             <p class="text-[0.65rem] font-medium uppercase tracking-wide text-slate-500">
                                                 {{ $owner->hasRole('certified-field-mentor') ? 'CFM blocked times' : 'Trainee blocked times' }}
@@ -216,11 +211,11 @@
                                         </div>
                                     @endforeach
                                 </div>
-                                <a href="{{ route('calendar.settings') }}" class="block text-xs font-semibold text-gw-accent-dark hover:underline">Manage my availability →</a>
+                                <a href="{{ route('calendar.settings') }}" class="block text-xs font-semibold text-[#8A6A1F] hover:underline">Manage my availability →</a>
                             </div>
                         @else
                             <div class="border-t border-[#516070]/15 pt-4">
-                                <a href="{{ route('calendar.settings') }}" class="block rounded-md border border-dashed border-gw-accent/40 bg-gw-accent-soft px-3 py-2 text-xs font-semibold text-gw-accent-dark hover:bg-gw-accent-muted">
+                                <a href="{{ route('calendar.settings') }}" class="block rounded-md border border-dashed border-[#C8A24A]/40 bg-[#FFF9EA] px-3 py-2 text-xs font-semibold text-[#8A6A1F] hover:bg-[#F7E8B8]">
                                     Block work & personal times →
                                 </a>
                             </div>
@@ -229,12 +224,12 @@
                         <div class="space-y-2">
                             @foreach ($categories as $category)
                                 <div class="relative flex items-center justify-between rounded-md border border-[#516070]/20 bg-[#F8FAFC] px-3 py-2">
-                                    <label class="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium text-gw-primary">
+                                    <label class="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium text-[#0B1F3A]">
                                         <input
                                             type="checkbox"
                                             value="{{ $category->id }}"
                                             wire:model.live="selectedCalendarIds"
-                                            class="rounded border-[#516070] text-gw-accent focus:ring-gw-accent"
+                                            class="rounded border-[#516070] text-[#C8A24A] focus:ring-[#C8A24A]"
                                         >
                                         <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: {{ $category->color }}"></span>
                                         <span class="truncate">{{ $category->name }}</span>
@@ -244,7 +239,7 @@
                                         <span class="mr-1 text-xs font-semibold text-slate-500">{{ $events->where('calendar_category_id', $category->id)->count() }}</span>
 
                                         @if (($category->user_id && $category->user_id === auth()->id()) || ($category->user_id === null && auth()->user()->can('manage organization calendar')))
-                                            <button type="button" wire:click="startEditCategory({{ $category->id }})" title="Customize calendar" class="gw-icon-btn-accent">
+                                            <button type="button" wire:click="startEditCategory({{ $category->id }})" title="Customize calendar" class="efg-icon-btn-accent">
                                                 <span class="sr-only">Customize {{ $category->name }}</span>
                                                 <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                                     <path d="m13.586 3.586 2.828 2.828-9.193 9.193a2 2 0 0 1-.878.51l-3.03.757a.75.75 0 0 1-.91-.91l.757-3.03a2 2 0 0 1 .51-.878l9.193-9.193ZM15 2.172a2 2 0 0 1 2.828 0 2 2 0 0 1 0 2.828l-.414.414-2.828-2.828.414-.414Z" />
@@ -256,7 +251,7 @@
                                                 wire:click="deleteCategory({{ $category->id }})"
                                                 wire:confirm="Delete this calendar category? Existing events will remain, but this calendar group will be hidden."
                                                 title="Delete calendar"
-                                                class="gw-icon-btn-danger"
+                                                class="efg-icon-btn-danger"
                                             >
                                                 <span class="sr-only">Delete {{ $category->name }}</span>
                                                 <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -278,8 +273,8 @@
                 <div class="shrink-0 border-b border-[#516070]/20 bg-[#F6F8FB] px-4 py-3">
                     <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div>
-                            <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">{{ $viewLabels[$viewMode] ?? 'Month' }} View</p>
-                            <h2 class="text-xl font-semibold text-gw-primary">
+                            <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">{{ $viewLabels[$viewMode] ?? 'Month' }} View</p>
+                            <h2 class="text-xl font-semibold text-[#0B1F3A]">
                                 @if ($viewMode === 'day')
                                     {{ $currentDate->format('l, F j, Y') }}
                                 @elseif ($viewMode === 'agenda')
@@ -293,8 +288,8 @@
                         </div>
                         <div class="grid grid-cols-4 gap-2 text-center">
                             @foreach ([['Visible', $stats['visible']], ['Upcoming', $stats['upcoming']], ['Training', $stats['training']], ['Prospects', $stats['prospects']]] as [$label, $value])
-                                <div class="rounded-md border border-gw-accent/40 bg-gw-accent-soft px-3 py-2">
-                                    <div class="text-sm font-bold text-gw-accent">{{ $value }}</div>
+                                <div class="rounded-md border border-[#C8A24A]/40 bg-[#FFF9EA] px-3 py-2">
+                                    <div class="text-sm font-bold text-[#C8A24A]">{{ $value }}</div>
                                     <div class="text-[0.65rem] font-semibold uppercase text-slate-500">{{ $label }}</div>
                                 </div>
                             @endforeach
@@ -306,7 +301,7 @@
                     <div class="min-h-0 flex-1 divide-y divide-[#516070]/15 overflow-y-auto">
                         @forelse ($agendaScheduleBlocks as $block)
                             <div class="grid gap-3 px-4 py-3 sm:grid-cols-[7rem_minmax(0,1fr)_8rem]" style="background-color: {{ $block['color'] }}12; border-left: 4px solid {{ $block['color'] }};">
-                                <div class="text-sm font-semibold text-gw-primary">
+                                <div class="text-sm font-semibold text-[#0B1F3A]">
                                     {{ $block['range_starts_at']->format('M j') }}
                                     @if (! $block['range_starts_at']->isSameDay($block['range_ends_at']))
                                         <div class="text-xs font-medium text-slate-500">through {{ $block['range_ends_at']->format('M j') }}</div>
@@ -314,13 +309,13 @@
                                     <div class="text-xs font-medium text-slate-500">{{ $block['time_label'] ?? 'Blocked' }}</div>
                                 </div>
                                 <div class="min-w-0">
-                                    <div class="truncate text-sm font-semibold text-gw-primary">{{ $block['label'] ?? 'Blocked' }}</div>
+                                    <div class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $block['label'] ?? 'Blocked' }}</div>
                                     @if (! empty($block['owner_name']) && ($block['owner_id'] ?? auth()->id()) !== auth()->id())
                                         <div class="mt-1 text-xs text-slate-500">Shared by {{ $block['owner_name'] }}</div>
                                     @endif
                                 </div>
                                 <div class="flex items-start justify-end">
-                                    <span class="rounded-full px-2.5 py-1 text-xs font-semibold text-gw-primary" style="background-color: {{ $block['color'] }}33; border: 1px solid {{ $block['color'] }}">
+                                    <span class="rounded-full px-2.5 py-1 text-xs font-semibold text-[#0B1F3A]" style="background-color: {{ $block['color'] }}33; border: 1px solid {{ $block['color'] }}">
                                         Blocked
                                     </span>
                                 </div>
@@ -334,16 +329,16 @@
                                 class="grid w-full gap-3 px-4 py-3 text-left transition hover:shadow-sm sm:grid-cols-[7rem_minmax(0,1fr)_8rem]"
                                 style="background-color: {{ $event->display_color }}12; border-left: 4px solid {{ $event->display_color }};"
                             >
-                                <div class="text-sm font-semibold text-gw-primary">
+                                <div class="text-sm font-semibold text-[#0B1F3A]">
                                     {{ $event->starts_at->format('M j') }}
                                     <div class="text-xs font-medium text-slate-500">{{ $event->is_all_day ? 'All day' : $event->starts_at->format('g:i A') }}</div>
                                 </div>
                                 <div class="min-w-0">
-                                    <div class="truncate text-sm font-semibold text-gw-primary">{{ $event->title }}</div>
+                                    <div class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $event->title }}</div>
                                     <div class="mt-1 line-clamp-2 text-xs text-slate-500">{{ $event->description ?: 'No description added yet.' }}</div>
                                 </div>
                                 <div class="flex items-start justify-end">
-                                    <span class="rounded-full px-2.5 py-1 text-xs font-semibold text-gw-primary" style="background-color: {{ $event->display_color }}33; border: 1px solid {{ $event->display_color }}">
+                                    <span class="rounded-full px-2.5 py-1 text-xs font-semibold text-[#0B1F3A]" style="background-color: {{ $event->display_color }}33; border: 1px solid {{ $event->display_color }}">
                                         {{ $event->type?->name ?? 'Event' }}
                                     </span>
                                 </div>
@@ -424,7 +419,7 @@
                                         class="border-r border-[#516070]/15 bg-[#F8FAFC] px-3 py-3 text-center last:border-r-0"
                                     >
                                         <div class="text-xs font-bold uppercase text-slate-500">{{ $day->format('D') }}</div>
-                                        <div class="mt-1 text-lg font-semibold {{ $day->isToday() ? 'text-gw-accent' : 'text-gw-primary' }}">{{ $day->day }}</div>
+                                        <div class="mt-1 text-lg font-semibold {{ $day->isToday() ? 'text-[#C8A24A]' : 'text-[#0B1F3A]' }}">{{ $day->day }}</div>
                                     </button>
                                 @endforeach
                             </div>
@@ -545,13 +540,13 @@
                                             x-on:click="openDayPopup(@js($dateKey), @js($day->format('l, F j, Y')), @js($dayPopupItems))"
                                             x-on:keydown.enter.prevent="openDayPopup(@js($dateKey), @js($day->format('l, F j, Y')), @js($dayPopupItems))"
                                             x-on:keydown.space.prevent="openDayPopup(@js($dateKey), @js($day->format('l, F j, Y')), @js($dayPopupItems))"
-                                            class="group/day flex min-h-0 cursor-pointer flex-col overflow-visible border-b border-r border-[#516070]/15 bg-white p-2 last:border-r-0 transition hover:z-20 hover:border-gw-accent hover:bg-gw-accent-soft/50 hover:ring-2 hover:ring-inset hover:ring-gw-accent/70 {{ $day->month === $currentDate->month ? '' : 'bg-slate-50/70' }}"
+                                            class="group/day flex min-h-0 cursor-pointer flex-col overflow-visible border-b border-r border-[#516070]/15 bg-white p-2 last:border-r-0 transition hover:z-20 hover:border-[#C8A24A] hover:bg-[#FFF9EA]/50 hover:ring-2 hover:ring-inset hover:ring-[#C8A24A]/70 {{ $day->month === $currentDate->month ? '' : 'bg-slate-50/70' }}"
                                         >
                                             <div class="mb-2 flex shrink-0 items-center justify-between">
                                                 <button
                                                     type="button"
                                                     wire:click.stop="goToDate('{{ $day->toDateString() }}', 'day')"
-                                                    class="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-gw-accent text-gw-primary' : 'text-slate-600 group-hover/day:bg-gw-accent-soft' }}"
+                                                    class="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-[#C8A24A] text-[#0B1F3A]' : 'text-slate-600 group-hover/day:bg-[#FFF8E5]' }}"
                                                 >
                                                     {{ $day->day }}
                                                 </button>
@@ -589,7 +584,7 @@
             </div>
         </section>
 
-        <button type="button" wire:click="openCreateModal" class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gw-accent text-gw-primary shadow-lg ring-4 ring-white lg:hidden" title="Create event">
+        <button type="button" wire:click="openCreateModal" class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#C8A24A] text-[#0B1F3A] shadow-lg ring-4 ring-white lg:hidden" title="Create event">
             <svg class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" /></svg>
         </button>
 
@@ -600,36 +595,36 @@
         @if ($editingCategoryId)
             @php($editingCategory = $categories->firstWhere('id', $editingCategoryId))
             <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-                <div class="w-full max-w-md rounded-xl border border-gw-accent/50 bg-white shadow-xl" x-on:click.outside="$wire.cancelEditCategory()">
+                <div class="w-full max-w-md rounded-xl border border-[#C8A24A]/50 bg-white shadow-xl" x-on:click.outside="$wire.cancelEditCategory()">
                     <form wire:submit.prevent="updateCategory">
                         <div class="border-b border-slate-100 px-5 py-4">
                             <div class="flex items-center justify-between gap-3">
                                 <div>
-                                    <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Customize Calendar</p>
-                                    <h3 class="text-lg font-semibold text-gw-primary">{{ $editingCategory?->name ?? 'Calendar' }}</h3>
+                                    <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Customize Calendar</p>
+                                    <h3 class="text-lg font-semibold text-[#0B1F3A]">{{ $editingCategory?->name ?? 'Calendar' }}</h3>
                                 </div>
-                                <button type="button" wire:click="cancelEditCategory" class="gw-icon-btn-close" aria-label="Close customize modal">
+                                <button type="button" wire:click="cancelEditCategory" class="efg-icon-btn-close" aria-label="Close customize modal">
                                     <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" /></svg>
                                 </button>
                             </div>
                         </div>
                         <div class="space-y-4 px-5 py-5">
                             <div>
-                                <label for="edit-calendar-name" class="block text-sm font-semibold text-gw-primary">Name</label>
-                                <input id="edit-calendar-name" wire:model="editCategoryName" class="mt-2 block w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                                <label for="edit-calendar-name" class="block text-sm font-semibold text-[#0B1F3A]">Name</label>
+                                <input id="edit-calendar-name" wire:model="editCategoryName" class="mt-2 block w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                                 @error('editCategoryName') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
                             </div>
                             <div>
-                                <label for="edit-calendar-color" class="block text-sm font-semibold text-gw-primary">Color</label>
+                                <label for="edit-calendar-color" class="block text-sm font-semibold text-[#0B1F3A]">Color</label>
                                 <div class="mt-2 flex items-center gap-3">
                                     <input id="edit-calendar-color" type="color" wire:model.live="editCategoryColor" class="h-10 w-14 rounded border border-[#516070]/40 bg-white p-1">
-                                    <input wire:model="editCategoryColor" class="block w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="#84BB41">
+                                    <input wire:model="editCategoryColor" class="block w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="#C8A24A">
                                 </div>
                                 @error('editCategoryColor') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
                             </div>
                             @if ($editingCategory?->user_id)
-                                <label class="flex items-start gap-2 text-sm text-gw-primary">
-                                    <input type="checkbox" wire:model="editCategoryIsPublic" value="1" class="mt-1 rounded border-[#516070] text-gw-accent focus:ring-gw-accent">
+                                <label class="flex items-start gap-2 text-sm text-[#0B1F3A]">
+                                    <input type="checkbox" wire:model="editCategoryIsPublic" value="1" class="mt-1 rounded border-[#516070] text-[#C8A24A] focus:ring-[#C8A24A]">
                                     <span>
                                         <span class="font-semibold">Share publicly</span>
                                         <span class="mt-1 block text-xs text-slate-500">Other members can see this calendar when enabled.</span>
@@ -639,7 +634,7 @@
                         </div>
                         <div class="flex justify-end gap-3 border-t border-slate-100 px-5 py-4">
                             <button type="button" wire:click="cancelEditCategory" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-                            <button type="submit" class="rounded-lg bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary hover:bg-gw-accent-hover">Save</button>
+                            <button type="submit" class="rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] hover:bg-[#D8B75F]">Save</button>
                         </div>
                     </form>
                 </div>
@@ -647,15 +642,15 @@
         @endif
 
         <div x-show="$wire.addCategoryOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-            <div class="w-full max-w-md rounded-xl border border-gw-accent/50 bg-white shadow-xl" x-on:click.outside="$wire.closeAddCategoryModal()">
+            <div class="w-full max-w-md rounded-xl border border-[#C8A24A]/50 bg-white shadow-xl" x-on:click.outside="$wire.closeAddCategoryModal()">
                 <form wire:submit.prevent="storeCategory">
                     <div class="border-b border-slate-100 px-5 py-4">
                         <div class="flex items-center justify-between gap-3">
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">My Calendars</p>
-                                <h3 class="text-lg font-semibold text-gw-primary">Add Calendar Category</h3>
+                                <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">My Calendars</p>
+                                <h3 class="text-lg font-semibold text-[#0B1F3A]">Add Calendar Category</h3>
                             </div>
-                            <button type="button" wire:click="closeAddCategoryModal" class="gw-icon-btn-close" aria-label="Close add calendar modal">
+                            <button type="button" wire:click="closeAddCategoryModal" class="efg-icon-btn-close" aria-label="Close add calendar modal">
                                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" /></svg>
                             </button>
                         </div>
@@ -663,20 +658,20 @@
                     </div>
                     <div class="space-y-4 px-5 py-5">
                         <div>
-                            <label for="new-calendar-name" class="block text-sm font-semibold text-gw-primary">Name</label>
-                            <input id="new-calendar-name" wire:model="newCategoryName" required class="mt-2 block w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Example: Client Follow-ups">
+                            <label for="new-calendar-name" class="block text-sm font-semibold text-[#0B1F3A]">Name</label>
+                            <input id="new-calendar-name" wire:model="newCategoryName" required class="mt-2 block w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Example: Client Follow-ups">
                             @error('newCategoryName') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div>
-                            <label for="new-calendar-color" class="block text-sm font-semibold text-gw-primary">Color</label>
+                            <label for="new-calendar-color" class="block text-sm font-semibold text-[#0B1F3A]">Color</label>
                             <div class="mt-2 flex items-center gap-3">
                                 <input id="new-calendar-color" type="color" wire:model.live="newCategoryColor" class="h-10 w-14 rounded border border-[#516070]/40 bg-white p-1">
-                                <input wire:model="newCategoryColor" class="block w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="#84BB41">
+                                <input wire:model="newCategoryColor" class="block w-full rounded-lg border-[#516070]/40 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="#C8A24A">
                             </div>
                             @error('newCategoryColor') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
-                        <label class="flex items-start gap-2 text-sm text-gw-primary">
-                            <input type="checkbox" wire:model="newCategoryIsPublic" value="1" class="mt-1 rounded border-[#516070] text-gw-accent focus:ring-gw-accent">
+                        <label class="flex items-start gap-2 text-sm text-[#0B1F3A]">
+                            <input type="checkbox" wire:model="newCategoryIsPublic" value="1" class="mt-1 rounded border-[#516070] text-[#C8A24A] focus:ring-[#C8A24A]">
                             <span>
                                 <span class="font-semibold">Share publicly</span>
                                 <span class="mt-1 block text-xs text-slate-500">Let other members see this calendar category on their calendar page.</span>
@@ -685,7 +680,7 @@
                     </div>
                     <div class="flex justify-end gap-3 border-t border-slate-100 px-5 py-4">
                         <button type="button" wire:click="closeAddCategoryModal" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-                        <button type="submit" class="rounded-lg bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary hover:bg-gw-accent-hover">Create Calendar</button>
+                        <button type="submit" class="rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] hover:bg-[#D8B75F]">Create Calendar</button>
                     </div>
                 </form>
             </div>

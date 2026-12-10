@@ -5,13 +5,13 @@
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Rank advancement</p>
-                <h2 class="mt-1 text-xl font-semibold text-gw-primary">{{ $center['title'] }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Rank advancement</p>
+                <h2 class="mt-1 text-xl font-semibold text-[#0B1F3A]">{{ $center['title'] }}</h2>
                 <p class="mt-2 max-w-3xl text-sm text-slate-600">{{ $center['description'] }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button type="button" wire:click="refreshPromotionReadiness" class="inline-flex rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-[#102847]">Refresh readiness</button>
-                <a href="{{ $center['rank_advancement_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-gw-primary hover:border-gw-accent hover:bg-gw-accent-soft">Rank tracker</a>
+                <button type="button" wire:click="refreshPromotionReadiness" class="inline-flex rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#102847]">Refresh readiness</button>
+                <a href="{{ $center['rank_advancement_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:border-[#C8A24A] hover:bg-[#FFF9EA]">Rank tracker</a>
             </div>
         </div>
     </div>
@@ -34,7 +34,7 @@
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-                <p class="text-sm text-slate-600">{{ $promotion['current_rank'] ?? '—' }} → <span class="font-semibold text-gw-primary">{{ $promotion['target_rank'] ?? '—' }}</span></p>
+                <p class="text-sm text-slate-600">{{ $promotion['current_rank'] ?? '—' }} → <span class="font-semibold text-[#0B1F3A]">{{ $promotion['target_rank'] ?? '—' }}</span></p>
                 <p class="mt-1 text-xs text-slate-500">Last updated {{ $promotion['updated_at'] ?? '—' }}</p>
             </div>
             <div class="w-full max-w-md">
@@ -43,7 +43,7 @@
                     <span>{{ $promotion['readiness_percent'] ?? 0 }}%</span>
                 </div>
                 <div class="mt-2 h-3 w-full rounded-full bg-slate-200">
-                    <div class="h-3 rounded-full bg-gw-accent" style="width: {{ min(100, (int) ($promotion['readiness_percent'] ?? 0)) }}%"></div>
+                    <div class="h-3 rounded-full bg-[#C8A24A]" style="width: {{ min(100, (int) ($promotion['readiness_percent'] ?? 0)) }}%"></div>
                 </div>
             </div>
         </div>
@@ -85,7 +85,7 @@
             <ul class="divide-y divide-slate-200">
                 @foreach ($promotion['rank_requirements'] as $requirement)
                     <li class="flex items-center justify-between px-5 py-3 text-sm">
-                        <span class="text-gw-primary">{{ $requirement['title'] }}</span>
+                        <span class="text-[#0B1F3A]">{{ $requirement['title'] }}</span>
                         <span @class([
                             'rounded-full px-2 py-0.5 text-[0.65rem] font-bold uppercase',
                             'bg-emerald-100 text-emerald-800' => $requirement['status'] === 'completed',
@@ -97,18 +97,18 @@
         </div>
     @endif
 
-    <div class="rounded-xl border border-gw-accent/30 bg-gw-accent-soft p-5 shadow-sm">
-        <h3 class="text-sm font-semibold text-gw-primary">Promotion status</h3>
+    <div class="rounded-xl border border-[#C8A24A]/30 bg-[#FFF9EA] p-5 shadow-sm">
+        <h3 class="text-sm font-semibold text-[#0B1F3A]">Promotion status</h3>
         <form wire:submit="updatePromotionStatus" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
             <div class="flex-1">
                 <label class="text-xs font-semibold text-slate-600">CFM tracking status</label>
-                <select wire:model="promotionStatus" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                <select wire:model="promotionStatus" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                     @foreach ($center['statuses'] as $status)
                         <option value="{{ $status }}" @selected($promotion['status'] === $status)>{{ ucfirst($status) }}</option>
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-[#102847]">Update status</button>
+            <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#102847]">Update status</button>
         </form>
     </div>
 </div>

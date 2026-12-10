@@ -21,7 +21,7 @@
 >
     <div class="flex items-center justify-between border-b border-slate-200 bg-[#F8FAFC] px-4 py-3">
         <div>
-            <h2 class="text-lg font-semibold text-gw-primary">{{ $selectedConversation->displayNameFor(auth()->user()) }}</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">{{ $selectedConversation->displayNameFor(auth()->user()) }}</h2>
             <p class="text-xs text-slate-500">{{ ucfirst($selectedConversation->type) }} conversation</p>
         </div>
         <div class="flex items-center gap-2">
@@ -37,9 +37,9 @@
         @foreach ($messages as $message)
             @php($isMine = (int) $message->user_id === (int) auth()->id())
             <div wire:key="message-{{ $message->id }}" class="flex {{ $isMine ? 'justify-end' : 'justify-start' }}">
-                <div class="max-w-[85%] rounded-2xl px-4 py-2.5 shadow-sm {{ $isMine ? 'rounded-br-md bg-gw-primary text-white' : 'rounded-bl-md border border-slate-200 bg-white text-gw-primary' }}">
+                <div class="max-w-[85%] rounded-2xl px-4 py-2.5 shadow-sm {{ $isMine ? 'rounded-br-md bg-[#0B1F3A] text-white' : 'rounded-bl-md border border-slate-200 bg-white text-[#0B1F3A]' }}">
                     @unless ($isMine)
-                        <p class="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-gw-accent">{{ $message->sender?->name }}</p>
+                        <p class="mb-1 text-[0.65rem] font-bold uppercase tracking-wide text-[#C8A24A]">{{ $message->sender?->name }}</p>
                     @endunless
                     <p class="whitespace-pre-wrap text-sm">{{ $message->body }}</p>
                     <div class="mt-2 flex flex-wrap items-center gap-2 text-[0.65rem] {{ $isMine ? 'text-slate-300' : 'text-slate-400' }}">
@@ -101,7 +101,7 @@
                                             type="button"
                                             wire:click="reactToMessage({{ $message->id }}, @js($reaction))"
                                             @click="open = false"
-                                            class="flex h-8 w-8 items-center justify-center rounded-md text-lg transition hover:bg-gw-accent-soft"
+                                            class="flex h-8 w-8 items-center justify-center rounded-md text-lg transition hover:bg-[#FFF9EA]"
                                             title="React with {{ $reaction }}"
                                         >
                                             {{ $reaction }}
@@ -136,7 +136,7 @@
             </div>
         @else
         @if ($replyToMessageId)
-            <div class="mb-2 flex items-center justify-between rounded-md bg-gw-accent-soft px-3 py-2 text-xs text-gw-accent-dark">
+            <div class="mb-2 flex items-center justify-between rounded-md bg-[#FFF9EA] px-3 py-2 text-xs text-[#8A6A1F]">
                 <span>Replying to message #{{ $replyToMessageId }}</span>
                 <button type="button" wire:click="cancelReply" class="font-semibold">Cancel</button>
             </div>
@@ -146,14 +146,14 @@
                 wire:model.live.debounce.150ms="messageBody"
                 rows="2"
                 placeholder="Write a message... (Enter to send, Shift+Enter for new line)"
-                class="min-h-[3rem] flex-1 rounded-xl border-slate-300 text-sm focus:border-gw-accent focus:ring-gw-accent"
+                class="min-h-[3rem] flex-1 rounded-xl border-slate-300 text-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                 x-on:keydown.enter="if (! $event.shiftKey) { $event.preventDefault(); $wire.sendMessage(); }"
             ></textarea>
             <button
                 type="submit"
                 wire:loading.attr="disabled"
                 wire:target="sendMessage"
-                class="self-end rounded-xl bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary hover:bg-gw-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+                class="self-end rounded-xl bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] hover:bg-[#D8B75F] disabled:cursor-not-allowed disabled:opacity-60"
             >
                 <span wire:loading.remove wire:target="sendMessage">Send</span>
                 <span wire:loading wire:target="sendMessage">Sending...</span>
@@ -164,15 +164,15 @@
 
     @if ($showTemplates)
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-            <div class="w-full max-w-lg rounded-xl border border-gw-accent/40 bg-white shadow-xl">
+            <div class="w-full max-w-lg rounded-xl border border-[#C8A24A]/40 bg-white shadow-xl">
                 <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-                    <h3 class="text-lg font-semibold text-gw-primary">Message Templates</h3>
+                    <h3 class="text-lg font-semibold text-[#0B1F3A]">Message Templates</h3>
                     <button type="button" wire:click="$set('showTemplates', false)" class="text-slate-400">✕</button>
                 </div>
                 <div class="max-h-96 space-y-2 overflow-y-auto p-5">
                     @foreach ($templates as $template)
-                        <button type="button" wire:click="applyTemplate(@js($template->body))" class="block w-full rounded-lg border border-slate-200 px-3 py-2 text-left hover:bg-gw-accent-soft">
-                            <p class="text-sm font-semibold text-gw-primary">{{ $template->title }}</p>
+                        <button type="button" wire:click="applyTemplate(@js($template->body))" class="block w-full rounded-lg border border-slate-200 px-3 py-2 text-left hover:bg-[#FFF9EA]">
+                            <p class="text-sm font-semibold text-[#0B1F3A]">{{ $template->title }}</p>
                             <p class="mt-1 line-clamp-2 text-xs text-slate-500">{{ $template->body }}</p>
                         </button>
                     @endforeach
@@ -183,8 +183,8 @@
 
     @if ($showTaskModal)
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-            <div class="w-full max-w-md rounded-xl border border-gw-accent/40 bg-white shadow-xl p-5 space-y-4">
-                <h3 class="text-lg font-semibold text-gw-primary">Create Task from Message</h3>
+            <div class="w-full max-w-md rounded-xl border border-[#C8A24A]/40 bg-white shadow-xl p-5 space-y-4">
+                <h3 class="text-lg font-semibold text-[#0B1F3A]">Create Task from Message</h3>
                 <input type="text" wire:model="taskTitle" placeholder="Task title" class="w-full rounded-lg border-slate-300 text-sm">
                 <select wire:model="taskPriority" class="w-full rounded-lg border-slate-300 text-sm">
                     <option value="low">Low</option>
@@ -195,7 +195,7 @@
                 <input type="date" wire:model="taskDueDate" class="w-full rounded-lg border-slate-300 text-sm">
                 <div class="flex justify-end gap-2">
                     <button type="button" wire:click="$set('showTaskModal', false)" class="rounded-lg border border-slate-300 px-4 py-2 text-sm">Cancel</button>
-                    <button type="button" wire:click="createTaskFromMessage" class="rounded-lg bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary">Create Task</button>
+                    <button type="button" wire:click="createTaskFromMessage" class="rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A]">Create Task</button>
                 </div>
             </div>
         </div>

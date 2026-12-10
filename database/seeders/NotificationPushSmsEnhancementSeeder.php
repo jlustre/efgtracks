@@ -14,11 +14,7 @@ class NotificationPushSmsEnhancementSeeder extends Seeder
         $enhancements = [
             'mentor_assigned' => [
                 'channels' => ['in_app', 'email', 'push', 'sms'],
-<<<<<<< HEAD
-                'sms_body' => '{{ member_name }}, {{ mentor_name }} is now your CFM. Log into EFGTracks to connect.',
-=======
-                'sms_body' => '{{ member_name }}, {{ mentor_name }} is now your CFM. Log into GWTrack to connect.',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                'sms_body' => '{{ member_name }}, {{ mentor_name }} is now your CFM. Log into EFGTrack to connect.',
                 'push_title' => 'Mentor assigned',
                 'push_body' => '{{ mentor_name }} is now your Certified Field Mentor.',
             ],
@@ -34,11 +30,7 @@ class NotificationPushSmsEnhancementSeeder extends Seeder
             ],
             'task_overdue' => [
                 'channels' => ['in_app', 'email', 'push', 'sms'],
-<<<<<<< HEAD
-                'sms_body' => 'EFGTracks: Task overdue - {{ task_name }}. Due {{ deadline }}.',
-=======
-                'sms_body' => 'GWTrack: Task overdue - {{ task_name }}. Due {{ deadline }}.',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                'sms_body' => 'EFGTrack: Task overdue - {{ task_name }}. Due {{ deadline }}.',
                 'push_title' => 'Task overdue',
                 'push_body' => '{{ task_name }} is past due.',
             ],
@@ -55,11 +47,7 @@ class NotificationPushSmsEnhancementSeeder extends Seeder
             ],
             'cfm_assignment_pending_confirm' => [
                 'channels' => ['in_app', 'email', 'push', 'sms'],
-<<<<<<< HEAD
-                'sms_body' => 'EFGTracks: Confirm trainee assignment for {{ member_name }}.',
-=======
-                'sms_body' => 'GWTrack: Confirm trainee assignment for {{ member_name }}.',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                'sms_body' => 'EFGTrack: Confirm trainee assignment for {{ member_name }}.',
                 'push_title' => 'Confirm trainee assignment',
                 'push_body' => '{{ member_name }} was assigned to you. Please confirm.',
             ],

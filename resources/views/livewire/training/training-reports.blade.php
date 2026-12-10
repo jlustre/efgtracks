@@ -1,13 +1,13 @@
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
     <div class="border-b border-slate-200 p-4">
-        <h2 class="text-lg font-semibold text-gw-primary">Academy Analytics</h2>
+        <h2 class="text-lg font-semibold text-[#0B1F3A]">Academy Analytics</h2>
         <p class="text-sm text-slate-600">Preview metrics, export PDF summaries, or email reports to yourself.</p>
     </div>
 
     <div class="flex flex-wrap items-end gap-4 border-b border-slate-100 bg-slate-50/80 p-4">
         <div>
             <label for="training-report-period" class="text-xs font-semibold uppercase text-slate-500">Report period</label>
-            <select id="training-report-period" wire:model.live="periodType" class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select id="training-report-period" wire:model.live="periodType" class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="weekly">Last week</option>
                 <option value="monthly">Last month</option>
                 <option value="quarterly">Last quarter</option>
@@ -18,7 +18,7 @@
         @if (count($availableScopes) > 1)
             <div>
                 <label for="training-report-scope" class="text-xs font-semibold uppercase text-slate-500">Audience</label>
-                <select id="training-report-scope" wire:model.live="scope" class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                <select id="training-report-scope" wire:model.live="scope" class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                     @foreach ($availableScopes as $scopeOption)
                         <option value="{{ $scopeOption }}">{{ $scopeLabels[$scopeOption] ?? str($scopeOption)->title() }}</option>
                     @endforeach
@@ -29,7 +29,7 @@
         <a
             href="{{ route('training.reports.download', ['period' => $periodType, 'scope' => $scope]) }}"
             wire:key="training-download-{{ $periodType }}-{{ $scope }}"
-            class="inline-flex items-center rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover"
+            class="inline-flex items-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55]"
         >
             Download PDF
         </a>
@@ -38,7 +38,7 @@
             @csrf
             <input type="hidden" name="period" value="{{ $periodType }}">
             <input type="hidden" name="scope" value="{{ $scope }}">
-            <button type="submit" class="rounded-lg border border-gw-accent bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-accent-dark hover:bg-gw-accent-muted">
+            <button type="submit" class="rounded-lg border border-[#C8A24A] bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#8A6A1F] hover:bg-[#F7E8B8]">
                 Email report
             </button>
         </form>
@@ -76,7 +76,7 @@
                 @foreach ($preview['monthly_trend'] as $month)
                     <div class="flex min-w-0 flex-1 flex-col items-center gap-2">
                         <div class="flex h-28 w-full items-end justify-center">
-                            <div class="w-full max-w-8 rounded-t bg-gw-primary" style="height: {{ max(4, ($month['lessons_completed'] / $trendMax) * 100) }}%"></div>
+                            <div class="w-full max-w-8 rounded-t bg-[#0B1F3A]" style="height: {{ max(4, ($month['lessons_completed'] / $trendMax) * 100) }}%"></div>
                         </div>
                         <span class="text-[0.65rem] font-semibold text-slate-500">{{ $month['month'] }}</span>
                     </div>
@@ -89,8 +89,8 @@
             <div class="mt-4 space-y-2">
                 @forelse ($preview['top_courses'] as $course)
                     <div class="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-sm">
-                        <span class="font-medium text-gw-primary">{{ $course['title'] }}</span>
-                        <span class="font-semibold text-gw-accent-dark">{{ $course['completions'] }}</span>
+                        <span class="font-medium text-[#0B1F3A]">{{ $course['title'] }}</span>
+                        <span class="font-semibold text-[#8A6A1F]">{{ $course['completions'] }}</span>
                     </div>
                 @empty
                     <p class="text-sm text-slate-600">No course completions in this period.</p>
@@ -114,7 +114,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($preview['course_rows'] as $course)
                             <tr>
-                                <td class="px-3 py-2 font-medium text-gw-primary">{{ $course['title'] }}</td>
+                                <td class="px-3 py-2 font-medium text-[#0B1F3A]">{{ $course['title'] }}</td>
                                 <td class="px-3 py-2">{{ $course['progress_percent'] }}%</td>
                                 <td class="px-3 py-2">{{ $course['status'] }}</td>
                             </tr>
@@ -142,7 +142,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($preview['member_rows'] as $member)
                             <tr>
-                                <td class="px-3 py-2 font-medium text-gw-primary">{{ $member['name'] }}</td>
+                                <td class="px-3 py-2 font-medium text-[#0B1F3A]">{{ $member['name'] }}</td>
                                 <td class="px-3 py-2">{{ $member['lessons_completed'] }}</td>
                                 <td class="px-3 py-2">{{ $member['courses_completed'] }}</td>
                                 <td class="px-3 py-2">{{ $member['avg_progress'] }}%</td>

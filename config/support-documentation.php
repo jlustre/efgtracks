@@ -5,27 +5,10 @@ declare(strict_types=1);
 return [
     'modules' => [
         [
-<<<<<<< HEAD
-            'module' => 'EFGTracks Application',
+            'module' => 'EFGTrack Application',
             'summary' => 'Complete application overview — navigation, menus, workflows, and links to module guides.',
             'slug' => 'application',
-            'file' => 'EFGTRACKS_APPLICATION_USER_GUIDE.md',
-=======
-            'module' => 'GWTrack Welcome Orientation',
-            'title' => 'GWTrack Welcome Orientation',
-            'summary' => 'Portal purpose, dashboard, trackers, resources, communications, team visibility, and your first-week path.',
-            'slug' => 'welcome-orientation',
-            'file' => 'GWTRACK_WELCOME_ORIENTATION.md',
-            'app_route' => 'dashboard',
-            'app_label' => 'Open Dashboard',
-        ],
-        [
-            'module' => 'GWTrack Application',
-            'title' => 'GWTrack Application User Guide',
-            'summary' => 'Complete application overview — navigation, menus, workflows, and links to module guides.',
-            'slug' => 'application',
-            'file' => 'GWTRACK_APPLICATION_USER_GUIDE.md',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            'file' => 'EFGTRACK_APPLICATION_USER_GUIDE.md',
             'app_route' => 'dashboard',
             'app_label' => 'Open Dashboard',
         ],
@@ -67,7 +50,6 @@ return [
         ],
         [
             'module' => 'Goals & Performance',
-            'title' => 'Goals & Performance User Guide',
             'summary' => 'Goal planning, scorecards, coaching workflows, and performance reports.',
             'slug' => 'goals-and-performance',
             'file' => 'GOALS_AND_PERFORMANCE_USER_GUIDE.md',
@@ -76,7 +58,6 @@ return [
         ],
         [
             'module' => 'Prospects & Sales Funnel',
-            'title' => 'Prospects & Sales Funnel User Guide',
             'summary' => 'Prospect CRM, funnel board, follow-ups, and conversion tracking.',
             'slug' => 'prospect-sales-funnel',
             'file' => 'PROSPECT_SALES_FUNNEL_USER_GUIDE.md',
@@ -85,7 +66,6 @@ return [
         ],
         [
             'module' => 'FNA Management',
-            'title' => 'FNA Management User Guide',
             'summary' => 'Financial needs analysis records, client invites, and CFM review.',
             'slug' => 'fna-management',
             'file' => 'FNA_MANAGEMENT_USER_GUIDE.md',
@@ -94,7 +74,6 @@ return [
         ],
         [
             'module' => 'Training Academy',
-            'title' => 'Training Academy User Guide',
             'summary' => 'Courses, learning paths, certifications, assignments, and achievements.',
             'slug' => 'training-academy',
             'file' => 'TRAINING_ACADEMY_USER_GUIDE.md',

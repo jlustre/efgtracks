@@ -41,28 +41,28 @@ class DailyQuoteSeeder extends Seeder
           4 => 
           [
             'quote' => 'Your network is your net worth, but your service is your legacy.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 5,
           ],
           5 => 
           [
             'quote' => 'Consistency beats intensity when you are building a lasting career.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 6,
           ],
           6 => 
           [
             'quote' => 'Every conversation with a prospect is an opportunity to serve with integrity.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 7,
           ],
           7 => 
           [
             'quote' => 'Mentorship multiplies growth — invest in others and your impact compounds.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 8,
           ],
@@ -531,322 +531,322 @@ class DailyQuoteSeeder extends Seeder
           74 => 
           [
             'quote' => 'Prospecting is the heartbeat of a growing practice.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 75,
           ],
           75 => 
           [
             'quote' => 'A licensed associate with a full calendar is an unstoppable force.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 76,
           ],
           76 => 
           [
             'quote' => 'Protect families with excellence, and production will follow.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 77,
           ],
           77 => 
           [
             'quote' => 'Your pipeline is a reflection of your daily disciplines.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 78,
           ],
           78 => 
           [
             'quote' => 'Recruit with vision, train with patience, and lead with example.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 79,
           ],
           79 => 
           [
             'quote' => 'The best CFMs make their trainees feel capable before they feel comfortable.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 80,
           ],
           80 => 
           [
             'quote' => 'Follow-up is where good intentions become closed cases.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 81,
           ],
           81 => 
           [
             'quote' => 'Integrity turns a transaction into a lifelong client relationship.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 82,
           ],
           82 => 
           [
             'quote' => 'Celebrate progress, then raise the standard.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 83,
           ],
           83 => 
           [
             'quote' => 'Your morning activity sets the tone for your evening results.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 84,
           ],
           84 => 
           [
             'quote' => 'Build people, and they will build the business.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 85,
           ],
           85 => 
           [
             'quote' => 'Clarity creates confidence. Confidence creates action.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 86,
           ],
           86 => 
           [
             'quote' => 'A written goal becomes a committed target.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 87,
           ],
           87 => 
           [
             'quote' => 'When in doubt, make one more meaningful contact.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 88,
           ],
           88 => 
           [
             'quote' => 'Master the fundamentals before chasing the shortcuts.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 89,
           ],
           89 => 
           [
             'quote' => 'Service first. Sales second. Legacy always.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 90,
           ],
           90 => 
           [
             'quote' => 'Your calendar should reflect your priorities, not your interruptions.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 91,
           ],
           91 => 
           [
             'quote' => 'Ask better questions and you will uncover better opportunities.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 92,
           ],
           92 => 
           [
             'quote' => 'Momentum is built in private and revealed in public.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 93,
           ],
           93 => 
           [
             'quote' => 'Be the mentor you needed when you started.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 94,
           ],
           94 => 
           [
             'quote' => 'Today\'s unfinished follow-ups become tomorrow\'s lost opportunities.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 95,
           ],
           95 => 
           [
             'quote' => 'Great teams are built one intentional conversation at a time.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 96,
           ],
           96 => 
           [
             'quote' => 'Stay coachable longer than you stay comfortable.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 97,
           ],
           97 => 
           [
             'quote' => 'Results love consistency more than inspiration.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 98,
           ],
           98 => 
           [
             'quote' => 'Own your numbers. Own your narrative. Own your next step.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 99,
           ],
           99 => 
           [
             'quote' => 'Progress compounds when you show up prepared.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 100,
           ],
           100 => 
           [
             'quote' => 'A grateful associate attracts loyal clients and eager recruits.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 101,
           ],
           101 => 
           [
             'quote' => 'Don\'t just chase production — build a transferable system.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 102,
           ],
           102 => 
           [
             'quote' => 'The best close starts with a sincere discovery.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 103,
           ],
           103 => 
           [
             'quote' => 'Lead yourself first. Then lead your team.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 104,
           ],
           104 => 
           [
             'quote' => 'Energy without direction is noise. Direction without energy is delay.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 105,
           ],
           105 => 
           [
             'quote' => 'Finish the day better than you started it.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 106,
           ],
           106 => 
           [
             'quote' => 'Your reputation is the quietest and loudest marketing you will ever do.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 107,
           ],
           107 => 
           [
             'quote' => 'Train until the right response becomes automatic.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 108,
           ],
           108 => 
           [
             'quote' => 'Courage is contagious — so is commitment.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 109,
           ],
           109 => 
           [
             'quote' => 'Make excellence your minimum standard.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 110,
           ],
           110 => 
           [
             'quote' => 'The appointment you schedule today protects a family tomorrow.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 111,
           ],
           111 => 
           [
             'quote' => 'Growth requires discomfort. Comfort requires excuses.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 112,
           ],
           112 => 
           [
             'quote' => 'Keep score honestly and improve relentlessly.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 113,
           ],
           113 => 
           [
             'quote' => 'A strong week is just five strong days stacked together.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 114,
           ],
           114 => 
           [
             'quote' => 'Listen more than you pitch. Serve more than you sell.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 115,
           ],
           115 => 
           [
             'quote' => 'Your future team is watching how you handle today.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 116,
           ],
           116 => 
           [
             'quote' => 'Turn rejection into refinement, not retreat.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 117,
           ],
           117 => 
           [
             'quote' => 'Preparation turns nervous energy into professional presence.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 118,
           ],
           118 => 
           [
             'quote' => 'If it matters, put it on the calendar.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 119,
           ],
           119 => 
           [
             'quote' => 'Win the morning contacts and the afternoon takes care of itself.',
-            'author' => 'GW Leadership',
+            'author' => 'EFG Leadership',
             'is_active' => true,
             'sort_order' => 120,
           ],

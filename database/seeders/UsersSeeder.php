@@ -16,7 +16,7 @@ class UsersSeeder extends Seeder
     public function run(): void
     {
         $superAdmin = User::updateOrCreate(
-            ['email' => 'super-admin@gwtrack.com'],
+            ['email' => 'super-admin@efgtrack.com'],
             [
                 'name' => 'Super Admin',
                 'password' => Hash::make('Password123'),
@@ -40,7 +40,7 @@ class UsersSeeder extends Seeder
             'certified-field-mentor',
         ]);
 
-        // $teamId = DB::table('teams')->where('name', 'GW Team')->value('id');
+        // $teamId = DB::table('teams')->where('name', 'EFG Team')->value('id');
         $teamId = 1; // Assuming the team ID is 1 for the default team created by TeamSeeder
 
         if ($teamId) {
@@ -51,9 +51,9 @@ class UsersSeeder extends Seeder
             ])->save();
 
             $agencyOwner = User::updateOrCreate(
-                ['email' => 'agency-owner@gwtrack.com'],
+                ['email' => 'agency-owner@efgtrack.com'],
                 [
-                    'name' => 'Mae Tsvetkoff',
+                    'name' => 'Agency Owner',
                     'password' => Hash::make('Password123'),
                     'joined_at' => now(),
                     'sponsor_id' => $superAdmin->id,
@@ -74,7 +74,7 @@ class UsersSeeder extends Seeder
             ]);
 
             $cfmUser = User::updateOrCreate(
-                ['email' => 'cfm@gwtrack.com'],
+                ['email' => 'cfm@efgtrack.com'],
                 [
                     'name' => 'CFM User',
                     'password' => Hash::make('Password123'),

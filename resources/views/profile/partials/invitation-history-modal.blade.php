@@ -28,8 +28,8 @@
     <div class="relative z-10 mx-auto w-full max-w-lg rounded-lg bg-white shadow-xl">
         <div class="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-4">
             <div class="min-w-0">
-                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Registration Invitations</p>
-                <h3 id="invitation-history-title" class="mt-0.5 text-lg font-semibold text-gw-primary">Invitation Link Log</h3>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Registration Invitations</p>
+                <h3 id="invitation-history-title" class="mt-0.5 text-lg font-semibold text-[#0B1F3A]">Invitation Link Log</h3>
             </div>
             <button type="button" class="shrink-0 rounded-md p-1 text-slate-500 hover:bg-slate-100" x-on:click="historyOpen = false" aria-label="Close">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -62,7 +62,7 @@
                     }"
                     @class([
                         'rounded-lg border bg-slate-50 p-3',
-                        'border-gw-accent ring-2 ring-gw-accent/30' => $highlightInvitationId === $invitation->id,
+                        'border-[#C8A24A] ring-2 ring-[#C8A24A]/30' => $highlightInvitationId === $invitation->id,
                         'border-slate-200' => $highlightInvitationId !== $invitation->id,
                     ])
                     @if ($highlightInvitationId === $invitation->id)
@@ -70,7 +70,7 @@
                     @endif
                 >
                     <div class="flex items-center justify-between gap-2">
-                        <span class="truncate font-mono text-xs font-semibold text-gw-primary">{{ $invitation->code }}</span>
+                        <span class="truncate font-mono text-xs font-semibold text-[#0B1F3A]">{{ $invitation->code }}</span>
                         <span class="shrink-0 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold {{ $statusClasses[$statusKey] ?? $statusClasses['used'] }}">
                             {{ $invitation->statusLabel() }}
                         </span>
@@ -79,7 +79,7 @@
                     <dl class="mt-2.5 space-y-1.5 text-xs">
                         <div class="flex gap-2">
                             <dt class="w-16 shrink-0 font-semibold uppercase tracking-wide text-slate-500">To</dt>
-                            <dd class="min-w-0 flex-1 break-words font-medium text-gw-primary">{{ $invitation->recipientLabel() }}</dd>
+                            <dd class="min-w-0 flex-1 break-words font-medium text-[#0B1F3A]">{{ $invitation->recipientLabel() }}</dd>
                         </div>
                         <div class="flex gap-2">
                             <dt class="w-16 shrink-0 font-semibold uppercase tracking-wide text-slate-500">Expires</dt>
@@ -112,13 +112,13 @@
                         <div class="mt-2.5 flex gap-2">
                             <button
                                 type="button"
-                                class="flex-1 rounded-md bg-gw-primary px-2 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-white hover:bg-gw-primary-hover"
+                                class="flex-1 rounded-md bg-[#0B1F3A] px-2 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-white hover:bg-[#132F55]"
                                 x-on:click="navigator.clipboard.writeText(link); copied = true; setTimeout(() => copied = false, 2000)"
                                 x-text="copied ? 'Copied' : 'Copy'"
                             ></button>
 
                             @if ($emailPreview)
-                                <button type="button" class="flex-1 rounded-md bg-gw-accent px-2 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-gw-primary hover:bg-gw-accent-hover" x-on:click="mailOpen = true">
+                                <button type="button" class="flex-1 rounded-md bg-[#C8A24A] px-2 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wide text-[#0B1F3A] hover:bg-[#D5B765]" x-on:click="mailOpen = true">
                                     Mail
                                 </button>
                             @endif
@@ -158,7 +158,7 @@
                 </div>
             @empty
                 <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
-                    <p class="text-sm font-semibold text-gw-primary">No invitation links yet</p>
+                    <p class="text-sm font-semibold text-[#0B1F3A]">No invitation links yet</p>
                     <p class="mt-1 text-xs text-slate-600">Generate a link from the profile sidebar.</p>
                 </div>
             @endforelse

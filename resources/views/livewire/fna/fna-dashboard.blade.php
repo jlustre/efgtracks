@@ -26,9 +26,9 @@
     <div class="grid gap-6 xl:grid-cols-2">
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-gw-primary">Awaiting CFM Review</h2>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">Awaiting CFM Review</h2>
                 @can('review trainee fna records')
-                    <a href="{{ route('team.fna.cfm.review-queue') }}" class="text-sm font-semibold text-gw-accent-dark hover:underline">View queue</a>
+                    <a href="{{ route('team.fna.cfm.review-queue') }}" class="text-sm font-semibold text-[#8A6A1F] hover:underline">View queue</a>
                 @endcan
             </div>
             @if ($awaitingReview->isEmpty())
@@ -38,10 +38,10 @@
                     @foreach ($awaitingReview as $record)
                         <li class="flex items-center justify-between py-3">
                             <div>
-                                <a href="{{ route('team.fna.show', $record) }}" class="font-semibold text-gw-accent-dark hover:text-gw-primary">{{ $record->reference_code }}</a>
+                                <a href="{{ route('team.fna.show', $record) }}" class="font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">{{ $record->reference_code }}</a>
                                 <p class="text-sm text-slate-600">{{ $record->client_name }}</p>
                             </div>
-                            <span class="rounded-full border border-gw-accent bg-gw-accent-muted px-2.5 py-0.5 text-xs font-semibold text-gw-primary">{{ $record->statusLabel() }}</span>
+                            <span class="rounded-full border border-[#C8A24A] bg-[#FFF4CF] px-2.5 py-0.5 text-xs font-semibold text-[#0B1F3A]">{{ $record->statusLabel() }}</span>
                         </li>
                     @endforeach
                 </ul>
@@ -49,7 +49,7 @@
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-gw-primary">Revision Requested</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">Revision Requested</h2>
             @if ($revisionRequested->isEmpty())
                 <p class="mt-4 text-sm text-slate-600">No FNAs need revision.</p>
             @else
@@ -57,7 +57,7 @@
                     @foreach ($revisionRequested as $record)
                         <li class="flex items-center justify-between py-3">
                             <div>
-                                <a href="{{ route('team.fna.show', $record) }}" class="font-semibold text-gw-accent-dark hover:text-gw-primary">{{ $record->reference_code }}</a>
+                                <a href="{{ route('team.fna.show', $record) }}" class="font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">{{ $record->reference_code }}</a>
                                 <p class="text-sm text-slate-600">{{ $record->client_name }}</p>
                             </div>
                             <span class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">Revision</span>
@@ -70,14 +70,14 @@
 
     <div class="grid gap-6 xl:grid-cols-2">
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-gw-primary">Meetings This Week</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">Meetings This Week</h2>
             @if ($meetings->isEmpty())
                 <p class="mt-4 text-sm text-slate-600">No FNA meetings scheduled this week.</p>
             @else
                 <ul class="mt-4 divide-y divide-slate-100">
                     @foreach ($meetings as $meeting)
                         <li class="py-3">
-                            <p class="font-semibold text-gw-primary">{{ $meeting->title ?? 'FNA Meeting' }}</p>
+                            <p class="font-semibold text-[#0B1F3A]">{{ $meeting->title ?? 'FNA Meeting' }}</p>
                             <p class="text-sm text-slate-600">{{ \Carbon\Carbon::parse($meeting->starts_at)->format('D, M j g:i A') }}</p>
                         </li>
                     @endforeach
@@ -86,17 +86,17 @@
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-gw-primary">Status Breakdown</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">Status Breakdown</h2>
             <div class="mt-4 space-y-3">
                 @foreach ($progress['segments'] as $segment)
                     @php($width = $progressTotal > 0 ? round(($segment['count'] / $progressTotal) * 100) : 0)
                     <div>
                         <div class="mb-1 flex items-center justify-between text-sm">
-                            <span class="font-semibold text-gw-primary">{{ $segment['label'] }}</span>
+                            <span class="font-semibold text-[#0B1F3A]">{{ $segment['label'] }}</span>
                             <span class="text-slate-600">{{ $segment['count'] }}</span>
                         </div>
                         <div class="h-2.5 rounded-full bg-slate-100">
-                            <div class="h-2.5 rounded-full bg-gw-accent" style="width: {{ $width }}%"></div>
+                            <div class="h-2.5 rounded-full bg-[#C8A24A]" style="width: {{ $width }}%"></div>
                         </div>
                     </div>
                 @endforeach
@@ -105,14 +105,14 @@
     </div>
 
     @if (collect($trends)->sum('total_fnas') > 0)
-        <div class="rounded-xl border border-gw-accent/30 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-semibold text-gw-primary">12-Week Trend</h2>
+        <div class="rounded-xl border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">12-Week Trend</h2>
             <div class="mt-6 flex items-end gap-2 overflow-x-auto pb-2" style="min-height: 8rem;">
                 @foreach ($trends as $point)
                     @php($height = $trendMax > 0 ? round(($point['total_fnas'] / $trendMax) * 100) : 0)
                     <div class="flex min-w-[2.5rem] flex-col items-center gap-1">
-                        <div class="flex w-full flex-col justify-end rounded-t bg-gw-primary/10" style="height: 6rem;">
-                            <div class="w-full rounded-t bg-gw-accent" style="height: {{ max(4, $height) }}%"></div>
+                        <div class="flex w-full flex-col justify-end rounded-t bg-[#0B1F3A]/10" style="height: 6rem;">
+                            <div class="w-full rounded-t bg-[#C8A24A]" style="height: {{ max(4, $height) }}%"></div>
                         </div>
                         <span class="text-[10px] font-semibold text-slate-500">{{ $point['label'] }}</span>
                     </div>
@@ -122,8 +122,8 @@
     @endif
 
     <div class="flex flex-wrap gap-3">
-        <a href="{{ route('team.fna.create') }}" class="inline-flex items-center rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">+ New FNA</a>
-        <a href="{{ route('team.fna.index') }}" class="inline-flex items-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-slate-50">View All FNAs</a>
-        <a href="{{ route('team.fna.dime') }}" class="inline-flex items-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-slate-50">DIME Calculator</a>
+        <a href="{{ route('team.fna.create') }}" class="inline-flex items-center rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]">+ New FNA</a>
+        <a href="{{ route('team.fna.index') }}" class="inline-flex items-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-slate-50">View All FNAs</a>
+        <a href="{{ route('team.fna.dime') }}" class="inline-flex items-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-slate-50">DIME Calculator</a>
     </div>
 </div>

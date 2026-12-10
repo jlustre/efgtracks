@@ -10,14 +10,14 @@
 @php
     $bar = dashboardStatBarClasses($theme);
     $cardTheme = dashboardStatCardTheme($card['key'], $context);
-    $buttonClasses = $cardTheme['button'] ?? 'border-slate-200 bg-white/90 text-gw-primary hover:border-gw-accent hover:bg-gw-accent-soft';
+    $buttonClasses = $cardTheme['button'] ?? 'border-slate-200 bg-white/90 text-[#0B1F3A] hover:border-[#C8A24A] hover:bg-[#FFF9EA]';
 @endphp
 
 <div class="relative h-full">
     @if ($url)
         <a
             href="{{ $url }}"
-            class="block h-full rounded-lg transition hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-gw-accent"
+            class="block h-full rounded-lg transition hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A]"
         >
     @endif
 

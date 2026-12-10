@@ -1,21 +1,22 @@
 <x-app-layout>
     <div class="mx-auto max-w-7xl space-y-4">
-        <x-admin.page-hero
-            eyebrow="Administration"
-            title="Broadcast center"
-            description="Send high-priority messages to targeted audiences."
-        >
-            <x-slot:actions>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#C8A24A]">Administration</p>
+                <h1 class="mt-1 text-2xl font-semibold text-[#0B1F3A]">Broadcast center</h1>
+                <p class="text-sm text-slate-600">Send high-priority messages to targeted audiences.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
                 @can('view communication analytics')
-                    <a href="{{ route('admin.communications.index') }}" class="rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
+                    <a href="{{ route('admin.communications.index') }}" class="rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]">
                         Analytics dashboard
                     </a>
                 @endcan
-                <a href="{{ route('communications.index') }}" class="rounded-md border border-gw-accent/40 bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent/90">
+                <a href="{{ route('communications.index') }}" class="rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">
                     Back to hub
                 </a>
-            </x-slot:actions>
-        </x-admin.page-hero>
+            </div>
+        </div>
 
         @if (session('communication_admin_status'))
             <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">

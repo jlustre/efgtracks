@@ -16,11 +16,7 @@
 | Avg course progress | {{ $report['summary']['avg_course_progress'] }}% |
 | Overdue assignments | {{ $report['summary']['assignments_overdue'] }} |
 
-<<<<<<< HEAD
-Open the full interactive report in EFGTracks Academy for charts and learner breakdowns.
-=======
-Open the full interactive report in GWTrack Academy for charts and learner breakdowns.
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+Open the full interactive report in EFGTrack Academy for charts and learner breakdowns.
 
 <x-mail::button :url="route('training.reports.index')">
 View Training Reports

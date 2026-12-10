@@ -6,13 +6,13 @@
 
     $notificationTone = function (?string $category): string {
         return match (strtolower((string) $category)) {
-            'mentorship', 'mentor assignment' => 'bg-gw-accent',
+            'mentorship', 'mentor assignment' => 'bg-[#C8A24A]',
             'training' => 'bg-emerald-500',
             'licensing' => 'bg-red-500',
             'event', 'events' => 'bg-sky-500',
             'rank advancement' => 'bg-purple-500',
             'announcement', 'announcements' => 'bg-orange-500',
-            default => 'bg-gw-primary',
+            default => 'bg-[#0B1F3A]',
         };
     };
 
@@ -26,7 +26,7 @@
 <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h2 class="text-lg font-semibold text-gw-primary">Notifications</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">Notifications</h2>
             @if ($dashboardUnreadNotificationCount > 0)
                 <p class="mt-1 text-xs font-medium text-slate-500">{{ $dashboardUnreadNotificationCount }} unread update{{ $dashboardUnreadNotificationCount === 1 ? '' : 's' }}</p>
             @else
@@ -40,7 +40,7 @@
                     @csrf
                     <button
                         type="submit"
-                        class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-gw-accent hover:bg-gw-accent-soft hover:text-gw-primary"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-[#C8A24A] hover:bg-[#FFF9EA] hover:text-[#0B1F3A]"
                     >
                         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.32a1 1 0 0 1-1.42.002L3.29 9.776a1 1 0 1 1 1.334-1.49l4.04 3.617 6.62-6.688a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd" />
@@ -52,7 +52,7 @@
 
             <a
                 href="{{ route('notifications.index') }}"
-                class="inline-flex items-center gap-1.5 rounded-full border border-gw-accent/50 bg-gw-accent-soft px-3 py-1 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-muted"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#F7E8B8]"
             >
                 View All
                 <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -87,13 +87,13 @@
             />
         @empty
             <div class="rounded-md border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
-                <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-gw-primary/5 text-gw-primary">
+                <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1F3A]/5 text-[#0B1F3A]">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
                         <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                     </svg>
                 </div>
-                <p class="mt-3 text-sm font-semibold text-gw-primary">No notifications yet</p>
+                <p class="mt-3 text-sm font-semibold text-[#0B1F3A]">No notifications yet</p>
                 <p class="mt-1 text-xs text-slate-500">Mentorship, training, licensing, and team alerts will appear here.</p>
             </div>
         @endforelse

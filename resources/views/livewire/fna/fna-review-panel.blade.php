@@ -1,5 +1,5 @@
 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-    <h2 class="text-lg font-semibold text-gw-primary">CFM Review</h2>
+    <h2 class="text-lg font-semibold text-[#0B1F3A]">CFM Review</h2>
 
     @if ($feedbackMessage)
         <div class="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ $feedbackMessage }}</div>
@@ -43,8 +43,8 @@
         @endif
     @else
         @if ($fna->cfm_feedback_summary)
-            <div class="mt-4 rounded-lg border border-gw-accent/40 bg-gw-accent-soft px-4 py-3 text-sm">
-                <p class="font-semibold text-gw-primary">CFM Feedback</p>
+            <div class="mt-4 rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA] px-4 py-3 text-sm">
+                <p class="font-semibold text-[#0B1F3A]">CFM Feedback</p>
                 <p class="mt-1 text-slate-700">{{ $fna->cfm_feedback_summary }}</p>
             </div>
         @endif

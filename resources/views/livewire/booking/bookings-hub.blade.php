@@ -1,12 +1,12 @@
 <div class="space-y-5">
-    <section class="rounded-xl border border-[#516070] bg-gradient-to-r from-[#07101F] via-gw-primary to-[#111827] p-5 text-white shadow-sm">
-        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">CFM Mentor Scheduling</p>
+    <section class="rounded-xl border border-[#516070] bg-gradient-to-r from-[#07101F] via-[#0B1F3A] to-[#111827] p-5 text-white shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">CFM Mentor Scheduling</p>
         <div class="mt-2 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div>
                 <h1 class="text-2xl font-semibold">{{ $panel['title'] }}</h1>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-slate-200">{{ $panel['subtitle'] }}</p>
             </div>
-            <a href="{{ route('calendar.index') }}" class="inline-flex items-center justify-center rounded-md border border-gw-accent bg-gw-accent-soft px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-muted">
+            <a href="{{ route('calendar.index') }}" class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#F7E8B8]">
                 Open Calendar
             </a>
         </div>
@@ -20,8 +20,8 @@
                 wire:key="booking-tab-{{ $navTab['key'] }}"
                 @class([
                     'whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition',
-                    'bg-gw-accent text-gw-primary' => $tab === $navTab['key'],
-                    'text-slate-600 hover:bg-gw-accent-soft hover:text-gw-primary' => $tab !== $navTab['key'],
+                    'bg-[#C8A24A] text-[#0B1F3A]' => $tab === $navTab['key'],
+                    'text-slate-600 hover:bg-[#FFF8E5] hover:text-[#0B1F3A]' => $tab !== $navTab['key'],
                 ])
                 @if ($tab === $navTab['key']) aria-current="page" @endif
             >

@@ -1,11 +1,11 @@
 <div class="space-y-6">
     <section
-        class="overflow-hidden rounded-xl border border-gw-accent/30 bg-gradient-to-br from-gw-primary via-gw-primary-hover to-gw-primary px-6 py-6 text-white shadow-lg"
-        style="background-color: #2D3E50;"
+        class="overflow-hidden rounded-xl border border-[#C8A24A]/30 bg-gradient-to-br from-[#0B1F3A] via-[#132F55] to-[#0B1F3A] px-6 py-6 text-white shadow-lg"
+        style="background-color: #0B1F3A;"
     >
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">CRM Funnel System</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">CRM Funnel System</p>
                 <h1 class="mt-2 text-2xl font-semibold text-white">Pipelines &amp; Stages</h1>
                 <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
                     Compare funnel stages side by side. Each column is one pipeline — pick another pipeline in any column to change the comparison.
@@ -23,7 +23,7 @@
                 @can('manage crm funnels')
                     <a
                         href="{{ route('admin.crm.pipelines') }}"
-                        class="rounded-md border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover"
+                        class="rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
                     >
                         Manage pipelines
                     </a>
@@ -34,7 +34,7 @@
 
     @if ($pipelines->isEmpty())
         <div class="rounded-lg border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
-            <h2 class="text-lg font-semibold text-gw-primary">No active pipelines</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">No active pipelines</h2>
             <p class="mt-2 text-sm text-slate-600">Activate or create pipelines before comparing stages.</p>
         </div>
     @else
@@ -46,7 +46,7 @@
                 @php
                     $pipeline = $column['pipeline'];
                     $stages = $column['stages'];
-                    $accent = $pipeline?->color ?: '#2D3E50';
+                    $accent = $pipeline?->color ?: '#0B1F3A';
                 @endphp
                 <section
                     wire:key="compare-col-{{ $index }}-{{ $column['pipeline_id'] ?? 'empty' }}"
@@ -59,7 +59,7 @@
                                     Column {{ $index + 1 }} pipeline
                                 </label>
                                 <select
-                                    class="mt-1 w-full rounded-md border-slate-300 text-sm font-semibold text-gw-primary shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                    class="mt-1 w-full rounded-md border-slate-300 text-sm font-semibold text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                                     wire:model.live="columnPipelineIds.{{ $index }}"
                                 >
                                     <option value="">Select pipeline…</option>
@@ -86,7 +86,7 @@
                             <div class="mt-3 flex items-center gap-2">
                                 <span class="h-2.5 w-2.5 rounded-full" style="background: {{ $accent }}"></span>
                                 <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-gw-primary">{{ $pipeline->name }}</p>
+                                    <p class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $pipeline->name }}</p>
                                     <p class="text-[11px] text-slate-500">{{ $stages->count() }} stages</p>
                                 </div>
                             </div>
@@ -97,9 +97,9 @@
                         @forelse ($stages as $stage)
                             <div
                                 @class([
-                                    'gw-checklist-item relative z-0 flex items-start gap-3 !px-4 !py-3 hover:z-40 focus-within:z-40',
-                                    'gw-checklist-item--odd' => $loop->odd,
-                                    'gw-checklist-item--even' => $loop->even,
+                                    'efg-checklist-item relative z-0 flex items-start gap-3 !px-4 !py-3 hover:z-40 focus-within:z-40',
+                                    'efg-checklist-item--odd' => $loop->odd,
+                                    'efg-checklist-item--even' => $loop->even,
                                 ])
                             >
                                 <span
@@ -110,7 +110,7 @@
                                 </span>
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-start gap-2">
-                                        <p class="min-w-0 flex-1 text-sm font-semibold text-gw-primary">{{ $stage->name }}</p>
+                                        <p class="min-w-0 flex-1 text-sm font-semibold text-[#0B1F3A]">{{ $stage->name }}</p>
                                         <x-checklist-description-help
                                             class="mt-0.5"
                                             :text="$stage->helpDescription($pipeline)"
@@ -141,9 +141,9 @@
                             @for ($pad = $stages->count(); $pad < $maxStageRows; $pad++)
                                 <div
                                     @class([
-                                        'gw-checklist-item !px-4 !py-3 text-sm text-slate-300',
-                                        'gw-checklist-item--odd' => $pad % 2 === 0,
-                                        'gw-checklist-item--even' => $pad % 2 === 1,
+                                        'efg-checklist-item !px-4 !py-3 text-sm text-slate-300',
+                                        'efg-checklist-item--odd' => $pad % 2 === 0,
+                                        'efg-checklist-item--even' => $pad % 2 === 1,
                                     ])
                                 >
                                     —

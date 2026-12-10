@@ -9,13 +9,13 @@
         aria-labelledby="assign-task-modal-title"
         @if (! $show) aria-hidden="true" @endif
     >
-        <div class="absolute inset-0 bg-gw-primary/60" wire:click="close"></div>
+        <div class="absolute inset-0 bg-[#0B1F3A]/60" wire:click="close"></div>
 
-        <div class="relative z-10 flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-gw-accent/40 bg-white shadow-xl">
-            <div class="border-b border-slate-200 bg-gw-primary px-6 py-4 text-white">
+        <div class="relative z-10 flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[#C8A24A]/40 bg-white shadow-xl">
+            <div class="border-b border-slate-200 bg-[#0B1F3A] px-6 py-4 text-white">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Task Assignment</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Task Assignment</p>
                         <h3 id="assign-task-modal-title" class="mt-1 text-lg font-semibold">Assign a task</h3>
                         <p class="mt-1 text-sm text-slate-300">Choose a team member, task template, and due date.</p>
                     </div>
@@ -30,7 +30,7 @@
                         x-data
                         x-on:click.outside="$wire.set('assigneePickerOpen', false)"
                     >
-                        <label for="assign-task-assignee" class="text-sm font-semibold text-gw-primary">Assign to</label>
+                        <label for="assign-task-assignee" class="text-sm font-semibold text-[#0B1F3A]">Assign to</label>
                         <input
                             id="assign-task-assignee"
                             type="search"
@@ -38,7 +38,7 @@
                             wire:focus="openAssigneePicker"
                             autocomplete="off"
                             placeholder="Search by name or email (min. 3 characters)"
-                            class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                            class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                         >
                         @if (strlen(trim($assigneeSearch)) > 0 && strlen(trim($assigneeSearch)) < 3)
                             <p class="mt-1 text-xs text-slate-500">Type at least 3 characters to search members.</p>
@@ -54,7 +54,7 @@
                                             <button
                                                 type="button"
                                                 wire:click="selectAssignee({{ $assignee->id }})"
-                                                class="flex w-full flex-col px-3 py-2 text-left text-sm text-gw-primary hover:bg-gw-accent-soft"
+                                                class="flex w-full flex-col px-3 py-2 text-left text-sm text-[#0B1F3A] hover:bg-[#FFF9EA]"
                                             >
                                                 <span class="font-semibold">{{ $assignee->name }}</span>
                                                 <span class="text-xs text-slate-500">{{ $assignee->email }}</span>
@@ -73,11 +73,11 @@
 
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="assign-task-category" class="text-sm font-semibold text-gw-primary">Category</label>
+                            <label for="assign-task-category" class="text-sm font-semibold text-[#0B1F3A]">Category</label>
                             <select
                                 id="assign-task-category"
                                 wire:model.live="taskCategorySelection"
-                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                             >
                                 <option value="">Select category</option>
                                 @foreach ($categories as $category)
@@ -90,7 +90,7 @@
                                     type="text"
                                     wire:model="newCategoryName"
                                     placeholder="New category name"
-                                    class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                    class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                                 >
                             @endif
                             @error('taskCategorySelection') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
@@ -98,12 +98,12 @@
                         </div>
 
                         <div>
-                            <label for="assign-task-template" class="text-sm font-semibold text-gw-primary">Task template</label>
+                            <label for="assign-task-template" class="text-sm font-semibold text-[#0B1F3A]">Task template</label>
                             <select
                                 id="assign-task-template"
                                 wire:model.live="taskTemplateSelection"
                                 @disabled(! $taskCategorySelection)
-                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent disabled:cursor-not-allowed disabled:bg-slate-100"
+                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A] disabled:cursor-not-allowed disabled:bg-slate-100"
                             >
                                 <option value="">{{ $taskCategorySelection ? 'Select task template' : 'Select a category first' }}</option>
                                 @foreach ($libraryTasks as $libraryTask)
@@ -116,7 +116,7 @@
                                     type="text"
                                     wire:model="newTaskTemplateTitle"
                                     placeholder="New task title"
-                                    class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                    class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                                 >
                             @endif
                             @error('taskTemplateSelection') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
@@ -133,11 +133,11 @@
 
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="assign-task-priority" class="text-sm font-semibold text-gw-primary">Priority</label>
+                            <label for="assign-task-priority" class="text-sm font-semibold text-[#0B1F3A]">Priority</label>
                             <select
                                 id="assign-task-priority"
                                 wire:model="priority"
-                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                             >
                                 @foreach ($priorities as $value => $label)
                                     <option value="{{ $value }}">{{ $label }}</option>
@@ -147,11 +147,11 @@
                         </div>
 
                         <div>
-                            <label for="assign-task-status" class="text-sm font-semibold text-gw-primary">Status</label>
+                            <label for="assign-task-status" class="text-sm font-semibold text-[#0B1F3A]">Status</label>
                             <select
                                 id="assign-task-status"
                                 wire:model="status"
-                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                             >
                                 @foreach ($statuses as $value => $label)
                                     <option value="{{ $value }}">{{ $label }}</option>
@@ -163,12 +163,12 @@
 
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="assign-task-due-date" class="text-sm font-semibold text-gw-primary">Due date</label>
+                            <label for="assign-task-due-date" class="text-sm font-semibold text-[#0B1F3A]">Due date</label>
                             <input
                                 id="assign-task-due-date"
                                 type="date"
                                 wire:model="dueDate"
-                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                             >
                             @error('dueDate') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
@@ -178,7 +178,7 @@
                             x-data
                             x-on:click.outside="$wire.set('relatedPersonPickerOpen', false)"
                         >
-                            <label for="assign-task-related-person" class="text-sm font-semibold text-gw-primary">Related person</label>
+                            <label for="assign-task-related-person" class="text-sm font-semibold text-[#0B1F3A]">Related person</label>
                             <input
                                 id="assign-task-related-person"
                                 type="search"
@@ -186,7 +186,7 @@
                                 wire:focus="openRelatedPersonPicker"
                                 autocomplete="off"
                                 placeholder="Search prospect, client, or member"
-                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                             >
                             @if ($relatedPersonPickerOpen && strlen(trim($relatedPersonSearch)) >= 3)
                                 @if ($relatedPersonOptions->isNotEmpty())
@@ -199,7 +199,7 @@
                                                 <button
                                                     type="button"
                                                     wire:click="selectRelatedPerson(@js($person->label))"
-                                                    class="flex w-full flex-col px-3 py-2 text-left text-sm text-gw-primary hover:bg-gw-accent-soft"
+                                                    class="flex w-full flex-col px-3 py-2 text-left text-sm text-[#0B1F3A] hover:bg-[#FFF9EA]"
                                                 >
                                                     <span class="font-semibold">{{ $person->label }}</span>
                                                     <span class="text-xs text-slate-500">{{ $person->subtitle }}@if ($person->meta) · {{ $person->meta }}@endif</span>
@@ -218,11 +218,11 @@
                     </div>
 
                     <div>
-                        <label for="assign-task-related-module" class="text-sm font-semibold text-gw-primary">Related module</label>
+                        <label for="assign-task-related-module" class="text-sm font-semibold text-[#0B1F3A]">Related module</label>
                         <select
                             id="assign-task-related-module"
                             wire:model.live="relatedModuleSelection"
-                            class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                            class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                         >
                             <option value="">Select module</option>
                             @foreach ($relatedModules as $module)
@@ -235,7 +235,7 @@
                                 type="text"
                                 wire:model="relatedModuleOther"
                                 placeholder="Custom module name"
-                                class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                class="mt-2 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                             >
                         @endif
                         @error('relatedModuleSelection') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
@@ -243,13 +243,13 @@
                     </div>
 
                     <div>
-                        <label for="assign-task-notes" class="text-sm font-semibold text-gw-primary">Additional notes</label>
+                        <label for="assign-task-notes" class="text-sm font-semibold text-[#0B1F3A]">Additional notes</label>
                         <textarea
                             id="assign-task-notes"
                             wire:model="additionalNotes"
                             rows="4"
                             placeholder="Optional context or instructions for the assignee"
-                            class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                            class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                         ></textarea>
                         @error('additionalNotes') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
@@ -267,7 +267,7 @@
                         </button>
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-2 rounded-lg bg-gw-accent px-4 py-2 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-hover"
+                            class="inline-flex items-center gap-2 rounded-lg bg-[#C8A24A] px-4 py-2 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
                             wire:loading.attr="disabled"
                         >
                             <span wire:loading.remove wire:target="assign">Assign task</span>

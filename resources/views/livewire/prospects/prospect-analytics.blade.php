@@ -1,14 +1,14 @@
 <div class="space-y-6">
-    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-gw-accent-soft shadow-sm">
-        <div class="flex flex-col gap-4 bg-gw-primary px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
+    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
+        <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Prospect Management</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
                 <h1 class="mt-2 text-2xl font-semibold">Analytics &amp; Goals</h1>
                 <p class="mt-2 text-sm text-slate-200">Pipeline conversion, activity trends, lead sources, and period goals.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
-                <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">Sales Pipeline</a>
+                <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Sales Pipeline</a>
             </div>
         </div>
 
@@ -33,10 +33,10 @@
     </div>
 
     @if ($teamAggregates['visible'] ?? false)
-        <div class="rounded-lg border border-gw-primary/20 bg-gradient-to-br from-gw-primary via-[#102A4C] to-gw-primary p-6 text-white shadow-sm">
+        <div class="rounded-lg border border-[#0B1F3A]/20 bg-gradient-to-br from-[#0B1F3A] via-[#102A4C] to-[#0B1F3A] p-6 text-white shadow-sm">
             <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Team Aggregates</p>
+                    <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Team Aggregates</p>
                     <h2 class="mt-1 text-lg font-semibold">Downline performance (no PII)</h2>
                     <p class="mt-1 text-sm text-slate-300">{{ $teamAggregates['member_count'] }} team members in scope</p>
                 </div>
@@ -58,11 +58,11 @@
         </div>
     @endif
 
-    <div class="rounded-lg border border-gw-accent/30 bg-white p-6 shadow-sm">
+    <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
         <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div>
-                <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Phase 5 Reporting</p>
-                <h2 class="mt-1 text-lg font-semibold text-gw-primary">CRM Performance Reports</h2>
+                <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Phase 5 Reporting</p>
+                <h2 class="mt-1 text-lg font-semibold text-[#0B1F3A]">CRM Performance Reports</h2>
                 <p class="mt-1 text-sm text-slate-600">Appointment outcomes, follow-up SLA, source conversion, and team rollups.</p>
             </div>
         </div>
@@ -77,7 +77,7 @@
             ] as $metric)
                 <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
                     <p class="text-xs font-bold uppercase tracking-wide text-slate-500">{{ $metric['label'] }}</p>
-                    <p class="mt-2 text-2xl font-semibold text-gw-primary">{{ $metric['value'] }}</p>
+                    <p class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $metric['value'] }}</p>
                     <p class="mt-1 text-xs text-slate-500">{{ $metric['detail'] }}</p>
                 </div>
             @endforeach
@@ -86,7 +86,7 @@
         <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_1fr_1.1fr]">
             @php($sla = $performanceReport['follow_up_sla'])
             <div class="rounded-lg border border-slate-200 p-4">
-                <h3 class="text-sm font-semibold text-gw-primary">Follow-Up SLA</h3>
+                <h3 class="text-sm font-semibold text-[#0B1F3A]">Follow-Up SLA</h3>
                 <div class="mt-4 space-y-3">
                     @foreach ([
                         ['label' => 'On time', 'value' => $sla['on_time'], 'bar' => $sla['on_time_rate'], 'color' => 'bg-emerald-500'],
@@ -108,15 +108,15 @@
             </div>
 
             <div class="rounded-lg border border-slate-200 p-4">
-                <h3 class="text-sm font-semibold text-gw-primary">Lead Source Conversion</h3>
+                <h3 class="text-sm font-semibold text-[#0B1F3A]">Lead Source Conversion</h3>
                 <div class="mt-4 space-y-3">
                     @forelse ($performanceReport['source_conversion'] as $source)
                         <div class="flex items-center justify-between gap-3 text-sm">
                             <div class="min-w-0">
-                                <p class="truncate font-semibold text-gw-primary">{{ $source['source'] }}</p>
+                                <p class="truncate font-semibold text-[#0B1F3A]">{{ $source['source'] }}</p>
                                 <p class="text-xs text-slate-500">{{ $source['converted'] }} of {{ $source['prospects'] }} converted</p>
                             </div>
-                            <span class="rounded-full bg-gw-accent-muted px-2 py-1 text-xs font-bold text-gw-accent-dark">{{ $source['conversion_rate'] }}%</span>
+                            <span class="rounded-full bg-[#FFF4CF] px-2 py-1 text-xs font-bold text-[#8A6A1F]">{{ $source['conversion_rate'] }}%</span>
                         </div>
                     @empty
                         <p class="text-sm text-slate-500">No source conversion data yet.</p>
@@ -125,7 +125,7 @@
             </div>
 
             <div class="rounded-lg border border-slate-200 p-4">
-                <h3 class="text-sm font-semibold text-gw-primary">Agent / Team Rollup</h3>
+                <h3 class="text-sm font-semibold text-[#0B1F3A]">Agent / Team Rollup</h3>
                 <div class="mt-4 overflow-x-auto">
                     <table class="min-w-full text-left text-xs">
                         <thead class="text-slate-500">
@@ -139,7 +139,7 @@
                         <tbody class="divide-y divide-slate-100">
                             @foreach ($performanceReport['team_rollup'] as $member)
                                 <tr>
-                                    <td class="py-2 pr-3 font-medium text-gw-primary">{{ $member['name'] }}</td>
+                                    <td class="py-2 pr-3 font-medium text-[#0B1F3A]">{{ $member['name'] }}</td>
                                     <td class="py-2 text-right text-slate-600">{{ $member['prospects'] }}</td>
                                     <td class="py-2 text-right text-slate-600">{{ $member['appointments'] }}</td>
                                     <td class="py-2 text-right text-slate-600">{{ $member['conversions'] }}</td>
@@ -154,13 +154,13 @@
 
     <div class="grid gap-6 xl:grid-cols-[1fr_22rem]">
         <div class="space-y-6">
-            <div class="rounded-lg border border-gw-accent/30 bg-white p-6 shadow-sm">
+            <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h2 class="text-lg font-semibold text-gw-primary">Funnel Conversion</h2>
+                        <h2 class="text-lg font-semibold text-[#0B1F3A]">Funnel Conversion</h2>
                         <p class="mt-1 text-sm text-slate-600">Stage counts and drop-off between stages.</p>
                     </div>
-                    <select wire:model.live="funnelFilter" class="rounded-lg border-slate-300 text-sm font-semibold text-gw-primary">
+                    <select wire:model.live="funnelFilter" class="rounded-lg border-slate-300 text-sm font-semibold text-[#0B1F3A]">
                         <option value="insurance">Insurance Funnel</option>
                         <option value="recruiting">Recruiting Funnel</option>
                     </select>
@@ -170,11 +170,11 @@
                         @php($width = $funnelConversion['max_count'] > 0 ? round(($stage['count'] / $funnelConversion['max_count']) * 100) : 0)
                         <div>
                             <div class="mb-1 flex items-center justify-between text-sm">
-                                <span class="font-semibold text-gw-primary">{{ $stage['name'] }}</span>
+                                <span class="font-semibold text-[#0B1F3A]">{{ $stage['name'] }}</span>
                                 <span class="text-slate-600">{{ $stage['count'] }} @if($stage['drop_off'] > 0)<span class="text-red-600">(-{{ $stage['drop_off'] }}%)</span>@endif</span>
                             </div>
                             <div class="h-3 rounded-full bg-slate-100">
-                                <div class="h-3 rounded-full bg-gw-accent" style="width: {{ max(2, $width) }}%"></div>
+                                <div class="h-3 rounded-full bg-[#C8A24A]" style="width: {{ max(2, $width) }}%"></div>
                             </div>
                         </div>
                     @empty
@@ -184,19 +184,19 @@
             </div>
 
             <div class="grid gap-6 lg:grid-cols-2">
-                <div class="rounded-lg border border-gw-accent/30 bg-white p-6 shadow-sm">
-                    <h2 class="text-lg font-semibold text-gw-primary">Lead Sources</h2>
+                <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
+                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Lead Sources</h2>
                     <p class="mt-1 text-sm text-slate-600">Prospects by acquisition source.</p>
                     <div class="mt-5 space-y-3">
                         @forelse ($leadSources as $source)
                             @php($width = $sourceMax > 0 ? round(($source['count'] / $sourceMax) * 100) : 0)
                             <div>
                                 <div class="mb-1 flex justify-between text-sm">
-                                    <span class="font-medium text-gw-primary">{{ $source['source'] }}</span>
+                                    <span class="font-medium text-[#0B1F3A]">{{ $source['source'] }}</span>
                                     <span class="text-slate-600">{{ $source['count'] }}</span>
                                 </div>
                                 <div class="h-2.5 rounded-full bg-slate-100">
-                                    <div class="h-2.5 rounded-full bg-gw-primary" style="width: {{ max(2, $width) }}%"></div>
+                                    <div class="h-2.5 rounded-full bg-[#0B1F3A]" style="width: {{ max(2, $width) }}%"></div>
                                 </div>
                             </div>
                         @empty
@@ -205,16 +205,16 @@
                     </div>
                 </div>
 
-                <div class="rounded-lg border border-gw-accent/30 bg-white p-6 shadow-sm">
-                    <h2 class="text-lg font-semibold text-gw-primary">Monthly Activity</h2>
+                <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
+                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Monthly Activity</h2>
                     <p class="mt-1 text-sm text-slate-600">Communications, activities, and appointments.</p>
                     <div class="mt-5 flex items-end gap-2" style="min-height: 10rem;">
                         @foreach ($activityTrend as $month)
                             @php($height = $activityMax > 0 ? round(($month['total'] / $activityMax) * 100) : 0)
                             <div class="flex min-w-0 flex-1 flex-col items-center gap-1">
-                                <span class="text-[0.65rem] font-semibold text-gw-primary">{{ $month['total'] }}</span>
+                                <span class="text-[0.65rem] font-semibold text-[#0B1F3A]">{{ $month['total'] }}</span>
                                 <div class="flex w-full flex-col justify-end rounded-t bg-slate-100" style="height: 7rem;">
-                                    <div class="w-full rounded-t bg-gw-accent" style="height: {{ max(4, $height) }}%"></div>
+                                    <div class="w-full rounded-t bg-[#C8A24A]" style="height: {{ max(4, $height) }}%"></div>
                                 </div>
                                 <span class="truncate text-[0.6rem] text-slate-500">{{ $month['label'] }}</span>
                             </div>
@@ -224,45 +224,45 @@
             </div>
 
             <div class="grid gap-6 lg:grid-cols-2">
-                <div class="rounded-lg border border-gw-accent/30 bg-white p-6 shadow-sm">
-                    <h2 class="text-lg font-semibold text-gw-primary">Prospect Growth</h2>
+                <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
+                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Prospect Growth</h2>
                     <p class="mt-1 text-sm text-slate-600">Cumulative new prospects over six months.</p>
                     <div class="mt-5 space-y-3">
                         @foreach ($prospectGrowth as $month)
                             @php($width = $growthMax > 0 ? round(($month['cumulative'] / $growthMax) * 100) : 0)
                             <div>
                                 <div class="mb-1 flex justify-between text-sm">
-                                    <span class="font-medium text-gw-primary">{{ $month['label'] }}</span>
+                                    <span class="font-medium text-[#0B1F3A]">{{ $month['label'] }}</span>
                                     <span class="text-slate-600">+{{ $month['new_count'] }} ({{ $month['cumulative'] }} total)</span>
                                 </div>
                                 <div class="h-2.5 rounded-full bg-slate-100">
-                                    <div class="h-2.5 rounded-full bg-gw-accent-dark" style="width: {{ max(2, $width) }}%"></div>
+                                    <div class="h-2.5 rounded-full bg-[#8A6A1F]" style="width: {{ max(2, $width) }}%"></div>
                                 </div>
                             </div>
                         @endforeach
                     </div>
                 </div>
 
-                <div class="rounded-lg border border-gw-accent/30 bg-white p-6 shadow-sm">
-                    <h2 class="text-lg font-semibold text-gw-primary">Dual Pipeline</h2>
+                <div class="rounded-lg border border-[#C8A24A]/30 bg-white p-6 shadow-sm">
+                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Dual Pipeline</h2>
                     <p class="mt-1 text-sm text-slate-600">Insurance vs recruiting by stage.</p>
                     <div class="mt-5 grid gap-6 md:grid-cols-2">
                         @foreach (['insurance' => 'Insurance', 'recruiting' => 'Recruiting'] as $key => $label)
                             <div>
-                                <p class="mb-3 text-xs font-bold uppercase tracking-wide text-gw-accent">{{ $label }}</p>
+                                <p class="mb-3 text-xs font-bold uppercase tracking-wide text-[#C8A24A]">{{ $label }}</p>
                                 <div class="space-y-2">
                                     @foreach (collect($dualPipeline[$key])->take(6) as $stage)
                                         @php($width = $dualPipeline['max_count'] > 0 ? round(($stage['count'] / $dualPipeline['max_count']) * 100) : 0)
                                         <div>
                                             <div class="mb-0.5 flex justify-between text-xs">
-                                                <span class="truncate pr-2 text-gw-primary">{{ $stage['stage'] }}</span>
+                                                <span class="truncate pr-2 text-[#0B1F3A]">{{ $stage['stage'] }}</span>
                                                 <span class="text-slate-500">{{ $stage['count'] }}</span>
                                             </div>
                                             <div class="h-2 rounded-full bg-slate-100">
                                                 <div @class([
                                                     'h-2 rounded-full',
-                                                    'bg-gw-accent' => $key === 'insurance',
-                                                    'bg-gw-primary' => $key === 'recruiting',
+                                                    'bg-[#C8A24A]' => $key === 'insurance',
+                                                    'bg-[#0B1F3A]' => $key === 'recruiting',
                                                 ]) style="width: {{ max(2, $width) }}%"></div>
                                             </div>
                                         </div>

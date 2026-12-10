@@ -15,11 +15,7 @@ return [
         'tasks' => [
             'associate_initiated' => [
                 'title' => 'Follow up on registration: {prospect}',
-<<<<<<< HEAD
-                'description' => 'Confirm your recruit received the invitation and completes EFGTracks registration.',
-=======
-                'description' => 'Confirm your recruit received the invitation and completes GWTrack registration.',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                'description' => 'Confirm your recruit received the invitation and completes EFGTrack registration.',
                 'priority' => 'high',
                 'offset_days' => 2,
             ],

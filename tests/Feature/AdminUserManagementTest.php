@@ -38,9 +38,9 @@ class AdminUserManagementTest extends TestCase
             'best_contact_time' => 'Morning (8am – 12pm)',
             'bio' => 'Focused on recruiting and mentorship.',
             'license_number' => 'LIC-12345',
-            'gw_associate_id' => 'GW-ADMIN-001',
-            'gw_invite_link' => 'https://greatwayfinancial.com/invite/admin-test',
-            'is_gw_active_associate' => '1',
+            'efg_associate_id' => 'EFG-ADMIN-001',
+            'efg_invite_link' => 'https://experiorfinancial.com/invite/admin-test',
+            'is_efg_active_associate' => '1',
             'recruited_at' => '2026-01-15',
             'is_licensed_life_insurance' => '1',
             'insurance_licenses' => [LocationOptions::jurisdictionKey('Canada', 'Ontario')],
@@ -136,7 +136,7 @@ class AdminUserManagementTest extends TestCase
         $admin->assignRole('super-admin');
 
         $managedUser = User::factory()->create();
-        $managedUser->profile()->create(['gw_associate_id' => 'SOFT-DELETE-1']);
+        $managedUser->profile()->create(['efg_associate_id' => 'SOFT-DELETE-1']);
         $invitation = RegistrationInvitation::factory()->for($managedUser, 'sponsor')->create();
 
         $this
@@ -275,7 +275,7 @@ class AdminUserManagementTest extends TestCase
             ->get(route('admin.users.edit', $managedUser))
             ->assertOk()
             ->assertSee('Contact & Location', false)
-            ->assertSee('GW Details', false)
+            ->assertSee('EFG Details', false)
             ->assertSee('Insurance Licenses', false)
             ->assertSee('CFM / Mentor', false)
             ->assertSee('905-555-0100', false)
@@ -319,9 +319,9 @@ class AdminUserManagementTest extends TestCase
         $this->assertSame('Morning (8am – 12pm)', $profile->best_contact_time);
         $this->assertSame('Focused on recruiting and mentorship.', $profile->bio);
         $this->assertSame('LIC-12345', $profile->license_number);
-        $this->assertSame('GW-ADMIN-001', $profile->gw_associate_id);
-        $this->assertSame('https://greatwayfinancial.com/invite/admin-test', $profile->gw_invite_link);
-        $this->assertTrue($profile->is_gw_active_associate);
+        $this->assertSame('EFG-ADMIN-001', $profile->efg_associate_id);
+        $this->assertSame('https://experiorfinancial.com/invite/admin-test', $profile->efg_invite_link);
+        $this->assertTrue($profile->is_efg_active_associate);
         $this->assertSame('2026-01-15', $profile->recruited_at->format('Y-m-d'));
         $this->assertTrue($profile->is_licensed_life_insurance);
         $this->assertSame([LocationOptions::jurisdictionKey('Canada', 'Ontario')], $profile->insurance_licenses);
@@ -339,7 +339,7 @@ class AdminUserManagementTest extends TestCase
 
         $managedUser = User::factory()->create();
         $managedUser->assignRole('member');
-        $managedUser->profile()->create(['gw_associate_id' => 'GW-OLD']);
+        $managedUser->profile()->create(['efg_associate_id' => 'EFG-OLD']);
 
         $mentor = User::factory()->create();
 
@@ -368,7 +368,7 @@ class AdminUserManagementTest extends TestCase
         $this->assertSame($mentor->id, $managedUser->mentor_id);
         $this->assertSame('416-555-0100', $profile->phone);
         $this->assertSame('Toronto', $profile->city);
-        $this->assertSame('GW-ADMIN-001', $profile->gw_associate_id);
+        $this->assertSame('EFG-ADMIN-001', $profile->efg_associate_id);
         $this->assertTrue($profile->is_licensed_life_insurance);
         $this->assertSame([LocationOptions::jurisdictionKey('Canada', 'Ontario')], $profile->insurance_licenses);
     }

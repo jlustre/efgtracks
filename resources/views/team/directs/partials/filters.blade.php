@@ -3,17 +3,17 @@
     'resetRoute' => 'team.directs',
 ])
 
-<form method="GET" action="{{ route($resetRoute) }}" class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft p-5 shadow-sm">
+<form method="GET" action="{{ route($resetRoute) }}" class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-5 shadow-sm">
     <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-            <h2 class="text-sm font-semibold text-gw-primary">Search &amp; Filter</h2>
+            <h2 class="text-sm font-semibold text-[#0B1F3A]">Search &amp; Filter</h2>
             <p class="mt-1 text-xs text-slate-500">Find directs by name, rank, location, mentorship, or join date.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-            <button type="submit" class="inline-flex h-10 items-center rounded-lg bg-gw-primary px-4 text-sm font-semibold text-white hover:bg-[#132B4B]">
+            <button type="submit" class="inline-flex h-10 items-center rounded-lg bg-[#0B1F3A] px-4 text-sm font-semibold text-white hover:bg-[#132B4B]">
                 Apply Filters
             </button>
-            <a href="{{ route($resetRoute) }}" wire:navigate class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            <a href="{{ route($resetRoute) }}" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                 Reset
             </a>
         </div>
@@ -26,13 +26,13 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Search name, email, phone..."
-                class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
             >
         </label>
 
         <label>
             <span class="sr-only">Rank</span>
-            <select name="rank_id" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select name="rank_id" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All Ranks</option>
                 @foreach ($filters['ranks'] as $rank)
                     <option value="{{ $rank->id }}" @selected((string) request('rank_id') === (string) $rank->id)>{{ $rank->code }} — {{ $rank->name }}</option>
@@ -42,7 +42,7 @@
 
         <label>
             <span class="sr-only">Country</span>
-            <select name="country" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select name="country" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All Countries</option>
                 @foreach ($filters['countries'] as $country)
                     <option value="{{ $country }}" @selected(request('country') === $country)>{{ $country }}</option>
@@ -52,7 +52,7 @@
 
         <label>
             <span class="sr-only">Status</span>
-            <select name="status" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select name="status" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">Any Status</option>
                 <option value="active" @selected(request('status') === 'active')>Active</option>
                 <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
@@ -61,7 +61,7 @@
 
         <label>
             <span class="sr-only">CFM assignment</span>
-            <select name="mentor" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select name="mentor" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">Any CFM Status</option>
                 <option value="assigned" @selected(request('mentor') === 'assigned')>CFM Assigned</option>
                 <option value="unassigned" @selected(request('mentor') === 'unassigned')>CFM Unassigned</option>
@@ -72,11 +72,11 @@
     <div class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <label>
             <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Joined From</span>
-            <input name="joined_from" type="date" value="{{ request('joined_from') }}" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <input name="joined_from" type="date" value="{{ request('joined_from') }}" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
         </label>
         <label>
             <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Joined To</span>
-            <input name="joined_to" type="date" value="{{ request('joined_to') }}" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <input name="joined_to" type="date" value="{{ request('joined_to') }}" class="h-10 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
         </label>
     </div>
 </form>

@@ -14,11 +14,11 @@
 
     if ($active) {
         $linkClass = $variant === 'primary'
-            ? $baseClass.' border-gw-accent bg-gw-accent text-gw-primary ring-2 ring-white/40'
-            : $baseClass.' border-white bg-white text-gw-primary';
+            ? $baseClass.' border-[#C8A24A] bg-[#C8A24A] text-[#0B1F3A] ring-2 ring-white/40'
+            : $baseClass.' border-white bg-white text-[#0B1F3A]';
     } else {
         $linkClass = $variant === 'primary'
-            ? $baseClass.' border-gw-accent bg-gw-accent text-gw-primary hover:bg-gw-accent-hover'
+            ? $baseClass.' border-[#C8A24A] bg-[#C8A24A] text-[#0B1F3A] hover:bg-[#D8B85F]'
             : $baseClass.' border-white/30 text-white hover:bg-white/10';
     }
 @endphp
@@ -34,10 +34,10 @@
             {{ $label }}
         </button>
     @else
-        <a href="{{ $href }}" wire:navigate class="{{ $linkClass }}" @if ($active) aria-current="page" @endif>{{ $label }}</a>
+        <a href="{{ $href }}" class="{{ $linkClass }}" @if ($active) aria-current="page" @endif>{{ $label }}</a>
     @endif
     <span
         role="tooltip"
-        class="pointer-events-none absolute left-1/2 top-full z-30 mt-2 w-64 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-gw-accent bg-gw-accent-soft px-3 py-2.5 text-left text-xs font-medium leading-5 text-gw-primary opacity-0 shadow-[0_8px_24px_rgba(45, 62, 80,0.28)] ring-1 ring-gw-primary/15 transition duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+        class="pointer-events-none absolute left-1/2 top-full z-30 mt-2 w-64 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-[#C8A24A] bg-[#FFF9EA] px-3 py-2.5 text-left text-xs font-medium leading-5 text-[#0B1F3A] opacity-0 shadow-[0_8px_24px_rgba(11,31,58,0.28)] ring-1 ring-[#0B1F3A]/15 transition duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
     >{{ $tooltip }}</span>
 </span>

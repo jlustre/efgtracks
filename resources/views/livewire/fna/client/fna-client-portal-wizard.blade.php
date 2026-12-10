@@ -1,5 +1,5 @@
 @php
-    $inputClass = 'mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent';
+    $inputClass = 'mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]';
     $labelClass = 'block text-sm font-semibold text-slate-700';
 @endphp
 
@@ -19,14 +19,14 @@
                 <div class="flex-wrap gap-1" :class="stepsOpen ? 'flex' : 'hidden sm:flex'">
                     @foreach ($steps as $num => $label)
                         <button type="button" wire:click="goToStep({{ $num }})"
-                            class="rounded-full px-3 py-1 text-xs font-semibold transition {{ $currentStep === $num ? 'bg-gw-primary text-white' : ($currentStep > $num ? 'bg-gw-accent text-gw-primary' : 'bg-slate-100 text-slate-600') }}">
+                            class="rounded-full px-3 py-1 text-xs font-semibold transition {{ $currentStep === $num ? 'bg-[#0B1F3A] text-white' : ($currentStep > $num ? 'bg-[#C8A24A] text-[#0B1F3A]' : 'bg-slate-100 text-slate-600') }}">
                             {{ $num }}
                         </button>
                     @endforeach
                 </div>
             </div>
             <div class="text-sm text-slate-600">
-                <span class="font-semibold text-gw-primary">{{ $completenessScore }}%</span> complete
+                <span class="font-semibold text-[#0B1F3A]">{{ $completenessScore }}%</span> complete
                 @if ($saveStatus)
                     <span class="ml-2 text-emerald-600">· {{ $saveStatus }}</span>
                 @endif
@@ -34,7 +34,7 @@
         </div>
 
         <div>
-            <h2 class="text-lg font-semibold text-gw-primary">{{ $steps[$currentStep] ?? 'Step' }}</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">{{ $steps[$currentStep] ?? 'Step' }}</h2>
 
             @include('livewire.fna.client.partials.wizard-step-fields')
 
@@ -44,13 +44,13 @@
                         <button type="button" wire:click="previousStep" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Previous</button>
                     @endif
                     @if ($currentStep < 9)
-                        <button type="button" wire:click="nextStep" class="rounded-lg border border-gw-primary bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover">Next</button>
+                        <button type="button" wire:click="nextStep" class="rounded-lg border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#12345B]">Next</button>
                     @endif
                 </div>
                 <div class="flex gap-2">
                     <button type="button" wire:click="autosave" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Save Progress</button>
                     @if ($currentStep === 9)
-                        <button type="button" wire:click="submitToAgent" wire:confirm="Submit your FNA to your advisor?" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">Submit to Advisor</button>
+                        <button type="button" wire:click="submitToAgent" wire:confirm="Submit your FNA to your advisor?" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]">Submit to Advisor</button>
                     @endif
                 </div>
             </div>

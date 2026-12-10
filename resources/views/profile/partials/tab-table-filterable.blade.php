@@ -27,7 +27,7 @@
                 type="search"
                 x-model="searchQuery"
                 placeholder="{{ $searchPlaceholder }}"
-                class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
             >
         </div>
 
@@ -37,7 +37,7 @@
                 <select
                     :id="'filter-{{ $tableKey }}-{{ $field['key'] }}'"
                     x-model="filters['{{ $field['key'] }}']"
-                    class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                    class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                 >
                     <template x-for="option in optionsForField(@js($field))" :key="'{{ $tableKey }}-{{ $field['key'] }}-' + option.value">
                         <option :value="option.value" x-text="option.label"></option>
@@ -59,12 +59,12 @@
 
     <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
         <p>
-            Showing <span class="font-semibold text-gw-primary" x-text="filteredCount"></span>
+            Showing <span class="font-semibold text-[#0B1F3A]" x-text="filteredCount"></span>
             of <span x-text="totalCount"></span>
             <span x-show="hasActiveFilters" x-cloak> (filtered)</span>
         </p>
         @if ($sumLabel && $sumKey)
-            <p class="font-semibold text-gw-primary">
+            <p class="font-semibold text-[#0B1F3A]">
                 {{ $sumLabel }}:
                 <span x-text="'$' + filteredSum.toLocaleString()"></span>
                 <span x-show="hasActiveFilters" x-cloak class="font-normal text-slate-500">filtered</span>
@@ -83,21 +83,21 @@
             </thead>
             <tbody class="divide-y divide-slate-100 bg-white">
                 <template x-for="(row, index) in filteredRows" :key="'{{ $tableKey }}-row-' + index">
-                    <tr class="hover:bg-gw-accent-soft/40">
+                    <tr class="hover:bg-[#FFF9EA]/40">
                         @foreach ($columns as $column)
                             @php
                                 $columnKey = $column['key'] ?? '';
                                 $columnType = $column['type'] ?? 'text';
                                 $isStatus = $columnKey === 'status';
                             @endphp
-                            <td class="px-4 py-3 text-gw-primary">
+                            <td class="px-4 py-3 text-[#0B1F3A]">
                                 @if ($columnType === 'member')
                                     <div class="flex items-start gap-3">
                                         <template x-if="row.profile_photo_url">
-                                            <img :src="row.profile_photo_url" :alt="(row.name || 'Member') + ' photo'" class="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-gw-accent/40">
+                                            <img :src="row.profile_photo_url" :alt="(row.name || 'Member') + ' photo'" class="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-[#C8A24A]/40">
                                         </template>
                                         <template x-if="! row.profile_photo_url">
-                                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gw-primary text-xs font-bold text-gw-accent" x-text="(row.name || 'M').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]?.toUpperCase() || '').join('') || 'M'"></span>
+                                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B1F3A] text-xs font-bold text-[#C8A24A]" x-text="(row.name || 'M').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]?.toUpperCase() || '').join('') || 'M'"></span>
                                         </template>
                                         <div class="min-w-0">
                                             <div class="font-semibold" x-text="row.name ?? '—'"></div>
@@ -109,7 +109,7 @@
                                     <div class="flex flex-wrap items-center gap-2">
                                         <span x-text="row.province ?? '—'"></span>
                                         <span
-                                            class="inline-flex h-5 min-w-7 items-center justify-center rounded-full border border-gw-accent/50 bg-gw-accent-muted px-2 text-[10px] font-bold text-gw-primary"
+                                            class="inline-flex h-5 min-w-7 items-center justify-center rounded-full border border-[#C8A24A]/50 bg-[#FFF4CF] px-2 text-[10px] font-bold text-[#0B1F3A]"
                                             x-text="row.country_flag ?? 'GL'"
                                         ></span>
                                     </div>
@@ -117,8 +117,8 @@
                                     <span
                                         class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold"
                                         :class="{
-                                            'bg-gw-primary text-gw-accent': row.role === 'AO',
-                                            'bg-gw-accent-muted text-gw-accent-dark': row.role === 'CFM',
+                                            'bg-[#0B1F3A] text-[#C8A24A]': row.role === 'AO',
+                                            'bg-[#FFF4CF] text-[#8A6A1F]': row.role === 'CFM',
                                             'bg-slate-100 text-slate-600': row.role === 'Member',
                                         }"
                                         x-text="row.role ?? '—'"

@@ -73,8 +73,6 @@ namespace Database\\Seeders;
 
 use App\\Models\\PortalResource;
 use App\\Models\\User;
-use App\\Services\\DocumentationPdfService;
-use App\\Services\\ResourcePdfService;
 use Illuminate\\Database\\Seeder;
 
 class ResourceDocumentSeeder extends Seeder
@@ -104,40 +102,6 @@ class ResourceDocumentSeeder extends Seeder
                 ],
             );
         }
-
-        app(ResourcePdfService::class)->ensureAssociateWelcomePacketPdf();
-        app(ResourcePdfService::class)->ensureFapOverviewPdf();
-        app(ResourcePdfService::class)->ensureCodeOfConductPdf();
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'welcome-orientation',
-            'GWTrack Welcome Orientation',
-            'resources/welcome-orientation.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'application',
-            'GWTrack Application User Guide',
-            'resources/application.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'goals-and-performance',
-            'Goals & Performance User Guide',
-            'resources/goals-and-performance.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'prospect-sales-funnel',
-            'Prospects & Sales Funnel User Guide',
-            'resources/prospect-sales-funnel.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'fna-management',
-            'FNA Management User Guide',
-            'resources/fna-management.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'training-academy',
-            'Training Academy User Guide',
-            'resources/training-academy.pdf',
-        );
     }
 }
 

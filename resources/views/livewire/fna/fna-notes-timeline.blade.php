@@ -1,5 +1,5 @@
 <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-    <h2 class="text-lg font-semibold text-gw-primary">Activity Timeline</h2>
+    <h2 class="text-lg font-semibold text-[#0B1F3A]">Activity Timeline</h2>
 
     @if ($entries->isEmpty())
         <p class="mt-4 text-sm text-slate-600">No activity yet.</p>
@@ -11,11 +11,11 @@
                         @if ($entry['type'] === 'activity')
                             <span class="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-bold text-slate-700">Activity</span>
                         @elseif ($entry['type'] === 'review')
-                            <span class="rounded-full bg-gw-accent/20 px-2 py-0.5 text-xs font-bold text-gw-accent-dark">Review</span>
+                            <span class="rounded-full bg-[#C8A24A]/20 px-2 py-0.5 text-xs font-bold text-[#8A6A1F]">Review</span>
                         @else
-                            <span class="rounded-full bg-gw-primary/10 px-2 py-0.5 text-xs font-bold text-gw-primary">Status</span>
+                            <span class="rounded-full bg-[#0B1F3A]/10 px-2 py-0.5 text-xs font-bold text-[#0B1F3A]">Status</span>
                         @endif
-                        <span class="font-semibold text-gw-primary">{{ $entry['title'] }}</span>
+                        <span class="font-semibold text-[#0B1F3A]">{{ $entry['title'] }}</span>
                         <span class="text-xs text-slate-500">{{ $entry['at']->format('M j, Y g:i A') }}</span>
                     </div>
                     @if ($entry['body'])

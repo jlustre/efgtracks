@@ -9,9 +9,9 @@
             <p class="text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500">{{ $card['label'] }}</p>
             <p @class([
                 'mt-2 text-xl font-bold',
-                'text-gw-accent-dark' => $card['tone'] === 'gold',
+                'text-[#8A6A1F]' => $card['tone'] === 'gold',
                 'text-amber-700' => $card['tone'] === 'amber',
-                'text-gw-primary' => $card['tone'] === 'default',
+                'text-[#0B1F3A]' => $card['tone'] === 'default',
             ])>{{ $card['value'] }}</p>
         </div>
     @endforeach
@@ -20,10 +20,10 @@
 <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
     <div class="mb-2 flex justify-between text-sm">
         <span class="text-slate-600">Required progress</span>
-        <span class="font-semibold text-gw-primary">{{ $center['stats']['required_percent'] ?? 0 }}%</span>
+        <span class="font-semibold text-[#0B1F3A]">{{ $center['stats']['required_percent'] ?? 0 }}%</span>
     </div>
     <div class="h-2 w-full rounded-full bg-slate-200">
-        <div class="h-2 rounded-full bg-gw-accent" style="width: {{ min(100, (int) ($center['stats']['required_percent'] ?? 0)) }}%"></div>
+        <div class="h-2 rounded-full bg-[#C8A24A]" style="width: {{ min(100, (int) ($center['stats']['required_percent'] ?? 0)) }}%"></div>
     </div>
     <p class="mt-2 text-xs text-slate-500">{{ $center['stats']['required_completed'] ?? 0 }}/{{ $center['stats']['required_total'] ?? 0 }} required items complete</p>
 </div>

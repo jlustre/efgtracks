@@ -1,9 +1,9 @@
 @props(['members'])
 
-<div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft p-5 shadow-sm">
+<div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-5 shadow-sm">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-            <h2 class="text-lg font-semibold text-gw-primary">Direct Members</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">Direct Members</h2>
             <p class="text-sm text-slate-600">
                 @if ($members->total() === 0)
                     No directs match your search or filters.
@@ -41,10 +41,10 @@
                         $hierarchy = app(App\Services\DownlineHierarchyService::class);
                         $progress = $hierarchy->progressSummary($member);
                     @endphp
-                    <tr class="transition hover:bg-gw-accent-soft/60">
+                    <tr class="transition hover:bg-[#FFF9EA]/60">
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
-                                <div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gw-primary text-xs font-bold text-white">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#0B1F3A] text-xs font-bold text-white">
                                     @if ($member->profilePhotoUrl())
                                         <img src="{{ $member->profilePhotoUrl() }}" alt="" class="h-full w-full object-cover">
                                     @else
@@ -52,11 +52,7 @@
                                     @endif
                                 </div>
                                 <div class="min-w-0">
-<<<<<<< HEAD
-                                    <a href="{{ route('team.member.profile', $member) }}" wire:navigate class="truncate font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">
-=======
-                                    <a href="{{ route('team.member.profile', $member) }}" class="truncate font-semibold text-gw-primary hover:text-gw-accent-dark">
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                                    <a href="{{ route('team.member.profile', $member) }}" class="truncate font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">
                                         {{ $member->name }}
                                     </a>
                                     <div class="truncate text-xs text-slate-500">{{ $member->email }}</div>
@@ -87,7 +83,7 @@
                 @empty
                     <tr>
                         <td colspan="10" class="px-4 py-12 text-center">
-                            <p class="text-sm font-semibold text-gw-primary">No direct members found</p>
+                            <p class="text-sm font-semibold text-[#0B1F3A]">No direct members found</p>
                             <p class="mt-1 text-sm text-slate-500">Try adjusting your search or filters, or recruit your first direct member.</p>
                         </td>
                     </tr>

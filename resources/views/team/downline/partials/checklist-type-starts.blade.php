@@ -1,13 +1,8 @@
-<div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft p-6 shadow-sm">
+<div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-6 shadow-sm">
     <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
         <div>
-<<<<<<< HEAD
             <h2 class="text-lg font-semibold text-[#0B1F3A]">Checklist Schedules</h2>
-            <p class="mt-1 text-sm text-slate-600">Start checklist types for this member. Day 1 is the date you enter below — not their EFGTracks join date.</p>
-=======
-            <h2 class="text-lg font-semibold text-gw-primary">Checklist Schedules</h2>
-            <p class="mt-1 text-sm text-slate-600">Start checklist types for this member. Day 1 is the date you enter below — not their GWTrack join date.</p>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            <p class="mt-1 text-sm text-slate-600">Start checklist types for this member. Day 1 is the date you enter below — not their EFGtrack join date.</p>
         </div>
     </div>
 
@@ -36,7 +31,7 @@
             <tbody class="divide-y divide-slate-100">
                 @foreach ($checklistTypePanel as $type)
                     <tr>
-                        <td class="px-4 py-3 font-medium text-gw-primary">{{ $type['name'] }}</td>
+                        <td class="px-4 py-3 font-medium text-[#0B1F3A]">{{ $type['name'] }}</td>
                         <td class="px-4 py-3">
                             @if ($type['started'])
                                 <span class="rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">Started</span>
@@ -63,9 +58,9 @@
                                         name="started_at"
                                         value="{{ old('started_at', now()->toDateString()) }}"
                                         required
-                                        class="rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                        class="rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                                     >
-                                    <button class="inline-flex items-center justify-center rounded-md bg-gw-accent px-3 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover">
+                                    <button class="inline-flex items-center justify-center rounded-md bg-[#C8A24A] px-3 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
                                         Start
                                     </button>
                                 </form>

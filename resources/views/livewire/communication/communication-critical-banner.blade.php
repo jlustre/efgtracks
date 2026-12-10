@@ -22,7 +22,7 @@
                         <div class="flex shrink-0 items-center">
                             <a
                                 href="{{ $alert['url'] }}"
-                                class="inline-flex items-center rounded-md border border-gw-accent bg-gw-accent px-3 py-1.5 text-xs font-semibold text-gw-primary hover:bg-gw-accent-hover"
+                                class="inline-flex items-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]"
                             >
                                 Review & acknowledge
                             </a>

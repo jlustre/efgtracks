@@ -1,13 +1,14 @@
 <div class="mx-auto max-w-7xl space-y-6" wire:poll.10s>
-    <x-admin.page-hero
-        eyebrow="Administration"
-        title="Backup operations"
-    >
-        <x-slot:actions>
-            <a href="{{ route('admin.backups.create') }}" class="rounded-md border border-gw-accent/40 bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent/90">Create backup</a>
-            <a href="{{ route('admin.backups.restore') }}" class="rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Restore</a>
-        </x-slot:actions>
-    </x-admin.page-hero>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#C8A24A]">Administration</p>
+            <h1 class="mt-1 text-2xl font-semibold text-[#0B1F3A]">Backup operations</h1>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('admin.backups.create') }}" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132a4d]">Create backup</a>
+            <a href="{{ route('admin.backups.restore') }}" class="rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">Restore</a>
+        </div>
+    </div>
 
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <x-tracker-stat-card label="Total backups" :value="number_format($metrics['total_backups'])" theme="navy" />
@@ -18,10 +19,10 @@
     </div>
 
     <div class="grid gap-6 lg:grid-cols-2">
-        <section class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
+        <section class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-sm font-semibold uppercase tracking-wide text-gw-primary">Recent backups</h2>
-                <a href="{{ route('admin.backups.history') }}" class="text-sm font-semibold text-gw-accent-dark hover:underline">History</a>
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#0B1F3A]">Recent backups</h2>
+                <a href="{{ route('admin.backups.history') }}" class="text-sm font-semibold text-[#8A6A1F] hover:underline">History</a>
             </div>
             <div class="mt-4 overflow-hidden rounded-xl border border-slate-100">
                 <table class="min-w-full divide-y divide-slate-100 text-sm">
@@ -29,7 +30,7 @@
                         @forelse ($recentBackups as $backup)
                             <tr>
                                 <td class="px-3 py-3">
-                                    <p class="font-semibold text-gw-primary">{{ $backup->filename }}</p>
+                                    <p class="font-semibold text-[#0B1F3A]">{{ $backup->filename }}</p>
                                     <p class="text-xs text-slate-500">{{ str_replace('_', ' ', $backup->backup_type) }} by {{ $backup->creator?->name ?? 'System' }}</p>
                                 </td>
                                 <td class="px-3 py-3 text-right">
@@ -48,10 +49,10 @@
             </div>
         </section>
 
-        <section class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
+        <section class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-sm font-semibold uppercase tracking-wide text-gw-primary">Recent restores</h2>
-                <a href="{{ route('admin.backups.restores') }}" class="text-sm font-semibold text-gw-accent-dark hover:underline">Restore history</a>
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#0B1F3A]">Recent restores</h2>
+                <a href="{{ route('admin.backups.restores') }}" class="text-sm font-semibold text-[#8A6A1F] hover:underline">Restore history</a>
             </div>
             <div class="mt-4 overflow-hidden rounded-xl border border-slate-100">
                 <table class="min-w-full divide-y divide-slate-100 text-sm">
@@ -59,7 +60,7 @@
                         @forelse ($recentRestores as $restore)
                             <tr>
                                 <td class="px-3 py-3">
-                                    <p class="font-semibold text-gw-primary">Restore #{{ $restore->id }}</p>
+                                    <p class="font-semibold text-[#0B1F3A]">Restore #{{ $restore->id }}</p>
                                     <p class="text-xs text-slate-500">{{ str_replace('_', ' ', $restore->restore_type) }} by {{ $restore->restorer?->name ?? 'System' }}</p>
                                 </td>
                                 <td class="px-3 py-3 text-right">

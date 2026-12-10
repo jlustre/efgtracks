@@ -13,7 +13,7 @@ return [
             'key' => 'lead-prospect',
             'name' => 'Lead and Prospect Funnel',
             'short_name' => 'Leads',
-            'color' => '#2D3E50',
+            'color' => '#0B1F3A',
             'description' => 'First identification through qualification for sales, recruiting, or both.',
             'stages' => [
                 'New Lead' => 'A newly identified contact has entered the system and is waiting for ownership and first outreach.',
@@ -95,7 +95,7 @@ return [
             'key' => 'recruiting',
             'name' => 'Recruiting Funnel',
             'short_name' => 'Recruiting',
-            'color' => '#74A539',
+            'color' => '#8A6A1F',
             'description' => 'Move potential recruits from interest through commitment to join.',
             'stages' => [
                 'Recruiting Lead' => 'A potential recruit was identified and is ready for career outreach.',
@@ -147,11 +147,7 @@ return [
                 'Welcome Call Scheduled' => 'A sponsor/leader welcome call is scheduled.',
                 'Welcome Call Completed' => 'The welcome call happened and immediate next actions were agreed.',
                 'Account Creation Pending' => 'Required system accounts are waiting to be created.',
-<<<<<<< HEAD
-                'Portal Account Created' => 'EFGTracks (or portal) login access is available to the new associate.',
-=======
-                'Portal Account Created' => 'GWTrack (or portal) login access is available to the new associate.',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                'Portal Account Created' => 'EFGTrack (or portal) login access is available to the new associate.',
                 'CRM Account Created' => 'CRM access needed for day-to-day pipeline work is in place.',
                 'Email Account Created' => 'Business email access has been provisioned where required.',
                 'Orientation Scheduled' => 'Formal orientation is booked to cover culture, tools, and process.',
@@ -186,7 +182,7 @@ return [
             'key' => 'fap',
             'name' => 'Field Apprenticeship Program Funnel',
             'short_name' => 'FAP',
-            'color' => '#84BB41',
+            'color' => '#C8A24A',
             'description' => 'Supervised field experience through FAP graduation.',
             'stages' => [
                 'FAP Eligibility Review' => 'Eligibility for Field Apprenticeship Program participation is being verified.',

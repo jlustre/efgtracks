@@ -2,23 +2,23 @@
 @php($context = $center['context'] ?? [])
 
 <div class="space-y-4">
-    <div class="rounded-xl border border-gw-primary/20 bg-gradient-to-br from-gw-primary to-[#102847] p-5 text-white shadow-lg sm:p-6">
+    <div class="rounded-xl border border-[#0B1F3A]/20 bg-gradient-to-br from-[#0B1F3A] to-[#102847] p-5 text-white shadow-lg sm:p-6">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Intelligent coaching</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Intelligent coaching</p>
                 <h2 class="mt-1 text-xl font-semibold">{{ $center['title'] }}</h2>
                 <p class="mt-2 max-w-3xl text-sm text-slate-300">{{ $center['description'] }}</p>
             </div>
             <form wire:submit="generateCoachingBrief" class="flex flex-col gap-2 sm:flex-row sm:items-end">
                 <div>
                     <label class="text-xs font-semibold text-slate-300">Brief focus</label>
-                    <select wire:model="aiFocusArea" class="mt-1 rounded-md border-white/20 bg-white/10 text-sm text-white focus:border-gw-accent focus:ring-gw-accent">
+                    <select wire:model="aiFocusArea" class="mt-1 rounded-md border-white/20 bg-white/10 text-sm text-white focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                         @foreach ($center['focus_areas'] as $area)
-                            <option value="{{ $area }}" class="text-gw-primary">{{ ucfirst(str_replace('_', ' ', $area)) }}</option>
+                            <option value="{{ $area }}" class="text-[#0B1F3A]">{{ ucfirst(str_replace('_', ' ', $area)) }}</option>
                         @endforeach
                     </select>
                 </div>
-                <button type="submit" class="rounded-lg bg-gw-accent px-4 py-2 text-sm font-bold text-gw-primary hover:bg-gw-accent-hover">Generate brief</button>
+                <button type="submit" class="rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-bold text-[#0B1F3A] hover:bg-[#D8B75F]">Generate brief</button>
             </form>
         </div>
     </div>
@@ -42,19 +42,19 @@
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Ask the assistant</h3>
             <form wire:submit="askAssistant" class="mt-4 space-y-3">
-                <textarea wire:model="aiQuestion" rows="3" class="w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Is this trainee ready for promotion?"></textarea>
+                <textarea wire:model="aiQuestion" rows="3" class="w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Is this trainee ready for promotion?"></textarea>
                 @error('aiQuestion') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
-                <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-[#102847]">Get answer</button>
+                <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#102847]">Get answer</button>
             </form>
 
             <div class="mt-4 flex flex-wrap gap-2">
                 @foreach ($center['prompts'] as $prompt)
-                    <button type="button" wire:click="useAssistantPrompt(@js($prompt))" class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 hover:border-gw-accent">{{ $prompt }}</button>
+                    <button type="button" wire:click="useAssistantPrompt(@js($prompt))" class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 hover:border-[#C8A24A]">{{ $prompt }}</button>
                 @endforeach
             </div>
 
             @if ($aiAnswer !== '')
-                <div class="mt-4 rounded-lg border border-gw-accent/30 bg-gw-accent-soft p-4 text-sm leading-relaxed text-gw-primary">
+                <div class="mt-4 rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA] p-4 text-sm leading-relaxed text-[#0B1F3A]">
                     {{ $aiAnswer }}
                 </div>
             @endif
@@ -63,22 +63,22 @@
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Live trainee context</h3>
             <dl class="mt-4 space-y-2 text-sm">
-                <div class="flex justify-between"><dt class="text-slate-500">Onboarding</dt><dd class="font-semibold text-gw-primary">{{ $context['progress']['onboarding'] ?? 0 }}%</dd></div>
-                <div class="flex justify-between"><dt class="text-slate-500">FAP</dt><dd class="font-semibold text-gw-primary">{{ $context['progress']['fap'] ?? 0 }}%</dd></div>
-                <div class="flex justify-between"><dt class="text-slate-500">Licensing</dt><dd class="font-semibold text-gw-primary">{{ $context['progress']['licensing'] ?? 0 }}%</dd></div>
-                <div class="flex justify-between"><dt class="text-slate-500">Training</dt><dd class="font-semibold text-gw-primary">{{ $context['progress']['training'] ?? 0 }}%</dd></div>
-                <div class="flex justify-between"><dt class="text-slate-500">Risk score</dt><dd class="font-semibold text-gw-primary">{{ $context['risk']['score'] ?? 0 }}/100</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Onboarding</dt><dd class="font-semibold text-[#0B1F3A]">{{ $context['progress']['onboarding'] ?? 0 }}%</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">FAP</dt><dd class="font-semibold text-[#0B1F3A]">{{ $context['progress']['fap'] ?? 0 }}%</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Licensing</dt><dd class="font-semibold text-[#0B1F3A]">{{ $context['progress']['licensing'] ?? 0 }}%</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Training</dt><dd class="font-semibold text-[#0B1F3A]">{{ $context['progress']['training'] ?? 0 }}%</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Risk score</dt><dd class="font-semibold text-[#0B1F3A]">{{ $context['risk']['score'] ?? 0 }}/100</dd></div>
             </dl>
         </div>
     </div>
 
     @if ($center['brief'])
-        <div class="rounded-xl border border-gw-accent/40 bg-gw-accent-soft p-5 shadow-sm">
+        <div class="rounded-xl border border-[#C8A24A]/40 bg-[#FFF9EA] p-5 shadow-sm">
             <div class="flex items-center justify-between">
-                <h3 class="text-sm font-semibold uppercase tracking-wide text-gw-accent-dark">Latest coaching brief</h3>
+                <h3 class="text-sm font-semibold uppercase tracking-wide text-[#8A6A1F]">Latest coaching brief</h3>
                 <span class="text-xs text-slate-500">{{ $center['brief']['session_at'] }}</span>
             </div>
-            <p class="mt-3 text-sm leading-relaxed text-gw-primary">{{ $center['brief']['summary'] }}</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#0B1F3A]">{{ $center['brief']['summary'] }}</p>
             <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div>
                     <p class="text-xs font-semibold uppercase text-emerald-800">Strengths</p>
@@ -97,7 +97,7 @@
                     </ul>
                 </div>
                 <div>
-                    <p class="text-xs font-semibold uppercase text-gw-accent-dark">Recommendations</p>
+                    <p class="text-xs font-semibold uppercase text-[#8A6A1F]">Recommendations</p>
                     <ul class="mt-2 list-inside list-disc text-sm text-slate-700">
                         @foreach ($center['brief']['recommendations'] as $item)
                             <li>{{ $item }}</li>
@@ -121,7 +121,7 @@
             <form wire:submit="sendSmsToTrainee" class="mt-4 space-y-3">
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Template</label>
-                    <select wire:model="smsTemplate" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                    <select wire:model="smsTemplate" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                         @foreach ($center['sms_templates'] as $template)
                             <option value="{{ $template['key'] }}">{{ $template['label'] }}</option>
                         @endforeach
@@ -129,9 +129,9 @@
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Custom message (optional)</label>
-                    <textarea wire:model="smsCustomBody" rows="3" maxlength="320" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Overrides template body when provided"></textarea>
+                    <textarea wire:model="smsCustomBody" rows="3" maxlength="320" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Overrides template body when provided"></textarea>
                 </div>
-                <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-[#102847]">Send SMS</button>
+                <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#102847]">Send SMS</button>
             </form>
         </div>
 
@@ -147,7 +147,7 @@
                         <li wire:key="cfm-ai-session-{{ $session['id'] }}" class="px-5 py-4">
                             <div class="flex items-center justify-between gap-3">
                                 <div>
-                                    <p class="font-semibold text-gw-primary">{{ ucfirst(str_replace('_', ' ', $session['focus_area'])) }}</p>
+                                    <p class="font-semibold text-[#0B1F3A]">{{ ucfirst(str_replace('_', ' ', $session['focus_area'])) }}</p>
                                     <p class="mt-1 line-clamp-2 text-sm text-slate-600">{{ $session['summary'] }}</p>
                                 </div>
                                 <span class="shrink-0 text-xs text-slate-500">{{ $session['session_at'] }}</span>

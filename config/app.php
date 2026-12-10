@@ -1,11 +1,7 @@
 <?php
 
 return [
-<<<<<<< HEAD
-    'name' => env('APP_NAME', 'EFGTracks'),
-=======
-    'name' => env('APP_NAME', 'GWTrack'),
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+    'name' => env('APP_NAME', 'EFGTrack'),
     'env' => env('APP_ENV', 'production'),
     'debug' => (bool) env('APP_DEBUG', false),
     'url' => env('APP_URL', 'http://localhost'),

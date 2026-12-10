@@ -1,14 +1,20 @@
 <div class="space-y-6">
-    <div class="overflow-hidden rounded-2xl border border-gw-primary/10 bg-white shadow-sm">
+    <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Communication Hub</p>
+        <h1 class="text-2xl font-semibold text-[#0B1F3A]">Acknowledgement report</h1>
+        <p class="mt-2 text-sm text-slate-600">Track who has acknowledged required announcements across the organization.</p>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-[#0B1F3A]/10 bg-white shadow-sm">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50">
                 <tr>
-                    <th class="px-4 py-3 text-left font-semibold text-gw-primary">Announcement</th>
-                    <th class="px-4 py-3 text-left font-semibold text-gw-primary">Priority</th>
-                    <th class="px-4 py-3 text-left font-semibold text-gw-primary">Audience</th>
-                    <th class="px-4 py-3 text-left font-semibold text-gw-primary">Acknowledged</th>
-                    <th class="px-4 py-3 text-left font-semibold text-gw-primary">Pending</th>
-                    <th class="px-4 py-3 text-left font-semibold text-gw-primary">Completion</th>
+                    <th class="px-4 py-3 text-left font-semibold text-[#0B1F3A]">Announcement</th>
+                    <th class="px-4 py-3 text-left font-semibold text-[#0B1F3A]">Priority</th>
+                    <th class="px-4 py-3 text-left font-semibold text-[#0B1F3A]">Audience</th>
+                    <th class="px-4 py-3 text-left font-semibold text-[#0B1F3A]">Acknowledged</th>
+                    <th class="px-4 py-3 text-left font-semibold text-[#0B1F3A]">Pending</th>
+                    <th class="px-4 py-3 text-left font-semibold text-[#0B1F3A]">Completion</th>
                     <th class="px-4 py-3"></th>
                 </tr>
             </thead>
@@ -16,7 +22,7 @@
                 @forelse ($report as $row)
                     <tr wire:key="ack-report-{{ $row['id'] }}">
                         <td class="px-4 py-3">
-                            <div class="font-semibold text-gw-primary">{{ $row['title'] }}</div>
+                            <div class="font-semibold text-[#0B1F3A]">{{ $row['title'] }}</div>
                             @if (! empty($row['category']))
                                 <div class="text-xs text-slate-500">{{ $row['category'] }}</div>
                             @endif
@@ -28,7 +34,7 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <div class="h-2 w-20 rounded-full bg-slate-200">
-                                    <div class="h-2 rounded-full bg-gw-accent" style="width: {{ min(100, $row['completion_percent']) }}%"></div>
+                                    <div class="h-2 rounded-full bg-[#C8A24A]" style="width: {{ min(100, $row['completion_percent']) }}%"></div>
                                 </div>
                                 <span>{{ $row['completion_percent'] }}%</span>
                             </div>
@@ -37,7 +43,7 @@
                             <button
                                 type="button"
                                 wire:click="showDetail({{ $row['id'] }})"
-                                class="text-xs font-semibold text-gw-accent-dark hover:text-gw-primary"
+                                class="text-xs font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]"
                             >
                                 Details
                             </button>
@@ -53,15 +59,15 @@
     </div>
 
     @if ($detail)
-        <div class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
+        <div class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
             <div class="mb-4 flex items-center justify-between gap-2">
-                <h2 class="text-lg font-semibold text-gw-primary">Pending users</h2>
-                <button type="button" wire:click="closeDetail" class="text-sm font-semibold text-slate-500 hover:text-gw-primary">Close</button>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">Pending users</h2>
+                <button type="button" wire:click="closeDetail" class="text-sm font-semibold text-slate-500 hover:text-[#0B1F3A]">Close</button>
             </div>
             <dl class="mb-4 grid gap-3 sm:grid-cols-3">
                 <div class="rounded-lg bg-slate-50 px-3 py-2">
                     <dt class="text-xs text-slate-500">Audience</dt>
-                    <dd class="text-lg font-semibold text-gw-primary">{{ number_format($detail['audience_total']) }}</dd>
+                    <dd class="text-lg font-semibold text-[#0B1F3A]">{{ number_format($detail['audience_total']) }}</dd>
                 </div>
                 <div class="rounded-lg bg-emerald-50 px-3 py-2">
                     <dt class="text-xs text-emerald-700">Acknowledged</dt>

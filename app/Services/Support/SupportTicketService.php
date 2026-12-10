@@ -28,7 +28,7 @@ class SupportTicketService
     public function generateTicketNumber(): string
     {
         $year = now()->format('Y');
-        $prefix = "GW-{$year}-";
+        $prefix = "EFG-{$year}-";
 
         $latest = SupportTicket::query()
             ->where('ticket_number', 'like', $prefix.'%')

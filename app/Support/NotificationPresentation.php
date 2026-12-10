@@ -9,14 +9,14 @@ class NotificationPresentation
     public static function categoryTone(?string $category): string
     {
         return match (strtolower((string) $category)) {
-            'mentorship', 'mentor assignment', 'fap', 'goals & performance' => 'bg-gw-accent',
+            'mentorship', 'mentor assignment', 'fap', 'goals & performance' => 'bg-[#C8A24A]',
             'training' => 'bg-emerald-500',
             'licensing', 'compliance', 'fna management' => 'bg-amber-600',
             'support' => 'bg-red-500',
             'event', 'events', 'calendar', 'booking' => 'bg-sky-500',
             'rank advancement' => 'bg-purple-500',
             'announcement', 'announcements', 'system' => 'bg-orange-500',
-            default => 'bg-gw-primary',
+            default => 'bg-[#0B1F3A]',
         };
     }
 
@@ -26,7 +26,7 @@ class NotificationPresentation
             'critical' => 'bg-red-100 text-red-800 border-red-200',
             'urgent' => 'bg-orange-100 text-orange-800 border-orange-200',
             'high' => 'bg-amber-100 text-amber-900 border-amber-200',
-            'medium' => 'bg-gw-accent-soft text-gw-accent-dark border-gw-accent/30',
+            'medium' => 'bg-[#FFF9EA] text-[#8A6A1F] border-[#C8A24A]/30',
             'low' => 'bg-slate-100 text-slate-600 border-slate-200',
             default => 'bg-slate-50 text-slate-500 border-slate-100',
         };

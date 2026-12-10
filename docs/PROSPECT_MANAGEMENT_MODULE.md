@@ -2,11 +2,7 @@
 
 ## Purpose
 
-<<<<<<< HEAD
-Prospect Management is the private CRM layer for EFGTracks. It lets associates manage personal prospects, follow-ups, appointments, communication history, notes, tags, files, referrals, sharing, and conversions while preserving strict data privacy.
-=======
-Prospect Management is the private CRM layer for GWTrack. It lets associates manage personal prospects, follow-ups, appointments, communication history, notes, tags, files, referrals, sharing, and conversions while preserving strict data privacy.
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+Prospect Management is the private CRM layer for EFGTrack. It lets associates manage personal prospects, follow-ups, appointments, communication history, notes, tags, files, referrals, sharing, and conversions while preserving strict data privacy.
 
 ## Privacy Rule
 

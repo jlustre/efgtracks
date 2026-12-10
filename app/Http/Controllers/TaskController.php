@@ -580,7 +580,7 @@ class TaskController extends Controller
             'bg-indigo-500' => 'bg-indigo-500/20 text-indigo-300',
             'bg-sky-500' => 'bg-sky-500/20 text-sky-300',
             'bg-purple-500' => 'bg-purple-500/20 text-purple-300',
-            default => 'bg-gw-primary text-gw-accent',
+            default => 'bg-[#0B1F3A] text-[#C8A24A]',
         };
     }
 
@@ -610,7 +610,7 @@ class TaskController extends Controller
                     'name' => $name,
                     'role' => 'Workstream queue',
                     'initials' => str($name)->explode(' ')->take(2)->map(fn (string $part) => str($part)->substr(0, 1)->upper())->join(''),
-                    'avatarRing' => 'bg-gw-primary text-gw-accent',
+                    'avatarRing' => 'bg-[#0B1F3A] text-[#C8A24A]',
                     'taskCount' => $total,
                     'completion' => max($completion, 5),
                     'overdue' => $highPriority,

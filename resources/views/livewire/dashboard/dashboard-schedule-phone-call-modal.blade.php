@@ -18,17 +18,17 @@
         aria-labelledby="dashboard-schedule-phone-call-modal-title"
         @if (! $show) aria-hidden="true" @endif
     >
-        <div class="absolute inset-0 bg-gw-primary/60" wire:click="close"></div>
+        <div class="absolute inset-0 bg-[#0B1F3A]/60" wire:click="close"></div>
 
         <div @class([
-            'relative z-10 flex w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-gw-accent/40 bg-white shadow-xl',
+            'relative z-10 flex w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[#C8A24A]/40 bg-white shadow-xl',
             'h-[92vh]' => ! in_array($step, ['search'], true) || $showScheduleForm,
             'max-h-[88vh]' => $step === 'search' && ! $showScheduleForm,
         ])>
             <div class="border-b border-[#1D4ED8]/40 bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] px-5 py-3 text-white">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div class="min-w-0">
-                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Phone Call Reminder</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Phone Call Reminder</p>
                         @if ($step === 'list')
                             <h3 id="dashboard-schedule-phone-call-modal-title" class="mt-0.5 text-base font-semibold">Upcoming phone calls</h3>
                             <p class="mt-0.5 text-xs text-blue-100/90">View, reschedule, edit, or delete scheduled calls — or plan a new one.</p>
@@ -36,11 +36,7 @@
                             <h3 id="dashboard-schedule-phone-call-modal-title" class="mt-0.5 text-base font-semibold">Schedule a phone call</h3>
                             <p class="mt-0.5 text-xs text-blue-100/90">Search prospects, clients, team members, or add someone outside the system.</p>
                         @elseif ($step === 'external')
-<<<<<<< HEAD
-                            <h3 id="dashboard-schedule-phone-call-modal-title" class="mt-0.5 text-base font-semibold">Call someone not in EFGTracks</h3>
-=======
-                            <h3 id="dashboard-schedule-phone-call-modal-title" class="mt-0.5 text-base font-semibold">Call someone not in GWTrack</h3>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                            <h3 id="dashboard-schedule-phone-call-modal-title" class="mt-0.5 text-base font-semibold">Call someone not in EFGTrack</h3>
                             <p class="mt-0.5 text-xs text-blue-100/90">Enter their details and when you plan to call.</p>
                         @elseif ($step === 'view' && $activeCall)
                             <h3 id="dashboard-schedule-phone-call-modal-title" class="mt-0.5 text-base font-semibold">{{ $activeCall->contact_name }}</h3>
@@ -58,7 +54,7 @@
                     </div>
                     <div class="flex shrink-0 flex-wrap items-center gap-2">
                         @if ($step === 'list')
-                            <button type="button" wire:click="startScheduleNew" class="rounded-md bg-gw-accent px-3 py-1.5 text-xs font-bold text-gw-primary transition hover:bg-gw-accent-hover">
+                            <button type="button" wire:click="startScheduleNew" class="rounded-md bg-[#C8A24A] px-3 py-1.5 text-xs font-bold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
                                 Schedule new call
                             </button>
                         @else
@@ -72,7 +68,7 @@
                             @endif
                         @endif
                         @if ($step === 'detail' && ! $showScheduleForm)
-                            <button type="button" wire:click="openScheduleForm" class="rounded-md bg-gw-accent px-3 py-1.5 text-xs font-bold text-gw-primary transition hover:bg-gw-accent-hover">
+                            <button type="button" wire:click="openScheduleForm" class="rounded-md bg-[#C8A24A] px-3 py-1.5 text-xs font-bold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
                                 Schedule call
                             </button>
                         @endif
@@ -94,7 +90,7 @@
                 <div class="min-h-0 flex-1 overflow-y-auto p-4">
                     @if (! $hasCalls)
                         <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center">
-                            <p class="text-sm font-semibold text-gw-primary">No upcoming phone calls</p>
+                            <p class="text-sm font-semibold text-[#0B1F3A]">No upcoming phone calls</p>
                             <p class="mt-1 text-xs text-slate-500">Schedule your first call to build your calling list.</p>
                             <button type="button" wire:click="startScheduleNew" class="mt-4 rounded-md bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:brightness-110">
                                 Schedule phone call
@@ -108,7 +104,7 @@
                 </div>
             @elseif ($step === 'search')
                 <div class="border-b border-slate-200 px-4 py-3">
-                    <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search prospect, client, or team member (min. 3 characters)..." class="h-9 w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                    <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search prospect, client, or team member (min. 3 characters)..." class="h-9 w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                     <div class="mt-3">
                         <button type="button" wire:click="openExternalForm" class="rounded-md border border-dashed border-[#1D4ED8]/40 bg-blue-50 px-3 py-2 text-xs font-semibold text-[#1D4ED8] hover:bg-blue-100">
                             Other person not in the system
@@ -120,9 +116,9 @@
                 <div class="min-h-0 flex-1 overflow-y-auto p-4">
                     @if (strlen(trim($search)) >= 3)
                         @forelse ($personOptions as $person)
-                            <button type="button" wire:key="dashboard-phone-person-{{ str_replace(':', '-', $person->key) }}" wire:click="selectPerson(@js($person->key))" class="mb-2 flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-left transition hover:border-gw-accent/50 hover:bg-gw-accent-soft">
+                            <button type="button" wire:key="dashboard-phone-person-{{ str_replace(':', '-', $person->key) }}" wire:click="selectPerson(@js($person->key))" class="mb-2 flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-left transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]">
                                 <span>
-                                    <span class="block text-sm font-semibold text-gw-primary">{{ $person->label }}</span>
+                                    <span class="block text-sm font-semibold text-[#0B1F3A]">{{ $person->label }}</span>
                                     <span class="mt-0.5 block text-xs text-slate-500">{{ $person->subtitle }}@if ($person->meta) · {{ $person->meta }}@endif</span>
                                 </span>
                                 <span class="text-xs font-semibold uppercase tracking-wide text-[#1D4ED8]">Select</span>
@@ -134,7 +130,7 @@
                         @endforelse
                     @else
                         <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center">
-                            <p class="text-sm font-semibold text-gw-primary">Search or add an external contact</p>
+                            <p class="text-sm font-semibold text-[#0B1F3A]">Search or add an external contact</p>
                             <p class="mt-1 text-xs text-slate-500">Scheduled calls appear in Upcoming Phone Calls on your dashboard and calendar.</p>
                         </div>
                     @endif
@@ -145,7 +141,7 @@
                         <dl class="grid gap-4 sm:grid-cols-2 text-sm">
                             <div>
                                 <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Contact</dt>
-                                <dd class="mt-1 font-semibold text-gw-primary">{{ $activeCall->contact_name }}</dd>
+                                <dd class="mt-1 font-semibold text-[#0B1F3A]">{{ $activeCall->contact_name }}</dd>
                             </div>
                             <div>
                                 <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Type</dt>
@@ -190,10 +186,10 @@
 
                         <div class="flex flex-wrap gap-2 border-t border-slate-200 pt-4">
                             <button type="button" wire:click="startReschedule({{ $activeCall->id }})" class="rounded-md border border-[#1D4ED8]/40 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-blue-100">Reschedule</button>
-                            <button type="button" wire:click="editCall({{ $activeCall->id }})" class="rounded-md border border-gw-accent/50 bg-gw-accent-soft px-3 py-1.5 text-xs font-semibold text-gw-primary hover:bg-gw-accent-muted">Edit</button>
+                            <button type="button" wire:click="editCall({{ $activeCall->id }})" class="rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:bg-[#FFF4CF]">Edit</button>
                             <button type="button" wire:click="deleteCall({{ $activeCall->id }})" wire:confirm="Delete this scheduled phone call?" class="rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100">Delete</button>
                             @if ($activeCall->contact_phone)
-                                <a href="tel:{{ preg_replace('/[^\d+]/', '', $activeCall->contact_phone) }}" class="rounded-md bg-gw-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gw-primary-hover">Call now</a>
+                                <a href="tel:{{ preg_replace('/[^\d+]/', '', $activeCall->contact_phone) }}" class="rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#12345B]">Call now</a>
                             @endif
                         </div>
                     </div>
@@ -208,8 +204,8 @@
 
                         <form wire:submit="saveCallResult" class="mt-4 space-y-4">
                             <div>
-                                <label for="modal-call-result" class="text-sm font-semibold text-gw-primary">Result</label>
-                                <select id="modal-call-result" wire:model.live="result" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                                <label for="modal-call-result" class="text-sm font-semibold text-[#0B1F3A]">Result</label>
+                                <select id="modal-call-result" wire:model.live="result" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                                     <option value="">Select result</option>
                                     @foreach ($results as $value => $label)
                                         <option value="{{ $value }}">{{ $label }}</option>
@@ -220,21 +216,21 @@
 
                             @if ($result === 'callback')
                                 <div>
-                                    <label for="modal-callback-at" class="text-sm font-semibold text-gw-primary">Callback date and time</label>
-                                    <input id="modal-callback-at" type="datetime-local" wire:model="callbackAt" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                                    <label for="modal-callback-at" class="text-sm font-semibold text-[#0B1F3A]">Callback date and time</label>
+                                    <input id="modal-callback-at" type="datetime-local" wire:model="callbackAt" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                                     @error('callbackAt') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                                 </div>
                             @endif
 
                             <div>
-                                <label for="modal-result-notes" class="text-sm font-semibold text-gw-primary">Notes</label>
-                                <textarea id="modal-result-notes" wire:model="resultNotes" rows="3" placeholder="What happened on the call?" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"></textarea>
+                                <label for="modal-result-notes" class="text-sm font-semibold text-[#0B1F3A]">Notes</label>
+                                <textarea id="modal-result-notes" wire:model="resultNotes" rows="3" placeholder="What happened on the call?" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"></textarea>
                                 @error('resultNotes') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                             </div>
 
                             <div class="flex justify-end gap-2 border-t border-slate-200 pt-4">
                                 <button type="button" wire:click="backToList" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-                                <button type="submit" wire:loading.attr="disabled" wire:target="saveCallResult" class="rounded-md bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover disabled:opacity-60">
+                                <button type="submit" wire:loading.attr="disabled" wire:target="saveCallResult" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B75F] disabled:opacity-60">
                                     <span wire:loading.remove wire:target="saveCallResult">Save result</span>
                                     <span wire:loading wire:target="saveCallResult">Saving…</span>
                                 </button>
@@ -260,17 +256,17 @@
                 <div class="min-h-0 flex-1 overflow-y-auto p-4">
                     <form wire:submit="saveReschedule" class="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-4">
                         <div>
-                            <label for="modal-reschedule-at" class="text-sm font-semibold text-gw-primary">New date and time</label>
-                            <input id="modal-reschedule-at" type="datetime-local" wire:model="rescheduleAt" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                            <label for="modal-reschedule-at" class="text-sm font-semibold text-[#0B1F3A]">New date and time</label>
+                            <input id="modal-reschedule-at" type="datetime-local" wire:model="rescheduleAt" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             @error('rescheduleAt') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div>
-                            <label for="modal-reschedule-notes" class="text-sm font-semibold text-gw-primary">Notes (optional)</label>
-                            <textarea id="modal-reschedule-notes" wire:model="rescheduleNotes" rows="2" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"></textarea>
+                            <label for="modal-reschedule-notes" class="text-sm font-semibold text-[#0B1F3A]">Notes (optional)</label>
+                            <textarea id="modal-reschedule-notes" wire:model="rescheduleNotes" rows="2" class="mt-1 w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"></textarea>
                         </div>
                         <div class="flex justify-end gap-2">
                             <button type="button" wire:click="backToList" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-                            <button type="submit" wire:loading.attr="disabled" wire:target="saveReschedule" class="rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover disabled:opacity-60">
+                            <button type="submit" wire:loading.attr="disabled" wire:target="saveReschedule" class="rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#12345B] disabled:opacity-60">
                                 <span wire:loading.remove wire:target="saveReschedule">Save new time</span>
                                 <span wire:loading wire:target="saveReschedule">Saving…</span>
                             </button>
@@ -288,7 +284,7 @@
             @else
                 <div class="min-h-0 flex-1 overflow-y-auto p-4 space-y-4">
                     <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
-                        <p class="text-sm font-semibold text-gw-primary">Ready to schedule?</p>
+                        <p class="text-sm font-semibold text-[#0B1F3A]">Ready to schedule?</p>
                         <p class="mt-1 text-xs text-slate-500">Plan when you will call {{ $selectedPersonLabel }}.</p>
                         <button type="button" wire:click="openScheduleForm" class="mt-4 rounded-md bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:brightness-110">
                             Schedule phone call

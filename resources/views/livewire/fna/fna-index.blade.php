@@ -61,7 +61,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($records as $record)
                         <tr>
-                            <td class="px-4 py-3 font-semibold text-gw-primary">{{ $record->reference_code }}</td>
+                            <td class="px-4 py-3 font-semibold text-[#0B1F3A]">{{ $record->reference_code }}</td>
                             <td class="px-4 py-3">{{ $record->client_name }}</td>
                             <td class="px-4 py-3">
                                 <span class="rounded-full border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs font-semibold">{{ $record->statusLabel() }}</span>
@@ -72,7 +72,7 @@
                             </td>
                             <td class="px-4 py-3 text-slate-600">{{ $record->updated_at?->format('M j, Y') }}</td>
                             <td class="px-4 py-3">
-                                <a href="{{ route('team.fna.show', $record) }}" class="text-gw-accent-dark hover:underline">View</a>
+                                <a href="{{ route('team.fna.show', $record) }}" class="text-[#8A6A1F] hover:underline">View</a>
                             </td>
                         </tr>
                     @empty

@@ -61,9 +61,9 @@ class OnboardingPageTest extends TestCase
 
         $user->profile()->create(array_merge([
 
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
 
-            'gw_associate_id' => 'GW-ONB-1',
+            'efg_associate_id' => 'EFG-ONB-1',
 
         ], LocationOptions::profileLocationIds('Canada')));
 
@@ -143,9 +143,9 @@ class OnboardingPageTest extends TestCase
 
         $user->profile()->create(array_merge([
 
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
 
-            'gw_associate_id' => 'GW-ONB-2',
+            'efg_associate_id' => 'EFG-ONB-2',
 
         ], LocationOptions::profileLocationIds('Canada')));
 
@@ -241,9 +241,9 @@ class OnboardingPageTest extends TestCase
 
         $user->profile()->create(array_merge([
 
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
 
-            'gw_associate_id' => 'GW-ONB-4',
+            'efg_associate_id' => 'EFG-ONB-4',
 
         ], LocationOptions::profileLocationIds('Canada')));
 
@@ -397,9 +397,9 @@ class OnboardingPageTest extends TestCase
 
         $user->profile()->create(array_merge([
 
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
 
-            'gw_associate_id' => 'GW-ONB-5',
+            'efg_associate_id' => 'EFG-ONB-5',
 
         ], LocationOptions::profileLocationIds('Canada')));
 
@@ -477,9 +477,9 @@ class OnboardingPageTest extends TestCase
 
         $user->profile()->create(array_merge([
 
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
 
-            'gw_associate_id' => 'GW-ONB-3',
+            'efg_associate_id' => 'EFG-ONB-3',
 
         ], LocationOptions::profileLocationIds('Canada')));
 

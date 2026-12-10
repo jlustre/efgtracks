@@ -1,10 +1,10 @@
 <x-app-layout>
     <div class="space-y-6">
-        <div class="overflow-visible rounded-xl border border-gw-accent/30 bg-gradient-to-br from-gw-primary via-gw-primary-hover to-gw-primary p-6 text-white shadow-lg">
+        <div class="overflow-visible rounded-xl border border-[#C8A24A]/30 bg-gradient-to-br from-[#0B1F3A] via-[#132F55] to-[#0B1F3A] p-6 text-white shadow-lg">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <a href="{{ route('training.index') }}" class="text-sm font-semibold text-gw-accent transition hover:text-gw-accent-hover">&larr; Training Center</a>
-                    <p class="mt-2 text-sm font-semibold uppercase tracking-wide text-gw-accent">{{ $module->category?->name ?? 'Course' }}</p>
+                    <a href="{{ route('training.index') }}" class="text-sm font-semibold text-[#C8A24A] transition hover:text-[#D8B75F]">&larr; Training Center</a>
+                    <p class="mt-2 text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ $module->category?->name ?? 'Course' }}</p>
                     <h1 class="mt-2 text-3xl font-semibold">{{ $module->title }}</h1>
                     @if ($module->description)
                         <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">{{ $module->description }}</p>
@@ -25,9 +25,9 @@
                 </div>
                 <div class="min-w-[12rem] rounded-xl border border-white/20 bg-white/10 p-4">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-300">Your progress</p>
-                    <p class="mt-1 text-3xl font-bold text-gw-accent">{{ $progressPercent }}%</p>
+                    <p class="mt-1 text-3xl font-bold text-[#C8A24A]">{{ $progressPercent }}%</p>
                     <div class="mt-3 h-2 rounded-full bg-white/20">
-                        <div class="h-2 rounded-full bg-gw-accent" style="width: {{ $progressPercent }}%"></div>
+                        <div class="h-2 rounded-full bg-[#C8A24A]" style="width: {{ $progressPercent }}%"></div>
                     </div>
                 </div>
             </div>
@@ -35,7 +35,7 @@
 
         <div class="grid gap-6 xl:grid-cols-3">
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm xl:col-span-2">
-                <h2 class="text-lg font-semibold text-gw-primary">Course lessons</h2>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">Course lessons</h2>
                 <p class="mt-1 text-xs text-slate-500">
                     @if ($module->drip_enabled)
                         Lessons unlock daily from {{ $courseStartDate->format('M j, Y') }}.
@@ -60,11 +60,11 @@
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-2">
-                                        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gw-primary text-xs font-bold text-gw-accent">{{ $index + 1 }}</span>
+                                        <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B1F3A] text-xs font-bold text-[#C8A24A]">{{ $index + 1 }}</span>
                                         @if ($row['locked'])
                                             <p class="font-semibold text-slate-500">{{ $lesson->title }}</p>
                                         @else
-                                            <a href="{{ route('training.lessons.show', [$module, $lesson]) }}" class="font-semibold text-gw-primary transition hover:text-gw-accent">{{ $lesson->title }}</a>
+                                            <a href="{{ route('training.lessons.show', [$module, $lesson]) }}" class="font-semibold text-[#0B1F3A] transition hover:text-[#C8A24A]">{{ $lesson->title }}</a>
                                         @endif
                                     </div>
                                     <p class="mt-1 pl-8 text-xs text-slate-500">
@@ -83,7 +83,7 @@
                                     @elseif ($row['locked'])
                                         <span class="rounded-full bg-slate-200 px-2.5 py-1 text-[0.65rem] font-bold uppercase text-slate-600">Locked</span>
                                     @else
-                                        <a href="{{ route('training.lessons.show', [$module, $lesson]) }}" class="inline-flex rounded-md bg-gw-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gw-primary-hover">
+                                        <a href="{{ route('training.lessons.show', [$module, $lesson]) }}" class="inline-flex rounded-md bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#132F55]">
                                             {{ $row['status'] === 'in_progress' ? 'Continue' : 'Start' }}
                                         </a>
                                     @endif
@@ -99,10 +99,10 @@
                     $nextLesson = collect($lessonRows)->first(fn (array $row) => ! $row['locked'] && $row['status'] !== 'completed');
                 @endphp
                 @if ($nextLesson)
-                    <div class="rounded-xl border border-gw-accent/30 bg-gw-accent-soft p-5 shadow-sm">
-                        <h3 class="font-semibold text-gw-primary">Continue learning</h3>
+                    <div class="rounded-xl border border-[#C8A24A]/30 bg-[#FFF9EA] p-5 shadow-sm">
+                        <h3 class="font-semibold text-[#0B1F3A]">Continue learning</h3>
                         <p class="mt-1 text-sm text-slate-600">{{ $nextLesson['lesson']->title }}</p>
-                        <a href="{{ route('training.lessons.show', [$module, $nextLesson['lesson']]) }}" class="mt-4 inline-flex rounded-md bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover">
+                        <a href="{{ route('training.lessons.show', [$module, $nextLesson['lesson']]) }}" class="mt-4 inline-flex rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
                             {{ $nextLesson['status'] === 'in_progress' ? 'Resume lesson' : 'Start next lesson' }}
                         </a>
                     </div>
@@ -114,8 +114,8 @@
                 @endif
 
                 @if ($courseAssessment)
-                    <div class="rounded-xl border border-gw-accent/30 bg-white p-5 shadow-sm">
-                        <h3 class="font-semibold text-gw-primary">Course assessment</h3>
+                    <div class="rounded-xl border border-[#C8A24A]/30 bg-white p-5 shadow-sm">
+                        <h3 class="font-semibold text-[#0B1F3A]">Course assessment</h3>
                         <p class="mt-1 text-sm text-slate-600">{{ $courseAssessment->title }}</p>
                         <p class="mt-2 text-xs text-slate-500">Pass {{ $courseAssessment->passing_score }}%</p>
                         @if ($assessmentStats['passed'])
@@ -124,11 +124,11 @@
                             <p class="mt-2 text-xs text-slate-500">Best score: {{ $assessmentStats['best_score'] }}%</p>
                         @endif
                         @if ($assessmentAccess['allowed'])
-                            <a href="{{ route('assessments.show', $courseAssessment) }}" class="mt-4 inline-flex rounded-md bg-gw-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gw-primary-hover">
+                            <a href="{{ route('assessments.show', $courseAssessment) }}" class="mt-4 inline-flex rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132F55]">
                                 {{ $assessmentStats['attempts_count'] > 0 ? 'Retake assessment' : 'Take assessment' }}
                             </a>
                         @else
-                            <a href="{{ route('assessments.show', $courseAssessment) }}" class="mt-4 inline-flex rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-slate-50">
+                            <a href="{{ route('assessments.show', $courseAssessment) }}" class="mt-4 inline-flex rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-slate-50">
                                 View assessment
                             </a>
                             @if ($assessmentAccess['reason'] === 'course_incomplete')

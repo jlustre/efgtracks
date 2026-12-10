@@ -44,8 +44,6 @@ class ProspectFunnelService
                 $this->recordStageHistory($prospect, null, $stageId, $owner, 'create');
             }
 
-            $this->syncRelationships($prospect);
-
             return $prospect->fresh(['source', 'stage', 'funnel']);
         });
     }
@@ -99,15 +97,8 @@ class ProspectFunnelService
                 ));
             }
 
-            $this->syncRelationships($prospect);
-
             return $prospect->fresh(['source', 'stage', 'funnel']);
         });
-    }
-
-    public function syncRelationships(Prospect $prospect): void
-    {
-        app(CrmRelationshipExpansionService::class)->syncProspect($prospect);
     }
 
     public function moveStage(Prospect $prospect, User $actor, int $stageId, string $source = 'manual'): Prospect

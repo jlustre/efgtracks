@@ -4,8 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\PortalResource;
 use App\Models\User;
-use App\Services\DocumentationPdfService;
-use App\Services\ResourcePdfService;
 use Illuminate\Database\Seeder;
 
 class ResourceDocumentSeeder extends Seeder
@@ -17,82 +15,65 @@ class ResourceDocumentSeeder extends Seeder
         $documents =         [
           0 => 
           [
-<<<<<<< HEAD
-            'title' => 'EFGTracks Application User Guide',
+            'title' => 'EFGTrack Application User Guide',
             'description' => 'Complete application overview — navigation, menus, workflows, and links to module guides.',
-=======
-            'title' => 'GWTrack Welcome Orientation',
-            'description' => 'Portal purpose, dashboard, trackers, resources, communications, team visibility, and your first-week path.',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
             'category' => 'guides',
             'sort_order' => 1,
             'type' => 'document',
             'is_featured' => true,
             'is_published' => true,
-            'url' => 'resources/welcome-orientation.pdf',
-            'file_format' => 'PDF',
+            'url' => 'support/documentation/application',
+            'file_format' => 'GUIDE',
           ],
           1 => 
           [
-            'title' => 'GWTrack Application User Guide',
-            'description' => 'Complete application overview — navigation, menus, workflows, and links to module guides.',
+            'title' => 'Goals & Performance User Guide',
+            'description' => 'Goal planning, scorecards, coaching workflows, and performance reports.',
             'category' => 'guides',
             'sort_order' => 2,
             'type' => 'document',
             'is_featured' => true,
             'is_published' => true,
-            'url' => 'resources/application.pdf',
-            'file_format' => 'PDF',
+            'url' => 'support/documentation/goals-and-performance',
+            'file_format' => 'GUIDE',
           ],
           2 => 
           [
-            'title' => 'Goals & Performance User Guide',
-            'description' => 'Goal planning, scorecards, coaching workflows, and performance reports.',
+            'title' => 'Prospects & Sales Funnel User Guide',
+            'description' => 'Prospect CRM, funnel board, follow-ups, and conversion tracking.',
             'category' => 'guides',
             'sort_order' => 3,
             'type' => 'document',
             'is_featured' => true,
             'is_published' => true,
-            'url' => 'resources/goals-and-performance.pdf',
-            'file_format' => 'PDF',
+            'url' => 'support/documentation/prospect-sales-funnel',
+            'file_format' => 'GUIDE',
           ],
           3 => 
           [
-            'title' => 'Prospects & Sales Funnel User Guide',
-            'description' => 'Prospect CRM, funnel board, follow-ups, and conversion tracking.',
+            'title' => 'FNA Management User Guide',
+            'description' => 'Financial needs analysis records, client invites, and CFM review.',
             'category' => 'guides',
             'sort_order' => 4,
             'type' => 'document',
             'is_featured' => true,
             'is_published' => true,
-            'url' => 'resources/prospect-sales-funnel.pdf',
-            'file_format' => 'PDF',
+            'url' => 'support/documentation/fna-management',
+            'file_format' => 'GUIDE',
           ],
           4 => 
           [
-            'title' => 'FNA Management User Guide',
-            'description' => 'Financial needs analysis records, client invites, and CFM review.',
+            'title' => 'Training Academy User Guide',
+            'description' => 'Courses, learning paths, certifications, assignments, and achievements.',
             'category' => 'guides',
             'sort_order' => 5,
             'type' => 'document',
             'is_featured' => true,
             'is_published' => true,
-            'url' => 'resources/fna-management.pdf',
-            'file_format' => 'PDF',
+            'url' => 'support/documentation/training-academy',
+            'file_format' => 'GUIDE',
           ],
           5 => 
-          [
-            'title' => 'Training Academy User Guide',
-            'description' => 'Courses, learning paths, certifications, assignments, and achievements.',
-            'category' => 'guides',
-            'sort_order' => 6,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'resources/training-academy.pdf',
-            'file_format' => 'PDF',
-          ],
-          6 => 
           [
             'title' => 'AML Training Acknowledgement',
             'description' => 'Anti-money laundering acknowledgement and annual refresher reference.',
@@ -104,7 +85,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'https://example.com/resources/aml-acknowledgement.pdf',
             'file_format' => 'PDF',
           ],
-          7 => 
+          6 => 
           [
             'title' => 'Associate Participation Agreement',
             'description' => 'Complete and sign the associate participation agreement online. Your profile details are pre-filled automatically.',
@@ -116,7 +97,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'resources/forms/associate-participation-agreement',
             'file_format' => 'FORM',
           ],
-          8 => 
+          7 => 
           [
             'title' => 'Associate Welcome Packet',
             'description' => 'Overview of your first 30 days, key contacts, and portal navigation.',
@@ -128,21 +109,13 @@ class ResourceDocumentSeeder extends Seeder
             'content' => '<div class="packet">
                         <h2>🎉 Welcome to the Team</h2>
                         <p><strong>Congratulations and welcome!</strong> You are now part of a community committed to your growth, leadership, and long-term success.</p>
-<<<<<<< HEAD
-                        <p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>EFGTracks</strong> portal to build a strong foundation.</p>
-=======
-                        <p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>GWTrack</strong> portal to build a strong foundation.</p>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                        <p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>EFGTrack</strong> portal to build a strong foundation.</p>
                         <h2>🌟 Our Mission</h2>
                         <p>Help families make informed financial decisions while providing associates with <strong>growth, leadership, and business success</strong> through learning, consistency, and mentorship.</p>
                         <h2>📅 Your First 30 Days</h2>
                         <h3>✅ Week 1: Getting Started</h3>
                         <ul>
-<<<<<<< HEAD
-                        <li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn EFGTracks</li>
-=======
-                        <li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn GWTrack</li>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                        <li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn EFGTrack</li>
                         <li><strong>Actions:</strong> Complete profile, upload docs, attend orientation, schedule mentoring</li>
                         </ul>
                         <div class="tip"><strong>💡 Tip:</strong> Focus on learning, not perfection.</div>
@@ -173,11 +146,7 @@ class ResourceDocumentSeeder extends Seeder
                         <div class="support-card"><strong>Agency Owner</strong> Mentorship &amp; leadership oversight</div>
                         <div class="support-card"><strong>Support Team</strong> Admin, compliance, licensing, training</div>
                         </div>
-<<<<<<< HEAD
-                        <h2>💻 EFGTracks Portal &ndash; Quick Guide</h2>
-=======
-                        <h2>💻 GWTrack Portal &ndash; Quick Guide</h2>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                        <h2>💻 EFGTrack Portal &ndash; Quick Guide</h2>
                         <table>
                         <tbody>
                         <tr>
@@ -228,11 +197,7 @@ class ResourceDocumentSeeder extends Seeder
                         </ul>
                         <h2>📌 Daily Habits for Success</h2>
                         <ul>
-<<<<<<< HEAD
-                        <li>Log into <strong>EFGTracks</strong> daily</li>
-=======
-                        <li>Log into <strong>GWTrack</strong> daily</li>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                        <li>Log into <strong>EFGTrack</strong> daily</li>
                         <li>Complete assigned tasks</li>
                         <li>Attend training &amp; communicate with mentors</li>
                         <li>Review goals &amp; track progress</li>
@@ -250,17 +215,13 @@ class ResourceDocumentSeeder extends Seeder
                         </div>
                         <h2>💪 Welcome Again</h2>
                         <p><strong>Your journey starts today.</strong> Stay committed, stay coachable.</p>
-<<<<<<< HEAD
-                        <div class="footer"><strong>EFGTracks.com</strong></div>
-=======
-                        <div class="footer"><strong>GWTrack.com</strong></div>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                        <div class="footer"><strong>EFGTrack.com</strong></div>
                         <div class="footer">Training, Mentorship &amp; Performance Tracking</div>
                         </div>',
             'url' => 'resources/welcome-packet.pdf',
             'file_format' => 'PDF',
           ],
-          9 => 
+          8 => 
           [
             'title' => 'Business Card & Profile Setup Guide',
             'description' => 'How to complete your public business profile and contact materials.',
@@ -272,7 +233,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'https://example.com/resources/profile-setup.pdf',
             'file_format' => 'PDF',
           ],
-          10 => 
+          9 => 
           [
             'title' => 'How To Invite',
             'description' => 'A Practical Guide to Introducing Your Business Opportunity and
@@ -285,7 +246,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'storage/resources/documents/how-to-invite-6.pdf',
             'file_format' => 'PDF',
           ],
-          11 => 
+          10 => 
           [
             'title' => 'Prospecting Weekly Activity Guide',
             'description' => 'Weekly prospecting targets, tracking tips, and follow-up cadence.',
@@ -297,7 +258,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'https://example.com/resources/prospecting-guide.pdf',
             'file_format' => 'PDF',
           ],
-          12 => 
+          11 => 
           [
             'title' => 'Building Your Prospects List',
             'description' => 'A Complete Guide to Developing, Expanding, and Managing Your
@@ -310,7 +271,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'storage/resources/documents/building-your-prospects-list-20.pdf',
             'file_format' => 'PDF',
           ],
-          13 => 
+          12 => 
           [
             'title' => 'Client Fact Finder Worksheet',
             'description' => 'Printable fact finder used during initial client meetings.',
@@ -322,7 +283,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'https://example.com/resources/fact-finder.pdf',
             'file_format' => 'PDF',
           ],
-          14 => 
+          13 => 
           [
             'title' => 'Code of Conduct Summary',
             'description' => 'High-level summary of conduct, privacy, and regulatory expectations.',
@@ -331,11 +292,10 @@ class ResourceDocumentSeeder extends Seeder
             'type' => 'document',
             'is_featured' => true,
             'is_published' => true,
-            'content' => \App\Support\ResourceDocumentContents::codeOfConductSummary(),
-            'url' => 'resources/code-of-conduct.pdf',
+            'url' => 'https://example.com/resources/code-of-conduct.pdf',
             'file_format' => 'PDF',
           ],
-          15 => 
+          14 => 
           [
             'title' => 'Field Apprenticeship Program Overview',
             'description' => 'Explains FAP phases, mentor expectations, and completion requirements.',
@@ -361,10 +321,10 @@ class ResourceDocumentSeeder extends Seeder
                                 <li><a href="https://example.com/book/mentor">Mentor Scheduling Page</a> &mdash; Book structured one-on-one mentor time.</li>
                                 </ul>
                                 </div>',
-            'url' => 'resources/fap-overview.pdf',
+            'url' => 'https://example.com/resources/fap-overview.pdf',
             'file_format' => 'PDF',
           ],
-          16 => 
+          15 => 
           [
             'title' => 'Licensing Exam Prep Checklist',
             'description' => 'Step-by-step checklist from enrollment through license issuance.',
@@ -381,11 +341,7 @@ class ResourceDocumentSeeder extends Seeder
                                 <li>Complete pre-licensing coursework on schedule.</li>
                                 <li>Schedule and pass the licensing exam.</li>
                                 <li>Submit appointment paperwork and background materials.</li>
-<<<<<<< HEAD
-                                <li>Track approval status in EFGTracks.</li>
-=======
-                                <li>Track approval status in GWTrack.</li>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                                <li>Track approval status in EFGTrack.</li>
                                 </ol>
                                 <h2>Helpful Sessions</h2>
                                 <ul>
@@ -396,7 +352,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'https://example.com/resources/licensing-checklist.pdf',
             'file_format' => 'PDF',
           ],
-          17 => 
+          16 => 
           [
             'title' => 'Needs Analysis Presentation Outline',
             'description' => 'Structured outline for conducting a needs analysis presentation.',
@@ -408,7 +364,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'https://example.com/resources/needs-analysis-outline.pdf',
             'file_format' => 'PDF',
           ],
-          18 => 
+          17 => 
           [
             'title' => 'The Professional Presentation System',
             'description' => 'A Step-by-Step Guide to Presenting Financial Services, Insurance Solutions, and Business Opportunities with Confidence',
@@ -420,7 +376,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'storage/resources/documents/the-professional-presentation-system-21.pdf',
             'file_format' => 'PDF',
           ],
-          19 => 
+          18 => 
           [
             'title' => 'The Follow-Up System',
             'description' => 'A Complete Guide to Following Up with Prospects Professionally, Consistently, and Effectively to Maximize Capital Expansion and Recruiting Pipelines',
@@ -432,7 +388,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'storage/resources/documents/the-follow-up-system-22.pdf',
             'file_format' => 'PDF',
           ],
-          20 => 
+          19 => 
           [
             'title' => 'Helping Prospects Become Clients',
             'description' => 'A Professional Guide to Understanding Needs, Solving Problems, and Creating Value-Based Client Relationships.',
@@ -444,19 +400,19 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'storage/resources/documents/helping-prospects-become-clients-23.pdf',
             'file_format' => 'PDF',
           ],
-          21 => 
+          20 => 
           [
-            'title' => 'Helping Clients Become  GW Associates',
+            'title' => 'Helping Clients Become  EFG Associates',
             'description' => 'A Professional Guide to Identifying, Developing, and Transitioning Happy Clients into Successful Team Members',
             'category' => 'guides',
             'sort_order' => 50,
             'type' => 'document',
             'is_featured' => true,
             'is_published' => true,
-            'url' => 'storage/resources/documents/helping-clients-become-gw-associates-24.pdf',
+            'url' => 'storage/resources/documents/helping-clients-become-efg-associates-24.pdf',
             'file_format' => 'PDF',
           ],
-          22 => 
+          21 => 
           [
             'title' => 'Mastering Objection  Handling',
             'description' => 'A Complete Guide to Understanding, Preventing, and Responding to Objections Throughout the Prospect-to-Client-to-Associate Journey',
@@ -468,7 +424,7 @@ class ResourceDocumentSeeder extends Seeder
             'url' => 'storage/resources/documents/mastering-objection-handling-25.pdf',
             'file_format' => 'PDF',
           ],
-          23 => 
+          22 => 
           [
             'title' => 'GOAL SETTING FOR  SUCCESS',
             'description' => 'A Complete Guide to Achieving Personal, Professional, Financial, and Leadership Success Through Strategic Goal Setting',
@@ -478,7 +434,7 @@ class ResourceDocumentSeeder extends Seeder
             'is_featured' => true,
             'is_published' => true,
           ],
-          24 => 
+          23 => 
           [
             'title' => 'Goal Setting For Success',
             'description' => 'A Complete Guide to Achieving Personal, Professional, Financial, and Leadership Success Through Strategic Goal Setting',
@@ -511,39 +467,5 @@ class ResourceDocumentSeeder extends Seeder
                 ],
             );
         }
-
-        app(ResourcePdfService::class)->ensureAssociateWelcomePacketPdf();
-        app(ResourcePdfService::class)->ensureFapOverviewPdf();
-        app(ResourcePdfService::class)->ensureCodeOfConductPdf();
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'welcome-orientation',
-            'GWTrack Welcome Orientation',
-            'resources/welcome-orientation.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'application',
-            'GWTrack Application User Guide',
-            'resources/application.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'goals-and-performance',
-            'Goals & Performance User Guide',
-            'resources/goals-and-performance.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'prospect-sales-funnel',
-            'Prospects & Sales Funnel User Guide',
-            'resources/prospect-sales-funnel.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'fna-management',
-            'FNA Management User Guide',
-            'resources/fna-management.pdf',
-        );
-        app(DocumentationPdfService::class)->ensurePortalResource(
-            'training-academy',
-            'Training Academy User Guide',
-            'resources/training-academy.pdf',
-        );
     }
 }

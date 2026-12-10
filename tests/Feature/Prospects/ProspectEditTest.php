@@ -75,7 +75,7 @@ class ProspectEditTest extends TestCase
             ProspectDemoSeeder::class,
         ]);
 
-        $owner = User::where('email', 'prospects@gwtrack.com')->firstOrFail();
+        $owner = User::where('email', 'prospects@efgtrack.com')->firstOrFail();
         $prospect = Prospect::where('owner_id', $owner->id)->firstOrFail();
 
         $this->actingAs($owner)

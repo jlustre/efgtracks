@@ -20,10 +20,10 @@
                                     'bg-slate-100 text-slate-600' => ! $item['is_completed'] && ! $item['is_pending'] && ! $item['is_rejected'],
                                 ])>{{ $item['status_label'] }}</span>
                                 @if ($item['is_required'])
-                                    <span class="text-[0.65rem] font-semibold uppercase text-gw-accent-dark">Required</span>
+                                    <span class="text-[0.65rem] font-semibold uppercase text-[#8A6A1F]">Required</span>
                                 @endif
                             </div>
-                            <p class="mt-2 font-semibold text-gw-primary">{{ $item['title'] }}</p>
+                            <p class="mt-2 font-semibold text-[#0B1F3A]">{{ $item['title'] }}</p>
                             @if ($item['description'])
                                 <p class="mt-1 text-sm text-slate-600">{{ $item['description'] }}</p>
                             @endif

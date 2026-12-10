@@ -30,7 +30,7 @@ class TrainingCalendarService
             'timezone' => $session->instructor?->profile?->timezone ?? 'America/Vancouver',
             'visibility' => config('training-academy.calendar.visibility', 'public_organization'),
             'status' => 'scheduled',
-            'color' => $type->color ?? '#84BB41',
+            'color' => $type->color ?? '#C8A24A',
             'related_training_module_id' => $session->training_module_id,
         ];
 

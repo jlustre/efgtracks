@@ -12,7 +12,7 @@
                                 <span class="inline-flex items-center rounded-full bg-red-600 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
                                     {{ $alert['priority_label'] }}
                                 </span>
-                                <p class="text-sm font-semibold text-gw-primary">{{ $alert['title'] }}</p>
+                                <p class="text-sm font-semibold text-[#0B1F3A]">{{ $alert['title'] }}</p>
                             </div>
                             <p class="mt-1 text-sm text-slate-600">{{ $alert['message'] }}</p>
                         </div>
@@ -20,7 +20,7 @@
                             @if ($alert['action_url'])
                                 <a
                                     href="{{ $alert['action_url'] }}"
-                                    class="inline-flex items-center rounded-md border border-gw-accent bg-gw-accent px-3 py-1.5 text-xs font-semibold text-gw-primary hover:bg-gw-accent-hover"
+                                    class="inline-flex items-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]"
                                 >
                                     View
                                 </a>
@@ -28,7 +28,7 @@
                             <button
                                 type="button"
                                 wire:click="markRead('{{ $alert['id'] }}')"
-                                class="text-xs font-medium text-slate-500 hover:text-gw-primary"
+                                class="text-xs font-medium text-slate-500 hover:text-[#0B1F3A]"
                             >
                                 Mark read
                             </button>

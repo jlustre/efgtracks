@@ -216,7 +216,7 @@ class AdminManagementController extends Controller
         ]);
     }
 
-    public function create(Request $request, string $resource): View
+    public function create(string $resource): View
     {
         $config = $this->resourceConfig($resource);
         abort_unless($this->canManageResource($resource), 403);
@@ -226,7 +226,6 @@ class AdminManagementController extends Controller
             'config' => $config,
             'record' => null,
             'options' => $this->formOptionsFor($config),
-            'indexQueryParams' => $this->resourceIndexQueryParams($request, $resource),
         ]);
     }
 
@@ -296,12 +295,9 @@ class AdminManagementController extends Controller
         $pdfStatus = $this->syncResourceDocumentFile($request, $resource, $id, (bool) $request->boolean('generate_pdf'));
         $this->syncDocumentLinks($resource, $id);
 
-        return $this->redirectAfterResourceSave(
-            $request,
-            $resource,
-            $id,
-            $pdfStatus ?: 'record-created',
-        );
+        return redirect()
+            ->route('admin.management.edit', [$resource, $id])
+            ->with('status', $pdfStatus ?: 'record-created');
     }
 
     public function show(string $resource, string|int $record): View
@@ -319,7 +315,7 @@ class AdminManagementController extends Controller
         ]);
     }
 
-    public function edit(Request $request, string $resource, string|int $record): View
+    public function edit(string $resource, string|int $record): View
     {
         $config = $this->resourceConfig($resource);
         abort_unless($this->canManageResource($resource), 403);
@@ -337,7 +333,6 @@ class AdminManagementController extends Controller
             'options' => $this->formOptionsFor($config),
             'canUpdateRecord' => $this->canUpdateResourceRecord($resource, $row),
             'canDeleteRecord' => $this->canDeleteResourceRecords($resource),
-            'indexQueryParams' => $this->resourceIndexQueryParams($request, $resource),
         ]);
     }
 
@@ -403,12 +398,9 @@ class AdminManagementController extends Controller
         );
         $this->syncDocumentLinks($resource, $record);
 
-        return $this->redirectAfterResourceSave(
-            $request,
-            $resource,
-            $record,
-            $pdfStatus ?: 'record-updated',
-        );
+        return redirect()
+            ->route('admin.management.edit', [$resource, $record])
+            ->with('status', $pdfStatus ?: 'record-updated');
     }
 
     public function generateResourcePdf(int $record): RedirectResponse
@@ -571,7 +563,7 @@ class AdminManagementController extends Controller
             ->with('status', 'record-archived');
     }
 
-    public function restore(Request $request, string $resource, string|int $record): RedirectResponse
+    public function restore(string $resource, string|int $record): RedirectResponse
     {
         $config = $this->resourceConfig($resource);
         abort_unless($this->canManageResource($resource), 403);
@@ -582,7 +574,9 @@ class AdminManagementController extends Controller
             'updated_at' => now(),
         ]);
 
-        return $this->redirectAfterResourceSave($request, $resource, $record, 'record-restored');
+        return redirect()
+            ->route('admin.management.edit', [$resource, $record])
+            ->with('status', 'record-restored');
     }
 
     private function validatedData(Request $request, array $config, string|int|null $record = null): array
@@ -891,26 +885,6 @@ class AdminManagementController extends Controller
         return $params;
     }
 
-    private function redirectAfterResourceSave(
-        Request $request,
-        string $resource,
-        string|int $record,
-        string $status,
-    ): RedirectResponse {
-        if ($resource === 'checklists') {
-            return redirect()
-                ->route('admin.management.resource.index', array_merge(
-                    [$resource],
-                    $this->resourceIndexQueryParams($request, $resource),
-                ))
-                ->with('status', $status);
-        }
-
-        return redirect()
-            ->route('admin.management.edit', [$resource, $record])
-            ->with('status', $status);
-    }
-
     /**
      * @return list<array{code: string, label: string}>
      */
@@ -975,16 +949,6 @@ class AdminManagementController extends Controller
             return auth()->user()->canManageDocuments();
         }
 
-        if (in_array($resource, ['assessments', 'questions', 'answers'], true)) {
-            return auth()->user()->can('manage assessments')
-                || auth()->user()->hasAnyRole(['super-admin', 'admin', 'trainer']);
-        }
-
-        if (in_array($resource, ['training-categories', 'training-modules', 'training-lessons'], true)) {
-            return auth()->user()->can('manage training')
-                || auth()->user()->hasAnyRole(['super-admin', 'admin', 'trainer']);
-        }
-
         if (auth()->user()->hasAnyRole(['super-admin', 'admin'])) {
             return true;
         }
@@ -997,16 +961,6 @@ class AdminManagementController extends Controller
     {
         if ($resource === 'resources') {
             return auth()->user()->canManageDocuments();
-        }
-
-        if (in_array($resource, ['assessments', 'questions', 'answers'], true)) {
-            return auth()->user()->can('manage assessments')
-                || auth()->user()->hasAnyRole(['super-admin', 'admin', 'trainer']);
-        }
-
-        if (in_array($resource, ['training-categories', 'training-modules', 'training-lessons'], true)) {
-            return auth()->user()->can('manage training')
-                || auth()->user()->hasAnyRole(['super-admin', 'admin', 'trainer']);
         }
 
         if (auth()->user()->hasAnyRole(['super-admin', 'admin'])) {
@@ -1121,7 +1075,6 @@ class AdminManagementController extends Controller
                 'checklists.sort_order',
                 'checklists.nth_day',
                 'checklists.is_required',
-                'checklists.requires_confirmation',
                 'checklists.responsible_parties',
                 'checklists.notified_parties',
                 'checklists.country',
@@ -1208,7 +1161,6 @@ class AdminManagementController extends Controller
                             'section_title' => $sectionTitle,
                             'sort_order' => $sortOrder,
                             'is_required' => true,
-                            'requires_confirmation' => true,
                             'is_active' => true,
                         ],
                     );
@@ -1284,7 +1236,6 @@ PHP;
                 'sort_order' => (int) $item->sort_order,
                 'nth_day' => $item->nth_day !== null ? (int) $item->nth_day : null,
                 'is_required' => (bool) $item->is_required,
-                'requires_confirmation' => (bool) $item->requires_confirmation,
             ];
 
             if ($typeCode === 'onboarding') {
@@ -1322,7 +1273,6 @@ PHP;
                 'responsible_parties' => $responsibleParties[$step['title']] ?? 'Self',
                 'notified_parties' => $notifiedParties[$step['title']] ?? null,
                 'is_required' => $step['is_required'],
-                'requires_confirmation' => $step['requires_confirmation'],
                 'country' => $step['country'],
 ATTR,
             'fap' => <<<'ATTR'
@@ -1333,7 +1283,6 @@ ATTR,
                 'responsible_parties' => $responsibleParties[$step['title']] ?? 'Self',
                 'notified_parties' => $notifiedParties[$step['title']] ?? null,
                 'is_required' => $step['is_required'],
-                'requires_confirmation' => $step['requires_confirmation'],
 ATTR,
             default => <<<'ATTR'
                 'description' => $step['description'],
@@ -1342,7 +1291,6 @@ ATTR,
                 'responsible_parties' => $responsibleParties[$step['title']] ?? 'Self',
                 'notified_parties' => $notifiedParties[$step['title']] ?? null,
                 'is_required' => $step['is_required'],
-                'requires_confirmation' => $step['requires_confirmation'],
 ATTR,
         };
 
@@ -1959,10 +1907,10 @@ PHP;
                 'table' => 'checklists',
                 'label' => 'Checklists',
                 'description' => 'Manage checklist items for onboarding, licensing, FAP, CFM training, mentoring, and other checklist types.',
-                'use_inline_modals' => true,
+                'use_inline_modals' => false,
                 'order_by' => 'sort_order',
                 'search' => ['title', 'description', 'slug', 'group_label', 'country', 'section_title', 'phase_title'],
-                'columns' => ['checklist_type_id', 'title', 'sort_order', 'nth_day', 'is_required', 'requires_confirmation'],
+                'columns' => ['checklist_type_id', 'title', 'sort_order', 'nth_day', 'is_required'],
                 'fields' => [
                     ['name' => 'checklist_type_id', 'label' => 'Checklist Type', 'type' => 'checklist_type', 'rules' => ['required', 'integer', 'exists:checklist_types,id']],
                     ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => ['required', 'string', 'max:255']],
@@ -1970,7 +1918,6 @@ PHP;
                     ['name' => 'sort_order', 'label' => 'Sort Order', 'type' => 'number', 'rules' => ['required', 'integer', 'min:0']],
                     ['name' => 'nth_day', 'label' => 'Nth Day', 'type' => 'number', 'help' => 'Expected completion day from the member start date for this checklist type (Day 1 = start date).', 'rules' => ['nullable', 'integer', 'min:1', 'max:3650']],
                     ['name' => 'is_required', 'label' => 'Required', 'type' => 'boolean', 'rules' => ['required', 'boolean']],
-                    ['name' => 'requires_confirmation', 'label' => 'Confirmation Needed', 'type' => 'boolean', 'help' => 'If Yes, a confirmer (such as the CFM) must approve after the member marks this complete. If No, the item is approved automatically.', 'rules' => ['required', 'boolean']],
                     ['name' => 'responsible_parties', 'label' => 'Responsible Parties', 'type' => 'responsible_parties', 'rules' => ['nullable', 'string', 'max:255']],
                     ['name' => 'notified_parties', 'label' => 'Notified Parties', 'type' => 'notified_parties', 'rules' => ['nullable', 'string', 'max:255']],
                     ['name' => 'country', 'label' => 'Country Applicability', 'type' => 'select', 'options' => ['' => 'Global - all countries', 'Canada' => 'Canada', 'United States' => 'United States', 'Philippines' => 'Philippines', 'Mexico' => 'Mexico'], 'rules' => ['nullable', 'string', 'in:Canada,United States,Philippines,Mexico']],

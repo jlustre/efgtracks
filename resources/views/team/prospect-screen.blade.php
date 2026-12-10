@@ -32,10 +32,10 @@
             </div>
         @endif
 
-        <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-gw-accent-soft shadow-sm">
-            <div class="flex flex-col gap-4 bg-gw-primary px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
+        <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
+            <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Prospect Management</p>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
                     <h1 class="mt-2 text-2xl font-semibold">{{ $titles[$screenKey] ?? 'Prospect Module' }}</h1>
                     <p class="mt-2 max-w-4xl text-sm leading-6 text-slate-200">{{ $descriptions[$screenKey] ?? 'Prospect module scaffold.' }}</p>
                 </div>

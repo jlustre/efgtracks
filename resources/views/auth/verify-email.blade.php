@@ -5,7 +5,7 @@
         title="Email Verification"
         subtitle="Member security · account activation"
     >
-        <p class="mb-5 rounded-2xl border border-gw-accent/20 bg-[#131316] p-4 text-sm leading-6 text-slate-300">
+        <p class="mb-5 rounded-2xl border border-[#D4AF37]/20 bg-[#131316] p-4 text-sm leading-6 text-slate-300">
             Before getting started, please verify your email address by clicking the link we sent to you. If you did not receive it, we can send another.
         </p>
 
@@ -19,7 +19,7 @@
             <form method="POST" action="{{ route('verification.send') }}" class="w-full sm:w-auto">
                 @csrf
 
-                <button type="submit" class="w-full rounded-full bg-gradient-to-r from-gw-accent-dark via-gw-accent to-gw-accent-hover px-5 py-3 text-sm font-extrabold uppercase tracking-wider text-black shadow-lg transition hover:-translate-y-0.5 hover:shadow-gw-accent/20 sm:w-auto">
+                <button type="submit" class="w-full rounded-full bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#F3D572] px-5 py-3 text-sm font-extrabold uppercase tracking-wider text-black shadow-lg transition hover:-translate-y-0.5 hover:shadow-[#D4AF37]/20 sm:w-auto">
                     Resend Verification Email
                 </button>
             </form>
@@ -27,7 +27,7 @@
             <form method="POST" action="{{ route('logout') }}" class="w-full sm:w-auto">
                 @csrf
 
-                <button type="submit" class="w-full rounded-full border border-gw-accent/40 px-5 py-3 text-sm font-bold uppercase tracking-wider text-gw-accent transition hover:bg-gw-accent/10 sm:w-auto">
+                <button type="submit" class="w-full rounded-full border border-[#D4AF37]/40 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#D4AF37] transition hover:bg-[#D4AF37]/10 sm:w-auto">
                     Log Out
                 </button>
             </form>

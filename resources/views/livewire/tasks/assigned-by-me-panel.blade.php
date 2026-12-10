@@ -11,13 +11,13 @@
     ])
 >
     <div @class([
-        'border-b border-slate-200 bg-gradient-to-r from-gw-primary to-[#1E3A5F] text-white',
+        'border-b border-slate-200 bg-gradient-to-r from-[#0B1F3A] to-[#1E3A5F] text-white',
         'px-4 py-3' => $compact,
         'px-5 py-4' => ! $compact,
     ])>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Delegation Tracker</p>
+                <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Delegation Tracker</p>
                 <h2 @class(['font-semibold text-white', 'text-sm' => $compact, 'text-lg' => ! $compact])>
                     Tasks I assigned to others
                 </h2>
@@ -53,10 +53,10 @@
     @if ($items === [])
         <div @class(['text-center', 'px-4 py-8' => $compact, 'px-6 py-12' => ! $compact])>
             @if ($showArchived)
-                <p class="text-sm font-semibold text-gw-primary">No archived delegations</p>
+                <p class="text-sm font-semibold text-[#0B1F3A]">No archived delegations</p>
                 <p class="mt-1 text-xs text-slate-500">Archived tasks stay hidden from your tracker until you restore them here.</p>
             @else
-                <p class="text-sm font-semibold text-gw-primary">No delegated tasks yet</p>
+                <p class="text-sm font-semibold text-[#0B1F3A]">No delegated tasks yet</p>
                 <p class="mt-1 text-xs text-slate-500">When you assign a task to someone else, it will appear here with live status updates.</p>
             @endif
         </div>
@@ -80,7 +80,7 @@
                     @foreach ($items as $row)
                         <tr wire:key="assigned-task-row-{{ $row['id'] ?? md5($row['title'] ?? '') }}" @class(['bg-slate-50/60' => $row['is_closed'] ?? false])>
                             <td class="px-4 py-3 align-top">
-                                <p class="font-semibold text-gw-primary">{{ $row['title'] ?? 'Task' }}</p>
+                                <p class="font-semibold text-[#0B1F3A]">{{ $row['title'] ?? 'Task' }}</p>
                                 <p class="mt-0.5 text-xs text-slate-500">{{ $row['category'] ?? 'Task' }}</p>
                                 @if (filled($row['related_person'] ?? null))
                                     <p class="mt-0.5 text-[11px] text-slate-400">Related: {{ $row['related_person'] }}</p>
@@ -88,7 +88,7 @@
                             </td>
                             <td class="px-4 py-3 align-top">
                                 <div class="flex items-center gap-2">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gw-primary/10 text-[11px] font-bold text-gw-primary">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0B1F3A]/10 text-[11px] font-bold text-[#0B1F3A]">
                                         {{ $row['assignee_initials'] ?? '?' }}
                                     </span>
                                     <span class="text-sm text-slate-700">{{ $row['assignee'] ?? '—' }}</span>

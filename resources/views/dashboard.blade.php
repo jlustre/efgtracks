@@ -22,9 +22,9 @@
 
                 best_contact_time: @js($profileCompletionForm['best_contact_time'] ?? ''),
 
-                gw_associate_id: @js($profileCompletionForm['gw_associate_id'] ?? ''),
+                efg_associate_id: @js($profileCompletionForm['efg_associate_id'] ?? ''),
 
-                gw_invite_link: @js($profileCompletionForm['gw_invite_link'] ?? ''),
+                efg_invite_link: @js($profileCompletionForm['efg_invite_link'] ?? ''),
 
                 city: @js($profileCompletionForm['city'] ?? ''),
 

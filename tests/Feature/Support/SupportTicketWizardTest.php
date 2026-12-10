@@ -54,7 +54,7 @@ class SupportTicketWizardTest extends TestCase
         ]);
 
         $ticket = SupportTicket::first();
-        $this->assertStringStartsWith('GW-', $ticket->ticket_number);
+        $this->assertStringStartsWith('EFG-', $ticket->ticket_number);
     }
 
     public function test_support_index_requires_permission(): void

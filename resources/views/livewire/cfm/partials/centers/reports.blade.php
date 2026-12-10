@@ -5,12 +5,12 @@
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Performance documentation</p>
-                <h2 class="mt-1 text-xl font-semibold text-gw-primary">{{ $center['title'] }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Performance documentation</p>
+                <h2 class="mt-1 text-xl font-semibold text-[#0B1F3A]">{{ $center['title'] }}</h2>
                 <p class="mt-2 max-w-3xl text-sm text-slate-600">{{ $center['description'] }}</p>
             </div>
-            <a href="{{ $center['member_profile_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-gw-primary hover:border-gw-accent hover:bg-gw-accent-soft">View profile</a>
-            <a href="{{ $center['roster_export_url'] }}" class="inline-flex rounded-lg border border-gw-accent/50 bg-gw-accent-soft px-3 py-2 text-sm font-semibold text-gw-accent-dark hover:bg-gw-accent/20">Export roster CSV</a>
+            <a href="{{ $center['member_profile_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:border-[#C8A24A] hover:bg-[#FFF9EA]">View profile</a>
+            <a href="{{ $center['roster_export_url'] }}" class="inline-flex rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-2 text-sm font-semibold text-[#8A6A1F] hover:bg-[#C8A24A]/20">Export roster CSV</a>
         </div>
     </div>
 
@@ -31,12 +31,12 @@
     </div>
 
     <div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div class="rounded-xl border border-gw-accent/30 bg-gw-accent-soft p-5 shadow-sm xl:col-span-1">
-            <h3 class="text-sm font-semibold text-gw-primary">Generate report</h3>
+        <div class="rounded-xl border border-[#C8A24A]/30 bg-[#FFF9EA] p-5 shadow-sm xl:col-span-1">
+            <h3 class="text-sm font-semibold text-[#0B1F3A]">Generate report</h3>
             <form wire:submit="generateReport" class="mt-4 space-y-3">
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Report type</label>
-                    <select wire:model="reportType" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                    <select wire:model="reportType" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                         @foreach ($center['report_types'] as $type)
                             <option value="{{ $type }}">{{ str_replace('_', ' ', ucfirst($type)) }}</option>
                         @endforeach
@@ -44,26 +44,26 @@
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Audience</label>
-                    <select wire:model="reportAudience" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                    <select wire:model="reportAudience" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                         @foreach ($center['audiences'] as $audience)
                             <option value="{{ $audience }}">{{ ucfirst($audience) }}</option>
                         @endforeach
                     </select>
                 </div>
                 <label class="flex items-start gap-2 text-sm text-slate-700">
-                    <input type="checkbox" wire:model="reportNotifyTrainee" class="mt-0.5 rounded border-slate-300 text-gw-accent focus:ring-gw-accent">
+                    <input type="checkbox" wire:model="reportNotifyTrainee" class="mt-0.5 rounded border-slate-300 text-[#C8A24A] focus:ring-[#C8A24A]">
                     <span>Notify trainee when generated</span>
                 </label>
                 @if ($reportNotifyTrainee)
                     <div>
                         <label class="text-xs font-semibold text-slate-600">Notification channel</label>
-                        <select wire:model="reportNotifyChannel" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <select wire:model="reportNotifyChannel" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             <option value="in_app">In-app</option>
                             <option value="sms">SMS</option>
                         </select>
                     </div>
                 @endif
-                <button type="submit" class="w-full rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-[#102847]">Generate &amp; save</button>
+                <button type="submit" class="w-full rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#102847]">Generate &amp; save</button>
             </form>
         </div>
 
@@ -73,22 +73,22 @@
                 @foreach (['onboarding' => 'Onboarding', 'fap' => 'FAP', 'licensing' => 'Licensing', 'training' => 'Training'] as $key => $label)
                     <div class="rounded-lg bg-slate-50 p-3 text-center">
                         <p class="text-[0.65rem] font-semibold uppercase text-slate-500">{{ $label }}</p>
-                        <p class="mt-1 text-xl font-bold text-gw-primary">{{ $preview['progress'][$key] ?? 0 }}%</p>
+                        <p class="mt-1 text-xl font-bold text-[#0B1F3A]">{{ $preview['progress'][$key] ?? 0 }}%</p>
                     </div>
                 @endforeach
             </div>
             <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div class="rounded-lg border border-slate-200 p-3">
                     <p class="text-xs font-semibold uppercase text-slate-500">Open tasks</p>
-                    <p class="mt-1 text-lg font-bold text-gw-primary">{{ $preview['open_tasks'] ?? 0 }}</p>
+                    <p class="mt-1 text-lg font-bold text-[#0B1F3A]">{{ $preview['open_tasks'] ?? 0 }}</p>
                 </div>
                 <div class="rounded-lg border border-slate-200 p-3">
                     <p class="text-xs font-semibold uppercase text-slate-500">Risk level</p>
-                    <p class="mt-1 text-lg font-bold capitalize text-gw-primary">{{ $preview['risk']['level'] ?? 'low' }}</p>
+                    <p class="mt-1 text-lg font-bold capitalize text-[#0B1F3A]">{{ $preview['risk']['level'] ?? 'low' }}</p>
                 </div>
                 <div class="rounded-lg border border-slate-200 p-3">
                     <p class="text-xs font-semibold uppercase text-slate-500">Promotion ready</p>
-                    <p class="mt-1 text-lg font-bold text-gw-primary">{{ ($preview['promotion_ready'] ?? false) ? 'Yes' : 'Not yet' }}</p>
+                    <p class="mt-1 text-lg font-bold text-[#0B1F3A]">{{ ($preview['promotion_ready'] ?? false) ? 'Yes' : 'Not yet' }}</p>
                 </div>
             </div>
             @if (! empty($preview['goals']))
@@ -96,7 +96,7 @@
                 <ul class="mt-2 divide-y divide-slate-100 rounded-lg border border-slate-200">
                     @foreach ($preview['goals'] as $goal)
                         <li class="flex items-center justify-between px-3 py-2 text-sm">
-                            <span class="font-medium text-gw-primary">{{ $goal['name'] }}</span>
+                            <span class="font-medium text-[#0B1F3A]">{{ $goal['name'] }}</span>
                             <span class="text-slate-500">{{ $goal['progress'] }}%</span>
                         </li>
                     @endforeach
@@ -117,10 +117,10 @@
                     @foreach ($center['history'] as $report)
                         <li wire:key="cfm-report-{{ $report['id'] }}" class="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <p class="font-semibold text-gw-primary">{{ $report['type_label'] }}</p>
+                                <p class="font-semibold text-[#0B1F3A]">{{ $report['type_label'] }}</p>
                                 <p class="text-xs text-slate-500">{{ $report['generated_at'] }} · {{ ucfirst($report['audience']) }} · by {{ $report['generated_by'] }}</p>
                             </div>
-                            <a href="{{ $report['download_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-gw-primary hover:border-gw-accent">Download PDF</a>
+                            <a href="{{ $report['download_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:border-[#C8A24A]">Download PDF</a>
                         </li>
                     @endforeach
                 </ul>
@@ -137,7 +137,7 @@
                 <ul class="divide-y divide-slate-200">
                     @foreach ($center['notifications'] as $notification)
                         <li wire:key="cfm-notification-{{ $notification['id'] }}" class="px-5 py-4">
-                            <p class="font-semibold text-gw-primary">{{ $notification['subject'] }}</p>
+                            <p class="font-semibold text-[#0B1F3A]">{{ $notification['subject'] }}</p>
                             <p class="mt-1 text-sm text-slate-600">{{ $notification['body'] }}</p>
                             <p class="mt-2 text-xs text-slate-400">{{ $notification['sent_at'] }} · {{ $notification['channel'] }}</p>
                         </li>

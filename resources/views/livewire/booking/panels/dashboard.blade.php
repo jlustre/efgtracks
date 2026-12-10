@@ -20,8 +20,8 @@
     <section class="grid gap-4 xl:grid-cols-2">
         <div class="rounded-lg border border-[#516070] bg-white/90 p-4 shadow-sm">
             <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-gw-primary">Upcoming Mentor Sessions</h2>
-                <button type="button" wire:click="setTab('appointments')" class="text-sm font-semibold text-gw-accent-dark hover:underline">View all</button>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">Upcoming Mentor Sessions</h2>
+                <button type="button" wire:click="setTab('appointments')" class="text-sm font-semibold text-[#8A6A1F] hover:underline">View all</button>
             </div>
             <div class="mt-4 overflow-x-auto">
                 <table class="min-w-full divide-y divide-slate-200 text-sm">
@@ -31,7 +31,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($dashboard['upcomingBookings'] as $booking)
                             <tr wire:key="dash-upcoming-{{ $booking->id }}">
-                                <td class="px-3 py-2 font-semibold text-gw-primary">{{ $booking->eventType?->title ?? 'Mentor Session' }}</td>
+                                <td class="px-3 py-2 font-semibold text-[#0B1F3A]">{{ $booking->eventType?->title ?? 'Mentor Session' }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ $booking->starts_at->format('M j, g:i A') }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ str($booking->status)->headline() }}</td>
                             </tr>
@@ -45,13 +45,13 @@
 
         <div class="rounded-lg border border-[#516070] bg-white/90 p-4 shadow-sm">
             <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-gw-primary">Pending Requests</h2>
-                <button type="button" wire:click="setTab('requests')" class="text-sm font-semibold text-gw-accent-dark hover:underline">Review</button>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">Pending Requests</h2>
+                <button type="button" wire:click="setTab('requests')" class="text-sm font-semibold text-[#8A6A1F] hover:underline">Review</button>
             </div>
             <div class="mt-4 space-y-3">
                 @forelse ($dashboard['pendingRequests'] as $booking)
-                    <div wire:key="dash-pending-{{ $booking->id }}" class="rounded-md border border-gw-accent/50 bg-gw-accent-soft px-3 py-2">
-                        <div class="font-semibold text-gw-primary">{{ $booking->eventType?->title ?? 'Booking Request' }}</div>
+                    <div wire:key="dash-pending-{{ $booking->id }}" class="rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-2">
+                        <div class="font-semibold text-[#0B1F3A]">{{ $booking->eventType?->title ?? 'Booking Request' }}</div>
                         <div class="text-xs text-slate-600">{{ $booking->starts_at->format('M j, g:i A') }} with {{ $booking->trainee?->name ?? 'External invitee' }}</div>
                     </div>
                 @empty

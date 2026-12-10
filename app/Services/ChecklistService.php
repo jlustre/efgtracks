@@ -418,10 +418,6 @@ class ChecklistService
         // Confirmed items are locked — members cannot reopen or resubmit them.
         abort_if($existing?->status === 'completed', 403);
 
-        $checklist = Checklist::query()->with('type')->find($checklistId);
-        $requiresConfirmation = (bool) ($checklist?->requires_confirmation ?? true);
-        $autoApprove = $completed && ! $requiresConfirmation;
-
         ChecklistProgress::query()->updateOrCreate(
             [
                 'user_id' => $user->id,
@@ -429,27 +425,19 @@ class ChecklistService
                 'mentor_assignment_id' => null,
             ],
             [
-                'status' => $autoApprove
-                    ? 'completed'
-                    : ($completed ? 'pending_confirmation' : 'not_started'),
+                'status' => $completed ? 'pending_confirmation' : 'not_started',
                 'submitted_at' => $completed ? now() : null,
-                'completed_at' => $autoApprove ? now() : null,
-                'completed_by' => $autoApprove ? $user->id : null,
+                'completed_at' => null,
                 'reviewed_by' => null,
                 'reviewed_at' => null,
                 'review_comments' => null,
             ],
         );
 
-        if ($completed && $checklist) {
-            if ($autoApprove) {
-                $typeCode = $checklist->type?->code;
+        if ($completed) {
+            $checklist = Checklist::query()->with('type')->find($checklistId);
 
-                if ($typeCode) {
-                    app(\App\Services\CfmEffectiveness\CfmMilestoneReviewTriggerService::class)
-                        ->maybeTriggerChecklistCompletion($user, $typeCode);
-                }
-            } else {
+            if ($checklist) {
                 $this->checklistNotifications->itemSubmitted($user, $checklist);
             }
         }

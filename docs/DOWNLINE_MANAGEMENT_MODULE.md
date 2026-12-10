@@ -27,9 +27,11 @@ This hybrid adjacency plus closure-table strategy gives simple sponsor updates a
 
 - `/team`: Downline dashboard.
 - `/team/tree`: genealogy tree view.
+- `/team/org-chart`: executive org chart.
 - `/team/table`: CRM-style table view.
 - `/team/member/{user}`: member profile.
 - `/team/member/{user}/tree`: tree rooted at a member.
+- `/team/member/{user}/org-chart`: org chart rooted at a member.
 - `/team/export`: CSV export.
 
 ## Authorization
@@ -41,6 +43,7 @@ Visibility is enforced through Spatie permissions plus policies:
 - `view full downline`
 - `view all teams`
 - `view team tree`
+- `view org chart`
 - `view team table`
 - `manage team members`
 - `assign mentors`
@@ -63,6 +66,8 @@ Policy classes:
 - `DownlineDashboard`
 - `DownlineTreeView`
 - `DownlineTreeNode`
+- `DownlineOrgChart`
+- `DownlineOrgChartNode`
 - `DownlineTableView`
 - `DownlineFilters`
 - `DownlineSearch`
@@ -76,6 +81,7 @@ Policy classes:
 ## View Strategy
 
 - Tree View: black and gold genealogy layout, zoom controls, compact toggle, branch actions, rank badges, and progress indicators.
+- Org Chart: executive layout with branch summaries, leader cards, team health counts, and branch navigation.
 - Table View: paginated member table with search, filters, bulk action scaffolding, export, and icon row actions.
 - Member View: visibility-safe member profile with sponsor, CFM, rank, team metrics, and progress bars.
 

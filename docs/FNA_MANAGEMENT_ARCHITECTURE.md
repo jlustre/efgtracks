@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# EFGTracks — FNA Management Module
-=======
-# GWTrack — FNA Management Module
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+# EFGTrack — FNA Management Module
 **Architecture & Design Document v1.0**
 
 **Stack:** Laravel 12+, Livewire 3, Alpine.js, Tailwind CSS, Breeze, Spatie Permission, MySQL  

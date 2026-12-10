@@ -1,7 +1,7 @@
 <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
     <div class="flex flex-col gap-2 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h2 class="text-lg font-semibold text-gw-primary">Featured resources</h2>
+            <h2 class="text-lg font-semibold text-[#0B1F3A]">Featured resources</h2>
             <p class="mt-1 text-sm text-slate-600">High-priority documents and links to bookmark in your routine.</p>
         </div>
         <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Start here</span>
@@ -12,7 +12,7 @@
             <div>
                 <div class="mb-3 flex items-center justify-between">
                     <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Documents</h3>
-                    <a href="{{ route('resources.documents') }}" class="text-xs font-semibold text-gw-accent-dark hover:underline">View all</a>
+                    <a href="{{ route('resources.documents') }}" class="text-xs font-semibold text-[#8A6A1F] hover:underline">View all</a>
                 </div>
                 <div class="space-y-2">
                     @foreach ($featuredDocuments as $document)
@@ -22,13 +22,13 @@
                         @endphp
                         <a
                             href="{{ route('resources.documents', ['document' => $document->id]) }}"
-                            class="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50/60 px-4 py-3 transition hover:border-gw-accent/40 hover:bg-gw-accent-soft"
+                            class="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50/60 px-4 py-3 transition hover:border-[#C8A24A]/40 hover:bg-[#FFF9EA]"
                         >
-                            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gw-primary text-[10px] font-bold uppercase text-gw-accent">
+                            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0B1F3A] text-[10px] font-bold uppercase text-[#C8A24A]">
                                 {{ $document->resolvedFormat() }}
                             </span>
                             <span class="min-w-0">
-                                <span class="block font-semibold text-gw-primary">{{ $document->title }}</span>
+                                <span class="block font-semibold text-[#0B1F3A]">{{ $document->title }}</span>
                                 <span class="mt-1 block text-xs text-slate-500 line-clamp-2">{{ $document->description }}</span>
                                 <span class="mt-2 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide {{ $categoryMeta['accent'] }}">
                                     {{ $categoryMeta['label'] }}
@@ -44,7 +44,7 @@
             <div>
                 <div class="mb-3 flex items-center justify-between">
                     <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Links</h3>
-                    <a href="{{ route('resources.links') }}" class="text-xs font-semibold text-gw-accent-dark hover:underline">View all</a>
+                    <a href="{{ route('resources.links') }}" class="text-xs font-semibold text-[#8A6A1F] hover:underline">View all</a>
                 </div>
                 <div class="space-y-2">
                     @foreach ($featuredLinks as $link)
@@ -61,7 +61,7 @@
                                 </svg>
                             </span>
                             <span class="min-w-0">
-                                <span class="block font-semibold text-gw-primary">{{ $link->title }}</span>
+                                <span class="block font-semibold text-[#0B1F3A]">{{ $link->title }}</span>
                                 <span class="mt-1 block text-xs text-slate-500 line-clamp-2">{{ $link->description }}</span>
                             </span>
                         </a>

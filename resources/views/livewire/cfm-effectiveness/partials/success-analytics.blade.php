@@ -3,10 +3,10 @@
     $formatDays = fn (?float $days) => $days === null ? '—' : number_format($days, 0).' days';
 @endphp
 
-<div class="rounded-xl border border-gw-accent/30 bg-gradient-to-br from-gw-primary via-gw-primary-hover to-gw-primary p-6 text-white shadow-lg">
+<div class="rounded-xl border border-[#C8A24A]/30 bg-gradient-to-br from-[#0B1F3A] via-[#132F55] to-[#0B1F3A] p-6 text-white shadow-lg">
     <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Trainee Success Analytics</p>
+            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Trainee Success Analytics</p>
             <h3 class="mt-1 text-xl font-semibold">Development Velocity</h3>
             <p class="mt-1 text-sm text-slate-300">Average days from assignment start to key milestones, compared with agency and top CFM benchmarks.</p>
         </div>
@@ -22,7 +22,7 @@
         ] as $metric)
             @php $compare = $analytics['cfm_vs_agency'][$metric['key']] ?? null; @endphp
             <div class="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">{{ $metric['label'] }}</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">{{ $metric['label'] }}</p>
                 <p class="mt-2 text-3xl font-bold">{{ $formatDays($metric['value']) }}</p>
                 <p class="mt-1 text-xs text-slate-400">Based on {{ $metric['sample'] }} trainee{{ $metric['sample'] === 1 ? '' : 's' }}</p>
                 @if ($compare && ($compare['agency'] !== null || $compare['top_cfm'] !== null))
@@ -36,7 +36,7 @@
                         @if ($compare['top_cfm'] !== null)
                             <div class="flex justify-between gap-2">
                                 <dt>Top CFM</dt>
-                                <dd class="text-gw-accent">{{ $formatDays($compare['top_cfm']) }}</dd>
+                                <dd class="text-[#C8A24A]">{{ $formatDays($compare['top_cfm']) }}</dd>
                             </div>
                         @endif
                     </dl>

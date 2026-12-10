@@ -1,6 +1,6 @@
 @props([
     'notification',
-    'tone' => 'bg-gw-primary',
+    'tone' => 'bg-[#0B1F3A]',
     'actionUrl' => null,
     'variant' => 'dashboard',
 ])
@@ -29,7 +29,7 @@
     {{ $attributes->class([
         'transition',
         $isDashboard
-            ? ($isRead ? 'rounded-md border border-slate-100 bg-slate-50 px-4 py-3' : 'rounded-md border border-gw-accent/30 bg-[#FFFDF5] px-4 py-3 shadow-sm')
+            ? ($isRead ? 'rounded-md border border-slate-100 bg-slate-50 px-4 py-3' : 'rounded-md border border-[#C8A24A]/30 bg-[#FFFDF5] px-4 py-3 shadow-sm')
             : 'hover:bg-slate-50',
     ]) }}
 >
@@ -43,7 +43,7 @@
         <div class="min-w-0 flex-1">
             <div class="flex items-start justify-between sm:gap-3">
                 <div class="flex min-w-0 flex-1 items-start gap-2">
-                    <h3 class="min-w-0 flex-1 text-sm font-semibold text-gw-primary">
+                    <h3 class="min-w-0 flex-1 text-sm font-semibold text-[#0B1F3A]">
                         {{ $title }}
                     </h3>
 
@@ -52,7 +52,7 @@
                         x-on:click="expanded = ! expanded"
                         :aria-expanded="expanded"
                         :title="expanded ? 'Collapse notification' : 'Expand notification'"
-                        class="gw-icon-btn mt-0.5"
+                        class="efg-icon-btn mt-0.5"
                     >
                         <span class="sr-only" x-text="expanded ? 'Collapse' : 'Expand'"></span>
                         <svg
@@ -70,7 +70,7 @@
                 <span @class([
                     'w-fit shrink-0 rounded-full font-semibold',
                     $isDashboard ? 'px-2 py-1 text-[0.68rem]' : 'px-2 py-1 text-xs',
-                    $isRead ? 'bg-slate-100 text-slate-500' : 'bg-gw-accent/20 text-gw-primary',
+                    $isRead ? 'bg-slate-100 text-slate-500' : 'bg-[#C8A24A]/20 text-[#0B1F3A]',
                 ])>
                     @if ($isDashboard)
                         {{ $isRead ? 'Read' : 'New' }}
@@ -109,7 +109,7 @@
                         <button
                             type="submit"
                             @class([
-                                'inline-flex items-center font-semibold text-slate-700 transition hover:border-gw-accent hover:bg-gw-accent-soft hover:text-gw-primary',
+                                'inline-flex items-center font-semibold text-slate-700 transition hover:border-[#C8A24A] hover:bg-[#FFF9EA] hover:text-[#0B1F3A]',
                                 $isDashboard
                                     ? 'gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-[0.68rem]'
                                     : 'rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs',
@@ -129,10 +129,10 @@
                     <a
                         href="{{ $resolvedActionUrl }}"
                         @class([
-                            'inline-flex items-center font-semibold text-gw-primary transition hover:bg-gw-accent-muted',
+                            'inline-flex items-center font-semibold text-[#0B1F3A] transition hover:bg-[#F7E8B8]',
                             $isDashboard
-                                ? 'gap-1 rounded-md border border-gw-accent/50 bg-gw-accent-soft px-2.5 py-1 text-[0.68rem]'
-                                : 'gap-1 rounded-md border border-gw-accent/50 bg-gw-accent-soft px-3 py-1.5 text-xs',
+                                ? 'gap-1 rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-2.5 py-1 text-[0.68rem]'
+                                : 'gap-1 rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1.5 text-xs',
                         ])
                     >
                         Open

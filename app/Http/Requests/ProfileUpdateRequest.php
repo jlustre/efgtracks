@@ -17,7 +17,7 @@ class ProfileUpdateRequest extends FormRequest
     {
         $normalized = [];
 
-        foreach (['gw_associate_id', 'gw_invite_link'] as $field) {
+        foreach (['efg_associate_id', 'efg_invite_link'] as $field) {
             if ($this->input($field) === '') {
                 $normalized[$field] = null;
             }
@@ -51,18 +51,18 @@ class ProfileUpdateRequest extends FormRequest
             'state_province_id' => ['nullable', 'integer', 'exists:state_provinces,id'],
             'timezone_id' => ['nullable', 'integer', 'exists:timezones,id'],
             'best_contact_time' => ['nullable', 'string', Rule::in(array_keys(LocationOptions::contactTimes()))],
-            'gw_associate_id' => [
+            'efg_associate_id' => [
                 'nullable',
                 'string',
                 'max:100',
-                Rule::unique('profiles', 'gw_associate_id')->ignore($profileId),
+                Rule::unique('profiles', 'efg_associate_id')->ignore($profileId),
             ],
-            'gw_invite_link' => [
+            'efg_invite_link' => [
                 'nullable',
                 'string',
                 'max:2048',
                 'url',
-                Rule::unique('profiles', 'gw_invite_link')->ignore($profileId),
+                Rule::unique('profiles', 'efg_invite_link')->ignore($profileId),
             ],
             'bio' => ['nullable', 'string', 'max:1000'],
             'photo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
@@ -75,9 +75,9 @@ class ProfileUpdateRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'gw_invite_link.url' => 'Enter a valid Greatway invite URL (including https://).',
-            'gw_invite_link.unique' => 'This Greatway invite link is already in use by another member.',
-            'gw_associate_id.unique' => 'This GW Associate ID is already in use by another member.',
+            'efg_invite_link.url' => 'Enter a valid Experior invite URL (including https://).',
+            'efg_invite_link.unique' => 'This Experior invite link is already in use by another member.',
+            'efg_associate_id.unique' => 'This EFG Associate ID is already in use by another member.',
             'photo.image' => 'Please choose a valid profile photo (JPEG, PNG, or WebP, up to 2 MB).',
             'photo.mimes' => 'Please choose a valid profile photo (JPEG, PNG, or WebP, up to 2 MB).',
             'photo.max' => 'Profile photos must be 2 MB or smaller.',

@@ -69,7 +69,7 @@ final class BackupService
             'app_version' => config('app.version', config('app.name')),
             'database_name' => DB::connection()->getDatabaseName(),
             'record_counts' => $recordCounts,
-            'format' => 'gwtrack-json-v1',
+            'format' => 'efgtrack-json-v1',
         ];
 
         File::put("{$workingPath}/metadata.json", json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));

@@ -4,11 +4,11 @@
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Coaching actions</p>
-                <h2 class="mt-1 text-xl font-semibold text-gw-primary">{{ $center['title'] }}</h2>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Coaching actions</p>
+                <h2 class="mt-1 text-xl font-semibold text-[#0B1F3A]">{{ $center['title'] }}</h2>
                 <p class="mt-2 max-w-3xl text-sm text-slate-600">{{ $center['description'] }}</p>
             </div>
-            <a href="{{ $center['member_profile_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-gw-primary hover:border-gw-accent hover:bg-gw-accent-soft">View profile</a>
+            <a href="{{ $center['member_profile_url'] }}" class="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:border-[#C8A24A] hover:bg-[#FFF9EA]">View profile</a>
         </div>
     </div>
 
@@ -28,22 +28,22 @@
     </div>
 
     <div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div class="rounded-xl border border-gw-accent/30 bg-gw-accent-soft p-5 shadow-sm xl:col-span-1">
-            <h3 class="text-sm font-semibold text-gw-primary">Assign new task</h3>
+        <div class="rounded-xl border border-[#C8A24A]/30 bg-[#FFF9EA] p-5 shadow-sm xl:col-span-1">
+            <h3 class="text-sm font-semibold text-[#0B1F3A]">Assign new task</h3>
             <form wire:submit="createTask" class="mt-4 space-y-3">
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Title</label>
-                    <input type="text" wire:model="taskTitle" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Call 10 prospects this week">
+                    <input type="text" wire:model="taskTitle" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Call 10 prospects this week">
                     @error('taskTitle') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Notes</label>
-                    <textarea wire:model="taskNotes" rows="3" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Optional coaching instructions…"></textarea>
+                    <textarea wire:model="taskNotes" rows="3" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Optional coaching instructions…"></textarea>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="text-xs font-semibold text-slate-600">Category</label>
-                        <select wire:model="taskCategory" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <select wire:model="taskCategory" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             @foreach ($center['categories'] as $category)
                                 <option value="{{ $category }}">{{ ucfirst($category) }}</option>
                             @endforeach
@@ -51,7 +51,7 @@
                     </div>
                     <div>
                         <label class="text-xs font-semibold text-slate-600">Priority</label>
-                        <select wire:model="taskPriority" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <select wire:model="taskPriority" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             @foreach ($center['priorities'] as $priority)
                                 <option value="{{ $priority }}">{{ ucfirst($priority) }}</option>
                             @endforeach
@@ -60,9 +60,9 @@
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Due date</label>
-                    <input type="date" wire:model="taskDueDate" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                    <input type="date" wire:model="taskDueDate" class="mt-1 w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 </div>
-                <button type="submit" class="w-full rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-gw-accent hover:bg-[#102847]">Create task</button>
+                <button type="submit" class="w-full rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] hover:bg-[#102847]">Create task</button>
             </form>
         </div>
 
@@ -76,7 +76,7 @@
                             wire:click="$set('taskStatusFilter', @js($key))"
                             @class([
                                 'rounded-full px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide',
-                                'bg-gw-accent text-gw-primary' => $taskStatusFilter === $key,
+                                'bg-[#C8A24A] text-[#0B1F3A]' => $taskStatusFilter === $key,
                                 'bg-slate-100 text-slate-600 hover:bg-slate-200' => $taskStatusFilter !== $key,
                             ])
                         >
@@ -102,10 +102,10 @@
                                             'bg-red-100 text-red-800' => $task['is_overdue'],
                                             'bg-slate-100 text-slate-700' => ! $task['is_overdue'] && ! in_array($task['status'], ['completed', 'in_progress'], true),
                                         ])>{{ $task['is_overdue'] ? 'Overdue' : str_replace('_', ' ', $task['status']) }}</span>
-                                        <span class="text-[0.65rem] font-semibold uppercase text-gw-accent-dark">{{ $task['priority'] }}</span>
+                                        <span class="text-[0.65rem] font-semibold uppercase text-[#8A6A1F]">{{ $task['priority'] }}</span>
                                         <span class="text-[0.65rem] uppercase text-slate-500">{{ $task['category'] }}</span>
                                     </div>
-                                    <p class="mt-2 font-semibold text-gw-primary">{{ $task['title'] }}</p>
+                                    <p class="mt-2 font-semibold text-[#0B1F3A]">{{ $task['title'] }}</p>
                                     @if ($task['notes'])
                                         <p class="mt-1 text-sm text-slate-600">{{ $task['notes'] }}</p>
                                     @endif
@@ -114,7 +114,7 @@
                                 <div class="flex flex-wrap gap-2">
                                     @if ($task['status'] !== 'completed')
                                         <button type="button" wire:click="updateTaskStatus({{ $task['id'] }}, 'in_progress')" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">In progress</button>
-                                        <button type="button" wire:click="updateTaskStatus({{ $task['id'] }}, 'completed')" class="rounded-lg bg-gw-accent px-3 py-1.5 text-xs font-bold text-gw-primary hover:bg-gw-accent-hover">Complete</button>
+                                        <button type="button" wire:click="updateTaskStatus({{ $task['id'] }}, 'completed')" class="rounded-lg bg-[#C8A24A] px-3 py-1.5 text-xs font-bold text-[#0B1F3A] hover:bg-[#D8B75F]">Complete</button>
                                     @else
                                         <button type="button" wire:click="updateTaskStatus({{ $task['id'] }}, 'open')" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Reopen</button>
                                     @endif

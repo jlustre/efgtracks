@@ -26,7 +26,7 @@ class ChecklistInstructionSeeder extends Seeder
             'fap' => [
                 'instructions' => '<p><strong>Field Apprenticeship Program</strong></p><p>Work through each step with your assigned CFM. Mark items complete only after the mentor confirms the activity.</p>',
                 'doc_link' => null,
-                'other_link' => '/resources/fap-overview.pdf',
+                'other_link' => 'https://example.com/fap-overview',
                 'sort_order' => 10,
             ],
             'cfm-training' => [

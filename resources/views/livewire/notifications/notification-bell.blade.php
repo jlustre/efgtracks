@@ -9,14 +9,14 @@
         @foreach ($toasts as $index => $toast)
             <div
                 wire:key="toast-{{ $index }}"
-                class="pointer-events-auto rounded-xl border border-gw-accent/40 bg-gw-primary p-4 text-white shadow-xl"
+                class="pointer-events-auto rounded-xl border border-[#C8A24A]/40 bg-[#0B1F3A] p-4 text-white shadow-xl"
                 x-data="{ show: true }"
                 x-show="show"
                 x-transition
             >
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">{{ \App\Support\NotificationPresentation::priorityLabel($toast['priority']) }}</p>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">{{ \App\Support\NotificationPresentation::priorityLabel($toast['priority']) }}</p>
                         <p class="mt-1 text-sm font-semibold">{{ $toast['title'] }}</p>
                         <p class="mt-1 text-xs leading-5 text-slate-300">{{ $toast['message'] }}</p>
                     </div>
@@ -29,7 +29,7 @@
     <button
         type="button"
         title="{{ $unreadCount > 0 ? $unreadCount.' unread notifications' : 'Notifications' }}"
-        class="gw-icon-btn-lg relative"
+        class="efg-icon-btn-lg relative"
         @click="open = !open"
         aria-haspopup="true"
         :aria-expanded="open"
@@ -40,7 +40,7 @@
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
         </svg>
         @if ($unreadCount > 0)
-            <span class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gw-accent px-1 text-[0.65rem] font-bold text-gw-primary">
+            <span class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C8A24A] px-1 text-[0.65rem] font-bold text-[#0B1F3A]">
                 {{ $unreadCount > 99 ? '99+' : $unreadCount }}
             </span>
         @endif
@@ -54,7 +54,7 @@
         class="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
     >
         <div class="border-b border-slate-100 px-4 py-3">
-            <div class="text-sm font-semibold text-gw-primary">Notifications</div>
+            <div class="text-sm font-semibold text-[#0B1F3A]">Notifications</div>
             <div class="text-xs text-slate-500">{{ $unreadCount }} unread update{{ $unreadCount === 1 ? '' : 's' }}</div>
         </div>
 
@@ -68,7 +68,7 @@
                             wire:click="openRelated(@js($item['id']))"
                             class="w-full text-left"
                         >
-                            <div class="text-sm font-medium text-gw-primary">{{ $item['title'] }}</div>
+                            <div class="text-sm font-medium text-[#0B1F3A]">{{ $item['title'] }}</div>
                             <div class="mt-1 line-clamp-2 text-xs leading-5 text-slate-500">{{ $item['message'] }}</div>
                             <div class="mt-1 text-[0.65rem] text-slate-400">{{ $item['created_human'] }}</div>
                         </button>
@@ -78,7 +78,7 @@
                             type="button"
                             wire:click="markRead(@js($item['id']))"
                             title="Mark as read"
-                            class="gw-icon-btn mt-0.5 shrink-0"
+                            class="efg-icon-btn mt-0.5 shrink-0"
                         >
                             <span class="sr-only">Mark as read</span>
                             <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -93,12 +93,12 @@
         </div>
 
         <div class="grid grid-cols-2 border-t border-slate-100">
-            <a href="{{ route('notifications.index') }}" class="px-4 py-3 text-center text-sm font-semibold text-gw-primary hover:bg-slate-50">View All</a>
+            <a href="{{ route('notifications.index') }}" class="px-4 py-3 text-center text-sm font-semibold text-[#0B1F3A] hover:bg-slate-50">View All</a>
             <button
                 type="button"
                 wire:click="markAllRead"
                 @disabled($unreadCount === 0)
-                class="border-l border-slate-100 px-4 py-3 text-center text-sm font-semibold text-gw-primary hover:bg-slate-50 disabled:opacity-50"
+                class="border-l border-slate-100 px-4 py-3 text-center text-sm font-semibold text-[#0B1F3A] hover:bg-slate-50 disabled:opacity-50"
             >
                 Mark All Read
             </button>

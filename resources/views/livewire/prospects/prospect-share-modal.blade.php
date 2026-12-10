@@ -1,10 +1,10 @@
 <div>
     @if ($show)
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-            <div class="absolute inset-0 bg-gw-primary/60" wire:click="close"></div>
-            <div class="relative z-10 w-full max-w-lg rounded-lg border border-gw-accent/40 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft p-6 shadow-xl">
+            <div class="absolute inset-0 bg-[#0B1F3A]/60" wire:click="close"></div>
+            <div class="relative z-10 w-full max-w-lg rounded-lg border border-[#C8A24A]/40 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-6 shadow-xl">
                 <div class="mb-4 flex items-center justify-between">
-                    <h3 class="text-lg font-semibold text-gw-primary">Share Prospect</h3>
+                    <h3 class="text-lg font-semibold text-[#0B1F3A]">Share Prospect</h3>
                     <button type="button" wire:click="close" class="text-slate-500 hover:text-slate-700">&times;</button>
                 </div>
 
@@ -26,13 +26,13 @@
                             @error('explicitUserId') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </label>
                         @if ($selectedUser)
-                            <p class="text-sm text-gw-primary">Selected: <strong>{{ $selectedUser->name }}</strong> ({{ $selectedUser->email }})</p>
+                            <p class="text-sm text-[#0B1F3A]">Selected: <strong>{{ $selectedUser->name }}</strong> ({{ $selectedUser->email }})</p>
                         @endif
                         @if ($userResults->isNotEmpty())
                             <ul class="rounded-lg border border-slate-200 bg-white text-sm">
                                 @foreach ($userResults as $user)
                                     <li>
-                                        <button type="button" wire:click="$set('explicitUserId', {{ $user->id }})" class="block w-full px-3 py-2 text-left hover:bg-gw-accent-soft">
+                                        <button type="button" wire:click="$set('explicitUserId', {{ $user->id }})" class="block w-full px-3 py-2 text-left hover:bg-[#FFF9EA]">
                                             {{ $user->name }} <span class="text-slate-500">{{ $user->email }}</span>
                                         </button>
                                     </li>
@@ -58,7 +58,7 @@
 
                     <div class="mt-2 flex justify-end gap-2">
                         <button type="button" wire:click="close" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
-                        <button type="submit" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">Save Sharing</button>
+                        <button type="submit" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Save Sharing</button>
                     </div>
                 </form>
             </div>

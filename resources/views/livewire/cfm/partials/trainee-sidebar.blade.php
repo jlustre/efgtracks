@@ -11,9 +11,9 @@
         class="fixed inset-y-0 left-0 z-50 flex w-[min(100vw-2rem,20rem)] flex-col overflow-hidden border-r border-slate-200 bg-white shadow-xl transition-transform duration-300 xl:static xl:z-auto xl:w-full xl:rounded-xl xl:border xl:shadow-sm"
         :class="open ? 'translate-x-0' : '-translate-x-full xl:translate-x-0'"
     >
-        <div class="flex items-center justify-between border-b border-slate-200 bg-gw-primary px-4 py-4 text-white xl:rounded-t-xl">
+        <div class="flex items-center justify-between border-b border-slate-200 bg-[#0B1F3A] px-4 py-4 text-white xl:rounded-t-xl">
             <div>
-                <h2 class="text-sm font-semibold uppercase tracking-wide text-gw-accent">My Trainees</h2>
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Trainees</h2>
                 <p class="mt-0.5 text-xs text-slate-300">{{ $trainees->count() }} shown · {{ $summary['total_trainees'] }} total</p>
             </div>
             <button
@@ -31,7 +31,7 @@
                 type="search"
                 wire:model.live.debounce.300ms="traineeSearch"
                 placeholder="Search by name..."
-                class="w-full rounded-lg border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                class="w-full rounded-lg border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
             >
 
             <div class="flex flex-wrap gap-1.5">
@@ -50,7 +50,7 @@
                         wire:click="$set('traineeFilter', @js($key))"
                         @class([
                             'rounded-full px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wide transition',
-                            'bg-gw-accent text-gw-primary' => $traineeFilter === $key,
+                            'bg-[#C8A24A] text-[#0B1F3A]' => $traineeFilter === $key,
                             'bg-slate-100 text-slate-600 hover:bg-slate-200' => $traineeFilter !== $key,
                         ])
                     >
@@ -72,20 +72,20 @@
                                 wire:click="selectTrainee({{ $trainee['id'] }})"
                                 @class([
                                     'flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition',
-                                    'border-gw-accent/40 bg-gw-accent-soft shadow-sm' => $selectedTraineeId === $trainee['id'],
+                                    'border-[#C8A24A]/40 bg-[#FFF9EA] shadow-sm' => $selectedTraineeId === $trainee['id'],
                                     'border-transparent hover:border-slate-200 hover:bg-slate-50' => $selectedTraineeId !== $trainee['id'],
                                 ])
                             >
                                 @if ($trainee['photo_url'])
                                     <img src="{{ $trainee['photo_url'] }}" alt="" class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-white">
                                 @else
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gw-primary text-xs font-bold text-gw-accent">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B1F3A] text-xs font-bold text-[#C8A24A]">
                                         {{ $trainee['initials'] }}
                                     </span>
                                 @endif
 
                                 <span class="min-w-0 flex-1">
-                                    <span class="block truncate text-sm font-semibold text-gw-primary">{{ $trainee['name'] }}</span>
+                                    <span class="block truncate text-sm font-semibold text-[#0B1F3A]">{{ $trainee['name'] }}</span>
                                     <span class="mt-0.5 flex flex-wrap items-center gap-1 text-[0.65rem] text-slate-500">
                                         <span>{{ $trainee['rank'] }}</span>
                                         <span>·</span>
@@ -101,7 +101,7 @@
                                     'bg-sky-100 text-sky-800' => $trainee['status'] === 'new',
                                     'bg-red-100 text-red-800' => $trainee['status'] === 'at_risk',
                                     'bg-amber-100 text-amber-800' => in_array($trainee['status'], ['licensing', 'fap'], true),
-                                    'bg-gw-accent/20 text-gw-accent-dark' => $trainee['status'] === 'promotion_ready',
+                                    'bg-[#C8A24A]/20 text-[#8A6A1F]' => $trainee['status'] === 'promotion_ready',
                                     'bg-slate-100 text-slate-600' => $trainee['status'] === 'inactive',
                                 ])>
                                     {{ $trainee['status_label'] }}

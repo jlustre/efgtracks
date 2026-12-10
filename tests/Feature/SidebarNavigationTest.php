@@ -23,7 +23,7 @@ class SidebarNavigationTest extends TestCase
 
         Profile::query()->create([
             'user_id' => $user->id,
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
         ]);
 
         $this->actingAs($user)
@@ -50,7 +50,7 @@ class SidebarNavigationTest extends TestCase
 
         Profile::query()->create([
             'user_id' => $user->id,
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
             'recruited_at' => now()->toDateString(),
         ]);
 
@@ -89,7 +89,7 @@ class SidebarNavigationTest extends TestCase
 
         Profile::query()->create([
             'user_id' => $user->id,
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
         ]);
 
         $this->actingAs($user)
@@ -128,7 +128,7 @@ class SidebarNavigationTest extends TestCase
 
         Profile::query()->create([
             'user_id' => $user->id,
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
         ]);
 
         $this->actingAs($user)
@@ -158,7 +158,7 @@ class SidebarNavigationTest extends TestCase
 
         Profile::query()->create([
             'user_id' => $user->id,
-            'is_gw_active_associate' => true,
+            'is_efg_active_associate' => true,
         ]);
 
         $this->actingAs($user)

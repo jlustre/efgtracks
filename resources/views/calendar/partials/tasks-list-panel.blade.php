@@ -18,11 +18,11 @@
             @endif
         </div>
         <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="Livewire.dispatch('open-my-tasks-modal')" class="rounded-md border border-gw-accent/50 bg-gw-accent-soft px-3 py-1.5 text-xs font-semibold text-gw-primary hover:bg-gw-accent-muted">
+            <button type="button" onclick="Livewire.dispatch('open-my-tasks-modal')" class="rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:bg-[#F7E8B8]">
                 My tasks
             </button>
             @if (! $restricted)
-                <a href="{{ route('tasks.index') }}" wire:navigate class="rounded-md bg-gradient-to-br from-gw-primary via-[#1E3A8A] to-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white hover:brightness-110">
+                <a href="{{ route('tasks.index') }}" wire:navigate class="rounded-md bg-gradient-to-br from-[#0B1F3A] via-[#1E3A8A] to-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white hover:brightness-110">
                     View all
                 </a>
             @endif
@@ -42,7 +42,7 @@
             @foreach ($items as $item)
                 <li wire:key="calendar-task-item-{{ md5(($item['title'] ?? '').($item['meta'] ?? '')) }}" @class([
                     'rounded-lg border px-3 py-2.5',
-                    ($item['highlight'] ?? false) ? 'border-gw-accent/40 bg-[#FFFDF5]' : 'border-slate-200 bg-slate-50',
+                    ($item['highlight'] ?? false) ? 'border-[#C8A24A]/40 bg-[#FFFDF5]' : 'border-slate-200 bg-slate-50',
                 ])>
                     @if (filled($item['url'] ?? null))
                         <a href="{{ $item['url'] }}" wire:navigate class="block">

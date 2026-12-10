@@ -4,11 +4,9 @@ namespace App\Services\Prospects;
 
 use App\Models\Contact;
 use App\Models\ContactReferral;
-use App\Models\PipelineStage;
 use App\Models\Prospect;
 use App\Models\RecruitingOpportunity;
 use App\Models\SalesOpportunity;
-use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 
 class CrmRelationshipExpansionService
@@ -21,7 +19,6 @@ class CrmRelationshipExpansionService
     public function syncProspect(Prospect $prospect): array
     {
         return DB::transaction(function () use ($prospect): array {
-            $prospect = Prospect::query()->whereKey($prospect->id)->lockForUpdate()->firstOrFail();
             $contact = $this->contactForProspect($prospect);
             $salesOpportunity = $this->shouldCreateSalesOpportunity($prospect)
                 ? $this->salesOpportunityForProspect($prospect, $contact)
@@ -81,66 +78,52 @@ class CrmRelationshipExpansionService
 
     public function salesOpportunityForProspect(Prospect $prospect, Contact $contact): SalesOpportunity
     {
-        $opportunity = SalesOpportunity::query()->firstOrNew(['prospect_id' => $prospect->id]);
-        $isNew = ! $opportunity->exists;
-        $status = $this->opportunityStatusFor($prospect, 'insurance');
-
-        $opportunity->fill([
-            'contact_id' => $contact->id,
-            'owner_id' => $prospect->owner_id,
-            'prospect_funnel_id' => $prospect->prospect_funnel_id,
-            'pipeline_stage_id' => $prospect->pipeline_stage_id,
-            'title' => $prospect->displayName().' - Insurance Opportunity',
-            'status' => $status,
-            'opportunity_type' => 'insurance',
-            'opened_at' => $opportunity->opened_at ?? $prospect->created_at ?? now(),
-            'closed_at' => $this->closedAtFor($opportunity, $prospect, $status),
-            'lost_reason' => $prospect->lost_reason,
-            'metadata' => [
-                ...($opportunity->metadata ?? []),
-                'funnel_type' => $prospect->funnel_type,
-                'interest_level' => $prospect->interest_level,
-                'priority' => $prospect->priority,
+        return SalesOpportunity::query()->updateOrCreate(
+            ['prospect_id' => $prospect->id],
+            [
+                'contact_id' => $contact->id,
+                'owner_id' => $prospect->owner_id,
+                'prospect_funnel_id' => $prospect->prospect_funnel_id,
+                'pipeline_stage_id' => $prospect->pipeline_stage_id,
+                'title' => $prospect->displayName().' - Insurance Opportunity',
+                'status' => $this->opportunityStatusFor($prospect),
+                'opportunity_type' => 'insurance',
+                'probability' => $this->probabilityFor($prospect),
+                'opened_at' => $prospect->created_at ?? now(),
+                'closed_at' => $prospect->converted_to === 'client' ? ($prospect->conversion_at ?? $prospect->updated_at) : null,
+                'lost_reason' => $prospect->lost_reason,
+                'metadata' => [
+                    'funnel_type' => $prospect->funnel_type,
+                    'interest_level' => $prospect->interest_level,
+                    'priority' => $prospect->priority,
+                ],
             ],
-        ]);
-        if ($isNew) {
-            $opportunity->probability = $this->probabilityFor($prospect);
-        }
-        $opportunity->save();
-
-        return $opportunity;
+        );
     }
 
     public function recruitingOpportunityForProspect(Prospect $prospect, Contact $contact): RecruitingOpportunity
     {
-        $opportunity = RecruitingOpportunity::query()->firstOrNew(['prospect_id' => $prospect->id]);
-        $isNew = ! $opportunity->exists;
-        $status = $this->opportunityStatusFor($prospect, 'recruiting');
-
-        $opportunity->fill([
-            'contact_id' => $contact->id,
-            'owner_id' => $prospect->owner_id,
-            'prospect_funnel_id' => $prospect->prospect_funnel_id,
-            'pipeline_stage_id' => $prospect->pipeline_stage_id,
-            'title' => $prospect->displayName().' - Recruiting Opportunity',
-            'status' => $status,
-            'candidate_type' => 'associate',
-            'opened_at' => $opportunity->opened_at ?? $prospect->created_at ?? now(),
-            'closed_at' => $this->closedAtFor($opportunity, $prospect, $status),
-            'lost_reason' => $prospect->lost_reason,
-            'metadata' => [
-                ...($opportunity->metadata ?? []),
-                'funnel_type' => $prospect->funnel_type,
-                'interest_level' => $prospect->interest_level,
-                'priority' => $prospect->priority,
+        return RecruitingOpportunity::query()->updateOrCreate(
+            ['prospect_id' => $prospect->id],
+            [
+                'contact_id' => $contact->id,
+                'owner_id' => $prospect->owner_id,
+                'prospect_funnel_id' => $prospect->prospect_funnel_id,
+                'pipeline_stage_id' => $prospect->pipeline_stage_id,
+                'title' => $prospect->displayName().' - Recruiting Opportunity',
+                'status' => $this->opportunityStatusFor($prospect),
+                'candidate_type' => 'associate',
+                'probability' => $this->probabilityFor($prospect),
+                'opened_at' => $prospect->created_at ?? now(),
+                'closed_at' => $prospect->converted_to === 'associate' ? ($prospect->conversion_at ?? $prospect->updated_at) : null,
+                'lost_reason' => $prospect->lost_reason,
+                'metadata' => [
+                    'funnel_type' => $prospect->funnel_type,
+                    'interest_level' => $prospect->interest_level,
+                    'priority' => $prospect->priority,
+                ],
             ],
-        ]);
-        if ($isNew) {
-            $opportunity->probability = $this->probabilityFor($prospect);
-        }
-        $opportunity->save();
-
-        return $opportunity;
+        );
     }
 
     public function referralFromProspects(
@@ -187,32 +170,17 @@ class CrmRelationshipExpansionService
         };
     }
 
-    private function opportunityStatusFor(Prospect $prospect, string $opportunityType): string
+    private function opportunityStatusFor(Prospect $prospect): string
     {
-        $conversionType = $opportunityType === 'insurance' ? 'client' : 'associate';
-        if ($prospect->converted_to === $conversionType) {
+        if ($prospect->converted_to) {
             return 'won';
         }
 
-        $stageSlug = PipelineStage::query()->whereKey($prospect->pipeline_stage_id)->value('slug');
-        if ($prospect->is_archived || $prospect->status === 'lost' || $stageSlug === 'closed-lost') {
+        if ($prospect->is_archived || $prospect->status === 'lost') {
             return 'lost';
         }
 
         return 'open';
-    }
-
-    private function closedAtFor(SalesOpportunity|RecruitingOpportunity $opportunity, Prospect $prospect, string $status): ?CarbonInterface
-    {
-        if ($status === 'open') {
-            return null;
-        }
-
-        if ($status === 'won') {
-            return $prospect->conversion_at ?? $opportunity->closed_at ?? now();
-        }
-
-        return $opportunity->closed_at ?? $prospect->updated_at ?? now();
     }
 
     private function probabilityFor(Prospect $prospect): int

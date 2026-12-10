@@ -7,27 +7,27 @@
 
     @if ($createdSecurityCode && $createdInviteUrl)
         <div
-            class="rounded-xl border-2 border-gw-accent bg-gw-accent-soft p-5"
+            class="rounded-xl border-2 border-[#C8A24A] bg-[#FFF9EA] p-5"
             x-data="{ copied: false, copyInviteLink() { navigator.clipboard.writeText(@js($createdInviteUrl)).then(() => { this.copied = true; setTimeout(() => this.copied = false, 2000); }); } }"
         >
-            <h3 class="text-sm font-bold uppercase tracking-wide text-gw-accent-dark">Invite created — share these now</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-[#8A6A1F]">Invite created — share these now</h3>
             <p class="mt-2 text-sm text-slate-700">The security code is shown only once. Copy both the link and code for your {{ $recipientContext === 'member' ? 'member' : 'prospect or client' }}.</p>
             <dl class="mt-4 space-y-3 text-sm">
                 <div>
                     <dt class="font-semibold text-slate-600">Invite link</dt>
                     <dd class="mt-1 flex flex-wrap items-start gap-2">
-                        <span class="min-w-0 flex-1 break-all rounded-lg bg-white px-3 py-2 font-mono text-xs text-gw-primary">{{ $createdInviteUrl }}</span>
+                        <span class="min-w-0 flex-1 break-all rounded-lg bg-white px-3 py-2 font-mono text-xs text-[#0B1F3A]">{{ $createdInviteUrl }}</span>
                         <button
                             type="button"
                             x-on:click="copyInviteLink()"
-                            class="shrink-0 rounded-lg border border-gw-accent bg-white px-3 py-2 text-xs font-semibold text-gw-accent-dark hover:bg-[#FFF3D6]"
+                            class="shrink-0 rounded-lg border border-[#C8A24A] bg-white px-3 py-2 text-xs font-semibold text-[#8A6A1F] hover:bg-[#FFF3D6]"
                             x-text="copied ? 'Copied' : 'Copy link'"
                         ></button>
                     </dd>
                 </div>
                 <div>
                     <dt class="font-semibold text-slate-600">Security code</dt>
-                    <dd class="mt-1 inline-block rounded-lg bg-gw-primary px-4 py-2 text-2xl font-bold tracking-[0.35em] text-gw-accent">{{ $createdSecurityCode }}</dd>
+                    <dd class="mt-1 inline-block rounded-lg bg-[#0B1F3A] px-4 py-2 text-2xl font-bold tracking-[0.35em] text-[#C8A24A]">{{ $createdSecurityCode }}</dd>
                 </div>
             </dl>
         </div>
@@ -35,7 +35,7 @@
 
     @if ($needsCfmForInvite)
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 class="text-base font-semibold text-gw-primary">FNA client portal invite</h3>
+            <h3 class="text-base font-semibold text-[#0B1F3A]">FNA client portal invite</h3>
             <div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
                 <p class="font-semibold">Insurance license required</p>
                 <p class="mt-1">Only a licensed insurance writing agent can create or send FNA client portal invites. Share this prospect with your Certified Field Mentor (CFM) so they can send the invite on your behalf.</p>
@@ -59,7 +59,7 @@
                     type="button"
                     wire:click="grantCfmAccess"
                     wire:confirm="Share this prospect with {{ $cfm->name }} so they can send the FNA client portal invite?"
-                    class="mt-4 rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover"
+                    class="mt-4 rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#12345B]"
                 >
                     Share with CFM for FNA invite
                 </button>
@@ -70,17 +70,11 @@
 
     @if ($canSend)
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 class="text-base font-semibold text-gw-primary">Send FNA client portal invite</h3>
+            <h3 class="text-base font-semibold text-[#0B1F3A]">Send FNA client portal invite</h3>
             @if ($recipientContext === 'member')
-<<<<<<< HEAD
-                <p class="mt-1 text-sm text-slate-600">This EFGTracks member can complete the FNA through the secure client portal. The portal is separate from their member login.</p>
+                <p class="mt-1 text-sm text-slate-600">This EFGTrack member can complete the FNA through the secure client portal. The portal is separate from their member login.</p>
             @else
-                <p class="mt-1 text-sm text-slate-600">Your prospect or member can complete the FNA online. Non-members do not need an EFGTracks account.</p>
-=======
-                <p class="mt-1 text-sm text-slate-600">This GWTrack member can complete the FNA through the secure client portal. The portal is separate from their member login.</p>
-            @else
-                <p class="mt-1 text-sm text-slate-600">Your prospect or member can complete the FNA online. Non-members do not need a GWTrack account.</p>
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                <p class="mt-1 text-sm text-slate-600">Your prospect or member can complete the FNA online. Non-members do not need an EFGTrack account.</p>
             @endif
 
             @if ($prospectMissingEmail)
@@ -93,24 +87,24 @@
             <form wire:submit="sendInvite" class="mt-4 space-y-4">
                 <div>
                     <label class="block text-sm font-semibold text-slate-700">Recipient name</label>
-                    <input type="text" wire:model="recipient_name" class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                    <input type="text" wire:model="recipient_name" class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                     @error('recipient_name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
                         <label class="block text-sm font-semibold text-slate-700">Email</label>
-                        <input type="email" wire:model="recipient_email" class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <input type="email" wire:model="recipient_email" class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                         @error('recipient_email') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-slate-700">Phone</label>
-                        <input type="text" wire:model="recipient_phone" class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <input type="text" wire:model="recipient_phone" class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                         @error('recipient_phone') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-slate-700">Personal message (optional)</label>
-                    <textarea wire:model="personal_message" rows="3" class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"></textarea>
+                    <textarea wire:model="personal_message" rows="3" class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"></textarea>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <button type="submit" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
@@ -120,7 +114,7 @@
                         type="button"
                         wire:click="sendInviteAndEmail"
                         @disabled($prospectMissingEmail && blank($recipient_email))
-                        class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+                        class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#12345B] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         Create &amp; email invite
                     </button>
@@ -130,7 +124,7 @@
     @endif
 
     <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 class="text-base font-semibold text-gw-primary">Client portal invites</h3>
+        <h3 class="text-base font-semibold text-[#0B1F3A]">Client portal invites</h3>
         @if ($invites->isEmpty())
             <p class="mt-3 text-sm text-slate-600">No client portal invites yet.</p>
         @else
@@ -139,7 +133,7 @@
                     <article class="rounded-lg border border-slate-200 px-4 py-3 text-sm">
                         <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
-                                <p class="font-semibold text-gw-primary">{{ $invite->recipient_name }}</p>
+                                <p class="font-semibold text-[#0B1F3A]">{{ $invite->recipient_name }}</p>
                                 <p class="mt-1 text-slate-600">{{ $invite->recipientTypeLabel() }} · {{ $invite->statusLabel() }} · {{ $invite->fnaRecord?->completeness_score ?? 0 }}% complete</p>
                                 @if ($invite->last_emailed_at)
                                     <p class="mt-1 text-xs text-slate-500">Emailed {{ $invite->last_emailed_at->format('M j, Y g:i A') }}</p>
@@ -158,11 +152,11 @@
                                 class="mt-2 flex flex-wrap items-start gap-2"
                                 x-data="{ copied: false, copyInviteLink() { navigator.clipboard.writeText(@js($inviteUrl)).then(() => { this.copied = true; setTimeout(() => this.copied = false, 2000); }); } }"
                             >
-                                <p class="min-w-0 flex-1 break-all font-mono text-xs text-gw-accent-dark">{{ $inviteUrl }}</p>
+                                <p class="min-w-0 flex-1 break-all font-mono text-xs text-[#8A6A1F]">{{ $inviteUrl }}</p>
                                 <button
                                     type="button"
                                     x-on:click="copyInviteLink()"
-                                    class="shrink-0 text-xs font-semibold text-gw-accent-dark hover:underline"
+                                    class="shrink-0 text-xs font-semibold text-[#8A6A1F] hover:underline"
                                     x-text="copied ? 'Copied' : 'Copy link'"
                                 ></button>
                             </div>

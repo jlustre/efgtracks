@@ -2,7 +2,7 @@
     <button
         type="button"
         @click="setView('table')"
-        :class="viewMode === 'table' ? 'bg-gw-primary text-white' : 'text-slate-600 hover:bg-slate-50'"
+        :class="viewMode === 'table' ? 'bg-[#0B1F3A] text-white' : 'text-slate-600 hover:bg-slate-50'"
         class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition"
         :aria-pressed="viewMode === 'table'"
     >
@@ -14,7 +14,7 @@
     <button
         type="button"
         @click="setView('cards')"
-        :class="viewMode === 'cards' ? 'bg-gw-primary text-white' : 'text-slate-600 hover:bg-slate-50'"
+        :class="viewMode === 'cards' ? 'bg-[#0B1F3A] text-white' : 'text-slate-600 hover:bg-slate-50'"
         class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition"
         :aria-pressed="viewMode === 'cards'"
     >

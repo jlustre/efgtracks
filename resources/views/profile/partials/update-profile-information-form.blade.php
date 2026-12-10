@@ -23,40 +23,40 @@
     <dl class="mt-5 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-3">
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">Sponsor</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['sponsor'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['sponsor'] }}</dd>
         </div>
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">Agency Owner</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['agencyOwner'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['agencyOwner'] }}</dd>
         </div>
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">CFM / Mentor</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['mentor'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['mentor'] }}</dd>
         </div>
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">Team</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['team'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['team'] }}</dd>
         </div>
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">Rank</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['rank'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['rank'] }}</dd>
         </div>
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">Role</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['role'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['role'] }}</dd>
         </div>
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">Joined</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['joinedAt'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['joinedAt'] }}</dd>
         </div>
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">Last Login</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['lastLoginAt'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['lastLoginAt'] }}</dd>
         </div>
         @if ($canViewSensitive)
         <div>
             <dt class="text-xs font-semibold uppercase text-slate-500">Last IP</dt>
-            <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $readonly['lastLoginIp'] }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $readonly['lastLoginIp'] }}</dd>
         </div>
         @endif
     </dl>
@@ -65,47 +65,47 @@
         <dl class="mt-6 grid gap-4 rounded-lg border border-slate-200 bg-white p-4 sm:grid-cols-2">
             <div>
                 <dt class="text-xs font-semibold uppercase text-slate-500">Name</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->name }}</dd>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->name }}</dd>
             </div>
             <div>
                 <dt class="text-xs font-semibold uppercase text-slate-500">Email</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->email }}</dd>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->email }}</dd>
             </div>
             <div>
                 <dt class="text-xs font-semibold uppercase text-slate-500">Phone</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->profile?->phone ?? 'Not added' }}</dd>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->profile?->phone ?? 'Not added' }}</dd>
             </div>
             <div>
                 <dt class="text-xs font-semibold uppercase text-slate-500">Best Contact Time</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->profile?->best_contact_time ?? 'Not added' }}</dd>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->profile?->best_contact_time ?? 'Not added' }}</dd>
             </div>
             <div>
-                <dt class="text-xs font-semibold uppercase text-slate-500">GW Associate ID</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->profile?->gw_associate_id ?? 'Not added' }}</dd>
+                <dt class="text-xs font-semibold uppercase text-slate-500">EFG Associate ID</dt>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->profile?->efg_associate_id ?? 'Not added' }}</dd>
             </div>
             <div class="sm:col-span-2">
-                <dt class="text-xs font-semibold uppercase text-slate-500">Greatway Invite URL</dt>
-                <dd class="mt-1 break-all text-sm font-semibold text-gw-primary">{{ $user->profile?->gw_invite_link ?? 'Not added' }}</dd>
+                <dt class="text-xs font-semibold uppercase text-slate-500">Experior Invite URL</dt>
+                <dd class="mt-1 break-all text-sm font-semibold text-[#0B1F3A]">{{ $user->profile?->efg_invite_link ?? 'Not added' }}</dd>
             </div>
             <div>
                 <dt class="text-xs font-semibold uppercase text-slate-500">City</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->profile?->city ?? 'Not added' }}</dd>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->profile?->city ?? 'Not added' }}</dd>
             </div>
             <div>
                 <dt class="text-xs font-semibold uppercase text-slate-500">Country</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->profile?->country ?? 'Not added' }}</dd>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->profile?->country ?? 'Not added' }}</dd>
             </div>
             <div>
                 <dt class="text-xs font-semibold uppercase text-slate-500">Province / State</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->profile?->province ?? 'Not added' }}</dd>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->profile?->province ?? 'Not added' }}</dd>
             </div>
             <div>
                 <dt class="text-xs font-semibold uppercase text-slate-500">Timezone</dt>
-                <dd class="mt-1 text-sm font-semibold text-gw-primary">{{ $user->profile?->timezone ?? 'Not added' }}</dd>
+                <dd class="mt-1 text-sm font-semibold text-[#0B1F3A]">{{ $user->profile?->timezone ?? 'Not added' }}</dd>
             </div>
             <div class="sm:col-span-2">
                 <dt class="text-xs font-semibold uppercase text-slate-500">Member Bio</dt>
-                <dd class="mt-1 text-sm text-gw-primary">{{ $user->profile?->bio ?? 'Not added' }}</dd>
+                <dd class="mt-1 text-sm text-[#0B1F3A]">{{ $user->profile?->bio ?? 'Not added' }}</dd>
             </div>
         </dl>
     @else
@@ -190,7 +190,7 @@
                 <select
                     id="best_contact_time"
                     @if ($useLivewire) wire:model="bestContactTime" @else name="best_contact_time" @endif
-                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                 >
                     <option value="">Select best time to reach you</option>
                     @if ($contactTimeIsLegacy)
@@ -220,7 +220,7 @@
                     <select
                         id="country_id"
                         wire:model.live="countryId"
-                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                     >
                         <option value="">Select country</option>
                         @foreach ($locationOptions['countries'] as $id => $countryName)
@@ -235,7 +235,7 @@
                     <select
                         id="state_province_id"
                         wire:model="stateProvinceId"
-                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                     >
                         <option value="">Select province / state</option>
                         @foreach ($provinceOptions as $id => $provinceName)
@@ -250,7 +250,7 @@
                     <select
                         id="timezone_id"
                         wire:model="timezoneId"
-                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                     >
                         <option value="">Select timezone</option>
                         @foreach ($locationOptions['timezones'] as $id => $label)
@@ -275,7 +275,7 @@
                 id="bio"
                 @if ($useLivewire) wire:model="bio" @else name="bio" @endif
                 rows="4"
-                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                 placeholder="Share your goals, specialty, or mentorship focus."
             >{{ $useLivewire ? $bio : old('bio', $user->profile?->bio) }}</textarea>
             <x-input-error class="mt-2" :messages="$errors->get('bio')" />
@@ -286,7 +286,7 @@
                 <p class="mt-2 text-sm text-gray-800">
                     {{ __('Your email address is unverified.') }}
 
-                    <button form="send-verification" class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-gw-accent focus:ring-offset-2">
+                    <button form="send-verification" class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2">
                         {{ __('Click here to re-send the verification email.') }}
                     </button>
                 </p>
@@ -302,7 +302,7 @@
         <div class="flex flex-wrap items-center gap-4">
             <button
                 type="submit"
-                class="inline-flex items-center rounded-md border border-transparent bg-gw-primary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-gw-primary-hover focus:bg-gw-primary-hover focus:outline-none focus:ring-2 focus:ring-gw-accent focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                class="inline-flex items-center rounded-md border border-transparent bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] focus:bg-[#132F55] focus:outline-none focus:ring-2 focus:ring-[#C8A24A] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                 @if ($useLivewire)
                     wire:loading.attr="disabled"
                     wire:target="saveProfile"

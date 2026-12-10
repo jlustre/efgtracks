@@ -11,8 +11,8 @@
                 <div class="rounded-lg border border-slate-100 bg-slate-50/80 px-4 py-4">
                     <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div>
-                            <h2 class="font-semibold text-gw-primary">{{ $record->user?->name }}</h2>
-                            <p class="mt-1 text-sm text-gw-primary">{{ $record->certification?->name }}</p>
+                            <h2 class="font-semibold text-[#0B1F3A]">{{ $record->user?->name }}</h2>
+                            <p class="mt-1 text-sm text-[#0B1F3A]">{{ $record->certification?->name }}</p>
                             @if ($record->certification?->module)
                                 <p class="mt-1 text-xs text-slate-500">{{ $record->certification->module->title }}</p>
                             @endif

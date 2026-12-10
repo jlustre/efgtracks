@@ -1,18 +1,10 @@
-<<<<<<< HEAD
-# EFGTracks — Training Academy Module
-=======
-# GWTrack — Training Academy Module
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+# EFGTrack — Training Academy Module
 **User Guide**
 
 **Version:** 1.1  
 **Last updated:** June 2026  
 **Audience:** Associates, new recruits, CFMs, trainers, team leaders, and agency owners  
-<<<<<<< HEAD
-**Hub URL:** `/training` (sidebar: **Training** / **EFGTracks Academy**)
-=======
-**Hub URL:** `/training` (sidebar: **Training** / **GWTrack Academy**)
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+**Hub URL:** `/training` (sidebar: **Training** / **EFGTrack Academy**)
 
 ---
 
@@ -61,7 +53,7 @@
 
 17. [Training reports and analytics](#16-training-reports-and-analytics)
 18. [Training Content Studio](#17-training-content-studio-administrators)
-19. [Connections to other programs](#18-connections-to-other-gwtrack-programs)
+19. [Connections to other programs](#18-connections-to-other-efgtrack-programs)
 20. [Key concepts](#19-key-concepts)
 21. [Academy points and badges](#20-academy-points-and-badges)
 22. [Tips and best practices](#21-tips-and-best-practices)
@@ -74,11 +66,7 @@
 
 ## 1. What this module does
 
-<<<<<<< HEAD
-**EFGTracks Academy** is your central place to learn, practice, certify, and grow. It combines self-paced courses, learning paths, live coaching, certifications, and progress tracking tied to FAP, licensing, CFM training, and rank advancement.
-=======
-**GWTrack Academy** is your central place to learn, practice, certify, and grow. It combines self-paced courses, learning paths, live coaching, certifications, and progress tracking tied to FAP, licensing, CFM training, and rank advancement.
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+**EFGTrack Academy** is your central place to learn, practice, certify, and grow. It combines self-paced courses, learning paths, live coaching, certifications, and progress tracking tied to FAP, licensing, CFM training, and rank advancement.
 
 | Capability | What it means for you |
 |---|---|

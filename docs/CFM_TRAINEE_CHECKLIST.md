@@ -34,11 +34,7 @@ Structured mentoring checklist for Certified Field Mentors guiding trainees thro
 ### Orientation Meeting
 
 - [ ] Conduct orientation session
-<<<<<<< HEAD
-- [ ] Explain EFGTracks portal
-=======
-- [ ] Explain GWTrack portal
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+- [ ] Explain EFGTrack portal
 - [ ] Review onboarding process
 - [ ] Review FAP requirements
 - [ ] Review licensing process
@@ -53,11 +49,7 @@ Structured mentoring checklist for Certified Field Mentors guiding trainees thro
 - [ ] Discuss business goals
 - [ ] Set first 30-day goals
 - [ ] Set first 90-day goals
-<<<<<<< HEAD
-- [ ] Document goals in EFGTracks
-=======
-- [ ] Document goals in GWTrack
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+- [ ] Document goals in EFGTrack
 
 ---
 

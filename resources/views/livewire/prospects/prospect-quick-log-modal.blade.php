@@ -9,12 +9,12 @@
         aria-labelledby="prospect-quick-log-title"
         @if (! $show) aria-hidden="true" @endif
     >
-        <div class="absolute inset-0 bg-gw-primary/60" wire:click="close"></div>
-        <div class="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-gw-accent/40 bg-gradient-to-br from-white via-[#F8FAFC] to-gw-accent-soft shadow-xl">
-            <div class="border-b border-slate-200 bg-gw-primary px-6 py-4 text-white">
+        <div class="absolute inset-0 bg-[#0B1F3A]/60" wire:click="close"></div>
+        <div class="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[#C8A24A]/40 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] shadow-xl">
+            <div class="border-b border-slate-200 bg-[#0B1F3A] px-6 py-4 text-white">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Prospect Activity</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Prospect Activity</p>
                         <h3 id="prospect-quick-log-title" class="mt-1 text-lg font-semibold">{{ $prospectName ?? 'Prospect' }}</h3>
                         <p class="mt-1 text-sm text-slate-300">Log calls, communications, notes, or update status and funnel stage.</p>
                     </div>
@@ -29,8 +29,8 @@
                         wire:click="setTab('{{ $tab }}')"
                         @class([
                             'rounded-lg px-3 py-1.5 text-sm font-semibold transition',
-                            'bg-gw-primary text-gw-accent' => $activeTab === $tab,
-                            'bg-white text-slate-600 hover:bg-gw-accent-soft' => $activeTab !== $tab,
+                            'bg-[#0B1F3A] text-[#C8A24A]' => $activeTab === $tab,
+                            'bg-white text-slate-600 hover:bg-[#FFF9EA]' => $activeTab !== $tab,
                         ])
                     >
                         {{ $label }}
@@ -85,7 +85,7 @@
                         </label>
                         <div class="flex justify-end gap-2 md:col-span-2">
                             <button type="button" wire:click="close" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
-                            <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white">Save Communication</button>
+                            <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">Save Communication</button>
                         </div>
                     </form>
                 @endif
@@ -103,7 +103,7 @@
                         </label>
                         <div class="flex justify-end gap-2">
                             <button type="button" wire:click="close" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
-                            <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white">Save Note</button>
+                            <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">Save Note</button>
                         </div>
                     </form>
                 @endif
@@ -145,7 +145,7 @@
                         </label>
                         <div class="flex justify-end gap-2 md:col-span-2">
                             <button type="button" wire:click="close" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
-                            <button type="submit" class="rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white">Update Prospect</button>
+                            <button type="submit" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">Update Prospect</button>
                         </div>
                     </form>
                 @endif

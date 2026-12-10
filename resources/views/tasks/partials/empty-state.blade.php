@@ -4,6 +4,6 @@
             <path d="M20 6 9 17l-5-5" />
         </svg>
     </div>
-    <h3 class="mt-4 text-lg font-semibold text-gw-primary">{{ $title }}</h3>
+    <h3 class="mt-4 text-lg font-semibold text-[#0B1F3A]">{{ $title }}</h3>
     <p class="mt-2 text-sm text-slate-600">{{ $message }}</p>
 </div>

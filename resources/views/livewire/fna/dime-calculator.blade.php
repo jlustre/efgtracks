@@ -19,7 +19,7 @@
         <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             @include('livewire.fna.partials.dime-inputs')
             <div class="mt-6">
-                <button type="button" wire:click="save" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">Save to FNA</button>
+                <button type="button" wire:click="save" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]">Save to FNA</button>
             </div>
         </div>
         <div class="lg:col-span-1">

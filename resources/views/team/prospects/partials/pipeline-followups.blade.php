@@ -21,13 +21,13 @@
     >
         <div class="flex items-center justify-between gap-3">
             <div>
-                <h2 class="text-lg font-semibold text-gw-primary">Pipeline Summary</h2>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">Pipeline Summary</h2>
                 <p class="mt-1 text-sm text-slate-600">
                     {{ $pipelineSummaryFunnel ?? 'Pipeline' }} lifecycle
                     · {{ $pipelineSummary->sum('prospect_count') }} active prospects across stages
                 </p>
             </div>
-            <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-gw-accent/40 bg-gw-accent-soft px-3 py-1.5 text-sm font-semibold text-gw-accent-dark transition hover:bg-gw-accent/20">
+            <a href="{{ route('team.prospects.pipeline') }}" class="rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA] px-3 py-1.5 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">
                 Open sales board
             </a>
         </div>
@@ -46,14 +46,14 @@
                             @php($count = (int) $stage->prospect_count)
                             <div>
                                 <div class="flex items-center justify-between gap-2 text-sm">
-                                    <span class="min-w-0 flex-1 font-medium text-gw-primary">{{ $stage->label }}</span>
+                                    <span class="min-w-0 flex-1 font-medium text-[#0B1F3A]">{{ $stage->label }}</span>
                                     <div class="flex shrink-0 items-center gap-2">
                                         <span @class(['font-semibold', 'text-slate-400' => $count === 0, 'text-slate-600' => $count > 0])>{{ $count }}</span>
                                         <button
                                             type="button"
                                             title="View prospects in this stage"
                                             aria-label="View prospects in {{ $stage->label }}"
-                                            class="inline-flex rounded border border-slate-200 bg-white p-1 text-slate-500 transition hover:border-gw-accent/50 hover:bg-gw-accent-soft hover:text-gw-accent-dark"
+                                            class="inline-flex rounded border border-slate-200 bg-white p-1 text-slate-500 transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA] hover:text-[#8A6A1F]"
                                             x-on:click="openStageProspects({{ $stage->id }}, @js($stage->label))"
                                         >
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
@@ -73,10 +73,10 @@
     <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div class="flex items-center justify-between gap-3">
             <div>
-                <h2 class="text-lg font-semibold text-gw-primary">Follow-Up Center</h2>
+                <h2 class="text-lg font-semibold text-[#0B1F3A]">Follow-Up Center</h2>
                 <p class="mt-1 text-sm text-slate-600">Due today or overdue</p>
             </div>
-            <a href="{{ route('team.prospects.follow-ups') }}" class="rounded-lg border border-gw-accent/40 bg-gw-accent-soft px-3 py-1.5 text-sm font-semibold text-gw-accent-dark transition hover:bg-gw-accent/20">
+            <a href="{{ route('team.prospects.follow-ups') }}" class="rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA] px-3 py-1.5 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">
                 View all
             </a>
         </div>
@@ -85,11 +85,11 @@
                 <li class="flex items-start justify-between gap-3 py-3 first:pt-0">
                     <div class="min-w-0">
                         @if ($followUp->prospect_id ?? null)
-                            <a href="{{ route('team.prospects.records.show', $followUp->prospect_id) }}" class="font-semibold text-gw-primary hover:text-gw-accent-dark">
+                            <a href="{{ route('team.prospects.records.show', $followUp->prospect_id) }}" class="font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">
                                 {{ trim($followUp->first_name.' '.$followUp->last_name) }}
                             </a>
                         @else
-                            <p class="font-semibold text-gw-primary">{{ trim($followUp->first_name.' '.$followUp->last_name) }}</p>
+                            <p class="font-semibold text-[#0B1F3A]">{{ trim($followUp->first_name.' '.$followUp->last_name) }}</p>
                         @endif
                         <p class="mt-1 text-sm text-slate-600">{{ $followUp->followup_type ?? 'Follow up' }} · {{ \Illuminate\Support\Carbon::parse($followUp->due_at)->format('M j, g:i A') }}</p>
                     </div>

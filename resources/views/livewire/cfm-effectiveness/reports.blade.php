@@ -1,6 +1,6 @@
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
     <div class="border-b border-slate-200 p-4">
-        <h2 class="text-lg font-semibold text-gw-primary">Effectiveness Reports</h2>
+        <h2 class="text-lg font-semibold text-[#0B1F3A]">Effectiveness Reports</h2>
         <p class="text-sm text-slate-600">
             Generate PDF summaries of mentorship effectiveness, retention, licensing, FAP completion, and agency comparisons.
         </p>
@@ -13,7 +13,7 @@
                 <select
                     id="report-cfm"
                     wire:model.live="cfmId"
-                    class="mt-1 block min-w-[12rem] rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                    class="mt-1 block min-w-[12rem] rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                 >
                     <option value="">Select CFM…</option>
                     @foreach ($cfmOptions as $id => $name)
@@ -28,7 +28,7 @@
             <select
                 id="report-type"
                 wire:model.live="reportType"
-                class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
             >
                 @foreach ($center['report_types'] as $value => $label)
                     <option value="{{ $value }}">{{ $label }}</option>
@@ -41,7 +41,7 @@
             <select
                 id="report-period"
                 wire:model.live="periodType"
-                class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                class="mt-1 block rounded-md border-gray-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
             >
                 <option value="monthly">Last month</option>
                 <option value="quarterly">Last quarter</option>
@@ -53,7 +53,7 @@
             type="button"
             wire:click="generateReport"
             wire:loading.attr="disabled"
-            class="inline-flex items-center rounded-lg bg-gw-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gw-primary-hover disabled:opacity-60"
+            class="inline-flex items-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#132F55] disabled:opacity-60"
         >
             <span wire:loading.remove wire:target="generateReport">Generate &amp; Download PDF</span>
             <span wire:loading wire:target="generateReport">Generating…</span>
@@ -97,7 +97,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($preview['objective_metrics'] as $metric)
                             <tr>
-                                <td class="px-3 py-2 font-medium text-gw-primary">{{ $metric['label'] }}</td>
+                                <td class="px-3 py-2 font-medium text-[#0B1F3A]">{{ $metric['label'] }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ $metric['score'] ?? 0 }}</td>
                                 <td class="px-3 py-2 text-slate-600">{{ $metric['detail'] ?? '—' }}</td>
                             </tr>
@@ -110,17 +110,17 @@
 
     @if (! empty($center['history']))
         <div class="border-t border-slate-200 p-4">
-            <h3 class="text-sm font-semibold text-gw-primary">Recent reports</h3>
+            <h3 class="text-sm font-semibold text-[#0B1F3A]">Recent reports</h3>
             <ul class="mt-3 divide-y divide-slate-100 text-sm">
                 @foreach ($center['history'] as $item)
                     <li class="flex flex-wrap items-center justify-between gap-2 py-2">
                         <div>
-                            <span class="font-medium text-gw-primary">{{ $item['type_label'] }}</span>
+                            <span class="font-medium text-[#0B1F3A]">{{ $item['type_label'] }}</span>
                             <span class="text-slate-500">· {{ $item['generated_at'] }} · {{ $item['generated_by'] }}</span>
                         </div>
                         <a
                             href="{{ $item['download_url'] }}"
-                            class="text-sm font-semibold text-gw-accent-dark hover:text-gw-primary"
+                            class="text-sm font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]"
                         >
                             Download
                         </a>

@@ -22,11 +22,7 @@ class TrainingReportMail extends Mailable
         $label = $this->reportData['period_label'] ?? 'Training';
 
         return new Envelope(
-<<<<<<< HEAD
-            subject: "{$label} Training Report — EFGTracks Academy",
-=======
-            subject: "{$label} Training Report — GWTrack Academy",
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            subject: "{$label} Training Report — EFGTrack Academy",
         );
     }
 

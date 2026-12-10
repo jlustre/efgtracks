@@ -1,16 +1,15 @@
 <div class="mx-auto max-w-7xl space-y-6" wire:poll.10s>
-    <x-admin.page-hero
-        eyebrow="Backup operations"
-        title="Restore history"
-    >
-        <x-slot:actions>
-            <a href="{{ route('admin.backups.restore') }}" class="rounded-md border border-gw-accent/40 bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent/90">Restore backup</a>
-        </x-slot:actions>
-    </x-admin.page-hero>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#C8A24A]">Backup operations</p>
+            <h1 class="mt-1 text-2xl font-semibold text-[#0B1F3A]">Restore history</h1>
+        </div>
+        <a href="{{ route('admin.backups.restore') }}" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132a4d]">Restore backup</a>
+    </div>
 
-    <section class="rounded-2xl border border-gw-primary/10 bg-white p-5 shadow-sm">
+    <section class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-5 shadow-sm">
         <div class="max-w-xs">
-            <select wire:model.live="status" class="block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select wire:model.live="status" class="block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All statuses</option>
                 <option value="pending">Pending</option>
                 <option value="processing">Processing</option>
@@ -35,7 +34,7 @@
                     @forelse ($restores as $restore)
                         <tr class="align-top">
                             <td class="px-3 py-3">
-                                <p class="font-semibold text-gw-primary">Restore #{{ $restore->id }}</p>
+                                <p class="font-semibold text-[#0B1F3A]">Restore #{{ $restore->id }}</p>
                                 <p class="text-xs text-slate-500">{{ $restore->started_at?->toDayDateTimeString() ?? $restore->created_at?->toDayDateTimeString() }}</p>
                                 @if ($restore->error_message)
                                     <p class="mt-1 max-w-md text-xs text-red-600">{{ $restore->error_message }}</p>

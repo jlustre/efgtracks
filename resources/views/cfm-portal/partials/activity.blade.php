@@ -1,5 +1,5 @@
 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-    <h3 class="mb-4 text-lg font-semibold text-gw-primary">Recent Activity</h3>
+    <h3 class="mb-4 text-lg font-semibold text-[#0B1F3A]">Recent Activity</h3>
 
     @if (count($profile['activityTimeline'] ?? []) > 0)
         <ul class="mb-5 space-y-2 text-sm">
@@ -14,7 +14,7 @@
         <p class="mb-5 text-sm text-slate-500">No recent mentor activity recorded.</p>
     @endif
 
-    <h4 class="mb-2 text-sm font-semibold text-gw-accent-dark">Assignment History</h4>
+    <h4 class="mb-2 text-sm font-semibold text-[#8A6A1F]">Assignment History</h4>
     @if (count($profile['assignmentHistory'] ?? []) > 0)
         <ul class="space-y-1 text-xs text-slate-600">
             @foreach ($profile['assignmentHistory'] as $history)

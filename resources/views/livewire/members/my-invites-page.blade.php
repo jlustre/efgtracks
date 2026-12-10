@@ -17,10 +17,10 @@
 
 <div class="space-y-6">
     <section class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
-        <div class="bg-gw-primary px-6 py-6 text-white">
+        <div class="bg-[#0B1F3A] px-6 py-6 text-white">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Recruiting</p>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Recruiting</p>
                     <h1 class="mt-2 text-2xl font-semibold">My Invites</h1>
                     <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-200">
                         Track every registration link you created, who signed up, and which links are still unused.
@@ -28,7 +28,7 @@
                 </div>
                 <a
                     href="{{ route('profile.edit') }}"
-                    class="inline-flex items-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:border-gw-accent hover:bg-white/15"
+                    class="inline-flex items-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:border-[#C8A24A] hover:bg-white/15"
                 >
                     Back to My Profile
                 </a>
@@ -38,32 +38,32 @@
         <div class="grid gap-3 border-t border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
             <button type="button" wire:click="$set('status', 'all')" @class([
                 'rounded-lg border px-4 py-3 text-left transition',
-                'border-gw-accent bg-gw-accent-soft' => $status === 'all',
-                'border-slate-200 hover:border-gw-accent/50' => $status !== 'all',
+                'border-[#C8A24A] bg-[#FFF9EA]' => $status === 'all',
+                'border-slate-200 hover:border-[#C8A24A]/50' => $status !== 'all',
             ])>
                 <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total</p>
-                <p class="mt-1 text-2xl font-bold text-gw-primary">{{ number_format($stats['total']) }}</p>
+                <p class="mt-1 text-2xl font-bold text-[#0B1F3A]">{{ number_format($stats['total']) }}</p>
             </button>
             <button type="button" wire:click="$set('status', 'unused')" @class([
                 'rounded-lg border px-4 py-3 text-left transition',
-                'border-gw-accent bg-gw-accent-soft' => $status === 'unused',
-                'border-slate-200 hover:border-gw-accent/50' => $status !== 'unused',
+                'border-[#C8A24A] bg-[#FFF9EA]' => $status === 'unused',
+                'border-slate-200 hover:border-[#C8A24A]/50' => $status !== 'unused',
             ])>
                 <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Unused</p>
                 <p class="mt-1 text-2xl font-bold text-emerald-700">{{ number_format($stats['unused']) }}</p>
             </button>
             <button type="button" wire:click="$set('status', 'signed_up')" @class([
                 'rounded-lg border px-4 py-3 text-left transition',
-                'border-gw-accent bg-gw-accent-soft' => $status === 'signed_up',
-                'border-slate-200 hover:border-gw-accent/50' => $status !== 'signed_up',
+                'border-[#C8A24A] bg-[#FFF9EA]' => $status === 'signed_up',
+                'border-slate-200 hover:border-[#C8A24A]/50' => $status !== 'signed_up',
             ])>
                 <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Signed up</p>
                 <p class="mt-1 text-2xl font-bold text-sky-700">{{ number_format($stats['signed_up']) }}</p>
             </button>
             <button type="button" wire:click="$set('status', 'expired')" @class([
                 'rounded-lg border px-4 py-3 text-left transition',
-                'border-gw-accent bg-gw-accent-soft' => $status === 'expired',
-                'border-slate-200 hover:border-gw-accent/50' => $status !== 'expired',
+                'border-[#C8A24A] bg-[#FFF9EA]' => $status === 'expired',
+                'border-slate-200 hover:border-[#C8A24A]/50' => $status !== 'expired',
             ])>
                 <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Expired</p>
                 <p class="mt-1 text-2xl font-bold text-amber-700">{{ number_format($stats['expired']) }}</p>
@@ -73,8 +73,8 @@
 
     <div class="grid gap-6 xl:grid-cols-3">
         <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm xl:col-span-1">
-            <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Create invite</p>
-            <h2 class="mt-1 text-lg font-semibold text-gw-primary">New registration link</h2>
+            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Create invite</p>
+            <h2 class="mt-1 text-lg font-semibold text-[#0B1F3A]">New registration link</h2>
             <p class="mt-2 text-sm text-slate-600">
                 Generate a single-use link. Recruits who register with it will be placed under you as sponsor.
             </p>
@@ -93,7 +93,7 @@
                 </div>
                 <button
                     type="submit"
-                    class="inline-flex w-full items-center justify-center rounded-md bg-gw-primary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-gw-primary-hover disabled:opacity-60"
+                    class="inline-flex w-full items-center justify-center rounded-md bg-[#0B1F3A] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#132F55] disabled:opacity-60"
                     wire:loading.attr="disabled"
                     wire:target="createInvitation"
                 >
@@ -105,13 +105,13 @@
             @if ($latestInvitationUrl)
                 <div
                     x-data="{ copied: false, link: @js($latestInvitationUrl) }"
-                    class="mt-5 rounded-md border border-gw-accent/40 bg-gw-accent/10 p-4"
+                    class="mt-5 rounded-md border border-[#C8A24A]/40 bg-[#C8A24A]/10 p-4"
                 >
-                    <p class="text-sm font-semibold text-gw-primary">New invitation link</p>
+                    <p class="text-sm font-semibold text-[#0B1F3A]">New invitation link</p>
                     <p class="mt-2 break-all rounded-md bg-white p-3 text-xs text-slate-700">{{ $latestInvitationUrl }}</p>
                     <button
                         type="button"
-                        class="mt-3 rounded-md bg-gw-primary px-3 py-2 text-xs font-semibold text-white hover:bg-gw-primary-hover"
+                        class="mt-3 rounded-md bg-[#0B1F3A] px-3 py-2 text-xs font-semibold text-white hover:bg-[#132F55]"
                         x-on:click="navigator.clipboard.writeText(link); copied = true; setTimeout(() => copied = false, 2000)"
                     >
                         <span x-show="! copied">Copy Link</span>
@@ -125,7 +125,7 @@
             <div class="border-b border-slate-200 px-5 py-4">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <h2 class="text-lg font-semibold text-gw-primary">Invitation list</h2>
+                        <h2 class="text-lg font-semibold text-[#0B1F3A]">Invitation list</h2>
                         <p class="mt-1 text-sm text-slate-600">
                             @if ($status === 'unused')
                                 Links that have not been used for registration yet.
@@ -143,7 +143,7 @@
                             type="search"
                             wire:model.live.debounce.300ms="q"
                             placeholder="Search code, email, member…"
-                            class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                            class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                         >
                     </div>
                 </div>
@@ -167,7 +167,7 @@
                             @endphp
                             <tr wire:key="invite-{{ $invitation->id }}">
                                 <td class="px-4 py-3 align-top">
-                                    <p class="font-mono text-xs font-semibold text-gw-primary">{{ $invitation->code }}</p>
+                                    <p class="font-mono text-xs font-semibold text-[#0B1F3A]">{{ $invitation->code }}</p>
                                     <p class="mt-1 text-sm text-slate-700">{{ $invitation->recipientLabel() }}</p>
                                     <p class="mt-1 break-all text-[11px] text-slate-500">{{ $invitation->invitationUrl() }}</p>
                                 </td>
@@ -184,7 +184,7 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 align-top text-slate-700">
-                                    <p class="font-medium text-gw-primary">{{ $invitation->outcomeDescription() }}</p>
+                                    <p class="font-medium text-[#0B1F3A]">{{ $invitation->outcomeDescription() }}</p>
                                     @if ($invitation->acceptedBy)
                                         <p class="mt-1 text-xs text-slate-500">{{ $invitation->acceptedBy->email }}</p>
                                     @elseif ($statusKey === 'active')
@@ -207,7 +207,7 @@
                                         >
                                             <button
                                                 type="button"
-                                                class="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-gw-primary hover:border-gw-accent"
+                                                class="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#0B1F3A] hover:border-[#C8A24A]"
                                                 x-on:click="navigator.clipboard.writeText(link); copied = true; setTimeout(() => copied = false, 2000)"
                                                 x-text="copied ? 'Copied' : 'Copy'"
                                             ></button>
@@ -223,7 +223,7 @@
                                     @elseif ($invitation->acceptedBy)
                                         <a
                                             href="{{ route('team.member.profile', $invitation->acceptedBy) }}"
-                                            class="inline-flex rounded-md border border-gw-primary bg-gw-primary px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white hover:bg-gw-primary-hover"
+                                            class="inline-flex rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white hover:bg-[#132F55]"
                                         >
                                             View Profile
                                         </a>
@@ -233,7 +233,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" class="px-4 py-12 text-center">
-                                    <p class="text-sm font-semibold text-gw-primary">No invitations found</p>
+                                    <p class="text-sm font-semibold text-[#0B1F3A]">No invitations found</p>
                                     <p class="mt-1 text-xs text-slate-500">
                                         @if (filled($q) || $status !== 'all')
                                             Try clearing search or choosing a different status filter.

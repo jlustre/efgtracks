@@ -50,7 +50,7 @@ class CalendarPage extends Component
 
     public string $newCategoryName = '';
 
-    public string $newCategoryColor = '#84BB41';
+    public string $newCategoryColor = '#C8A24A';
 
     public bool $newCategoryIsPublic = false;
 
@@ -58,7 +58,7 @@ class CalendarPage extends Component
 
     public string $editCategoryName = '';
 
-    public string $editCategoryColor = '#84BB41';
+    public string $editCategoryColor = '#C8A24A';
 
     public bool $editCategoryIsPublic = false;
 
@@ -223,7 +223,7 @@ class CalendarPage extends Component
     {
         $this->resetValidation();
         $this->newCategoryName = '';
-        $this->newCategoryColor = '#84BB41';
+        $this->newCategoryColor = '#C8A24A';
         $this->newCategoryIsPublic = false;
         $this->addCategoryOpen = true;
     }
@@ -263,7 +263,7 @@ class CalendarPage extends Component
         $this->selectedCalendarIds = $workspace->selectedCalendarIds($user);
         $this->addCategoryOpen = false;
         $this->newCategoryName = '';
-        $this->newCategoryColor = '#84BB41';
+        $this->newCategoryColor = '#C8A24A';
         $this->newCategoryIsPublic = false;
         $this->statusMessage = 'Personal calendar created.';
 

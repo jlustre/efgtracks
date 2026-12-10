@@ -27,12 +27,12 @@ class CalendarModuleSeeder extends Seeder
 
         $categories = collect([
             ['name' => 'Personal', 'slug' => 'personal', 'color' => '#64748B', 'icon' => 'user', 'sort_order' => 10],
-            ['name' => 'Team', 'slug' => 'team', 'color' => '#2D3E50', 'icon' => 'users', 'sort_order' => 20],
+            ['name' => 'Team', 'slug' => 'team', 'color' => '#0B1F3A', 'icon' => 'users', 'sort_order' => 20],
             ['name' => 'Training', 'slug' => 'training', 'color' => '#2563EB', 'icon' => 'graduation-cap', 'sort_order' => 30],
             ['name' => 'Prospects', 'slug' => 'prospects', 'color' => '#16A34A', 'icon' => 'target', 'sort_order' => 40],
             ['name' => 'Licensing', 'slug' => 'licensing', 'color' => '#DC2626', 'icon' => 'badge-check', 'sort_order' => 50],
             ['name' => 'Field Apprenticeship', 'slug' => 'field-apprenticeship', 'color' => '#9333EA', 'icon' => 'briefcase', 'sort_order' => 60],
-            ['name' => 'CFM Certification', 'slug' => 'cfm-certification', 'color' => '#84BB41', 'icon' => 'award', 'sort_order' => 70],
+            ['name' => 'CFM Certification', 'slug' => 'cfm-certification', 'color' => '#C8A24A', 'icon' => 'award', 'sort_order' => 70],
             ['name' => 'Rank Advancement', 'slug' => 'rank-advancement', 'color' => '#F97316', 'icon' => 'trending-up', 'sort_order' => 80],
             ['name' => 'Organization', 'slug' => 'organization', 'color' => '#0891B2', 'icon' => 'building', 'sort_order' => 90],
         ])->mapWithKeys(fn (array $category): array => [
@@ -40,7 +40,7 @@ class CalendarModuleSeeder extends Seeder
         ]);
 
         $typeSeeds = [
-            ['Team Meeting', 'team-meeting', 'team', '#2D3E50'],
+            ['Team Meeting', 'team-meeting', 'team', '#0B1F3A'],
             ['Training Session', 'training-session', 'training', '#2563EB'],
             ['Recorded Webinar Review', 'recorded-webinar-review', 'training', '#1D4ED8'],
             ['Prospect Appointment', 'prospect-appointment', 'prospects', '#16A34A'],
@@ -49,8 +49,8 @@ class CalendarModuleSeeder extends Seeder
             ['Licensing Review', 'licensing-review', 'licensing', '#B91C1C'],
             ['FAP Mentor Session', 'fap-mentor-session', 'field-apprenticeship', '#9333EA'],
             ['Field Observation', 'field-observation', 'field-apprenticeship', '#7E22CE'],
-            ['CFM Training', 'cfm-training', 'cfm-certification', '#84BB41'],
-            ['CFM Approval Review', 'cfm-approval-review', 'cfm-certification', '#74A539'],
+            ['CFM Training', 'cfm-training', 'cfm-certification', '#C8A24A'],
+            ['CFM Approval Review', 'cfm-approval-review', 'cfm-certification', '#B8860B'],
             ['Rank Review', 'rank-review', 'rank-advancement', '#F97316'],
             ['Recognition Event', 'recognition-event', 'organization', '#0891B2'],
             ['Agency Event', 'agency-event', 'organization', '#0E7490'],
@@ -87,11 +87,11 @@ class CalendarModuleSeeder extends Seeder
 
         $rank = Rank::query()->where('code', 'FA')->first();
         $team = Team::query()->first();
-        $organizer = $this->member('calendar-owner@gwtrack.com', 'Calendar Agency Owner', 'agency-owner', $team?->id, $rank?->id);
-        $leader = $this->member('calendar-leader@gwtrack.com', 'Calendar Team Leader', 'team-leader', $team?->id, $rank?->id, $organizer->id);
-        $mentor = $this->member('calendar-cfm@gwtrack.com', 'Calendar Certified Field Mentor', 'certified-field-mentor', $team?->id, $rank?->id, $leader->id);
-        $trainer = $this->member('calendar-trainer@gwtrack.com', 'Calendar Trainer', 'trainer', $team?->id, $rank?->id, $leader->id);
-        $member = $this->member('calendar-member@gwtrack.com', 'Calendar Member', 'member', $team?->id, $rank?->id, $leader->id);
+        $organizer = $this->member('calendar-owner@efgtrack.com', 'Calendar Agency Owner', 'agency-owner', $team?->id, $rank?->id);
+        $leader = $this->member('calendar-leader@efgtrack.com', 'Calendar Team Leader', 'team-leader', $team?->id, $rank?->id, $organizer->id);
+        $mentor = $this->member('calendar-cfm@efgtrack.com', 'Calendar Certified Field Mentor', 'certified-field-mentor', $team?->id, $rank?->id, $leader->id);
+        $trainer = $this->member('calendar-trainer@efgtrack.com', 'Calendar Trainer', 'trainer', $team?->id, $rank?->id, $leader->id);
+        $member = $this->member('calendar-member@efgtrack.com', 'Calendar Member', 'member', $team?->id, $rank?->id, $leader->id);
         $prospect = Prospect::query()->where('owner_id', $organizer->id)->first() ?? Prospect::query()->first();
 
         foreach ([$organizer, $leader, $mentor, $trainer, $member] as $user) {
@@ -100,9 +100,13 @@ class CalendarModuleSeeder extends Seeder
                 [
                     'default_view' => 'month',
                     'timezone' => 'America/Vancouver',
-                    'visible_calendar_categories' => array_values(array_filter([
-                        $categories['personal']->id ?? null,
-                    ])),
+                    'visible_calendar_categories' => CalendarCategory::query()
+                        ->whereNull('user_id')
+                        ->where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->pluck('id')
+                        ->values()
+                        ->all(),
                     'show_weekends' => true,
                 ]
             );
@@ -126,7 +130,7 @@ class CalendarModuleSeeder extends Seeder
                 'start' => now()->startOfWeek()->addDays(1)->addHours(18),
                 'end' => now()->startOfWeek()->addDays(1)->addHours(19)->addMinutes(30),
                 'visibility' => 'public_organization',
-                'meeting_link' => 'https://zoom.us/j/gwtrack-fast-start',
+                'meeting_link' => 'https://zoom.us/j/efgtrack-fast-start',
                 'description' => 'Foundational training for brand standards, communication scripts, appointment flow, and the first-week execution rhythm.',
             ],
             [
@@ -138,7 +142,7 @@ class CalendarModuleSeeder extends Seeder
                 'visibility' => 'private',
                 'related_prospect_id' => $prospect?->id,
                 'location' => 'Virtual meeting',
-                'description' => 'Initial overview conversation to understand the prospect goals, background, timing, and interest in Greatway.',
+                'description' => 'Initial overview conversation to understand the prospect goals, background, timing, and interest in Experior.',
             ],
             [
                 'title' => 'Licensing Milestone Review',

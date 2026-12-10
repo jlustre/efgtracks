@@ -42,13 +42,13 @@
             <div><label class="{{ $labelClass }}">{{ $label }}</label><input type="number" step="0.01" wire:model.live.debounce.750ms="coverage.{{ $key }}" class="{{ $inputClass }}"></div>
         @endforeach
         <div class="sm:col-span-2"><label class="{{ $labelClass }}">Beneficiary Information</label><textarea wire:model.live.debounce.750ms="coverage.beneficiary_information" rows="3" class="{{ $inputClass }}"></textarea></div>
-        <div class="flex items-center gap-2"><input type="checkbox" wire:model.live="coverage.policy_review_needed" class="rounded border-slate-300 text-gw-accent"><label class="text-sm text-slate-700">Policy review needed</label></div>
+        <div class="flex items-center gap-2"><input type="checkbox" wire:model.live="coverage.policy_review_needed" class="rounded border-slate-300 text-[#C8A24A]"><label class="text-sm text-slate-700">Policy review needed</label></div>
     </div>
 @elseif ($currentStep === 7)
     <div class="mt-4 grid gap-3 sm:grid-cols-2">
         @foreach ($goalOptions as $key => $label)
             <label class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm">
-                <input type="checkbox" wire:model.live="selected_goals" value="{{ $key }}" class="rounded border-slate-300 text-gw-accent">
+                <input type="checkbox" wire:model.live="selected_goals" value="{{ $key }}" class="rounded border-slate-300 text-[#C8A24A]">
                 {{ $label }}
             </label>
         @endforeach

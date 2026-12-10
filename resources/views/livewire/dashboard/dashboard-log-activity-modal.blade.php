@@ -9,17 +9,17 @@
         aria-labelledby="dashboard-log-activity-modal-title"
         @if (! $show) aria-hidden="true" @endif
     >
-        <div class="absolute inset-0 bg-gw-primary/60" wire:click="close"></div>
+        <div class="absolute inset-0 bg-[#0B1F3A]/60" wire:click="close"></div>
 
         <div @class([
-            'relative z-10 flex w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-gw-accent/40 bg-white shadow-xl',
+            'relative z-10 flex w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[#C8A24A]/40 bg-white shadow-xl',
             'h-[92vh]' => $step !== 'search' || $showLogForm || $showScheduleForm,
             'max-h-[88vh]' => $step === 'search' && ! $showLogForm && ! $showScheduleForm,
         ])>
             <div class="border-b border-[#7E22CE]/40 bg-gradient-to-br from-[#2E1065] via-[#5B21B6] to-[#0F766E] px-5 py-3 text-white">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div class="min-w-0">
-                        <p class="text-xs font-bold uppercase tracking-wide text-gw-accent">Prospect Activity</p>
+                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Prospect Activity</p>
                         @if ($step === 'search')
                             <h3 id="dashboard-log-activity-modal-title" class="mt-0.5 text-base font-semibold">Choose a person</h3>
                             <p class="mt-0.5 text-xs text-violet-100/90">Search prospects, clients, or team members to log activity or schedule a future touchpoint.</p>
@@ -46,7 +46,7 @@
                                 <button
                                     type="button"
                                     wire:click="openAddActivityForm"
-                                    class="rounded-md bg-gw-accent px-3 py-1.5 text-xs font-bold text-gw-primary transition hover:bg-gw-accent-hover"
+                                    class="rounded-md bg-[#C8A24A] px-3 py-1.5 text-xs font-bold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
                                 >
                                     {{ $showLogForm ? 'Adding activity…' : 'Log Activity' }}
                                 </button>
@@ -54,7 +54,7 @@
                                 <button
                                     type="button"
                                     wire:click="openScheduleForm"
-                                    class="rounded-md bg-gw-accent px-3 py-1.5 text-xs font-bold text-gw-primary transition hover:bg-gw-accent-hover"
+                                    class="rounded-md bg-[#C8A24A] px-3 py-1.5 text-xs font-bold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
                                 >
                                     {{ $showScheduleForm ? 'Scheduling…' : 'Schedule Activity' }}
                                 </button>
@@ -63,7 +63,7 @@
                         <a
                             href="{{ $activityLogsUrl }}"
                             wire:click="close"
-                            class="inline-flex items-center gap-1 rounded-md border border-gw-accent/60 bg-gw-accent/20 px-3 py-1.5 text-xs font-bold text-gw-accent-soft transition hover:bg-gw-accent/30"
+                            class="inline-flex items-center gap-1 rounded-md border border-[#C8A24A]/60 bg-[#C8A24A]/20 px-3 py-1.5 text-xs font-bold text-[#FFF9EA] transition hover:bg-[#C8A24A]/30"
                         >
                             Activity Logs
                         </a>
@@ -89,7 +89,7 @@
                         type="search"
                         wire:model.live.debounce.300ms="search"
                         placeholder="Search prospect, client, or member (min. 3 characters)..."
-                        class="h-9 w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                        class="h-9 w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                     >
                     @if (strlen(trim($search)) > 0 && strlen(trim($search)) < 3)
                         <p class="mt-1 text-xs text-slate-500">Type at least 3 characters to search.</p>
@@ -104,30 +104,30 @@
                                 type="button"
                                 wire:key="dashboard-activity-person-{{ $person->key }}"
                                 wire:click="selectPerson(@js($person->key), @js($person->label), @js($person->subtitle))"
-                                class="mb-2 flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-left transition hover:border-gw-accent/50 hover:bg-gw-accent-soft"
+                                class="mb-2 flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-left transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
                             >
                                 <span>
-                                    <span class="block text-sm font-semibold text-gw-primary">{{ $person->label }}</span>
+                                    <span class="block text-sm font-semibold text-[#0B1F3A]">{{ $person->label }}</span>
                                     <span class="mt-0.5 block text-xs text-slate-500">{{ $person->subtitle }}@if ($person->meta) · {{ $person->meta }}@endif</span>
                                 </span>
                                 <span class="text-xs font-semibold uppercase tracking-wide text-[#7E22CE]">Select</span>
                             </button>
                         @empty
                             <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
-                                <p class="text-sm font-semibold text-gw-primary">No matching people found</p>
+                                <p class="text-sm font-semibold text-[#0B1F3A]">No matching people found</p>
                                 <p class="mt-1 text-xs text-slate-500">Try a different search term.</p>
                             </div>
                         @endforelse
                     @else
                         <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center">
-                            <p class="text-sm font-semibold text-gw-primary">Search to get started</p>
+                            <p class="text-sm font-semibold text-[#0B1F3A]">Search to get started</p>
                             <p class="mt-1 text-xs text-slate-500">Find a prospect or client to log activity or schedule a future touchpoint.</p>
                         </div>
                     @endif
                 </div>
             @elseif ($step === 'unresolved')
                 <div class="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center">
-                    <p class="text-sm font-semibold text-gw-primary">No CRM record found for this team member</p>
+                    <p class="text-sm font-semibold text-[#0B1F3A]">No CRM record found for this team member</p>
                     <p class="mt-2 max-w-md text-sm text-slate-600">
                         Activity logging and scheduling are tied to prospect and client records. Add this person as a prospect first, or search for an existing CRM record by name or email.
                     </p>
@@ -182,13 +182,13 @@
                     <div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-2.5">
                         <div>
                             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Recent activity</p>
-                            <p class="text-sm font-semibold text-gw-primary">{{ $activities->count() }} logged touchpoint{{ $activities->count() === 1 ? '' : 's' }}</p>
+                            <p class="text-sm font-semibold text-[#0B1F3A]">{{ $activities->count() }} logged touchpoint{{ $activities->count() === 1 ? '' : 's' }}</p>
                         </div>
                         @if (! $showLogForm)
                             <button
                                 type="button"
                                 wire:click="openAddActivityForm"
-                                class="inline-flex items-center gap-1 rounded-md bg-gw-accent px-3 py-2 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-hover"
+                                class="inline-flex items-center gap-1 rounded-md bg-[#C8A24A] px-3 py-2 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
                             >
                                 Log Activity
                             </button>
@@ -210,10 +210,10 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse ($activities as $activity)
-                                <tr wire:key="dashboard-activity-{{ $activity->id }}" @class(['bg-gw-accent-soft/60' => $viewingActivityId === $activity->id || $editingActivityId === $activity->id])>
+                                <tr wire:key="dashboard-activity-{{ $activity->id }}" @class(['bg-[#FFF9EA]/60' => $viewingActivityId === $activity->id || $editingActivityId === $activity->id])>
                                         <td class="px-4 py-2.5 text-slate-600">{{ $activity->occurred_at?->format('M j, g:i A') ?? '—' }}</td>
                                         <td class="px-4 py-2.5">
-                                            <p class="font-medium text-gw-primary">{{ \App\Support\ProspectActivityForm::activityTypeLabel($activity->activity_type) }}</p>
+                                            <p class="font-medium text-[#0B1F3A]">{{ \App\Support\ProspectActivityForm::activityTypeLabel($activity->activity_type) }}</p>
                                             @if ($activity->duration_minutes)
                                                 <p class="text-[11px] text-slate-500">{{ $activity->duration_minutes }} min</p>
                                             @endif
@@ -225,7 +225,7 @@
                                     <td class="px-4 py-2.5 text-right">
                                         <div class="flex justify-end gap-1.5">
                                             <button type="button" wire:click="viewActivity({{ $activity->id }})" class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">View</button>
-                                            <button type="button" wire:click="editActivity({{ $activity->id }})" class="rounded-md border border-gw-accent/50 bg-gw-accent-soft px-2.5 py-1 text-[11px] font-semibold text-gw-primary hover:bg-gw-accent-muted">Edit</button>
+                                            <button type="button" wire:click="editActivity({{ $activity->id }})" class="rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-2.5 py-1 text-[11px] font-semibold text-[#0B1F3A] hover:bg-[#FFF4CF]">Edit</button>
                                         </div>
                                     </td>
                                 </tr>
@@ -236,10 +236,10 @@
                                                 <div class="flex flex-wrap items-start justify-between gap-3">
                                                     <div>
                                                         <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Activity details</p>
-                                                        <p class="mt-1 font-semibold text-gw-primary">{{ \App\Support\ProspectActivityForm::activityTypeLabel($activity->activity_type) }}</p>
+                                                        <p class="mt-1 font-semibold text-[#0B1F3A]">{{ \App\Support\ProspectActivityForm::activityTypeLabel($activity->activity_type) }}</p>
                                                     </div>
                                                     <div class="flex gap-1.5">
-                                                        <button type="button" wire:click="editActivity({{ $activity->id }})" class="rounded-md border border-gw-accent/50 bg-gw-accent-soft px-2.5 py-1 text-[11px] font-semibold text-gw-primary">Edit</button>
+                                                        <button type="button" wire:click="editActivity({{ $activity->id }})" class="rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-2.5 py-1 text-[11px] font-semibold text-[#0B1F3A]">Edit</button>
                                                         <button type="button" wire:click="closeActivityPanel" class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700">Close</button>
                                                     </div>
                                                 </div>
@@ -260,9 +260,9 @@
                                 @empty
                                     <tr>
                                         <td colspan="7" class="px-4 py-10 text-center">
-                                            <p class="text-sm font-semibold text-gw-primary">No activities logged yet</p>
+                                            <p class="text-sm font-semibold text-[#0B1F3A]">No activities logged yet</p>
                                             <p class="mt-1 text-xs text-slate-500">Click <span class="font-semibold">Log Activity</span> to record the first touchpoint.</p>
-                                            <button type="button" wire:click="openAddActivityForm" class="mt-4 inline-flex items-center gap-1 rounded-md bg-gw-accent px-3 py-2 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-hover">
+                                            <button type="button" wire:click="openAddActivityForm" class="mt-4 inline-flex items-center gap-1 rounded-md bg-[#C8A24A] px-3 py-2 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
                                                 Log Activity
                                             </button>
                                         </td>
@@ -299,10 +299,10 @@
                     <div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-2.5">
                         <div>
                             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Upcoming schedule</p>
-                            <p class="text-sm font-semibold text-gw-primary">{{ $upcomingAppointments->count() }} planned touchpoint{{ $upcomingAppointments->count() === 1 ? '' : 's' }}</p>
+                            <p class="text-sm font-semibold text-[#0B1F3A]">{{ $upcomingAppointments->count() }} planned touchpoint{{ $upcomingAppointments->count() === 1 ? '' : 's' }}</p>
                         </div>
                         @if (! $showScheduleForm)
-                            <button type="button" wire:click="openScheduleForm" class="inline-flex items-center gap-1 rounded-md bg-gw-accent px-3 py-2 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-hover">
+                            <button type="button" wire:click="openScheduleForm" class="inline-flex items-center gap-1 rounded-md bg-[#C8A24A] px-3 py-2 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
                                 Schedule Activity
                             </button>
                         @endif
@@ -322,9 +322,9 @@
                             </thead>
                             <tbody class="divide-y divide-slate-100">
                                 @forelse ($upcomingAppointments as $appointment)
-                                    <tr wire:key="dashboard-schedule-{{ $appointment->id }}" @class(['bg-gw-accent-soft/60' => $viewingAppointmentId === $appointment->id || $editingAppointmentId === $appointment->id])>
+                                    <tr wire:key="dashboard-schedule-{{ $appointment->id }}" @class(['bg-[#FFF9EA]/60' => $viewingAppointmentId === $appointment->id || $editingAppointmentId === $appointment->id])>
                                         <td class="px-4 py-2.5 text-slate-600">{{ $appointment->scheduled_at?->format('M j, g:i A') ?? '—' }}</td>
-                                        <td class="px-4 py-2.5 font-medium text-gw-primary">{{ $appointment->type?->name ?? 'Appointment' }}</td>
+                                        <td class="px-4 py-2.5 font-medium text-[#0B1F3A]">{{ $appointment->type?->name ?? 'Appointment' }}</td>
                                         <td class="hidden px-4 py-2.5 text-slate-600 sm:table-cell">{{ $appointment->purpose ?? '—' }}</td>
                                         <td class="hidden px-4 py-2.5 text-slate-600 md:table-cell">{{ $appointment->location_or_link ?? '—' }}</td>
                                         <td class="px-4 py-2.5">
@@ -336,7 +336,7 @@
                                         <td class="px-4 py-2.5 text-right">
                                             <div class="flex justify-end gap-1.5">
                                                 <button type="button" wire:click="viewAppointment({{ $appointment->id }})" class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">View</button>
-                                                <button type="button" wire:click="editAppointment({{ $appointment->id }})" class="rounded-md border border-gw-accent/50 bg-gw-accent-soft px-2.5 py-1 text-[11px] font-semibold text-gw-primary hover:bg-gw-accent-muted">Edit</button>
+                                                <button type="button" wire:click="editAppointment({{ $appointment->id }})" class="rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-2.5 py-1 text-[11px] font-semibold text-[#0B1F3A] hover:bg-[#FFF4CF]">Edit</button>
                                             </div>
                                         </td>
                                     </tr>
@@ -347,10 +347,10 @@
                                                     <div class="flex flex-wrap items-start justify-between gap-3">
                                                         <div>
                                                             <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Scheduled activity</p>
-                                                            <p class="mt-1 font-semibold text-gw-primary">{{ $appointment->type?->name ?? 'Appointment' }}</p>
+                                                            <p class="mt-1 font-semibold text-[#0B1F3A]">{{ $appointment->type?->name ?? 'Appointment' }}</p>
                                                         </div>
                                                         <div class="flex gap-1.5">
-                                                            <button type="button" wire:click="editAppointment({{ $appointment->id }})" class="rounded-md border border-gw-accent/50 bg-gw-accent-soft px-2.5 py-1 text-[11px] font-semibold text-gw-primary">Edit</button>
+                                                            <button type="button" wire:click="editAppointment({{ $appointment->id }})" class="rounded-md border border-[#C8A24A]/50 bg-[#FFF9EA] px-2.5 py-1 text-[11px] font-semibold text-[#0B1F3A]">Edit</button>
                                                             <button type="button" wire:click="closeAppointmentPanel" class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700">Close</button>
                                                         </div>
                                                     </div>
@@ -371,9 +371,9 @@
                                 @empty
                                     <tr>
                                         <td colspan="6" class="px-4 py-10 text-center">
-                                            <p class="text-sm font-semibold text-gw-primary">Nothing scheduled yet</p>
+                                            <p class="text-sm font-semibold text-[#0B1F3A]">Nothing scheduled yet</p>
                                             <p class="mt-1 text-xs text-slate-500">Click <span class="font-semibold">Schedule Activity</span> to plan the next touchpoint.</p>
-                                            <button type="button" wire:click="openScheduleForm" class="mt-4 inline-flex items-center gap-1 rounded-md bg-gw-accent px-3 py-2 text-xs font-semibold text-gw-primary transition hover:bg-gw-accent-hover">
+                                            <button type="button" wire:click="openScheduleForm" class="mt-4 inline-flex items-center gap-1 rounded-md bg-[#C8A24A] px-3 py-2 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
                                                 Schedule Activity
                                             </button>
                                         </td>

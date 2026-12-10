@@ -8,9 +8,9 @@
         class="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
         x-on:click.stop
     >
-        <div class="flex items-start justify-between gap-4 border-b border-slate-200 bg-gw-primary px-6 py-4 text-white">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 bg-[#0B1F3A] px-6 py-4 text-white">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Prospect Activities</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Activities</p>
                 <h3 class="mt-1 text-xl font-semibold" x-text="prospect?.name ?? 'Prospect'"></h3>
                 <p class="mt-1 text-sm text-slate-300">Log calls, meetings, and follow-up touchpoints for this prospect.</p>
             </div>
@@ -24,7 +24,7 @@
                     <button
                         type="button"
                         x-on:click="resetForm()"
-                        class="text-xs font-semibold text-gw-accent-dark hover:text-gw-primary"
+                        class="text-xs font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]"
                         x-show="formMode === 'edit'"
                         x-cloak
                     >
@@ -48,10 +48,10 @@
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <span class="rounded-full bg-gw-accent-muted px-2.5 py-0.5 text-xs font-semibold text-gw-primary" x-text="activity.activity_type_label"></span>
+                                        <span class="rounded-full bg-[#FFF4CF] px-2.5 py-0.5 text-xs font-semibold text-[#0B1F3A]" x-text="activity.activity_type_label"></span>
                                         <span class="text-xs text-slate-500" x-text="activity.occurred_at_label"></span>
                                     </div>
-                                    <p class="mt-2 font-semibold text-gw-primary" x-show="activity.subject" x-text="activity.subject"></p>
+                                    <p class="mt-2 font-semibold text-[#0B1F3A]" x-show="activity.subject" x-text="activity.subject"></p>
                                     <p class="mt-1 text-[11px] text-slate-500" x-show="activity.duration_minutes" x-text="activity.duration_minutes + ' min'"></p>
                                     <p class="mt-1 text-sm text-slate-600" x-show="activity.notes" x-text="activity.notes"></p>
                                     <p class="mt-2 text-xs text-slate-500" x-show="activity.pipeline_stage_name">
@@ -78,7 +78,7 @@
                                         x-show="activity.can_edit"
                                         x-on:click="editActivity(activity)"
                                         title="Edit activity"
-                                        class="inline-flex p-1 text-slate-500 transition hover:text-gw-accent"
+                                        class="inline-flex p-1 text-slate-500 transition hover:text-[#C8A24A]"
                                     >
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
                                     </button>
@@ -104,7 +104,7 @@
                 <form class="mt-4 space-y-4" x-on:submit.prevent="saveActivity()">
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Type</label>
-                        <select x-model="form.activity_type" required class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <select x-model="form.activity_type" required class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             <template x-for="(label, value) in activityTypes" :key="'type-' + value">
                                 <option :value="value" x-text="label"></option>
                             </template>
@@ -113,7 +113,7 @@
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Pipeline Stage</label>
-                        <select x-model="form.pipeline_stage_id" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <select x-model="form.pipeline_stage_id" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                             <template x-for="stage in pipelineStages" :key="'stage-' + stage.id">
                                 <option :value="String(stage.id)" x-text="stage.label"></option>
                             </template>
@@ -123,27 +123,27 @@
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Subject</label>
-                        <input type="text" x-model="form.subject" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Brief summary">
+                        <input type="text" x-model="form.subject" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Brief summary">
                     </div>
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">When</label>
-                        <input type="datetime-local" x-model="form.occurred_at" required class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <input type="datetime-local" x-model="form.occurred_at" required class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                     </div>
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Duration (minutes)</label>
-                        <input type="number" min="1" max="600" x-model="form.duration_minutes" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Optional">
+                        <input type="number" min="1" max="600" x-model="form.duration_minutes" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Optional">
                     </div>
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Notes</label>
-                        <textarea x-model="form.notes" rows="3" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="What happened?"></textarea>
+                        <textarea x-model="form.notes" rows="3" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="What happened?"></textarea>
                     </div>
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Outcome</label>
-                        <input type="text" x-model="form.outcome" list="prospect-activity-outcome-suggestions" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="Connected, left voicemail, booked appointment…">
+                        <input type="text" x-model="form.outcome" list="prospect-activity-outcome-suggestions" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="Connected, left voicemail, booked appointment…">
                         <datalist id="prospect-activity-outcome-suggestions">
                             <template x-for="suggestion in outcomeSuggestions" :key="'outcome-' + suggestion">
                                 <option :value="suggestion"></option>
@@ -153,12 +153,12 @@
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Next Action</label>
-                        <textarea x-model="form.next_action" rows="2" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" placeholder="What should happen next?"></textarea>
+                        <textarea x-model="form.next_action" rows="2" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" placeholder="What should happen next?"></textarea>
                     </div>
 
                     <div>
                         <label class="text-xs font-semibold uppercase tracking-wide text-slate-500">Next Follow-Up</label>
-                        <input type="datetime-local" x-model="form.next_follow_up_at" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+                        <input type="datetime-local" x-model="form.next_follow_up_at" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                     </div>
 
                     <div class="flex gap-3 pt-2">
@@ -167,7 +167,7 @@
                         </button>
                         <button
                             type="submit"
-                            class="flex-1 rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+                            class="flex-1 rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B85F] disabled:cursor-not-allowed disabled:opacity-60"
                             x-bind:disabled="saving"
                             x-text="saving ? 'Saving...' : (formMode === 'edit' ? 'Update Activity' : 'Add Activity')"
                         ></button>

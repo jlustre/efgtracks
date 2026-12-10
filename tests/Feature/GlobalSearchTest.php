@@ -78,11 +78,7 @@ class GlobalSearchTest extends TestCase
         $this->actingAs($user)
             ->get(route('search.index', ['q' => 'Searchable']))
             ->assertOk()
-<<<<<<< HEAD
-            ->assertSee('Search EFGTracks', false)
-=======
-            ->assertSee('Search GWTrack', false)
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            ->assertSee('Search EFGTrack', false)
             ->assertSee('Searchable Prospect', false)
             ->assertSee('Searchable follow-up task', false);
     }
@@ -121,10 +117,6 @@ class GlobalSearchTest extends TestCase
         $this->actingAs($user)
             ->get(route('search.index', ['q' => 'Welcome', 'type' => 'videos']))
             ->assertOk()
-<<<<<<< HEAD
-            ->assertSee('Welcome to EFGTracks', false);
-=======
-            ->assertSee('Welcome to GWTrack', false);
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            ->assertSee('Welcome to EFGTrack', false);
     }
 }

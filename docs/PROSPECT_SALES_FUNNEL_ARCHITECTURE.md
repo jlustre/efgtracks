@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# EFGTracks — Prospect Management & Sales Funnel Module
-=======
-# GWTrack — Prospect Management & Sales Funnel Module
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+# EFGTrack — Prospect Management & Sales Funnel Module
 
 **Version:** 2.0 Architecture  
 **Stack:** Laravel 12+, Livewire 3, Alpine.js, Tailwind CSS, MySQL  
@@ -12,11 +8,7 @@
 
 ## 1. Executive Summary
 
-<<<<<<< HEAD
-The Prospect Management & Sales Funnel Module is EFGTrackss’ primary **CRM**, **pipeline engine**, and **activity hub** for insurance associates, CFMs, Sales Managers, Executive Directors, and Agency Owners.
-=======
-The Prospect Management & Sales Funnel Module is GWTrack’s primary **CRM**, **pipeline engine**, and **activity hub** for insurance associates, CFMs, Sales Managers, Executive Directors, and Agency Owners.
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+The Prospect Management & Sales Funnel Module is EFGTrack’s primary **CRM**, **pipeline engine**, and **activity hub** for insurance associates, CFMs, Sales Managers, Executive Directors, and Agency Owners.
 
 It must remain **privacy-first** (prospects belong to one owner by default) while supporting **controlled collaboration**, **mentorship visibility**, **team analytics**, and deep integration with Calendar, Tasks, Mentorship, Training, Notifications, Dashboard, Downline Hierarchy, Goals, and AI Recommendations.
 
@@ -601,11 +593,7 @@ Scoped via `DownlineHierarchyService::visibleMembersQuery()` — **counts only**
 
 ### Dashboard integration
 
-<<<<<<< HEAD
-Publish stat cards to main EFGTracks dashboard via `DashboardStatsService` extension:
-=======
-Publish stat cards to main GWTrack dashboard via `DashboardStatsService` extension:
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+Publish stat cards to main EFGTrack dashboard via `DashboardStatsService` extension:
 
 - `prospects_total`, `prospects_hot`, `followups_due`, `prospect_conversion_rate`
 
@@ -809,8 +797,4 @@ Existing: `ProspectManagementModuleTest.php` — extend for Livewire flows.
 
 ---
 
-<<<<<<< HEAD
-*This document is the canonical blueprint for the EFGTracks Prospect Management & Sales Funnel Module. Implement phase-by-phase; extend `PROSPECT_MANAGEMENT_MODULE.md` checklists as phases complete.*
-=======
-*This document is the canonical blueprint for the GWTrack Prospect Management & Sales Funnel Module. Implement phase-by-phase; extend `PROSPECT_MANAGEMENT_MODULE.md` checklists as phases complete.*
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+*This document is the canonical blueprint for the EFGTrack Prospect Management & Sales Funnel Module. Implement phase-by-phase; extend `PROSPECT_MANAGEMENT_MODULE.md` checklists as phases complete.*

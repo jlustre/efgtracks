@@ -120,23 +120,6 @@ class DownlineHierarchyService
     }
 
     /**
-     * Re-derive the actual target users server-side from a client-supplied id list,
-     * silently dropping anything the viewer isn't allowed to see. Used by bulk actions
-     * so a client-supplied id list is never trusted directly.
-     *
-     * @param  list<int>  $ids
-     * @return Collection<int, User>
-     */
-    public function resolveVisibleMembers(User $viewer, array $ids): Collection
-    {
-        if ($ids === []) {
-            return collect();
-        }
-
-        return $this->visibleMembersQuery($viewer)->whereIn('users.id', $ids)->get();
-    }
-
-    /**
      * Members included in dashboard stat cards and detail modals — always limited to the viewer's hierarchy.
      */
     public function dashboardMembersQuery(User $viewer): Builder

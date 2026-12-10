@@ -14,7 +14,7 @@
 
         h1 {
             font-size: 22px;
-            color: #2D3E50;
+            color: #0B1F3A;
             margin: 0 0 8px;
         }
 
@@ -29,7 +29,7 @@
         .content h2,
         .content h3,
         .content h4 {
-            color: #2D3E50;
+            color: #0B1F3A;
             margin-top: 18px;
             margin-bottom: 8px;
         }
@@ -49,40 +49,8 @@
         }
 
         .content a {
-            color: #2D3E50;
+            color: #0B1F3A;
             text-decoration: underline;
-        }
-
-        .content table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0 16px;
-            font-size: 11px;
-        }
-
-        .content th {
-            background: #2D3E50;
-            color: #ffffff;
-            text-align: left;
-            padding: 8px 9px;
-            border: 1px solid #243342;
-        }
-
-        .content td {
-            padding: 7px 9px;
-            border: 1px solid #e2e8f0;
-            vertical-align: top;
-        }
-
-        .content tbody tr:nth-child(even) td {
-            background: #f8fafc;
-        }
-
-        .content code {
-            font-family: DejaVu Sans Mono, monospace;
-            font-size: 10px;
-            background: #f1f5f9;
-            padding: 1px 4px;
         }
 
         .content img.emoji-inline {

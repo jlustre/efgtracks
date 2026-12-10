@@ -45,8 +45,8 @@ class TaskPageTest extends TestCase
         ]);
         $member->assignRole('member');
         $member->profile()->create(array_merge([
-            'is_gw_active_associate' => true,
-            'gw_associate_id' => 'GW-TASK-1',
+            'is_efg_active_associate' => true,
+            'efg_associate_id' => 'EFG-TASK-1',
         ], LocationOptions::profileLocationIds('Canada')));
 
         $stepId = DB::table('checklists')
@@ -275,7 +275,7 @@ class TaskPageTest extends TestCase
             'first_name' => 'New',
             'last_name' => 'Recruit',
             'email' => 'new.recruit@example.com',
-            'gw_associate_id' => 'GW-9001',
+            'efg_associate_id' => 'EFG-9001',
             'city' => 'Vancouver',
             'country_id' => $countryId,
             'state_province_id' => $stateProvinceId,

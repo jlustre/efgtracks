@@ -61,9 +61,9 @@ class ProfilePage extends Component
 
     public string $bio = '';
 
-    public string $gwAssociateId = '';
+    public string $efgAssociateId = '';
 
-    public string $gwInviteLink = '';
+    public string $efgInviteLink = '';
 
     public bool $isLicensedLifeInsurance = false;
 
@@ -99,7 +99,7 @@ class ProfilePage extends Component
     public ?array $licensesFeedback = null;
 
     /** @var array{type: string, message: string}|null */
-    public ?array $gwDetailsFeedback = null;
+    public ?array $efgDetailsFeedback = null;
 
     /** @var array{type: string, message: string}|null */
     public ?array $productionFeedback = null;
@@ -134,8 +134,8 @@ class ProfilePage extends Component
             $this->licensesFeedback = session('licenses_feedback');
             $this->tab = 'licenses';
         }
-        if (session()->has('gw_details_feedback')) {
-            $this->gwDetailsFeedback = session('gw_details_feedback');
+        if (session()->has('efg_details_feedback')) {
+            $this->efgDetailsFeedback = session('efg_details_feedback');
         }
         if (session()->has('production_feedback')) {
             $this->productionFeedback = session('production_feedback');
@@ -353,40 +353,40 @@ class ProfilePage extends Component
         ];
     }
 
-    public function saveGwDetails(NewMemberValidatedTaskService $validatedTasks): void
+    public function saveEfgDetails(NewMemberValidatedTaskService $validatedTasks): void
     {
         abort_unless($this->isOwnProfile, 403);
 
         $user = $this->ownUser();
         $profileId = $user->profile?->id ?? $user->profile()->value('id');
 
-        $gwAssociateId = filled($this->gwAssociateId) ? $this->gwAssociateId : null;
-        $gwInviteLink = filled($this->gwInviteLink) ? $this->gwInviteLink : null;
+        $efgAssociateId = filled($this->efgAssociateId) ? $this->efgAssociateId : null;
+        $efgInviteLink = filled($this->efgInviteLink) ? $this->efgInviteLink : null;
 
         try {
             $this->validate([
-                'gwAssociateId' => [
+                'efgAssociateId' => [
                     'nullable',
                     'string',
                     'max:100',
-                    Rule::unique('profiles', 'gw_associate_id')->ignore($profileId),
+                    Rule::unique('profiles', 'efg_associate_id')->ignore($profileId),
                 ],
-                'gwInviteLink' => [
+                'efgInviteLink' => [
                     'nullable',
                     'string',
                     'max:2048',
                     'url',
-                    Rule::unique('profiles', 'gw_invite_link')->ignore($profileId),
+                    Rule::unique('profiles', 'efg_invite_link')->ignore($profileId),
                 ],
             ], [
-                'gwInviteLink.url' => 'Enter a valid Greatway invite URL (including https://).',
-                'gwInviteLink.unique' => 'This Greatway invite link is already in use by another member.',
-                'gwAssociateId.unique' => 'This GW Associate ID is already in use by another member.',
+                'efgInviteLink.url' => 'Enter a valid Experior invite URL (including https://).',
+                'efgInviteLink.unique' => 'This Experior invite link is already in use by another member.',
+                'efgAssociateId.unique' => 'This EFG Associate ID is already in use by another member.',
             ]);
         } catch (ValidationException $exception) {
-            $this->gwDetailsFeedback = [
+            $this->efgDetailsFeedback = [
                 'type' => 'error',
-                'message' => 'Please correct the GW details and try again.',
+                'message' => 'Please correct the EFG details and try again.',
             ];
 
             throw $exception;
@@ -395,17 +395,17 @@ class ProfilePage extends Component
         $user->profile()->updateOrCreate(
             ['user_id' => $user->id],
             [
-                'gw_associate_id' => $gwAssociateId,
-                'gw_invite_link' => $gwInviteLink,
+                'efg_associate_id' => $efgAssociateId,
+                'efg_invite_link' => $efgInviteLink,
             ],
         );
 
         $validatedTasks->completeProfileTaskIfOpen($user->fresh(['profile']));
-        $this->gwAssociateId = $gwAssociateId ?? '';
-        $this->gwInviteLink = $gwInviteLink ?? '';
-        $this->gwDetailsFeedback = [
+        $this->efgAssociateId = $efgAssociateId ?? '';
+        $this->efgInviteLink = $efgInviteLink ?? '';
+        $this->efgDetailsFeedback = [
             'type' => 'success',
-            'message' => 'Your GW details were saved.',
+            'message' => 'Your EFG details were saved.',
         ];
     }
 
@@ -672,8 +672,8 @@ class ProfilePage extends Component
         $this->timezoneId = (string) ($profile?->timezone_id ?? '');
         $this->bestContactTime = (string) ($profile?->best_contact_time ?? '');
         $this->bio = (string) ($profile?->bio ?? '');
-        $this->gwAssociateId = (string) ($profile?->gw_associate_id ?? '');
-        $this->gwInviteLink = (string) ($profile?->gw_invite_link ?? '');
+        $this->efgAssociateId = (string) ($profile?->efg_associate_id ?? '');
+        $this->efgInviteLink = (string) ($profile?->efg_invite_link ?? '');
         $this->isLicensedLifeInsurance = (bool) ($profile?->is_licensed_life_insurance
             ?? (($profile?->insurance_licenses ?? []) !== []));
         $this->insuranceLicenses = is_array($profile?->insurance_licenses)
@@ -755,24 +755,15 @@ class ProfilePage extends Component
             ->first();
 
         $tokens = EmailTemplateTokens::merge([
-<<<<<<< HEAD
-            'app_name' => config('app.name', 'EFGTracks'),
-            'sponsor_name' => $invitation->sponsor?->name ?? 'An EFGTracks member',
-=======
-            'app_name' => config('app.name', 'GWTrack'),
-            'sponsor_name' => $invitation->sponsor?->name ?? 'A GWTrack member',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            'app_name' => config('app.name', 'EFGTrack'),
+            'sponsor_name' => $invitation->sponsor?->name ?? 'An EFGTrack member',
             'registration_link' => $invitation->invitationUrl(),
             'registration_code' => $invitation->code,
             'expires_at' => $invitation->expires_at?->format('F j, Y') ?? 'the expiration date',
         ], EmailTemplateTokens::pathFromUrl($invitation->invitationUrl()));
 
         return [
-<<<<<<< HEAD
-            'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'EFGTracks'),
-=======
-            'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'GWTrack'),
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'EFGTrack'),
             'body' => $template?->renderBody($tokens) ?? $invitation->invitationUrl(),
         ];
     }

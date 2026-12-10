@@ -1,7 +1,7 @@
-<div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-gw-accent-soft shadow-sm">
-    <div class="flex flex-col gap-4 bg-gw-primary px-6 py-6 text-white lg:flex-row lg:items-end lg:justify-between">
+<div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
+    <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white lg:flex-row lg:items-end lg:justify-between">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Prospect Management</p>
+            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
             <h1 class="mt-2 text-2xl font-semibold">Private CRM workspace</h1>
             <p class="mt-2 max-w-4xl text-sm leading-6 text-slate-200">
                 Manage prospects, follow-ups, appointments, pipeline stages, and controlled sharing with mentors or leaders.
@@ -9,7 +9,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
             @can('create', \App\Models\Prospect::class)
-                <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="inline-flex items-center justify-center rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary shadow-sm transition hover:bg-gw-accent-hover">
+                <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="inline-flex items-center justify-center rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] shadow-sm transition hover:bg-[#D8B85F]">
                     Add Prospect
                 </button>
             @endcan
@@ -36,7 +36,7 @@
             ['label' => 'Shared By Me', 'value' => $stats['shared_by_me'], 'theme' => 'navy', 'subtitle' => 'Shared with team', 'href' => route('team.prospects.screen', 'prospects').'#shared-by-me'],
             ['label' => 'Conversion Rate', 'value' => $stats['conversion_rate'].'%', 'theme' => 'emerald', 'subtitle' => 'Prospect to client', 'href' => route('team.prospects.analytics')],
         ] as $card)
-            <a href="{{ $card['href'] }}" class="block rounded-lg transition hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-gw-accent">
+            <a href="{{ $card['href'] }}" class="block rounded-lg transition hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A]">
                 <x-tracker-stat-card
                     :label="$card['label']"
                     :value="$card['value']"

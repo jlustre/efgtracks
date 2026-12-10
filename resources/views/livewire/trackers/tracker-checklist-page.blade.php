@@ -9,8 +9,8 @@
         @endphp
         <section class="mx-auto max-w-3xl space-y-6 py-8">
             <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
-                <div class="border-b border-slate-200 bg-gw-primary px-6 py-8 text-white">
-                    <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">{{ $ns['checklistTypeName'] }}</p>
+                <div class="border-b border-slate-200 bg-[#0B1F3A] px-6 py-8 text-white">
+                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ $ns['checklistTypeName'] }}</p>
                     <h1 class="mt-2 text-2xl font-semibold">Not started yet</h1>
                     <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-200">
                         @if ($ns['canStartNow'] ?? false)
@@ -22,8 +22,8 @@
                 </div>
                 <div class="space-y-4 px-6 py-6 text-sm text-slate-600">
                     @if ($ns['canStartNow'] ?? false)
-                        <form wire:submit="startChecklist" class="rounded-md border border-gw-accent/40 bg-gw-accent-soft p-4">
-                            <p class="font-semibold text-gw-primary">Start checklist schedule</p>
+                        <form wire:submit="startChecklist" class="rounded-md border border-[#C8A24A]/40 bg-[#FFF9EA] p-4">
+                            <p class="font-semibold text-[#0B1F3A]">Start checklist schedule</p>
                             <p class="mt-1 text-slate-600">Day 1 is the date you choose below. Your expected due dates will be calculated from this start date.</p>
                             @if (! empty($ns['unmetPrerequisites']))
                                 <p class="mt-2 text-xs text-amber-800">
@@ -38,13 +38,13 @@
                                         type="date"
                                         wire:model="startedAt"
                                         required
-                                        class="mt-1 w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                        class="mt-1 w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                                     >
                                 </label>
                                 <button
                                     type="submit"
                                     wire:loading.attr="disabled"
-                                    class="inline-flex items-center justify-center rounded-md bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary transition hover:bg-gw-accent-hover disabled:opacity-60"
+                                    class="inline-flex items-center justify-center rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F] disabled:opacity-60"
                                 >
                                     <span wire:loading.remove wire:target="startChecklist">Start checklist</span>
                                     <span wire:loading wire:target="startChecklist">Starting…</span>
@@ -59,7 +59,7 @@
                             </div>
                         @endif
                         <div class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3">
-                            <p class="font-semibold text-gw-primary">Need help?</p>
+                            <p class="font-semibold text-[#0B1F3A]">Need help?</p>
                             <p class="mt-1">Contact your sponsor, Agency Owner, or CFM if you believe this checklist should already be active.</p>
                         </div>
                     @endif
@@ -69,10 +69,10 @@
     @else
         <section class="space-y-6">
             <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
-                <div class="border-b border-slate-100 bg-gw-primary px-6 py-6 text-white">
+                <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-6 text-white">
                     <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                         <div>
-                            <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">{{ $tracker['eyebrow'] }}</p>
+                            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ $tracker['eyebrow'] }}</p>
                             <h1 class="mt-2 text-2xl font-semibold">{{ $tracker['title'] }}</h1>
                             <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">{{ $tracker['description'] }}</p>
                         </div>
@@ -108,7 +108,7 @@
             <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
                 <div class="flex flex-col gap-2 border-b border-slate-200 bg-white/70 px-6 py-5 lg:flex-row lg:items-center lg:justify-between">
                     <div>
-                        <h2 class="text-lg font-semibold text-gw-primary">{{ $tracker['checklistTitle'] }}</h2>
+                        <h2 class="text-lg font-semibold text-[#0B1F3A]">{{ $tracker['checklistTitle'] }}</h2>
                         <p class="mt-1 text-sm text-slate-600">{{ $tracker['checklistDescription'] }}</p>
                         @if (! empty($typeStartDate))
                             <p class="mt-1 text-xs font-medium text-slate-500">Schedule starts {{ $typeStartDate->format('M j, Y') }} (Day 1).</p>
@@ -136,9 +136,9 @@
                             wire:key="tracker-step-{{ $step->id }}-{{ $step->status }}"
                             x-data="{ expanded: false }"
                             @class([
-                                'gw-checklist-item',
-                                'gw-checklist-item--odd' => $loop->odd,
-                                'gw-checklist-item--even' => $loop->even,
+                                'efg-checklist-item',
+                                'efg-checklist-item--odd' => $loop->odd,
+                                'efg-checklist-item--even' => $loop->even,
                             ])
                         >
                             <div class="flex items-start gap-3">
@@ -150,27 +150,27 @@
                                                     <input
                                                         type="checkbox"
                                                         wire:key="tracker-check-{{ $step->id }}-completed"
-                                                        class="h-4 w-4 rounded border-2 border-slate-500 text-gw-accent focus:ring-gw-accent checked:border-gw-accent disabled:cursor-not-allowed disabled:opacity-70"
+                                                        class="h-4 w-4 rounded border-2 border-slate-500 text-[#C8A24A] focus:ring-[#C8A24A] checked:border-[#C8A24A] disabled:cursor-not-allowed disabled:opacity-70"
                                                         checked
                                                         disabled
-                                                        aria-label="{{ $step->title }} {{ $step->requires_confirmation ? 'confirmed' : 'auto-approved' }}"
-                                                        title="{{ $step->requires_confirmation ? 'Confirmed — this item can no longer be changed' : 'Auto-approved — this item can no longer be changed' }}"
+                                                        aria-label="{{ $step->title }} confirmed"
+                                                        title="Confirmed — this item can no longer be changed"
                                                     >
                                                 @else
                                                     <input
                                                         type="checkbox"
                                                         wire:key="tracker-check-{{ $step->id }}-{{ $step->status }}"
-                                                        class="h-4 w-4 rounded border-2 border-slate-500 text-gw-accent focus:ring-gw-accent checked:border-gw-accent"
+                                                        class="h-4 w-4 rounded border-2 border-slate-500 text-[#C8A24A] focus:ring-[#C8A24A] checked:border-[#C8A24A]"
                                                         @checked($step->is_pending)
                                                         wire:loading.attr="disabled"
                                                         wire:target="toggleStep"
                                                         wire:click="toggleStep({{ $step->id }}, {{ $step->is_pending ? 'false' : 'true' }})"
-                                                        aria-label="{{ $step->requires_confirmation ? 'Submit '.$step->title.' for confirmation' : 'Mark '.$step->title.' complete (auto-approved)' }}"
+                                                        aria-label="Submit {{ $step->title }} for confirmation"
                                                     >
                                                 @endif
                                             </div>
                                             <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                                                <h3 class="text-sm font-semibold leading-5 {{ $step->is_completed ? 'text-slate-500 line-through' : 'text-gw-primary' }}">{{ $step->title }}</h3>
+                                                <h3 class="text-sm font-semibold leading-5 {{ $step->is_completed ? 'text-slate-500 line-through' : 'text-[#0B1F3A]' }}">{{ $step->title }}</h3>
                                                 @if ($step->description)
                                                     <x-checklist-description-help :text="$step->description" />
                                                 @endif
@@ -180,13 +180,8 @@
                                                 @if ($step->is_rejected)
                                                     <span class="rounded-full bg-red-50 px-2 py-0.5 text-xs font-bold text-red-700">Rejected</span>
                                                 @endif
-                                                @if (! $step->requires_confirmation)
-                                                    <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700" title="Completing this item is approved automatically — no CFM confirmation required">Auto-approved</span>
-                                                @else
-                                                    <span class="rounded-full bg-amber-50/80 px-2 py-0.5 text-xs font-bold text-amber-800" title="A confirmer such as the CFM must approve this item">Confirmation needed</span>
-                                                @endif
                                                 @if ($step->is_required)
-                                                    <span class="rounded-full bg-gw-accent/15 px-2 py-0.5 text-xs font-bold text-gw-accent-dark">Required</span>
+                                                    <span class="rounded-full bg-[#C8A24A]/15 px-2 py-0.5 text-xs font-bold text-[#8A6A1F]">Required</span>
                                                 @else
                                                     <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">Optional</span>
                                                 @endif
@@ -200,7 +195,7 @@
                                         <button
                                             type="button"
                                             x-on:click="expanded = ! expanded"
-                                            class="gw-icon-btn cursor-pointer"
+                                            class="efg-icon-btn cursor-pointer"
                                             :aria-expanded="expanded.toString()"
                                             aria-label="Toggle item details"
                                             title="Toggle details"
@@ -218,7 +213,7 @@
 
                                         @if ($step->progress?->review_comments)
                                             <div class="mt-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
-                                                <span class="font-semibold text-gw-primary">Review comments:</span>
+                                                <span class="font-semibold text-[#0B1F3A]">Review comments:</span>
                                                 {{ $step->progress->review_comments }}
                                             </div>
                                         @endif
@@ -258,7 +253,7 @@
                         </div>
                     @empty
                         <div class="px-6 py-12 text-center">
-                            <h3 class="text-lg font-semibold text-gw-primary">{{ $tracker['emptyTitle'] }}</h3>
+                            <h3 class="text-lg font-semibold text-[#0B1F3A]">{{ $tracker['emptyTitle'] }}</h3>
                             <p class="mt-2 text-sm text-slate-600">{{ $tracker['emptyDescription'] }}</p>
                         </div>
                     @endforelse

@@ -1,14 +1,14 @@
 <div class="space-y-6" x-data="prospectKanbanBoard()">
-    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-gw-accent-soft shadow-sm">
-        <div class="flex flex-col gap-4 bg-gw-primary px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
+    <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
+        <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-gw-accent">Prospect Management</p>
+                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
                 <h1 class="mt-2 text-2xl font-semibold">Sales Pipeline</h1>
                 <p class="mt-2 text-sm text-slate-200">Drag sales prospects between stages. Insurance and dual-pipeline records are shown.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('team.recruiting.index') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Recruiting Pipeline</a>
-                <a href="{{ route('team.prospects.create') }}" class="rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary">+ Add Prospect</a>
+                <a href="{{ route('team.prospects.create') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">+ Add Prospect</a>
                 <a href="{{ route('team.prospects') }}" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Dashboard</a>
             </div>
         </div>
@@ -23,13 +23,13 @@
                 @endphp
                 <div
                     wire:key="stage-{{ $stageId }}"
-                    class="w-72 shrink-0 rounded-lg border border-gw-accent/30 bg-gradient-to-b from-gw-accent-soft to-white shadow-sm transition-shadow"
+                    class="w-72 shrink-0 rounded-lg border border-[#C8A24A]/30 bg-gradient-to-b from-[#FFF9EA] to-white shadow-sm transition-shadow"
                     x-on:dragover.prevent="dragOverColumn($event, {{ $stageId }})"
                     x-on:dragleave="dragLeaveColumn($event, {{ $stageId }})"
                     x-on:drop.prevent="dropOnColumn($event, {{ $stageId }})"
-                    x-bind:class="dragOverStageId === {{ $stageId }} ? 'ring-2 ring-gw-accent shadow-md' : ''"
+                    x-bind:class="dragOverStageId === {{ $stageId }} ? 'ring-2 ring-[#C8A24A] shadow-md' : ''"
                 >
-                    <div class="border-b border-gw-accent/20 bg-gw-primary px-4 py-3 text-white">
+                    <div class="border-b border-[#C8A24A]/20 bg-[#0B1F3A] px-4 py-3 text-white">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex min-w-0 flex-1 items-center gap-2">
                                 <h2 class="truncate text-sm font-semibold">{{ $stage->name }}</h2>
@@ -47,7 +47,7 @@
                                     Info
                                 </button>
                             </div>
-                            <span class="shrink-0 rounded-full bg-gw-accent px-2 py-0.5 text-xs font-bold text-gw-primary">{{ $stageProspects->count() }}</span>
+                            <span class="shrink-0 rounded-full bg-[#C8A24A] px-2 py-0.5 text-xs font-bold text-[#0B1F3A]">{{ $stageProspects->count() }}</span>
                         </div>
                     </div>
 
@@ -58,14 +58,14 @@
                                 draggable="true"
                                 x-on:dragstart="startDrag($event, @js($prospect->id))"
                                 x-on:dragend="endDrag()"
-                                x-bind:class="draggingProspectId === @js($prospect->id) ? 'opacity-50 ring-2 ring-gw-accent' : ''"
-                                class="cursor-grab rounded-lg border border-slate-200 bg-white p-2 shadow-sm active:cursor-grabbing hover:border-gw-accent/50"
+                                x-bind:class="draggingProspectId === @js($prospect->id) ? 'opacity-50 ring-2 ring-[#C8A24A]' : ''"
+                                class="cursor-grab rounded-lg border border-slate-200 bg-white p-2 shadow-sm active:cursor-grabbing hover:border-[#C8A24A]/50"
                             >
                                 <div class="flex items-stretch gap-1">
                                     <button
                                         type="button"
                                         draggable="false"
-                                        class="shrink-0 self-start pt-0.5 text-slate-300 hover:text-gw-accent-dark"
+                                        class="shrink-0 self-start pt-0.5 text-slate-300 hover:text-[#8A6A1F]"
                                         title="Drag to move"
                                         tabindex="-1"
                                     >
@@ -79,12 +79,12 @@
                                             <a
                                                 href="{{ route('team.prospects.records.show', $prospect) }}"
                                                 draggable="false"
-                                                class="min-w-0 truncate text-sm font-semibold leading-tight text-gw-primary hover:text-gw-accent-dark"
+                                                class="min-w-0 truncate text-sm font-semibold leading-tight text-[#0B1F3A] hover:text-[#8A6A1F]"
                                             >
                                                 {{ $prospect->displayName() }}
                                             </a>
                                             <div class="flex shrink-0 flex-col items-end gap-0.5">
-                                                <span class="rounded bg-gw-accent-muted px-1.5 py-px text-[9px] font-bold uppercase leading-none text-gw-accent-dark">{{ str($prospect->interest_level)->title() }}</span>
+                                                <span class="rounded bg-[#FFF4CF] px-1.5 py-px text-[9px] font-bold uppercase leading-none text-[#8A6A1F]">{{ str($prospect->interest_level)->title() }}</span>
                                                 @if ($prospect->priority === 'urgent' || $prospect->priority === 'high')
                                                     <span class="rounded bg-red-100 px-1.5 py-px text-[9px] font-bold uppercase leading-none text-red-700">{{ str($prospect->priority)->title() }}</span>
                                                 @endif
@@ -97,7 +97,7 @@
                                                     <a
                                                         href="tel:{{ preg_replace('/[^\d+]/', '', $prospect->phone) }}"
                                                         draggable="false"
-                                                        class="shrink-0 text-gw-accent-dark hover:text-gw-primary"
+                                                        class="shrink-0 text-[#8A6A1F] hover:text-[#0B1F3A]"
                                                         title="Call {{ $prospect->phone }}"
                                                     >
                                                         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
@@ -120,7 +120,7 @@
                                                     type="button"
                                                     draggable="false"
                                                     wire:click="$dispatch('open-log-activity-modal', { prospectId: '{{ $prospect->id }}', activityType: 'phone_call' })"
-                                                    class="rounded border border-slate-200 px-1.5 py-px text-[9px] font-semibold leading-tight text-slate-600 hover:bg-gw-accent-soft"
+                                                    class="rounded border border-slate-200 px-1.5 py-px text-[9px] font-semibold leading-tight text-slate-600 hover:bg-[#FFF9EA]"
                                                 >
                                                     Call
                                                 </button>
@@ -128,7 +128,7 @@
                                                     type="button"
                                                     draggable="false"
                                                     wire:click="$dispatch('open-log-activity-modal', { prospectId: '{{ $prospect->id }}' })"
-                                                    class="rounded border border-slate-200 px-1.5 py-px text-[9px] font-semibold leading-tight text-slate-600 hover:bg-gw-accent-soft"
+                                                    class="rounded border border-slate-200 px-1.5 py-px text-[9px] font-semibold leading-tight text-slate-600 hover:bg-[#FFF9EA]"
                                                 >
                                                     Log
                                                 </button>

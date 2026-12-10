@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\MentorAssignment;
 use App\Models\Prospect;
 use App\Models\Task;
 use App\Models\TaskUser;
@@ -312,19 +311,6 @@ class TaskAssignmentService
 
             if ($viewer->hasAnyRole(['agency-owner', 'team-leader'])) {
                 $builder->orWhere('sponsor_id', $viewer->id);
-            }
-
-            if ($viewer->hasRole('certified-field-mentor') || $viewer->canAccessCfmPortal()) {
-                $apprenticeIds = MentorAssignment::query()
-                    ->where('mentor_id', $viewer->id)
-                    ->whereNotIn('status', ['completed', 'cancelled', 'declined'])
-                    ->pluck('apprentice_id');
-
-                $builder->orWhere('mentor_id', $viewer->id);
-
-                if ($apprenticeIds->isNotEmpty()) {
-                    $builder->orWhereIn('id', $apprenticeIds);
-                }
             }
         });
     }

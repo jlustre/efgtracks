@@ -21,7 +21,7 @@ class PipelineManager extends Component
 
     public string $pipelineDescription = '';
 
-    public string $pipelineColor = '#2D3E50';
+    public string $pipelineColor = '#0B1F3A';
 
     public string $stageName = '';
 
@@ -78,7 +78,7 @@ class PipelineManager extends Component
         );
 
         $this->reset(['pipelineName', 'pipelineKey', 'pipelineShortName', 'pipelineDescription']);
-        $this->pipelineColor = '#2D3E50';
+        $this->pipelineColor = '#0B1F3A';
         $this->statusMessage = 'pipeline-saved';
     }
 

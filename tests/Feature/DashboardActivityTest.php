@@ -202,7 +202,7 @@ class DashboardActivityTest extends TestCase
             TaskScenarioSeeder::class,
         ]);
 
-        $agencyOwner = User::where('email', 'agency-owner@gwtrack.com')->firstOrFail();
+        $agencyOwner = User::where('email', 'agency-owner@efgtrack.com')->firstOrFail();
 
         $payload = app(TaskController::class)->openTasksByPriorityFor($agencyOwner);
 
@@ -260,7 +260,7 @@ class DashboardActivityTest extends TestCase
             TaskScenarioSeeder::class,
         ]);
 
-        $agencyOwner = User::where('email', 'agency-owner@gwtrack.com')->firstOrFail();
+        $agencyOwner = User::where('email', 'agency-owner@efgtrack.com')->firstOrFail();
 
         $panels = app(DashboardActivityService::class)->panelsFor($agencyOwner);
         $myTasks = $panels['my_tasks'];
@@ -377,7 +377,7 @@ class DashboardActivityTest extends TestCase
             'state_province_id' => DB::table('state_provinces')->value('id'),
             'timezone_id' => DB::table('timezones')->value('id'),
             'city' => 'Toronto',
-            'gw_associate_id' => 'GW-'.$user->id,
+            'efg_associate_id' => 'EFG-'.$user->id,
         ]);
 
         return $user;

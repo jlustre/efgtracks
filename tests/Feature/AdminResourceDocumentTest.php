@@ -111,11 +111,7 @@ class AdminResourceDocumentTest extends TestCase
                 'type' => 'document',
                 'category' => 'onboarding',
                 'sort_order' => 10,
-<<<<<<< HEAD
-                'content' => '<p>Welcome to <strong>EFGTracks</strong>.</p>',
-=======
-                'content' => '<p>Welcome to <strong>GWTrack</strong>.</p>',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                'content' => '<p>Welcome to <strong>EFGTrack</strong>.</p>',
                 'url' => null,
                 'is_published' => 1,
                 'is_featured' => 0,
@@ -125,11 +121,7 @@ class AdminResourceDocumentTest extends TestCase
 
         $resource = PortalResource::query()->where('title', 'Associate Handbook')->firstOrFail();
 
-<<<<<<< HEAD
-        $this->assertSame('<p>Welcome to <strong>EFGTracks</strong>.</p>', $resource->content);
-=======
-        $this->assertSame('<p>Welcome to <strong>GWTrack</strong>.</p>', $resource->content);
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+        $this->assertSame('<p>Welcome to <strong>EFGTrack</strong>.</p>', $resource->content);
         $this->assertNotNull($resource->file_path);
         $this->assertSame('PDF', $resource->file_format);
         $this->assertNotNull($resource->pdf_generated_at);

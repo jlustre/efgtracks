@@ -43,7 +43,7 @@ class CfmEffectivenessFeedbackService
                         'cfm_review_id' => $review->id,
                         'question_id' => (int) $questionId,
                     ],
-                    ['rating' => max(0, min(5, (int) $rating))],
+                    ['rating' => max(1, min(5, (int) $rating))],
                 );
             }
 
@@ -96,86 +96,6 @@ class CfmEffectivenessFeedbackService
                 'requested_by' => $requestedBy?->id,
             ],
         );
-    }
-
-    /**
-     * Request a new AO/admin-driven trainee evaluation (or reuse an existing pending one).
-     */
-    public function requestAdminEvaluation(MentorAssignment $assignment, ?User $requestedBy = null): CfmReview
-    {
-        $pending = CfmReview::query()
-            ->where('cfm_id', $assignment->mentor_id)
-            ->where('trainee_id', $assignment->apprentice_id)
-            ->where('status', 'pending')
-            ->latest('id')
-            ->first();
-
-        if ($pending) {
-            return $pending;
-        }
-
-        return CfmReview::query()->create([
-            'cfm_id' => $assignment->mentor_id,
-            'trainee_id' => $assignment->apprentice_id,
-            'mentor_assignment_id' => $assignment->id,
-            'trigger_type' => 'ao_requested',
-            'status' => 'pending',
-            'due_at' => now()->addDays(14),
-            'requested_by' => $requestedBy?->id,
-        ]);
-    }
-
-    /**
-     * Create or reuse a pending trainee-initiated CFM evaluation for the associate's current mentor.
-     */
-    public function ensureTraineeInitiatedReview(User $trainee): ?CfmReview
-    {
-        $assignment = MentorAssignment::query()
-            ->where('apprentice_id', $trainee->id)
-            ->where('status', 'active')
-            ->latest('id')
-            ->first();
-
-        $cfmId = $assignment?->mentor_id ?: $trainee->mentor_id;
-
-        if (! $cfmId) {
-            return null;
-        }
-
-        $pending = CfmReview::query()
-            ->where('trainee_id', $trainee->id)
-            ->where('cfm_id', $cfmId)
-            ->where('status', 'pending')
-            ->latest('id')
-            ->first();
-
-        if ($pending) {
-            return $pending;
-        }
-
-        return CfmReview::query()->create([
-            'cfm_id' => $cfmId,
-            'trainee_id' => $trainee->id,
-            'mentor_assignment_id' => $assignment?->id,
-            'trigger_type' => 'trainee_requested',
-            'status' => 'pending',
-            'due_at' => now()->addDays(14),
-            'requested_by' => $trainee->id,
-        ]);
-    }
-
-    /**
-     * @return Collection<int, CfmReview>
-     */
-    public function completedReviewsFor(User $trainee): Collection
-    {
-        return CfmReview::query()
-            ->where('trainee_id', $trainee->id)
-            ->where('status', 'submitted')
-            ->with(['cfm.profile', 'reviewCycle'])
-            ->latest('submitted_at')
-            ->limit(20)
-            ->get();
     }
 
     /**

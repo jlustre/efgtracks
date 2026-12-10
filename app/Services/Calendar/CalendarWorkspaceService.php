@@ -366,15 +366,19 @@ class CalendarWorkspaceService
     /**
      * @return list<int>
      */
-    private function defaultVisibleCalendarIds(User $_user): array
+    private function defaultVisibleCalendarIds(User $user): array
     {
-        $personalId = CalendarCategory::query()
-            ->where('slug', 'personal')
-            ->whereNull('user_id')
+        return CalendarCategory::query()
             ->where('is_active', true)
-            ->value('id');
-
-        return $personalId ? [(int) $personalId] : [];
+            ->where(function (Builder $query) use ($user): void {
+                $query->whereNull('user_id')
+                    ->orWhere('user_id', $user->id);
+            })
+            ->orderByRaw('user_id is null desc')
+            ->orderBy('sort_order')
+            ->pluck('id')
+            ->map(fn (int $id): int => $id)
+            ->all();
     }
 
     /**

@@ -354,7 +354,7 @@ export default function taskManagement(initial = {}) {
 
                 High: 'bg-orange-50 text-orange-700 border border-orange-200',
 
-                Medium: 'bg-gw-accent-soft text-gw-accent-dark border border-gw-accent/30',
+                Medium: 'bg-[#FFF9EA] text-[#8A6A1F] border border-[#C8A24A]/30',
 
                 Low: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
 

@@ -34,11 +34,7 @@ class RegisteredUserController extends Controller
      */
     public function create(?string $code = null): View
     {
-<<<<<<< HEAD
-        abort_if($code === null, 403, 'Registration requires an invitation link from a current EFGTracks member.');
-=======
-        abort_if($code === null, 403, 'Registration requires an invitation link from a current GWTrack member.');
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+        abort_if($code === null, 403, 'Registration requires an invitation link from a current EFGTrack member.');
 
         $invitation = RegistrationInvitation::query()
             ->with('sponsor')
@@ -73,7 +69,7 @@ class RegisteredUserController extends Controller
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'gw_associate_id' => ['required', 'string', 'max:100', 'unique:profiles,gw_associate_id'],
+            'efg_associate_id' => ['required', 'string', 'max:100', 'unique:profiles,efg_associate_id'],
             'city' => ['required', 'string', 'max:120'],
             'country_id' => ['required', 'integer', 'exists:countries,id'],
             'state_province_id' => ['required', 'integer', 'exists:state_provinces,id'],
@@ -124,11 +120,7 @@ class RegisteredUserController extends Controller
 
             if (User::where('email', $email)->exists()) {
                 throw ValidationException::withMessages([
-<<<<<<< HEAD
-                    'email' => 'This email is already registered as an EFGTracks member.',
-=======
-                    'email' => 'This email is already registered as a GWTrack member.',
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                    'email' => 'This email is already registered as an EFGTrack member.',
                 ]);
             }
 
@@ -152,12 +144,12 @@ class RegisteredUserController extends Controller
             ];
 
             $user->profile()->create([
-                'gw_associate_id' => $request->string('gw_associate_id')->toString(),
+                'efg_associate_id' => $request->string('efg_associate_id')->toString(),
                 'city' => $request->string('city')->toString(),
                 'country_id' => $locationIds['country_id'],
                 'state_province_id' => $locationIds['state_province_id'],
                 'timezone_id' => $locationIds['timezone_id'],
-                'is_gw_active_associate' => true,
+                'is_efg_active_associate' => true,
             ]);
 
             $user->syncRoles([User::DEFAULT_ROLE]);

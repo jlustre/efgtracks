@@ -18,10 +18,9 @@ class ResourceDocumentationGuideSeeder extends Seeder
                 continue;
             }
 
-            $title = $module['title']
-                ?? (str($module['module'])->endsWith('User Guide')
-                    ? $module['module']
-                    : $module['module'].' User Guide');
+            $title = str($module['module'])->endsWith('User Guide')
+                ? $module['module']
+                : $module['module'].' User Guide';
 
             PortalResource::query()->updateOrCreate(
                 [

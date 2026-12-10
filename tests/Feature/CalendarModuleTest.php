@@ -25,17 +25,13 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
 
         foreach (['calendar.index', 'calendar.month', 'calendar.week', 'calendar.day', 'calendar.agenda', 'events.index'] as $route) {
             $this->actingAs($user)
                 ->get(route($route))
                 ->assertOk()
-<<<<<<< HEAD
-                ->assertSee('EFGTracks Calendar')
-=======
-                ->assertSee('GWTrack Calendar')
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+                ->assertSee('EFGTrack Calendar')
                 ->assertSeeText('Calendar & Events');
         }
     }
@@ -44,14 +40,14 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
 
         $response = $this->actingAs($user)
             ->get(route('calendar.month'))
             ->assertOk()
             ->assertSee('data-calendar-day-cell', false)
             ->assertSee('cursor-pointer', false)
-            ->assertSee('hover:border-gw-accent', false)
+            ->assertSee('hover:border-[#C8A24A]', false)
             ->assertSee('openDayPopup(', false)
             ->assertSee('Day Schedule', false)
             ->assertSee('Add event', false)
@@ -66,7 +62,7 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
         $event = CalendarEvent::where('title', 'Monday Agency Leadership Huddle')->firstOrFail();
 
         $this->actingAs($user)
@@ -94,7 +90,7 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
 
         $this->actingAs($user)
             ->get(route('calendar.export'))
@@ -107,8 +103,8 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
-        $attendee = User::where('email', 'calendar-leader@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $attendee = User::where('email', 'calendar-leader@efgtrack.com')->firstOrFail();
 
         $this->actingAs($user)
             ->get(route('calendar.index'))
@@ -170,25 +166,28 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
         $training = CalendarCategory::where('slug', 'training')->firstOrFail();
-        $personal = CalendarCategory::where('slug', 'personal')->whereNull('user_id')->firstOrFail();
 
-        $this->assertSame(
-            [$personal->id],
-            UserCalendarPreference::where('user_id', $user->id)->firstOrFail()->visible_calendar_categories
-        );
-
-        Livewire::actingAs($user)
-            ->test(CalendarPage::class, ['viewMode' => 'month', 'date' => now()->toDateString()])
-            ->set('selectedCalendarIds', [$training->id])
-            ->assertSee('New Associate Fast Start', false)
-            ->assertDontSee('Licensing Milestone Review');
+        $this->actingAs($user)
+            ->get(route('calendar.index', [
+                'calendars_filter' => 1,
+                'category_ids' => [$training->id],
+            ]))
+            ->assertOk()
+            ->assertSee('wire:click.prevent="toggleCalendar(', false)
+            ->assertSee('New Associate Fast Start', false);
 
         $this->assertSame(
             [$training->id],
             UserCalendarPreference::where('user_id', $user->id)->firstOrFail()->visible_calendar_categories
         );
+
+        $this->actingAs($user)
+            ->get(route('calendar.index'))
+            ->assertOk()
+            ->assertSee('New Associate Fast Start', false)
+            ->assertDontSee('Licensing Milestone Review');
     }
 
     public function test_new_user_gets_default_calendar_preferences_on_first_calendar_visit(): void
@@ -205,12 +204,15 @@ class CalendarModuleTest extends TestCase
             ->assertOk();
 
         $preference = UserCalendarPreference::where('user_id', $user->id)->firstOrFail();
-        $personalId = CalendarCategory::query()
-            ->where('slug', 'personal')
+        $defaultIds = CalendarCategory::query()
+            ->where('is_active', true)
             ->whereNull('user_id')
-            ->value('id');
+            ->orderBy('sort_order')
+            ->pluck('id')
+            ->values()
+            ->all();
 
-        $this->assertSame([(int) $personalId], $preference->visible_calendar_categories);
+        $this->assertSame($defaultIds, $preference->visible_calendar_categories);
         $this->assertSame('month', $preference->default_view);
     }
 
@@ -218,7 +220,7 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $admin = User::where('email', 'calendar-owner@gwtrack.com')->firstOrFail();
+        $admin = User::where('email', 'calendar-owner@efgtrack.com')->firstOrFail();
         $category = CalendarCategory::where('slug', 'team')->firstOrFail();
 
         $this->actingAs($admin)
@@ -253,7 +255,7 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
 
         $this->actingAs($user)
             ->post(route('calendar.categories.store'), [
@@ -279,8 +281,8 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $owner = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
-        $other = User::where('email', 'calendar-leader@gwtrack.com')->firstOrFail();
+        $owner = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $other = User::where('email', 'calendar-leader@efgtrack.com')->firstOrFail();
 
         $category = CalendarCategory::create([
             'user_id' => $owner->id,
@@ -307,8 +309,8 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $owner = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
-        $other = User::where('email', 'calendar-leader@gwtrack.com')->firstOrFail();
+        $owner = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $other = User::where('email', 'calendar-leader@efgtrack.com')->firstOrFail();
 
         CalendarCategory::create([
             'user_id' => $owner->id,
@@ -332,7 +334,7 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
 
         $category = CalendarCategory::create([
             'user_id' => $user->id,
@@ -371,8 +373,8 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $owner = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
-        $other = User::where('email', 'calendar-leader@gwtrack.com')->firstOrFail();
+        $owner = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $other = User::where('email', 'calendar-leader@efgtrack.com')->firstOrFail();
 
         $category = CalendarCategory::create([
             'user_id' => $owner->id,
@@ -404,29 +406,29 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
         $friday = CarbonImmutable::parse(now()->next('Friday')->toDateString());
-        $category = CalendarCategory::where('slug', 'personal')->whereNull('user_id')->firstOrFail();
+        $category = CalendarCategory::where('slug', 'training')->firstOrFail();
 
         CalendarEvent::create([
             'organizer_id' => $user->id,
             'calendar_category_id' => $category->id,
-            'title' => 'GW Convention',
+            'title' => 'EFG Convention',
             'starts_at' => $friday->startOfDay(),
             'ends_at' => $friday->addDays(2)->endOfDay(),
             'timezone' => 'PST',
             'is_all_day' => true,
             'visibility' => 'private',
             'status' => 'scheduled',
-            'color' => '#84BB41',
+            'color' => '#C8A24A',
         ]);
 
         $this->actingAs($user)
             ->get(route('calendar.week', ['date' => $friday->toDateString()]))
             ->assertOk()
-            ->assertSee('GW Convention', false);
+            ->assertSee('EFG Convention', false);
 
-        $event = CalendarEvent::where('title', 'GW Convention')->firstOrFail();
+        $event = CalendarEvent::where('title', 'EFG Convention')->firstOrFail();
         $rangeStart = $friday->startOfMonth()->startOfWeek();
         $rangeEnd = $friday->endOfMonth()->endOfWeek();
         $segments = app(CalendarEventDisplayService::class)->segmentsByDate(
@@ -447,21 +449,21 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
         $friday = CarbonImmutable::parse(now()->next('Friday')->toDateString());
         $category = CalendarCategory::where('slug', 'training')->firstOrFail();
 
         CalendarEvent::create([
             'organizer_id' => $user->id,
             'calendar_category_id' => $category->id,
-            'title' => 'GW Convention',
+            'title' => 'EFG Convention',
             'starts_at' => $friday->startOfDay(),
             'ends_at' => $friday->addDays(2)->endOfDay(),
             'timezone' => 'PST',
             'is_all_day' => true,
             'visibility' => 'private',
             'status' => 'scheduled',
-            'color' => '#84BB41',
+            'color' => '#C8A24A',
         ]);
 
         CalendarEvent::create([
@@ -474,10 +476,10 @@ class CalendarModuleTest extends TestCase
             'is_all_day' => false,
             'visibility' => 'private',
             'status' => 'scheduled',
-            'color' => '#84BB41',
+            'color' => '#C8A24A',
         ]);
 
-        $event = CalendarEvent::where('title', 'GW Convention')->firstOrFail();
+        $event = CalendarEvent::where('title', 'EFG Convention')->firstOrFail();
         $segments = app(CalendarEventDisplayService::class)->segmentsByDate(
             collect([$event]),
             $friday->startOfWeek(),
@@ -501,7 +503,7 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
         $today = now()->toDateString();
 
         Livewire::actingAs($user)
@@ -515,18 +517,14 @@ class CalendarModuleTest extends TestCase
             ->assertNotSet('date', $today)
             ->call('setView', 'day')
             ->assertSet('viewMode', 'day')
-<<<<<<< HEAD
-            ->assertSee('EFGTracks Calendar');
-=======
-            ->assertSee('GWTrack Calendar');
->>>>>>> 6d44bde17890da0c59d196094a9e755232e16822
+            ->assertSee('EFGTrack Calendar');
     }
 
     public function test_calendar_page_toggles_selected_calendars_inline(): void
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
         $training = CalendarCategory::where('slug', 'training')->firstOrFail();
 
         $component = Livewire::actingAs($user)
@@ -562,8 +560,8 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
-        $attendee = User::where('email', 'calendar-leader@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
+        $attendee = User::where('email', 'calendar-leader@efgtrack.com')->firstOrFail();
         $starts = now()->addDays(3)->setTime(14, 0)->format('Y-m-d\TH:i');
         $ends = now()->addDays(3)->setTime(15, 0)->format('Y-m-d\TH:i');
 
@@ -602,7 +600,7 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
         $event = CalendarEvent::where('title', 'Monday Agency Leadership Huddle')->firstOrFail();
 
         Livewire::actingAs($user)
@@ -621,7 +619,7 @@ class CalendarModuleTest extends TestCase
     {
         $this->seedCalendar();
 
-        $user = User::where('email', 'calendar-member@gwtrack.com')->firstOrFail();
+        $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
 
         $component = Livewire::actingAs($user)
             ->test(CalendarPage::class, ['viewMode' => 'month', 'date' => now()->toDateString()])

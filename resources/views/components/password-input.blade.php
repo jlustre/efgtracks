@@ -4,12 +4,12 @@
 
 @php
     $inputClasses = match ($variant) {
-        'guest' => 'block w-full rounded-2xl border border-[#2a2a2e] bg-[#131316] px-4 py-3 pr-12 text-sm text-slate-100 placeholder:text-slate-600 focus:border-gw-accent focus:ring-gw-accent',
+        'guest' => 'block w-full rounded-2xl border border-[#2a2a2e] bg-[#131316] px-4 py-3 pr-12 text-sm text-slate-100 placeholder:text-slate-600 focus:border-[#D4AF37] focus:ring-[#D4AF37]',
         default => 'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm pr-10',
     };
 
     $toggleClasses = match ($variant) {
-        'guest' => 'absolute inset-y-0 right-0 flex items-center rounded-r-2xl px-3 text-slate-400 transition hover:text-gw-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-gw-accent',
+        'guest' => 'absolute inset-y-0 right-0 flex items-center rounded-r-2xl px-3 text-slate-400 transition hover:text-[#D4AF37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]',
         default => 'absolute inset-y-0 right-0 flex items-center rounded-r-md px-3 text-slate-500 transition hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
     };
 @endphp

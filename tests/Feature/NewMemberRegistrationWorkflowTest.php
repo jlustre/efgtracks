@@ -493,7 +493,7 @@ class NewMemberRegistrationWorkflowTest extends TestCase
             'code' => 'OWNERINVITE1',
         ]);
 
-        $this->post('/register', $this->registrationPayload($invitation, email: 'owner.recruit@example.com', associateId: 'GW-OWNER-1'));
+        $this->post('/register', $this->registrationPayload($invitation, email: 'owner.recruit@example.com', associateId: 'EFG-OWNER-1'));
 
         $this->assertSame(
             1,
@@ -533,7 +533,7 @@ class NewMemberRegistrationWorkflowTest extends TestCase
             'code' => 'OWNERINVITE2',
         ]);
 
-        $this->post('/register', $this->registrationPayload($invitation, email: 'owner.recruit2@example.com', associateId: 'GW-OWNER-2'));
+        $this->post('/register', $this->registrationPayload($invitation, email: 'owner.recruit2@example.com', associateId: 'EFG-OWNER-2'));
 
         Mail::assertSent(TemplatedMail::class, 4);
         Mail::assertSent(TemplatedMail::class, fn (TemplatedMail $mail): bool => $mail->hasTo('owner.recruit2@example.com'));
@@ -578,7 +578,7 @@ class NewMemberRegistrationWorkflowTest extends TestCase
     private function registrationPayload(
         RegistrationInvitation $invitation,
         string $email = 'new.recruit@example.com',
-        string $associateId = 'GW-9001',
+        string $associateId = 'EFG-9001',
     ): array {
         $countryId = LocationOptions::resolveCountryId('Canada');
         $stateProvinceId = LocationOptions::resolveStateProvinceId('Canada', 'Ontario');
@@ -589,7 +589,7 @@ class NewMemberRegistrationWorkflowTest extends TestCase
             'first_name' => 'New',
             'last_name' => 'Recruit',
             'email' => $email,
-            'gw_associate_id' => $associateId,
+            'efg_associate_id' => $associateId,
             'city' => 'Toronto',
             'country_id' => $countryId,
             'state_province_id' => $stateProvinceId,

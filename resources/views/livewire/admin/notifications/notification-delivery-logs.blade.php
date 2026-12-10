@@ -1,13 +1,13 @@
 <div class="space-y-4">
-    <div class="rounded-2xl border border-gw-primary/10 bg-white p-4 shadow-sm">
+    <div class="rounded-2xl border border-[#0B1F3A]/10 bg-white p-4 shadow-sm">
         <div class="grid gap-3 md:grid-cols-4">
             <input
                 type="search"
                 wire:model.live.debounce.300ms="search"
                 placeholder="Search trigger, user, failure…"
-                class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent md:col-span-2"
+                class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A] md:col-span-2"
             >
-            <select wire:model.live="status" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select wire:model.live="status" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All statuses</option>
                 <option value="sent">Sent</option>
                 <option value="failed">Failed</option>
@@ -15,7 +15,7 @@
                 <option value="suppressed">Suppressed</option>
                 <option value="queued">Queued</option>
             </select>
-            <select wire:model.live="channel" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select wire:model.live="channel" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All channels</option>
                 <option value="in_app">In-app</option>
                 <option value="email">Email</option>
@@ -25,7 +25,7 @@
         </div>
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-gw-primary/10 bg-white shadow-sm">
+    <div class="overflow-hidden rounded-2xl border border-[#0B1F3A]/10 bg-white shadow-sm">
         <table class="min-w-full text-sm">
             <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                 <tr>
@@ -58,7 +58,7 @@
                         <td class="px-4 py-3 text-right">
                             @can('manage notification settings')
                                 @if ($log->status === 'failed')
-                                    <button type="button" wire:click="resend({{ $log->id }})" class="text-xs font-semibold text-gw-accent-dark hover:text-gw-primary">
+                                    <button type="button" wire:click="resend({{ $log->id }})" class="text-xs font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">
                                         Resend
                                     </button>
                                 @endif

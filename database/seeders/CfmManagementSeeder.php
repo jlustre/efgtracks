@@ -36,8 +36,8 @@ class CfmManagementSeeder extends Seeder
 
         $this->seedRankStructure();
 
-        $agencyOwner = User::where('email', 'agency-owner@gwtrack.com')->first();
-        $celeste = User::where('email', 'cfm@gwtrack.com')->first();
+        $agencyOwner = User::where('email', 'agency-owner@efgtrack.com')->first();
+        $celeste = User::where('email', 'cfm@efgtrack.com')->first();
 
         if (! $agencyOwner || ! $celeste) {
             $this->command?->warn('CfmManagementSeeder skipped: run TaskScenarioSeeder first.');
@@ -51,7 +51,7 @@ class CfmManagementSeeder extends Seeder
         $categoryId = $this->calendarCategoryId();
 
         $maria = $this->cfmUser(
-            'maria.cfm@gwtrack.com',
+            'maria.cfm@efgtrack.com',
             'Maria Santos',
             $teamId,
             $rankSfa,
@@ -66,7 +66,7 @@ class CfmManagementSeeder extends Seeder
         );
 
         $john = $this->cfmUser(
-            'john.cfm@gwtrack.com',
+            'john.cfm@efgtrack.com',
             'John Reyes',
             $teamId,
             $rankSfa,
@@ -81,7 +81,7 @@ class CfmManagementSeeder extends Seeder
         );
 
         $james = $this->cfmUser(
-            'james.cfm@gwtrack.com',
+            'james.cfm@efgtrack.com',
             'James Whitfield',
             $teamId,
             $rankSfa,
@@ -96,7 +96,7 @@ class CfmManagementSeeder extends Seeder
         );
 
         $lisa = $this->cfmUser(
-            'lisa.cfm@gwtrack.com',
+            'lisa.cfm@efgtrack.com',
             'Lisa Morgan',
             $teamId,
             $rankSfa,
@@ -294,8 +294,8 @@ class CfmManagementSeeder extends Seeder
                     'timezone' => $row['timezone'],
                     'bio' => $row['queue_label'],
                     'phone' => '555-02'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
-                    'gw_associate_id' => 'GW-QUEUE-'.$associate->id,
-                    'is_gw_active_associate' => true,
+                    'efg_associate_id' => 'EFG-QUEUE-'.$associate->id,
+                    'is_efg_active_associate' => true,
                     'recruited_at' => now()->subDays(3)->toDateString(),
                 ])
             );
@@ -402,7 +402,7 @@ class CfmManagementSeeder extends Seeder
         ]);
 
         $user = User::updateOrCreate(
-            ['email' => 'external.cfm@gwtrack.com'],
+            ['email' => 'external.cfm@efgtrack.com'],
             [
                 'name' => 'David Kim',
                 'password' => Hash::make('Password123'),
@@ -611,7 +611,7 @@ class CfmManagementSeeder extends Seeder
     {
         return CalendarCategory::query()->firstOrCreate(
             ['slug' => 'cfm-mentor-sessions'],
-            ['name' => 'CFM Mentor Sessions', 'color' => '#84BB41', 'icon' => 'award', 'sort_order' => 75, 'is_active' => true]
+            ['name' => 'CFM Mentor Sessions', 'color' => '#C8A24A', 'icon' => 'award', 'sort_order' => 75, 'is_active' => true]
         )->id;
     }
 
@@ -628,7 +628,7 @@ class CfmManagementSeeder extends Seeder
     private function cfmJurisdictionDefinitions(): array
     {
         return [
-            'cfm@gwtrack.com' => [
+            'cfm@efgtrack.com' => [
                 'location' => [
                     'country' => 'Canada',
                     'province' => 'Ontario',
@@ -651,7 +651,7 @@ class CfmManagementSeeder extends Seeder
                     'last_mentor_activity_at' => now()->subHours(6),
                 ],
             ],
-            'maria.cfm@gwtrack.com' => [
+            'maria.cfm@efgtrack.com' => [
                 'location' => [
                     'country' => 'Canada',
                     'province' => 'Ontario',
@@ -671,7 +671,7 @@ class CfmManagementSeeder extends Seeder
                     'last_mentor_activity_at' => now()->subHours(2),
                 ],
             ],
-            'john.cfm@gwtrack.com' => [
+            'john.cfm@efgtrack.com' => [
                 'location' => [
                     'country' => 'Canada',
                     'province' => 'Alberta',
@@ -691,7 +691,7 @@ class CfmManagementSeeder extends Seeder
                     'last_mentor_activity_at' => now()->subDay(),
                 ],
             ],
-            'external.cfm@gwtrack.com' => [
+            'external.cfm@efgtrack.com' => [
                 'location' => [
                     'country' => 'Canada',
                     'province' => 'British Columbia',
@@ -711,7 +711,7 @@ class CfmManagementSeeder extends Seeder
                     'last_mentor_activity_at' => now()->subDays(2),
                 ],
             ],
-            'james.cfm@gwtrack.com' => [
+            'james.cfm@efgtrack.com' => [
                 'location' => [
                     'country' => 'United States',
                     'province' => 'California',
@@ -731,7 +731,7 @@ class CfmManagementSeeder extends Seeder
                     'last_mentor_activity_at' => now()->subHours(4),
                 ],
             ],
-            'lisa.cfm@gwtrack.com' => [
+            'lisa.cfm@efgtrack.com' => [
                 'location' => [
                     'country' => 'United States',
                     'province' => 'New York',
@@ -908,7 +908,7 @@ class CfmManagementSeeder extends Seeder
         }
 
         $this->command->info('CFM jurisdiction demo data seeded.');
-        $this->command->line('  Login: agency-owner@gwtrack.com / Password123 → CFM Management → Assign');
+        $this->command->line('  Login: agency-owner@efgtrack.com / Password123 → CFM Management → Assign');
         $this->command->line('  Licensed jurisdictions:');
         foreach ($this->cfmJurisdictionDefinitions() as $email => $definition) {
             $licensed = implode(', ', $definition['mentor']['licensed_jurisdictions'] ?? []);
@@ -919,7 +919,7 @@ class CfmManagementSeeder extends Seeder
             $this->command->line("    {$row['email']} — {$row['licensed_cfms']}");
         }
         $this->command->line('  Also try: maya.fap@example.com (BC) with Celeste; sofia.needsmentor@example.com (QC) with Maria.');
-        $this->command->line('  US CFMs: james.cfm@gwtrack.com (CA, TX) · lisa.cfm@gwtrack.com (NY, FL) — Password123');
+        $this->command->line('  US CFMs: james.cfm@efgtrack.com (CA, TX) · lisa.cfm@efgtrack.com (NY, FL) — Password123');
         $this->command->line('  US apprentices: james.apprentice.* / lisa.apprentice.* · US queue: fap.queue.us-*@example.com');
     }
 

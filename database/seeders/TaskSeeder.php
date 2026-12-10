@@ -18,7 +18,6 @@ class TaskSeeder extends Seeder
             ['category' => 'Licensing', 'title' => 'Complete licensing milestone', 'description' => 'Finish the next licensing checklist item or exam prep step.', 'priority' => 'high', 'module' => 'Licensing'],
             ['category' => 'Onboarding', 'title' => 'Schedule onboarding start date', 'description' => 'Open My Onboarding tracker and choose your Day 1 start date to begin your checklist.', 'priority' => 'high', 'module' => 'Onboarding'],
             ['category' => 'Training', 'title' => 'Complete next training lesson', 'description' => 'Continue academy lessons or assigned certification work.', 'priority' => 'medium', 'module' => 'Training'],
-            ['category' => 'Training', 'title' => 'Enroll in training path', 'description' => 'Open the Training Center and enroll in the learning path assigned by your CFM or trainer.', 'priority' => 'high', 'module' => 'Training'],
             ['category' => 'CFM Mentorship', 'title' => 'Schedule mentor review session', 'description' => 'Book a mentorship check-in with your trainee or CFM.', 'priority' => 'medium', 'module' => 'Team'],
             ['category' => 'Assign a CFM', 'title' => 'Assign a CFM to a new associate', 'description' => 'Match a new member with a Certified Field Mentor.', 'priority' => 'high', 'module' => 'Team'],
             ['category' => 'Field Apprenticeship', 'title' => 'Review apprenticeship progress', 'description' => 'Check FAP milestones and confirm next field steps.', 'priority' => 'medium', 'module' => 'Training'],

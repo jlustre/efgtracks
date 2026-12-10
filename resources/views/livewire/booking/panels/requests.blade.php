@@ -7,7 +7,7 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($bookings as $booking)
                     <tr wire:key="request-{{ $booking->id }}">
-                        <td class="px-3 py-2 font-semibold text-gw-primary">{{ $booking->eventType?->title ?? 'Mentor Session' }}</td>
+                        <td class="px-3 py-2 font-semibold text-[#0B1F3A]">{{ $booking->eventType?->title ?? 'Mentor Session' }}</td>
                         <td class="px-3 py-2 text-slate-600">{{ $booking->trainee?->name ?? 'External invitee' }}</td>
                         <td class="px-3 py-2 text-slate-600">{{ $booking->starts_at->format('M j, g:i A') }}</td>
                         <td class="px-3 py-2 text-slate-600">{{ str($booking->status)->headline() }}</td>

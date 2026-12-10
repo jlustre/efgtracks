@@ -15,7 +15,7 @@ class SupportModuleSeeder extends Seeder
         $statuses = [
             ['name' => 'New', 'slug' => 'new', 'color_hex' => '#60A5FA', 'is_system_default' => true, 'sort_order' => 10],
             ['name' => 'Open', 'slug' => 'open', 'color_hex' => '#38BDF8', 'is_system_default' => false, 'sort_order' => 20],
-            ['name' => 'In Progress', 'slug' => 'in_progress', 'color_hex' => '#84BB41', 'is_system_default' => false, 'sort_order' => 30],
+            ['name' => 'In Progress', 'slug' => 'in_progress', 'color_hex' => '#C8A24A', 'is_system_default' => false, 'sort_order' => 30],
             ['name' => 'Awaiting User', 'slug' => 'awaiting_user', 'color_hex' => '#F59E0B', 'is_system_default' => false, 'sort_order' => 40],
             ['name' => 'Under Review', 'slug' => 'under_review', 'color_hex' => '#A78BFA', 'is_system_default' => false, 'sort_order' => 50],
             ['name' => 'Resolved', 'slug' => 'resolved', 'color_hex' => '#34D399', 'is_system_default' => false, 'sort_order' => 60],

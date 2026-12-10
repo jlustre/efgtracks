@@ -8,9 +8,9 @@
         class="flex max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
         x-on:click.stop
     >
-        <div class="flex items-start justify-between gap-4 border-b border-slate-200 bg-gw-primary px-6 py-4 text-white">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 bg-[#0B1F3A] px-6 py-4 text-white">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Pipeline Stage</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Pipeline Stage</p>
                 <h3 class="mt-1 text-xl font-semibold" x-text="stageModalLabel || 'Prospects'"></h3>
                 <p class="mt-1 text-sm text-slate-300">Prospects and clients currently in this stage.</p>
             </div>
@@ -41,8 +41,8 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100 bg-white">
                         <template x-for="prospect in stageModalProspects" :key="'pipeline-stage-prospect-' + prospect.id">
-                            <tr class="hover:bg-gw-accent-soft/40">
-                                <td class="px-4 py-3 font-semibold text-gw-primary" x-text="prospect.name"></td>
+                            <tr class="hover:bg-[#FFF9EA]/40">
+                                <td class="px-4 py-3 font-semibold text-[#0B1F3A]" x-text="prospect.name"></td>
                                 <td class="px-4 py-3 text-slate-600">
                                     <div x-text="prospect.email || '—'"></div>
                                     <div class="text-xs text-slate-500" x-text="prospect.phone || '—'"></div>
@@ -50,7 +50,7 @@
                                 <td class="px-4 py-3 text-slate-600" x-text="prospect.interest_level"></td>
                                 <td class="px-4 py-3 text-slate-600" x-text="prospect.status"></td>
                                 <td class="px-4 py-3 text-right">
-                                    <a :href="prospect.profile_url" class="text-sm font-semibold text-gw-accent-dark hover:text-gw-primary">View</a>
+                                    <a :href="prospect.profile_url" class="text-sm font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">View</a>
                                 </td>
                             </tr>
                         </template>

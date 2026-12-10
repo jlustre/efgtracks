@@ -7,12 +7,12 @@
                 type="search"
                 x-model.debounce.300ms="searchQuery"
                 placeholder="Search title, category, assignee, notes..."
-                class="w-full rounded-md border-slate-300 text-sm text-gw-primary shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                class="w-full rounded-md border-slate-300 text-sm text-[#0B1F3A] shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
             />
         </div>
         <div>
             <label for="task-filter-status" class="mb-1 block text-[11px] font-medium uppercase tracking-wide text-slate-500">Status</label>
-            <select id="task-filter-status" x-model="filterStatus" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select id="task-filter-status" x-model="filterStatus" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All Status</option>
                 <option>To Do</option>
                 <option>In Progress</option>
@@ -24,7 +24,7 @@
         </div>
         <div>
             <label for="task-filter-priority" class="mb-1 block text-[11px] font-medium uppercase tracking-wide text-slate-500">Priority</label>
-            <select id="task-filter-priority" x-model="filterPriority" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select id="task-filter-priority" x-model="filterPriority" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All Priority</option>
                 <option>Low</option>
                 <option>Medium</option>
@@ -34,7 +34,7 @@
         </div>
         <div>
             <label for="task-filter-assignee" class="mb-1 block text-[11px] font-medium uppercase tracking-wide text-slate-500">Assigned To</label>
-            <select id="task-filter-assignee" x-model="filterAssignee" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select id="task-filter-assignee" x-model="filterAssignee" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All Members</option>
                 <template x-for="assignee in assigneeOptions" :key="assignee">
                     <option :value="assignee" x-text="assignee"></option>
@@ -43,7 +43,7 @@
         </div>
         <div>
             <label for="task-filter-category" class="mb-1 block text-[11px] font-medium uppercase tracking-wide text-slate-500">Category</label>
-            <select id="task-filter-category" x-model="filterCategory" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select id="task-filter-category" x-model="filterCategory" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All Categories</option>
                 <template x-for="cat in categories" :key="cat">
                     <option :value="cat" x-text="cat"></option>
@@ -52,11 +52,11 @@
         </div>
         <div>
             <label for="task-filter-due-date" class="mb-1 block text-[11px] font-medium uppercase tracking-wide text-slate-500">Due Date</label>
-            <input id="task-filter-due-date" type="date" x-model="filterDueDate" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent" />
+            <input id="task-filter-due-date" type="date" x-model="filterDueDate" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]" />
         </div>
         <div>
             <label for="task-filter-module" class="mb-1 block text-[11px] font-medium uppercase tracking-wide text-slate-500">Related Module</label>
-            <select id="task-filter-module" x-model="filterModule" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select id="task-filter-module" x-model="filterModule" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="">All Modules</option>
                 <option>Prospects</option>
                 <option>Licensing</option>
@@ -70,7 +70,7 @@
         </div>
         <div>
             <label for="task-page-size" class="mb-1 block text-[11px] font-medium uppercase tracking-wide text-slate-500">Rows Per Page</label>
-            <select id="task-page-size" x-model.number="pageSize" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent">
+            <select id="task-page-size" x-model.number="pageSize" class="w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <option value="10">10</option>
                 <option value="15">15</option>
                 <option value="25">25</option>
@@ -86,7 +86,7 @@
             <span x-show="activeFilterCount === 0">Use filters to narrow the task table.</span>
         </p>
         <div class="flex justify-end gap-2">
-            <button type="button" @click="clearFilters()" class="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-gw-accent hover:text-gw-primary">Clear Filters</button>
+            <button type="button" @click="clearFilters()" class="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-[#C8A24A] hover:text-[#0B1F3A]">Clear Filters</button>
         </div>
     </div>
 </div>

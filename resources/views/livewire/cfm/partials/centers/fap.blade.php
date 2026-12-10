@@ -4,10 +4,10 @@
     @include('livewire.cfm.partials.centers.onboarding')
 
     @if ($center['mentoring'])
-        <div class="rounded-xl border border-gw-primary/20 bg-gradient-to-br from-gw-primary to-[#102847] p-5 text-white shadow-lg sm:p-6">
+        <div class="rounded-xl border border-[#0B1F3A]/20 bg-gradient-to-br from-[#0B1F3A] to-[#102847] p-5 text-white shadow-lg sm:p-6">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">CFM Mentoring Checklist</p>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">CFM Mentoring Checklist</p>
                     <h3 class="mt-1 text-lg font-semibold">Mentor responsibilities & evaluations</h3>
                     <p class="mt-2 text-sm text-slate-200">Approve mentor tasks, add feedback, and track weekly mentoring cadence.</p>
                 </div>
@@ -18,7 +18,7 @@
                     <button
                         type="button"
                         @click="openTraineeChecklistModal(@js($center['mentoring']['checklist_url']))"
-                        class="inline-flex rounded-lg bg-gw-accent px-3 py-2 text-sm font-bold text-gw-primary hover:bg-gw-accent-hover"
+                        class="inline-flex rounded-lg bg-[#C8A24A] px-3 py-2 text-sm font-bold text-[#0B1F3A] hover:bg-[#D8B75F]"
                     >
                         Quick view
                     </button>
@@ -45,8 +45,8 @@
                 <div class="border-b border-slate-200 px-5 py-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wide text-gw-accent">Phase {{ $phase['phase_number'] }}</p>
-                            <h4 class="text-base font-semibold text-gw-primary">{{ $phase['phase_title'] }}</h4>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Phase {{ $phase['phase_number'] }}</p>
+                            <h4 class="text-base font-semibold text-[#0B1F3A]">{{ $phase['phase_title'] }}</h4>
                             @if ($phase['phase_target'])
                                 <p class="mt-1 text-xs text-slate-500">{{ $phase['phase_target'] }}</p>
                             @endif
@@ -70,10 +70,10 @@
                                                     'bg-slate-100 text-slate-600' => ! $item['is_completed'],
                                                 ])>{{ $item['is_completed'] ? 'Complete' : 'Open' }}</span>
                                                 @if ($item['is_required'])
-                                                    <span class="text-[0.65rem] font-semibold uppercase text-gw-accent-dark">Required</span>
+                                                    <span class="text-[0.65rem] font-semibold uppercase text-[#8A6A1F]">Required</span>
                                                 @endif
                                             </div>
-                                            <p class="mt-2 font-semibold text-gw-primary">{{ $item['title'] }}</p>
+                                            <p class="mt-2 font-semibold text-[#0B1F3A]">{{ $item['title'] }}</p>
                                             @if ($item['description'])
                                                 <p class="mt-1 text-sm text-slate-600">{{ $item['description'] }}</p>
                                             @endif
@@ -91,7 +91,7 @@
                                             <textarea
                                                 rows="2"
                                                 placeholder="Mentor notes…"
-                                                class="w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                                                class="w-full rounded-md border-slate-200 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                                                 x-data="{ notes: @js($item['notes'] ?? '') }"
                                                 x-model="notes"
                                             ></textarea>
@@ -108,7 +108,7 @@
                                                     <button
                                                         type="button"
                                                         wire:click="toggleMentoringItem({{ $item['id'] }}, true)"
-                                                        class="rounded-lg bg-gw-accent px-3 py-1.5 text-xs font-bold text-gw-primary hover:bg-gw-accent-hover"
+                                                        class="rounded-lg bg-[#C8A24A] px-3 py-1.5 text-xs font-bold text-[#0B1F3A] hover:bg-[#D8B75F]"
                                                     >
                                                         Approve
                                                     </button>
@@ -116,12 +116,12 @@
                                                 <button
                                                     type="button"
                                                     x-on:click="$wire.saveMentoringItemNotes({{ $item['id'] }}, notes)"
-                                                    class="rounded-lg border border-gw-accent/40 px-3 py-1.5 text-xs font-semibold text-gw-accent-dark hover:bg-gw-accent-soft"
+                                                    class="rounded-lg border border-[#C8A24A]/40 px-3 py-1.5 text-xs font-semibold text-[#8A6A1F] hover:bg-[#FFF9EA]"
                                                 >
                                                     Save notes
                                                 </button>
                                                 @if ($item['action_url'])
-                                                    <a href="{{ $item['action_url'] }}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-gw-primary hover:border-gw-accent">
+                                                    <a href="{{ $item['action_url'] }}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] hover:border-[#C8A24A]">
                                                         {{ $item['action_label'] ?? 'Open' }}
                                                     </a>
                                                 @endif

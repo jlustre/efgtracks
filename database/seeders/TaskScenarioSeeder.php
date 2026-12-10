@@ -26,7 +26,7 @@ class TaskScenarioSeeder extends Seeder
         $ranks = Rank::query()->pluck('id', 'code');
 
         $agencyOwner = $this->user(
-            'agency-owner@gwtrack.com',
+            'agency-owner@efgtrack.com',
             'Arielle Morgan',
             'agency-owner',
             $ranks['ED'] ?? null,
@@ -40,7 +40,7 @@ class TaskScenarioSeeder extends Seeder
         ]);
 
         $sponsor = $this->user(
-            'sponsor@gwtrack.com',
+            'sponsor@efgtrack.com',
             'Marcus Rivera',
             'team-leader',
             $ranks['SM'] ?? null,
@@ -49,7 +49,7 @@ class TaskScenarioSeeder extends Seeder
         );
 
         $cfm = $this->user(
-            'cfm@gwtrack.com',
+            'cfm@efgtrack.com',
             'Celeste Navarro',
             'certified-field-mentor',
             $ranks['SFA'] ?? null,
@@ -58,7 +58,7 @@ class TaskScenarioSeeder extends Seeder
         );
 
         $trainer = $this->user(
-            'trainer@gwtrack.com',
+            'trainer@efgtrack.com',
             'Tristan Blake',
             'trainer',
             $ranks['SFA'] ?? null,
@@ -215,8 +215,8 @@ class TaskScenarioSeeder extends Seeder
             'country' => 'Canada',
             'province' => 'British Columbia',
             'timezone' => 'Canada Pacific Time',
-            'gw_associate_id' => 'GW-DEMO-'.$user->id,
-            'is_gw_active_associate' => true,
+            'efg_associate_id' => 'EFG-DEMO-'.$user->id,
+            'is_efg_active_associate' => true,
             'recruited_at' => now()->subDays(6)->toDateString(),
         ];
 

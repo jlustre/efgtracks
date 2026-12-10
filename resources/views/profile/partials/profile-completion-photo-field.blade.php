@@ -1,6 +1,6 @@
 @php
     $photoPreviewUrl = $photoPreviewUrl ?? $user->profilePhotoUrl();
-    $photoPersistKey = 'gwtrack:profile-completion-photo:'.$user->id;
+    $photoPersistKey = 'efgtrack:profile-completion-photo:'.$user->id;
     $profileSavedSuccessfully = session('profile_feedback') && (session('profile_feedback')['type'] ?? '') === 'success';
 @endphp
 
@@ -24,7 +24,7 @@
 
     <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start">
         <div class="flex flex-col items-center gap-2">
-            <div class="relative h-20 w-20 overflow-hidden rounded-full border border-gw-accent/50 bg-gw-primary">
+            <div class="relative h-20 w-20 overflow-hidden rounded-full border border-[#C8A24A]/50 bg-[#0B1F3A]">
                 <img
                     x-show="previewUrl && ! imageFailed"
                     x-cloak
@@ -37,7 +37,7 @@
                     x-show="! previewUrl || imageFailed"
                     x-cloak
                     x-text="initials"
-                    class="flex h-20 w-20 items-center justify-center text-lg font-bold text-gw-accent"
+                    class="flex h-20 w-20 items-center justify-center text-lg font-bold text-[#C8A24A]"
                 ></span>
             </div>
             <p class="text-xs text-slate-500">{{ __('Preview') }}</p>
@@ -49,13 +49,13 @@
                 name="photo"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-gw-primary file:px-4 file:py-2 file:text-sm file:font-semibold file:text-gw-accent hover:file:bg-gw-primary-hover"
+                class="block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-[#0B1F3A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#C8A24A] hover:file:bg-[#132F55]"
                 x-ref="photoInput"
                 x-on:change="onFileSelected($event)"
             >
             <button
                 type="button"
-                class="text-sm font-medium text-slate-600 hover:text-gw-primary"
+                class="text-sm font-medium text-slate-600 hover:text-[#0B1F3A]"
                 x-show="$refs.photoInput?.files?.length || persistedSelection"
                 x-cloak
                 x-on:click="clearPreview()"

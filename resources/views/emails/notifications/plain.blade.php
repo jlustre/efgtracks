@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <title>{{ $mail['subject'] ?? config('app.name') }}</title>
 </head>
-<body style="font-family: Arial, sans-serif; color: #2D3E50; line-height: 1.5;">
+<body style="font-family: Arial, sans-serif; color: #0B1F3A; line-height: 1.5;">
     @if (! empty($mail['greeting']))
         <p><strong>{{ $mail['greeting'] }}</strong></p>
     @endif
@@ -15,7 +15,7 @@
 
     @if (! empty($mail['action_text']) && ! empty($mail['action_url']))
         <p>
-            <a href="{{ $mail['action_url'] }}" style="display:inline-block;padding:10px 16px;background:#84BB41;color:#2D3E50;text-decoration:none;border-radius:6px;font-weight:bold;">
+            <a href="{{ $mail['action_url'] }}" style="display:inline-block;padding:10px 16px;background:#C8A24A;color:#0B1F3A;text-decoration:none;border-radius:6px;font-weight:bold;">
                 {{ $mail['action_text'] }}
             </a>
         </p>

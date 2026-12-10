@@ -53,7 +53,7 @@
                     <span class="inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide {{ $typeStyles[$item['type']] ?? 'bg-slate-100 text-slate-700' }}">
                         {{ $typeLabels[$item['type']] ?? $item['type'] }}
                     </span>
-                    <span class="text-sm font-semibold text-gw-primary">{{ $item['label'] }}</span>
+                    <span class="text-sm font-semibold text-[#0B1F3A]">{{ $item['label'] }}</span>
                 </div>
                 <time class="text-xs text-slate-500">{{ $item['occurred_at'] }}</time>
             </div>
@@ -67,14 +67,14 @@
                         <span class="rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-600">{{ $item['meta'] }}</span>
                     @endif
                     @if (! empty($item['url']))
-                        <a href="{{ $item['url'] }}" class="font-semibold text-gw-accent-dark hover:text-gw-primary">Open</a>
+                        <a href="{{ $item['url'] }}" class="font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">Open</a>
                     @endif
                 </div>
             </div>
         </article>
     @empty
         <div class="rounded-lg border border-dashed border-slate-300 bg-white/70 px-6 py-10 text-center">
-            <p class="text-sm font-semibold text-gw-primary">No timeline events yet</p>
+            <p class="text-sm font-semibold text-[#0B1F3A]">No timeline events yet</p>
             <p class="mt-1 text-sm text-slate-500">
                 @if ($filter === 'all')
                     Log an activity or add a note to build this prospect's history.

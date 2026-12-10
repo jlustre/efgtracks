@@ -75,8 +75,8 @@ class DashboardPageTest extends TestCase
         $user = User::factory()->create();
         $user->assignRole('member');
         $user->profile()->create(array_merge([
-            'is_gw_active_associate' => true,
-            'gw_associate_id' => 'GW-DASH-1',
+            'is_efg_active_associate' => true,
+            'efg_associate_id' => 'EFG-DASH-1',
         ], LocationOptions::profileLocationIds('Canada')));
 
         $onboardingStepId = DB::table('checklists')

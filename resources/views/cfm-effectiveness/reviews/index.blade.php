@@ -1,3 +1,3 @@
-<x-cfm-effectiveness.layout title="Trainee CFM Evaluation">
+<x-cfm-effectiveness.layout title="Mentor Feedback">
     <livewire:cfm-effectiveness.cfm-review-center />
 </x-cfm-effectiveness.layout>

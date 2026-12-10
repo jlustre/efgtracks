@@ -8,7 +8,7 @@
             $clientInvite = $fna->is_client_portal ? $fna->clientInvites()->latest('created_at')->first() : null;
         @endphp
         @if ($fna->is_client_portal && $clientInvite)
-            <div class="rounded-lg border border-gw-accent/40 bg-gw-accent-soft px-4 py-3 text-sm text-gw-primary">
+            <div class="rounded-lg border border-[#C8A24A]/40 bg-[#FFF9EA] px-4 py-3 text-sm text-[#0B1F3A]">
                 <strong>Client portal invite</strong> — {{ $clientInvite->statusLabel() }}
                 @if ($clientInvite->last_saved_at)
                     · last saved {{ $clientInvite->last_saved_at->format('M j, Y g:i A') }}
@@ -34,7 +34,7 @@
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div class="order-2 space-y-6 lg:order-1 lg:col-span-1">
                 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <h2 class="text-lg font-semibold text-gw-primary">Summary</h2>
+                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Summary</h2>
                     <dl class="mt-4 space-y-3 text-sm">
                         <div><dt class="font-semibold text-slate-500">Status</dt><dd>{{ $fna->statusLabel() }}</dd></div>
                         <div><dt class="font-semibold text-slate-500">Completeness</dt><dd>{{ $fna->completeness_score }}%</dd></div>
@@ -54,7 +54,7 @@
                         @if (in_array($fna->status, ['draft', 'ready_for_review', 'revision_requested']))
                             <button type="button"
                                 onclick="Livewire.dispatch('open-fna-submit-modal', { fnaId: '{{ $fna->id }}' })"
-                                class="mt-4 w-full rounded-lg border border-gw-accent bg-gw-accent px-4 py-2 text-sm font-semibold text-gw-primary hover:bg-gw-accent-hover">
+                                class="mt-4 w-full rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B85F]">
                                 Submit to CFM
                             </button>
                         @endif
@@ -62,7 +62,7 @@
                 </div>
 
                 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <h2 class="text-lg font-semibold text-gw-primary">Status History</h2>
+                    <h2 class="text-lg font-semibold text-[#0B1F3A]">Status History</h2>
                     @if ($fna->statusHistories->isEmpty())
                         <p class="mt-4 text-sm text-slate-600">No status history yet.</p>
                     @else
@@ -89,7 +89,7 @@
 
                 @if ($fna->prospect_id && auth()->user()->can('create', \App\Models\FnaClientInvite::class))
                     <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <h2 class="text-lg font-semibold text-gw-primary">Client Portal Invites</h2>
+                        <h2 class="text-lg font-semibold text-[#0B1F3A]">Client Portal Invites</h2>
                         <div class="mt-4">
                             <livewire:fna.fna-client-invite-panel :fna="$fna" :key="'fna-client-invite-'.$fna->id" />
                         </div>
@@ -98,7 +98,7 @@
 
                 @if (in_array($fna->status, ['approved_by_cfm', 'scheduled_for_client_review', 'follow_up_needed'], true))
                     <div id="schedule" class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <h2 class="text-lg font-semibold text-gw-primary">Client Meeting</h2>
+                        <h2 class="text-lg font-semibold text-[#0B1F3A]">Client Meeting</h2>
                         <div class="mt-4">
                             <livewire:fna.fna-calendar-scheduler :fna="$fna" :key="'fna-scheduler-'.$fna->id" />
                         </div>

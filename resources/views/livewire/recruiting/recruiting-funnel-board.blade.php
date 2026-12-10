@@ -14,7 +14,7 @@
                     x-on:drop.prevent="dropOnColumn($event, {{ $stageId }})"
                     x-bind:class="dragOverStageId === {{ $stageId }} ? 'ring-2 ring-emerald-500 shadow-md' : ''"
                 >
-                    <div class="border-b border-emerald-200/50 bg-gw-primary px-4 py-3 text-white">
+                    <div class="border-b border-emerald-200/50 bg-[#0B1F3A] px-4 py-3 text-white">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex min-w-0 flex-1 items-center gap-2">
                                 <h2 class="truncate text-sm font-semibold">{{ $stage->name }}</h2>
@@ -32,7 +32,7 @@
                                     Info
                                 </button>
                             </div>
-                            <span class="shrink-0 rounded-full bg-emerald-400 px-2 py-0.5 text-xs font-bold text-gw-primary">{{ $stageProspects->count() }}</span>
+                            <span class="shrink-0 rounded-full bg-emerald-400 px-2 py-0.5 text-xs font-bold text-[#0B1F3A]">{{ $stageProspects->count() }}</span>
                         </div>
                     </div>
 
@@ -49,7 +49,7 @@
                                     <a
                                         href="{{ route('team.prospects.records.show', $prospect) }}"
                                         draggable="false"
-                                        class="min-w-0 truncate text-sm font-semibold leading-tight text-gw-primary hover:text-emerald-700"
+                                        class="min-w-0 truncate text-sm font-semibold leading-tight text-[#0B1F3A] hover:text-emerald-700"
                                     >
                                         {{ $prospect->displayName() }}
                                     </a>

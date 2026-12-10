@@ -13,9 +13,9 @@
 @endphp
 
 @if ($tokenDefinitions->isNotEmpty())
-    <div class="rounded-lg border border-gw-accent/30 bg-gw-accent-soft/40 p-5">
+    <div class="rounded-lg border border-[#C8A24A]/30 bg-[#FFF9EA]/40 p-5">
         <div class="mb-4">
-            <h2 class="text-sm font-semibold text-gw-primary">Token values for this template</h2>
+            <h2 class="text-sm font-semibold text-[#0B1F3A]">Token values for this template</h2>
             <p class="mt-2 text-sm leading-6 text-slate-600">
                 Set the value each merge token should use when this template is sent. Leave a field blank to use the runtime value from the application (for example, the member's actual name).
                 Values you enter here override automatic defaults for this template only.
@@ -33,8 +33,8 @@
                     $currentValue = $storedValues[$tokenKey] ?? '';
                 @endphp
                 <div>
-                    <label for="{{ $fieldId }}" class="block text-sm font-semibold text-gw-primary">
-                        <code class="rounded bg-white px-1.5 py-0.5 text-xs font-medium text-gw-accent-dark">&#123;&#123; {{ $tokenKey }} &#125;&#125;</code>
+                    <label for="{{ $fieldId }}" class="block text-sm font-semibold text-[#0B1F3A]">
+                        <code class="rounded bg-white px-1.5 py-0.5 text-xs font-medium text-[#8A6A1F]">&#123;&#123; {{ $tokenKey }} &#125;&#125;</code>
                         <span class="ml-1 font-normal text-slate-600">{{ $tokenName }}</span>
                     </label>
                     @if ($tokenDescription)
@@ -46,7 +46,7 @@
                         name="token_values[{{ $tokenKey }}]"
                         value="{{ $currentValue }}"
                         @if ($tokenSample) placeholder="{{ $tokenSample }}" @endif
-                        class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-gw-accent focus:ring-gw-accent"
+                        class="mt-2 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
                     >
                 </div>
             @endforeach

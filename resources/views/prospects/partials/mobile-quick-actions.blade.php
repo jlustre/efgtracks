@@ -9,7 +9,7 @@
 @if ($showDesktop && ($phone || $email))
     <div class="mt-4 hidden flex-wrap gap-2 border-t border-slate-200 pt-4 md:flex">
         @if ($phone)
-            <a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" class="inline-flex items-center gap-1 rounded-lg border border-gw-accent bg-gw-accent-muted px-3 py-1.5 text-xs font-semibold text-gw-primary">
+            <a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" class="inline-flex items-center gap-1 rounded-lg border border-[#C8A24A] bg-[#FFF4CF] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A]">
                 Call
             </a>
             <a href="sms:{{ preg_replace('/[^\d+]/', '', $phone) }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
@@ -32,15 +32,15 @@
     </div>
 @endif
 
-<nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-gw-accent/40 bg-gw-primary px-2 py-2 md:hidden">
+<nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-[#C8A24A]/40 bg-[#0B1F3A] px-2 py-2 md:hidden">
     <div class="mx-auto flex max-w-lg items-stretch justify-between gap-1">
         @if ($inlineAdd)
-            <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="flex flex-1 flex-col items-center rounded-lg px-1 py-2 text-[10px] font-semibold text-gw-accent hover:bg-white/10">
+            <button type="button" x-on:click="showCreateProspect = true; $nextTick(() => $refs.prospectCreatePanel?.scrollIntoView({ behavior: 'smooth', block: 'start' }))" class="flex flex-1 flex-col items-center rounded-lg px-1 py-2 text-[10px] font-semibold text-[#C8A24A] hover:bg-white/10">
                 <span class="text-base leading-none">+</span>
                 Add
             </button>
         @else
-            <a href="{{ route('team.prospects.create') }}" class="flex flex-1 flex-col items-center rounded-lg px-1 py-2 text-[10px] font-semibold text-gw-accent hover:bg-white/10">
+            <a href="{{ route('team.prospects.create') }}" class="flex flex-1 flex-col items-center rounded-lg px-1 py-2 text-[10px] font-semibold text-[#C8A24A] hover:bg-white/10">
                 <span class="text-base leading-none">+</span>
                 Add
             </a>
