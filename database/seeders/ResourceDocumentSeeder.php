@@ -15,7 +15,7 @@ class ResourceDocumentSeeder extends Seeder
         $documents =         [
           0 => 
           [
-            'title' => 'EFGTrack Application User Guide',
+            'title' => 'EFGTracks Application User Guide',
             'description' => 'Complete application overview — navigation, menus, workflows, and links to module guides.',
             'category' => 'guides',
             'sort_order' => 1,
@@ -109,13 +109,13 @@ class ResourceDocumentSeeder extends Seeder
             'content' => '<div class="packet">
                         <h2>🎉 Welcome to the Team</h2>
                         <p><strong>Congratulations and welcome!</strong> You are now part of a community committed to your growth, leadership, and long-term success.</p>
-                        <p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>EFGTrack</strong> portal to build a strong foundation.</p>
+                        <p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>EFGTracks</strong> portal to build a strong foundation.</p>
                         <h2>🌟 Our Mission</h2>
                         <p>Help families make informed financial decisions while providing associates with <strong>growth, leadership, and business success</strong> through learning, consistency, and mentorship.</p>
                         <h2>📅 Your First 30 Days</h2>
                         <h3>✅ Week 1: Getting Started</h3>
                         <ul>
-                        <li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn EFGTrack</li>
+                        <li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn EFGTracks</li>
                         <li><strong>Actions:</strong> Complete profile, upload docs, attend orientation, schedule mentoring</li>
                         </ul>
                         <div class="tip"><strong>💡 Tip:</strong> Focus on learning, not perfection.</div>
@@ -146,7 +146,7 @@ class ResourceDocumentSeeder extends Seeder
                         <div class="support-card"><strong>Agency Owner</strong> Mentorship &amp; leadership oversight</div>
                         <div class="support-card"><strong>Support Team</strong> Admin, compliance, licensing, training</div>
                         </div>
-                        <h2>💻 EFGTrack Portal &ndash; Quick Guide</h2>
+                        <h2>💻 EFGTracks Portal &ndash; Quick Guide</h2>
                         <table>
                         <tbody>
                         <tr>
@@ -197,7 +197,7 @@ class ResourceDocumentSeeder extends Seeder
                         </ul>
                         <h2>📌 Daily Habits for Success</h2>
                         <ul>
-                        <li>Log into <strong>EFGTrack</strong> daily</li>
+                        <li>Log into <strong>EFGTracks</strong> daily</li>
                         <li>Complete assigned tasks</li>
                         <li>Attend training &amp; communicate with mentors</li>
                         <li>Review goals &amp; track progress</li>
@@ -215,7 +215,7 @@ class ResourceDocumentSeeder extends Seeder
                         </div>
                         <h2>💪 Welcome Again</h2>
                         <p><strong>Your journey starts today.</strong> Stay committed, stay coachable.</p>
-                        <div class="footer"><strong>EFGTrack.com</strong></div>
+                        <div class="footer"><strong>EFGTracks.com</strong></div>
                         <div class="footer">Training, Mentorship &amp; Performance Tracking</div>
                         </div>',
             'url' => 'resources/welcome-packet.pdf',
@@ -341,7 +341,7 @@ class ResourceDocumentSeeder extends Seeder
                                 <li>Complete pre-licensing coursework on schedule.</li>
                                 <li>Schedule and pass the licensing exam.</li>
                                 <li>Submit appointment paperwork and background materials.</li>
-                                <li>Track approval status in EFGTrack.</li>
+                                <li>Track approval status in EFGTracks.</li>
                                 </ol>
                                 <h2>Helpful Sessions</h2>
                                 <ul>

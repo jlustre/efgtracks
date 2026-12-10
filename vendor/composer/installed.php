@@ -3,7 +3,7 @@
         'name' => 'efgtrack/portal',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '1742fff7814462d4abafdae205ddce5b57e6032b',
+        'reference' => '8350cd7160a5dd30ff3ba983c51a1fab0cd941bc',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -115,7 +115,7 @@
         'efgtrack/portal' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '1742fff7814462d4abafdae205ddce5b57e6032b',
+            'reference' => '8350cd7160a5dd30ff3ba983c51a1fab0cd941bc',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

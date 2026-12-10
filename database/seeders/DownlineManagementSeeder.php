@@ -71,7 +71,7 @@ class DownlineManagementSeeder extends Seeder
 
         $this->team = Team::firstOrCreate(
             ['name' => 'Wealth Legacy Alliance'],
-            ['description' => 'Default downline team for EFGTrack demo hierarchy.', 'is_active' => true]
+            ['description' => 'Default downline team for EFGTracks demo hierarchy.', 'is_active' => true]
         );
 
         $this->rankIds = Rank::query()->pluck('id', 'code')->all();

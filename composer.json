@@ -1,7 +1,7 @@
 {
     "name": "efgtrack/portal",
     "type": "project",
-    "description": "EFGTrack private Experior Financial Group team tracking portal.",
+    "description": "EFGTracks private Experior Financial Group team tracking portal.",
     "keywords": [
         "laravel",
         "livewire",

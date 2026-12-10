@@ -51,8 +51,8 @@ class DashboardHomeService
         $teamLabel = $user->team?->name;
 
         $message = filled($teamLabel)
-            ? "Welcome back to EFGTrack. You're on {$teamLabel} as {$rankLabel} — here's your command center for today."
-            : "Welcome back to EFGTrack. You're currently ranked {$rankLabel} — here's your command center for today.";
+            ? "Welcome back to EFGTracks. You're on {$teamLabel} as {$rankLabel} — here's your command center for today."
+            : "Welcome back to EFGTracks. You're currently ranked {$rankLabel} — here's your command center for today.";
 
         return [
             'greeting' => $greeting,

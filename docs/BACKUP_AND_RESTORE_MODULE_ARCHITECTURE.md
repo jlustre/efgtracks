@@ -1121,7 +1121,7 @@ BACKUP_ENCRYPTION_ENABLED=false
 BACKUP_REQUIRE_MAINTENANCE_MODE=true
 ```
 
-## Implementation Notes for EFGTrack
+## Implementation Notes for EFGTracks
 
 - Use the existing `/admin` route group and Spatie role middleware.
 - Prefer Livewire pages over traditional form controllers because this app already uses Livewire heavily for admin-style workflows.

@@ -40,7 +40,7 @@ class CfmSmsService
             ];
         }
 
-        $fromLabel = $from ?? config('cfm-portal.sms.from', config('notifications.sms.from', 'EFGTrack'));
+        $fromLabel = $from ?? config('cfm-portal.sms.from', config('notifications.sms.from', 'EFGTracks'));
 
         return $this->sms->send($phone, $body, $fromLabel);
     }

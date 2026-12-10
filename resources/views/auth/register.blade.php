@@ -26,7 +26,7 @@
                         <div class="mt-8 overflow-hidden rounded-3xl border border-[#D4AF37]/20 bg-[#070707] shadow-[0_18px_34px_-24px_rgba(212,175,55,0.55)]">
                             <img
                                 src="{{ asset('images/authimage.jpg') }}"
-                                alt="EFGTrack registration"
+                                alt="EFGTracks registration"
                                 class="h-64 w-full object-cover object-top sm:h-80 lg:h-[22rem]"
                                 style="-webkit-mask-image: linear-gradient(to bottom, black 0%, black 62%, rgba(0,0,0,0.3) 100%); mask-image: linear-gradient(to bottom, black 0%, black 62%, rgba(0,0,0,0.3) 100%);"
                             >
@@ -34,7 +34,7 @@
 
                         <div class="mt-8">
                             <h1 class="max-w-lg bg-gradient-to-r from-white to-[#E5C56A] bg-clip-text text-3xl font-bold leading-tight text-transparent sm:text-4xl">
-                                Create Your EFGTrack Account
+                                Create Your EFGTracks Account
                             </h1>
                             <div class="mt-4 h-0.5 w-16 bg-gradient-to-r from-[#D4AF37] to-transparent"></div>
                             <p class="mt-5 max-w-md border-l-2 border-[#D4AF37]/50 pl-4 text-base leading-7 text-slate-300">
@@ -59,7 +59,7 @@
                             <div class="mt-8 rounded-2xl border border-[#D4AF37]/25 bg-[#070707] p-5 shadow-[0_12px_28px_-20px_rgba(212,175,55,0.45)]" role="note">
                                 <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#D4AF37]">Important Before Registering</div>
                                 <p class="mt-3 text-sm leading-6 text-slate-300">
-                                    You must already be registered with Experior Financial Group before completing EFGTrack registration. If you have not finished your Experior enrollment, ask your sponsor how to proceed. Your Experior sponsor must be the same person as your EFGTrack sponsor&mdash;<span class="font-semibold text-white">{{ $invitation->sponsor->name }}</span>. If this is not the person who invited you, stop here and ask the correct sponsor to send their invitation link.
+                                    You must already be registered with Experior Financial Group before completing EFGTracks registration. If you have not finished your Experior enrollment, ask your sponsor how to proceed. Your Experior sponsor must be the same person as your EFGTracks sponsor&mdash;<span class="font-semibold text-white">{{ $invitation->sponsor->name }}</span>. If this is not the person who invited you, stop here and ask the correct sponsor to send their invitation link.
                                 </p>
                             </div>
 
@@ -223,7 +223,7 @@
                             <div class="space-y-3 rounded-2xl border border-[#D4AF37]/20 bg-[#131316] p-5">
                                 <label class="flex gap-3 text-sm leading-6 text-slate-300">
                                     <input type="checkbox" name="sponsor_confirmed" value="1" class="mt-1 rounded border-[#D4AF37]/40 bg-[#0a0a0c] text-[#D4AF37] focus:ring-[#D4AF37]" required @checked(old('sponsor_confirmed'))>
-                                    <span>I confirm that {{ $invitation->sponsor->name }} is the person sponsoring my EFGTrack registration. <span class="text-red-400">*</span></span>
+                                    <span>I confirm that {{ $invitation->sponsor->name }} is the person sponsoring my EFGTracks registration. <span class="text-red-400">*</span></span>
                                 </label>
                                 <x-input-error :messages="$errors->get('sponsor_confirmed')" class="mt-2" />
 
