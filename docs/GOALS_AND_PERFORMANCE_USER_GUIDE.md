@@ -1,9 +1,9 @@
-# EFGTracks — Goals & Performance Module
+# EFGTrack — Goals & Performance Module
 **User Guide**
 
 **Version:** 1.1  
 **Last updated:** June 2026  
-**Audience:** Associates, CFMs, team leaders, and agency owners using EFGTracks  
+**Audience:** Associates, CFMs, team leaders, and agency owners using EFGTrack  
 **Hub URL:** `/goals` (sidebar: **Goals & Performance**)
 
 ---
@@ -502,7 +502,7 @@ Quick Goal Step 8: email, in-app, and weekly reminders. Accountability partners 
 ### PDF download does not start
 
 **Cause:** Pop-up blocker or wrong method.  
-**Fix:** Use **Download PDF** on `/goals/reports`; allow downloads from your EFGTracks domain.
+**Fix:** Use **Download PDF** on `/goals/reports`; allow downloads from your EFGTrack domain.
 
 ### Sync KPIs shows no change
 

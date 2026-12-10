@@ -248,7 +248,7 @@ class ResourceDocumentsPageTest extends TestCase
             'type' => 'document',
             'category' => 'guides',
             'sort_order' => 1,
-            'content' => '<p>Welcome to <strong>EFGTracks</strong>.</p>',
+            'content' => '<p>Welcome to <strong>EFGTrack</strong>.</p>',
             'is_published' => true,
         ]);
 

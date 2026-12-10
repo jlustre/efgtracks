@@ -214,7 +214,7 @@ class NewsletterGeneratorService
         $sectionLabels = config('communication-hub.newsletter_sections', []);
         $html = '<div style="font-family:Georgia,serif;color:#0B1F3A;max-width:640px;margin:0 auto;">';
         $html .= '<div style="background:#0B1F3A;color:#C8A24A;padding:24px;text-align:center;">';
-        $html .= '<p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;">EFGTracks Communication Hub</p>';
+        $html .= '<p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;">EFGTrack Communication Hub</p>';
         $html .= '<h1 style="margin:12px 0 0;font-size:24px;color:#FFF9EA;">'.e($title).'</h1>';
         $html .= '<p style="margin:8px 0 0;font-size:13px;color:#C8A24A;">'.e($periodLabel).'</p>';
         $html .= '</div>';

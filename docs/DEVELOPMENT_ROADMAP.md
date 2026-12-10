@@ -1,6 +1,6 @@
-# EFGTracks Development Roadmap
+# EFGTrack Development Roadmap
 
-This roadmap organizes EFGTracks.com into practical delivery phases. The first priority is a clean Laravel foundation, then progressively adding the business modules around onboarding, licensing, mentorship, apprenticeship, training, assessments, rank advancement, and team visibility.
+This roadmap organizes EFGTrack.com into practical delivery phases. The first priority is a clean Laravel foundation, then progressively adding the business modules around onboarding, licensing, mentorship, apprenticeship, training, assessments, rank advancement, and team visibility.
 
 ## Phase 0: Project Setup And Architecture
 
@@ -56,7 +56,7 @@ This roadmap organizes EFGTracks.com into practical delivery phases. The first p
 - [x] Create RankSeeder.
 - [x] Create RolePermissionSeeder.
 - [x] Convert role names to lowercase dash slugs.
-- [x] Document distinction between Experior ranks and EFGTracks permission roles.
+- [x] Document distinction between Experior ranks and EFGTrack permission roles.
 - [x] Add default `member` role.
 - [x] Add operational `admin` role.
 - [x] Create initial `super-admin` user seeder.

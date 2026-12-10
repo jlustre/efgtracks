@@ -1,10 +1,10 @@
-# EFGTracks Business Rules & Project Requirements
+# EFGTrack Business Rules & Project Requirements
 
-This is the living requirements file for EFGTracks.com. Update it whenever business rules, access rules, workflows, or module decisions change.
+This is the living requirements file for EFGTrack.com. Update it whenever business rules, access rules, workflows, or module decisions change.
 
 ## Project Purpose
 
-EFGTracks.com is a private Experior Financial Group team portal for tracking new recruits, associates, onboarding, licensing, mentorship, training, assessments, resources, motivation, recognition, and rank advancement.
+EFGTrack.com is a private Experior Financial Group team portal for tracking new recruits, associates, onboarding, licensing, mentorship, training, assessments, resources, motivation, recognition, and rank advancement.
 
 ## Core Product Goals
 
@@ -40,7 +40,7 @@ EFGTracks.com is a private Experior Financial Group team portal for tracking new
 ## Rank And Role Distinction
 
 - Ranks are Experior Financial Group advancement levels.
-- Roles are EFGTracks access and permission groups.
+- Roles are EFGTrack access and permission groups.
 - ED and above usually carry the `agency-owner` role.
 - SM usually carries the `team-leader` role.
 - CFM can be granted to SFA and above after successful CFM Training completion and approval.
@@ -75,14 +75,14 @@ EFGTracks.com is a private Experior Financial Group team portal for tracking new
 
 ## Global Business Rules
 
-- EFGTracks is a private portal. Users must be authenticated to access core features.
+- EFGTrack is a private portal. Users must be authenticated to access core features.
 - Users must be active to access the portal.
 - Role-based access control is handled through Spatie Laravel Permission.
 - A user may have one or more roles.
 - A user belongs to one current rank.
 - A user may belong to a team.
 - A user may have a sponsor.
-- A prospective member may only register through an invitation link from a current EFGTracks member.
+- A prospective member may only register through an invitation link from a current EFGTrack member.
 - Each invitation link must include a tracked registration code.
 - A newly registered member must receive `sponsor_id` from the sponsoring member tied to the registration code.
 - A newly registered member receives the default `member` role.
@@ -110,7 +110,7 @@ EFGTracks.com is a private Experior Financial Group team portal for tracking new
 - Invitation links are tracked through `registration_invitations`.
 - Invitation links are single-use by default.
 - The system must prevent a new active invitation when the same email already has an active invitation.
-- The system must prevent invitations to emails that already belong to registered EFGTracks users.
+- The system must prevent invitations to emails that already belong to registered EFGTrack users.
 - A sponsor may preview and edit the invitation email before sending.
 - The invitation email body must include the registration link.
 - The invitation email popup must display this reminder below the message field: "The registration link must remain in the message. Add the recipient name before sending."
@@ -340,7 +340,7 @@ new-recruit:
 - 2026-05-31: Added baseline seeders for Licensing checklist, Field Apprenticeship Program checklist, and CFM Training modules.
 - 2026-05-31: Built Licensing, Field Apprenticeship, and CFM Training tracker pages with progress cards, progress graphs, collapsible checklist rows, pending confirmation, reviewer comments, and confirm/reject workflow.
 - 2026-05-31: Added strict sponsorship hierarchy visibility rules, global information exception, agency-owner-only CFM assignment, and cross-agency CFM profile visibility exception.
-- 2026-05-31: Clarified that Experior ranks and EFGTracks roles are separate, with eligibility expectations for agency-owner, team-leader, certified-field-mentor, and trainer roles.
+- 2026-05-31: Clarified that Experior ranks and EFGTrack roles are separate, with eligibility expectations for agency-owner, team-leader, certified-field-mentor, and trainer roles.
 - 2026-05-31: Added global and country-specific onboarding checklist applicability rules.
 - 2026-05-31: Added invitation-only registration business rules for duplicate prevention, active EFG associate confirmation, sponsor confirmation, email preview/editing, sponsor sender identity, accepted invitation hiding, and invitation deletion/recreation.
 - 2026-05-31: Added default registration assignment rules for `member` role, FA rank, sponsor team inheritance, and `super-admin`/`agency-owner`-only role/rank/team changes.

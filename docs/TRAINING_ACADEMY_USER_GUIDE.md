@@ -1,10 +1,10 @@
-# EFGTracks — Training Academy Module
+# EFGTrack — Training Academy Module
 **User Guide**
 
 **Version:** 1.1  
 **Last updated:** June 2026  
 **Audience:** Associates, new recruits, CFMs, trainers, team leaders, and agency owners  
-**Hub URL:** `/training` (sidebar: **Training** / **EFGTracks Academy**)
+**Hub URL:** `/training` (sidebar: **Training** / **EFGTrack Academy**)
 
 ---
 
@@ -66,7 +66,7 @@
 
 ## 1. What this module does
 
-**EFGTracks Academy** is your central place to learn, practice, certify, and grow. It combines self-paced courses, learning paths, live coaching, certifications, and progress tracking tied to FAP, licensing, CFM training, and rank advancement.
+**EFGTrack Academy** is your central place to learn, practice, certify, and grow. It combines self-paced courses, learning paths, live coaching, certifications, and progress tracking tied to FAP, licensing, CFM training, and rank advancement.
 
 | Capability | What it means for you |
 |---|---|

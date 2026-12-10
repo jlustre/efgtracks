@@ -1,17 +1,17 @@
-# EFGTracks Business Rules And Workflows
+# EFGTrack Business Rules And Workflows
 
-This document defines the operating rules and primary workflows for EFGTracks.com. It should be treated as the source of truth for how users, teams, onboarding, licensing, mentorship, apprenticeship, training, assessments, resources, recognition, events, and rank advancement behave inside the portal.
+This document defines the operating rules and primary workflows for EFGTrack.com. It should be treated as the source of truth for how users, teams, onboarding, licensing, mentorship, apprenticeship, training, assessments, resources, recognition, events, and rank advancement behave inside the portal.
 
 ## Portal Rules
 
-- EFGTracks is a private portal for an Experior Financial Group team.
+- EFGTrack is a private portal for an Experior Financial Group team.
 - Users must be authenticated before accessing the portal.
 - Users must have an active account status to access protected areas.
 - Access is controlled by role and permission using Spatie Laravel Permission.
 - A user may have multiple roles when needed.
 - A user may belong to one primary team.
 - A user may have one sponsor.
-- A visitor may only register as an EFGTracks member through an invitation link from a current EFGTracks member.
+- A visitor may only register as an EFGTrack member through an invitation link from a current EFGTrack member.
 - Every invitation link must include a tracked registration code.
 - Registration codes are stored and audited so the portal can identify who sponsored each new member.
 - A newly registered member must receive `sponsor_id` from the sponsoring member tied to the invitation code.
@@ -53,8 +53,8 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 ## Rank And Role Distinction
 
 - Ranks are Experior Financial Group advancement levels and represent business progression.
-- Roles are EFGTracks application access groups and determine portal permissions.
-- Rank changes do not automatically equal role changes unless an EFGTracks workflow explicitly grants the corresponding role.
+- Roles are EFGTrack application access groups and determine portal permissions.
+- Rank changes do not automatically equal role changes unless an EFGTrack workflow explicitly grants the corresponding role.
 - ED, SED, NED, and EP rank members usually qualify for the `agency-owner` role.
 - SM rank members usually qualify for the `team-leader` role.
 - The `certified-field-mentor` role may be granted to members at SFA rank and above after successfully completing CFM training and approval.
@@ -145,7 +145,7 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 
 ## User Lifecycle Workflow
 
-1. A current EFGTracks member creates or provides an invitation link with a tracked registration code.
+1. A current EFGTrack member creates or provides an invitation link with a tracked registration code.
 2. The invited person opens the invitation link and completes registration.
 3. The system validates that the invitation code is active, not revoked, not expired, and has available uses.
 4. The new user's `sponsor_id` is set to the sponsoring member tied to the invitation code.
@@ -161,10 +161,10 @@ This document defines the operating rules and primary workflows for EFGTracks.co
 
 ## Invitation Registration Workflow
 
-1. A current active EFGTracks member sponsors a prospective member.
+1. A current active EFGTrack member sponsors a prospective member.
 2. The system creates a registration invitation with a unique registration code.
 3. The system must not create a new active invitation for an email address that already has an active invitation.
-4. The system must not create or send an invitation to an email address that already belongs to a registered EFGTracks user.
+4. The system must not create or send an invitation to an email address that already belongs to a registered EFGTrack user.
 5. The sponsor may preview and edit the invitation email before sending it.
 6. The invitation email message must keep the registration link in the body.
 7. The invitation email popup must remind the sender to add the recipient name before sending.

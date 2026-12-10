@@ -3,7 +3,7 @@
         <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin · Academy Builder</p>
         <h1 class="mt-2 text-3xl font-semibold">Training Content Studio</h1>
         <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
-            Build courses, lessons, and learning paths for the EFGTracks Academy. Publish content to the member Training Center.
+            Build courses, lessons, and learning paths for the EFGTrack Academy. Publish content to the member Training Center.
         </p>
     </div>
 

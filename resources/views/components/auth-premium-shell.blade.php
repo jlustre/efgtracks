@@ -22,7 +22,7 @@
                     <div class="mt-8 overflow-hidden rounded-3xl border border-[#D4AF37]/20 bg-[#070707] shadow-[0_18px_34px_-24px_rgba(212,175,55,0.55)]">
                         <img
                             src="{{ asset('images/authimage.jpg') }}"
-                            alt="EFGTracks secure access"
+                            alt="EFGTrack secure access"
                             class="h-64 w-full object-cover object-top sm:h-80 lg:h-[22rem]"
                             style="-webkit-mask-image: linear-gradient(to bottom, black 0%, black 62%, rgba(0,0,0,0.3) 100%); mask-image: linear-gradient(to bottom, black 0%, black 62%, rgba(0,0,0,0.3) 100%);"
                         >

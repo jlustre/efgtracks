@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'EFGTracks') }}</title>
+        <title>{{ config('app.name', 'EFGTrack') }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
@@ -46,7 +46,7 @@
             >
                 <div class="flex h-16 items-center border-b border-white/10 px-6">
                     <a href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}">
-                        <div class="text-lg font-semibold tracking-wide">EFGTracks</div>
+                        <div class="text-lg font-semibold tracking-wide">EFGTrack</div>
                         <div class="text-xs uppercase text-[#C8A24A]">Experior Team Portal</div>
                     </a>
                 </div>
@@ -89,7 +89,7 @@
                                 x-data="globalSearch()"
                                 x-on:keydown.escape.window="open = false"
                             >
-                                <label for="topbar-search" class="sr-only">Search EFGTracks</label>
+                                <label for="topbar-search" class="sr-only">Search EFGTrack</label>
                                 <div class="relative">
                                     <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -150,7 +150,7 @@
                             </form>
                         @else
                             <form method="GET" action="{{ route('search.index') }}" class="order-3 w-full sm:order-none sm:min-w-72 sm:max-w-md sm:flex-1 lg:max-w-xl">
-                                <label for="topbar-search" class="sr-only">Search EFGTracks</label>
+                                <label for="topbar-search" class="sr-only">Search EFGTrack</label>
                                 <div class="relative">
                                     <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

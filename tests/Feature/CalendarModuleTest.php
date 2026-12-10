@@ -31,7 +31,7 @@ class CalendarModuleTest extends TestCase
             $this->actingAs($user)
                 ->get(route($route))
                 ->assertOk()
-                ->assertSee('EFGTracks Calendar')
+                ->assertSee('EFGTrack Calendar')
                 ->assertSeeText('Calendar & Events');
         }
     }
@@ -517,7 +517,7 @@ class CalendarModuleTest extends TestCase
             ->assertNotSet('date', $today)
             ->call('setView', 'day')
             ->assertSet('viewMode', 'day')
-            ->assertSee('EFGTracks Calendar');
+            ->assertSee('EFGTrack Calendar');
     }
 
     public function test_calendar_page_toggles_selected_calendars_inline(): void

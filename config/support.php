@@ -104,7 +104,7 @@ return [
         'trainee' => 'My trainee(s)',
         'team' => 'My team',
         'agency' => 'Whole agency',
-        'all' => 'Everyone on EFGTracks',
+        'all' => 'Everyone on EFGTrack',
         'unknown' => 'Not sure',
     ],
 

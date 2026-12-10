@@ -1,8 +1,8 @@
-# EFGTracks.com Laravel Scaffolding
+# EFGTrack.com Laravel Scaffolding
 
 Private TALL stack portal for an Experior Financial Group team.
 
-Target path requested: `C:\laragon2\www\EFGTracks`
+Target path requested: `C:\laragon2\www\EFGTrack`
 
 Note: the scaffold was prepared here because write access to `C:\laragon2\www` was not granted in this session.
 
@@ -12,8 +12,8 @@ Laravel 13 is the current target major version for this scaffold and requires PH
 
 ```bash
 cd C:\laragon2\www
-composer create-project laravel/laravel:^13.0 EFGTracks
-cd EFGTracks
+composer create-project laravel/laravel:^13.0 EFGTrack
+cd EFGTrack
 
 cp .env.example .env
 php artisan key:generate
@@ -22,7 +22,7 @@ php artisan key:generate
 Configure MySQL in `.env`:
 
 ```env
-APP_NAME=EFGTracks
+APP_NAME=EFGTrack
 APP_URL=http://efgtrack.test
 
 DB_CONNECTION=mysql
@@ -188,7 +188,7 @@ Primary relationships:
 
 Invitation and registration rules:
 
-- EFGTracks is invitation-only; public registration without a valid invitation code is blocked.
+- EFGTrack is invitation-only; public registration without a valid invitation code is blocked.
 - Each invitation link includes a tracked registration code and sponsor.
 - New members inherit `sponsor_id` from the member tied to the invitation code.
 - Registration requires EFG Associate ID, active Experior Financial Group associate confirmation, and sponsor confirmation.
@@ -215,7 +215,7 @@ Roles:
 Rank and role distinction:
 
 - Ranks are Experior Financial Group advancement levels.
-- Roles are EFGTracks access and permission groups.
+- Roles are EFGTrack access and permission groups.
 - ED and above usually carry the `agency-owner` role.
 - SM usually carries the `team-leader` role.
 - CFM can be granted to SFA and above after successful CFM Training completion and approval.

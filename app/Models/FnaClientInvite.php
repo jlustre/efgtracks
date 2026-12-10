@@ -45,7 +45,7 @@ class FnaClientInvite extends Model
     public function recipientTypeLabel(): string
     {
         if ($this->recipient_user_id) {
-            return 'EFGTracks member';
+            return 'EFGTrack member';
         }
 
         if ($this->prospect_id) {
