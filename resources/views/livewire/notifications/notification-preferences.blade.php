@@ -2,7 +2,7 @@
     <div>
         <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Settings</p>
         <h1 class="text-2xl font-semibold text-[#0B1F3A]">Notification preferences</h1>
-        <p class="mt-2 text-sm text-slate-600">Choose how EFGTrack alerts you by category and channel.</p>
+        <p class="mt-2 text-sm text-slate-600">Choose how EFGTracks alerts you by category and channel.</p>
     </div>
 
     @if (session('preferences_saved'))

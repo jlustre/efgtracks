@@ -316,7 +316,7 @@ class CfmPortalPageTest extends TestCase
             ->assertDontSee('mailto:', false)
             ->call('openTraineeQuickActionModal', 'message')
             ->assertSet('traineeQuickActionModal', 'message')
-            ->assertSee('Message Maya Chen through EFGTrack messaging', false)
+            ->assertSee('Message Maya Chen through EFGTracks messaging', false)
             ->set('quickMessageBody', 'Great progress on your FAP checklist this week.')
             ->call('sendQuickMessage')
             ->assertSet('traineeQuickActionModal', null)

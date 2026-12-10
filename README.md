@@ -1,8 +1,8 @@
-# EFGTrack.com Laravel Scaffolding
+# EFGTracks.com Laravel Scaffolding
 
 Private TALL stack portal for an Experior Financial Group team.
 
-Target path requested: `C:\laragon2\www\EFGTrack`
+Target path requested: `C:\laragon2\www\EFGTracks`
 
 Note: the scaffold was prepared here because write access to `C:\laragon2\www` was not granted in this session.
 
@@ -12,8 +12,8 @@ Laravel 13 is the current target major version for this scaffold and requires PH
 
 ```bash
 cd C:\laragon2\www
-composer create-project laravel/laravel:^13.0 EFGTrack
-cd EFGTrack
+composer create-project laravel/laravel:^13.0 EFGTracks
+cd EFGTracks
 
 cp .env.example .env
 php artisan key:generate
@@ -22,7 +22,7 @@ php artisan key:generate
 Configure MySQL in `.env`:
 
 ```env
-APP_NAME=EFGTrack
+APP_NAME=EFGTracks
 APP_URL=http://efgtrack.test
 
 DB_CONNECTION=mysql
@@ -61,6 +61,16 @@ npm run build
 php artisan migrate --seed
 php artisan storage:link
 ```
+
+Public invitation requests are available at `/request-invitation`. Administrators with
+the invitation-request permissions can review them under Admin Management. Approval
+records a decision; it does not send a registration invitation automatically. Run
+`php artisan migrate` and rebuild frontend assets when deploying this feature.
+
+Prospect profiles include sales and recruiting forecasts for users who can edit the
+prospect. Existing prospects get their linked CRM records when a forecast is saved or
+the prospect is updated. If the legacy prospect funnels have not been seeded, run
+`php artisan db:seed --class=ProspectFunnelSeeder` to add missing funnel stages.
 
 Local development:
 
@@ -188,7 +198,7 @@ Primary relationships:
 
 Invitation and registration rules:
 
-- EFGTrack is invitation-only; public registration without a valid invitation code is blocked.
+- EFGTracks is invitation-only; public registration without a valid invitation code is blocked.
 - Each invitation link includes a tracked registration code and sponsor.
 - New members inherit `sponsor_id` from the member tied to the invitation code.
 - Registration requires EFG Associate ID, active Experior Financial Group associate confirmation, and sponsor confirmation.
@@ -215,7 +225,7 @@ Roles:
 Rank and role distinction:
 
 - Ranks are Experior Financial Group advancement levels.
-- Roles are EFGTrack access and permission groups.
+- Roles are EFGTracks access and permission groups.
 - ED and above usually carry the `agency-owner` role.
 - SM usually carries the `team-leader` role.
 - CFM can be granted to SFA and above after successful CFM Training completion and approval.
@@ -442,6 +452,10 @@ Navigation groups:
 - Communications: Announcements, Events, Calendar, Notifications, Rank Advancement, Recognition
 - Resources: Documents, Videos, Recorded Webinars, Zoom Links
 - Admin Management: Admin Dashboard, User Management, Roles & Permissions, Ranks, Teams, Training Setup, CFM Certification, All Setup Tables, Admin Settings
+
+My Trainees shows CFMs their assigned roster with search, progress, coaching tasks, upcoming bookings, and pending assignments. Administrators select an active CFM to view their roster; other team users retain the placeholder. Risk indicators use the member record's last update as a proxy, not tracked activity.
+
+Leadership Reports provides hierarchy-scoped progress and training summaries with filters and CSV export for authorized leaders. Run migrations to add the report permission to existing leadership roles; CSV downloads also require `export team data`.
 
 ## 10. Development Roadmap
 

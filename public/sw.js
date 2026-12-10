@@ -1,6 +1,6 @@
 self.addEventListener('push', (event) => {
     let payload = {
-        title: 'EFGTrack',
+        title: 'EFGTracks',
         body: 'You have a new notification.',
         data: {},
     };
@@ -13,7 +13,7 @@ self.addEventListener('push', (event) => {
         }
     }
 
-    const title = payload.title || 'EFGTrack';
+    const title = payload.title || 'EFGTracks';
     const options = {
         body: payload.body || '',
         icon: '/favicon.ico',

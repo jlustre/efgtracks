@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminManagementController;
 use App\Http\Controllers\Admin\AdminTrainingController;
 use App\Http\Controllers\Admin\BackupDownloadController;
+use App\Http\Controllers\Admin\InvitationRequestController as AdminInvitationRequestController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\AssociateParticipationAgreementController;
@@ -20,10 +21,13 @@ use App\Http\Controllers\DownlineController;
 use App\Http\Controllers\FnaManagementController;
 use App\Http\Controllers\GlobalSearchController;
 use App\Http\Controllers\GoalReportController;
+use App\Http\Controllers\LeadershipReportController;
+use App\Http\Controllers\InvitationRequestController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\NotificationDeviceTokenController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProgressDashboardController;
 use App\Http\Controllers\ProspectActivityController;
 use App\Http\Controllers\ProspectManagementController;
 use App\Http\Controllers\ResourceDocumentsController;
@@ -99,6 +103,10 @@ Route::get('/book/invite/{token}', [BookingController::class, 'invite'])->name('
 Route::get('/book/mentor/{mentorSlug}', [BookingController::class, 'publicPage'])->name('bookings.mentor');
 Route::get('/book/{username}/{eventTypeSlug?}', [BookingController::class, 'publicPage'])->name('bookings.public');
 
+Route::get('/request-invitation', [InvitationRequestController::class, 'create'])->name('invitation-requests.create');
+Route::post('/request-invitation', [InvitationRequestController::class, 'store'])
+    ->middleware('throttle:5,1')->name('invitation-requests.store');
+
 Route::prefix('fna/client')->name('fna.client.')->group(function (): void {
     Route::get('/invite/{token}', FnaClientPortalGate::class)->name('invite');
     Route::get('/invite/{token}/wizard', FnaClientPortalWizard::class)->name('wizard');
@@ -121,6 +129,7 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
 
     Route::get('/search', [GlobalSearchController::class, 'index'])->name('search.index');
     Route::get('/search/suggest', [GlobalSearchController::class, 'suggest'])->name('search.suggest');
+    Route::get('/progress', [ProgressDashboardController::class, 'index'])->name('progress.index');
     Route::get('/onboarding', TrackerChecklistPage::class)->name('onboarding.index');
     Route::patch('/onboarding/{step}', [OnboardingController::class, 'update'])->name('onboarding.update');
     Route::patch('/onboarding-progress/{progress}/review', [OnboardingController::class, 'review'])->name('onboarding.review');
@@ -196,6 +205,8 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::get('/training/reports', [TrainingReportController::class, 'index'])->name('training.reports.index');
     Route::get('/training/reports/download', [TrainingReportController::class, 'download'])->name('training.reports.download');
     Route::post('/training/reports/email', [TrainingReportController::class, 'email'])->name('training.reports.email');
+    Route::view('/reports/leadership', 'reports.leadership')->middleware('permission:view leadership reports')->name('reports.leadership');
+    Route::get('/reports/leadership/download', [LeadershipReportController::class, 'download'])->middleware('permission:view leadership reports')->name('reports.leadership.download');
     Route::get('/goals', \App\Livewire\Goals\GoalsHub::class)->middleware('permission:manage goals')->name('goals.index');
     Route::get('/goals/plan', fn () => redirect()->route('goals.index', ['tab' => 'plan']))->middleware('permission:manage goals')->name('goals.plan');
     Route::get('/goals/create', fn () => redirect()->route('goals.index', array_filter(['tab' => 'create', 'template' => request('template')])))->middleware('permission:manage goals')->name('goals.create');
@@ -217,7 +228,6 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::get('/team', [DownlineController::class, 'index'])->middleware('permission:view own team')->name('team.index');
     Route::get('/team/tree', [DownlineController::class, 'tree'])->middleware('permission:view team tree')->name('team.tree');
     Route::get('/team/tree/search', [DownlineController::class, 'treeSearch'])->middleware('permission:view team tree')->name('team.tree.search');
-    Route::get('/team/org-chart', [DownlineController::class, 'orgChart'])->middleware('permission:view org chart')->name('team.org-chart');
     Route::get('/team/downlines', [DownlineController::class, 'table'])->middleware('permission:view team table')->name('team.downlines');
     Route::permanentRedirect('/team/table', '/team/downlines');
     Route::get('/team/hierarchy', [DownlineController::class, 'hierarchyTable'])->middleware('permission:view team tree')->name('team.hierarchy');
@@ -227,7 +237,6 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::post('/team/member/{user}/production', [ProfileController::class, 'storeMemberProduction'])->middleware('permission:view own team')->name('team.member.production.store');
     Route::get('/team/member/{user}/tree', [DownlineController::class, 'tree'])->middleware('permission:view team tree')->name('team.member.tree');
     Route::get('/team/member/{user}/hierarchy', [DownlineController::class, 'hierarchyTable'])->middleware('permission:view team tree')->name('team.member.hierarchy');
-    Route::get('/team/member/{user}/org-chart', [DownlineController::class, 'orgChart'])->middleware('permission:view org chart')->name('team.member.org-chart');
     Route::get('/team/export', [DownlineController::class, 'export'])->middleware('permission:export team data')->name('team.export');
     Route::get('/team/directs', [DownlineController::class, 'directs'])->middleware('permission:view own team')->name('team.directs');
     Route::view('/team/trainees', 'team.trainees')->middleware('permission:view team')->name('team.trainees');
@@ -395,6 +404,16 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
             Route::view('/wishlist', 'admin.support.wishlist')
                 ->middleware('permission:manage enhancement wishlist')
                 ->name('wishlist');
+        });
+
+    Route::prefix('admin/invitation-requests')->name('admin.invitation-requests.')
+        ->middleware('permission:view invitation requests')->group(function (): void {
+            Route::get('/', [AdminInvitationRequestController::class, 'index'])->name('index');
+            Route::get('/{invitationRequest}', [AdminInvitationRequestController::class, 'show'])->name('show');
+            Route::patch('/{invitationRequest}', [AdminInvitationRequestController::class, 'updateStatus'])
+                ->middleware('permission:manage invitation requests')->name('update-status');
+            Route::delete('/{invitationRequest}', [AdminInvitationRequestController::class, 'destroy'])
+                ->middleware('permission:manage invitation requests')->name('destroy');
         });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

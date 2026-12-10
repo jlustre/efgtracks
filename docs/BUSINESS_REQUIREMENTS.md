@@ -1,10 +1,10 @@
-# EFGTrack Business Requirements
+# EFGTracks Business Requirements
 
-This document defines the business requirements for EFGTrack.com, a private Experior Financial Group team tracking portal.
+This document defines the business requirements for EFGTracks.com, a private Experior Financial Group team tracking portal.
 
 ## Project Summary
 
-EFGTrack.com will help an Experior Financial Group team track new recruits, associates, onboarding, licensing, mentorship, training, assessments, resources, motivation, recognition, events, notifications, and rank advancement.
+EFGTracks.com will help an Experior Financial Group team track new recruits, associates, onboarding, licensing, mentorship, training, assessments, resources, motivation, recognition, events, notifications, and rank advancement.
 
 The system should give each user a clear view of what they need to do next, while giving mentors and leaders visibility into team progress.
 
@@ -34,7 +34,7 @@ The system should give each user a clear view of what they need to do next, whil
 
 ### Authentication And Profiles
 
-- Users must only be able to register through an invitation link from a current EFGTrack member or be created by an admin.
+- Users must only be able to register through an invitation link from a current EFGTracks member or be created by an admin.
 - Invitation links must include a tracked registration code.
 - New user registrations must store the sponsoring member as `sponsor_id`.
 - New user registrations must assign the default `member` role.
@@ -53,10 +53,10 @@ The system should give each user a clear view of what they need to do next, whil
 
 ### Member Invitations
 
-- Active EFGTrack members must be able to create invitation links from their profile.
+- Active EFGTracks members must be able to create invitation links from their profile.
 - Invitation links must be single-use by default.
 - The system must prevent multiple active invitation links for the same email recipient.
-- The system must prevent invitations to an email address that already belongs to a registered EFGTrack user.
+- The system must prevent invitations to an email address that already belongs to a registered EFGTracks user.
 - Accepted invitations must be deactivated after successful registration.
 - Accepted invitations must not appear in the sponsor's Recent Invitations panel.
 - Sponsors must be able to delete an active invitation link, which deactivates the code.
@@ -71,7 +71,7 @@ The system should give each user a clear view of what they need to do next, whil
 
 - The system must use Spatie Laravel Permission.
 - The system must support roles and permissions.
-- Roles are EFGTrack application access groups, while ranks are Experior Financial Group advancement levels.
+- Roles are EFGTracks application access groups, while ranks are Experior Financial Group advancement levels.
 - Admin users must be able to assign roles.
 - Admin Management must support CRUD workflows for important setup tables.
 - Features must be protected by permissions.

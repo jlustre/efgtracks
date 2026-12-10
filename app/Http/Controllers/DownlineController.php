@@ -12,6 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class DownlineController extends Controller
 {
@@ -44,6 +45,16 @@ class DownlineController extends Controller
         $children = $this->hierarchy->directRecruitsQuery($root)
             ->with(['profile', 'rank', 'sponsor', 'mentor'])
             ->withCount(['sponsoredMembers as direct_recruits_count', 'prospects'])
+            ->when($request->filled('rank_id'), fn (Builder $query) => $query->where('users.rank_id', $request->integer('rank_id')))
+            ->when($request->filled('country'), fn (Builder $query) => $query->whereHas(
+                'profile.countryRecord',
+                fn (Builder $query) => $query->where('name', $request->string('country'))
+            ))
+            ->when($request->filled('role'), fn (Builder $query) => $query->whereHas(
+                'roles',
+                fn ($query) => $query->where('name', $request->string('role'))
+            ))
+            ->when($request->filled('status'), fn (Builder $query) => $query->where('users.is_active', $request->string('status') === 'active'))
             ->orderBy('name')
             ->get()
             ->map(fn (User $member) => $this->memberCard($member, $viewer));
@@ -52,6 +63,7 @@ class DownlineController extends Controller
             'root' => $this->memberCard($root->loadMissing(['profile', 'rank', 'sponsor', 'mentor']), $viewer),
             'children' => $children,
             'filters' => $this->filterOptions($viewer),
+            'branchSummary' => $this->stats($root),
         ]);
     }
 
@@ -95,29 +107,6 @@ class DownlineController extends Controller
                 ? route('team.tree')
                 : route('team.member.tree', $member),
         ];
-    }
-
-    public function orgChart(Request $request, ?User $user = null): View
-    {
-        $viewer = $request->user();
-        $root = $user ?? $viewer;
-        abort_unless($this->hierarchy->canViewMember($viewer, $root), 403);
-
-        $root->loadMissing(['profile', 'rank', 'roles', 'mentor', 'sponsor', 'team']);
-
-        $leaders = $this->hierarchy->directRecruitsQuery($root)
-            ->with(['profile', 'rank', 'roles', 'mentor', 'sponsor', 'team'])
-            ->withCount(['sponsoredMembers as direct_recruits_count'])
-            ->orderBy('name')
-            ->get()
-            ->map(fn (User $member): array => $this->orgChartProfilePayload($member, $viewer))
-            ->values();
-
-        return view('team.downline.org-chart', [
-            'root' => $this->orgChartProfilePayload($root, $viewer),
-            'leaders' => $leaders,
-            'branchSummary' => $this->stats($root),
-        ]);
     }
 
     public function table(Request $request): View
@@ -374,29 +363,6 @@ class DownlineController extends Controller
         ];
     }
 
-    private function orgChartProfilePayload(User $member, User $viewer): array
-    {
-        $member->loadMissing(['profile', 'rank', 'roles', 'mentor', 'sponsor', 'team']);
-        $role = $member->roles->pluck('name')->first() ?? 'member';
-
-        return [
-            ...$this->memberCard($member, $viewer),
-            'role' => $role,
-            'role_label' => str($role)->replace('-', ' ')->title()->toString(),
-            'province' => $member->profile?->province ?? 'Not set',
-            'team' => $member->team?->name ?? 'Unassigned',
-            'phone' => $member->profile?->phone ?? 'Not set',
-            'license_number' => $member->profile?->license_number ?? 'Not licensed yet',
-            'can_see_sensitive' => $viewer->can('viewSensitive', $member),
-            'active_associates' => $this->hierarchy->descendantsQuery($member)->where('is_active', true)->count(),
-            'licensed_associates' => $this->licensedCount($member),
-            'pending_licensing' => $this->pendingLicensingCount($member),
-            'member_url' => route('team.member', $member),
-            'org_chart_url' => route('team.member.org-chart', $member),
-            'tree_url' => route('team.member.tree', $member),
-        ];
-    }
-
     private function memberCard(User $member, ?User $viewer = null): array
     {
         $metrics = $this->hierarchy->memberMetrics($member);
@@ -406,7 +372,7 @@ class DownlineController extends Controller
         $progress = $this->progressSummary($member);
         $uplineTreeUrl = null;
 
-        if ($viewer && $member->sponsor_id && $member->sponsor) {
+        if ($viewer && $viewer->id !== $member->id && $member->sponsor_id && $member->sponsor) {
             $uplineTreeUrl = $this->hierarchy->canViewMember($viewer, $member->sponsor)
                 ? route('team.member.tree', $member->sponsor_id)
                 : null;
@@ -520,6 +486,7 @@ class DownlineController extends Controller
                 ->distinct()
                 ->orderBy('countries.name')
                 ->pluck('countries.name'),
+            'roles' => Role::query()->orderBy('name')->get(['name']),
         ];
     }
 }

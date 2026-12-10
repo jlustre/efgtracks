@@ -13,7 +13,7 @@
                     @switch($traineeQuickActionModal)
                         @case('message')
                             <h3 class="text-xl font-semibold text-[#0B1F3A]">Send Message</h3>
-                            <p class="mt-1 text-sm text-slate-500">Message {{ $p['name'] }} through EFGTrack messaging</p>
+                            <p class="mt-1 text-sm text-slate-500">Message {{ $p['name'] }} through EFGTracks messaging</p>
                             @break
                         @case('meeting')
                             <h3 class="text-xl font-semibold text-[#0B1F3A]">Schedule Meeting</h3>

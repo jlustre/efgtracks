@@ -14,7 +14,7 @@ class ResourceVideoSeeder extends Seeder
 
         $videos = [
             [
-                'title' => 'Welcome to EFGTrack',
+                'title' => 'Welcome to EFGTracks',
                 'description' => 'A quick portal orientation covering navigation, profile setup, and your first-week priorities.',
                 'category' => 'onboarding',
                 'sort_order' => 10,

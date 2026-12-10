@@ -11,12 +11,11 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <a href="{{ route('team.production') }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Production</a>
-                        <a href="{{ route('team.recruiting.index') }}" class="rounded-lg border border-emerald-400 bg-emerald-400 px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Recruiting</a>
-                        <a href="{{ route('team.tree') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Tree View</a>
-                        <a href="{{ route('team.hierarchy') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Hierarchy Table</a>
-                        <a href="{{ route('team.org-chart') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Org Chart</a>
-                        <a href="{{ route('team.downlines') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">All Downlines</a>
+                        <a href="{{ route('team.production') }}" wire:navigate class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Production</a>
+                        <a href="{{ route('team.recruiting.index') }}" wire:navigate class="rounded-lg border border-emerald-400 bg-emerald-400 px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Recruiting</a>
+                        <a href="{{ route('team.tree') }}" wire:navigate class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Tree View</a>
+                        <a href="{{ route('team.hierarchy') }}" wire:navigate class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Hierarchy Table</a>
+                        <a href="{{ route('team.downlines') }}" wire:navigate class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">All Downlines</a>
                     </div>
                 </div>
             </div>
@@ -80,7 +79,7 @@
                     <h2 class="text-lg font-semibold text-[#0B1F3A]">Visible Team Members</h2>
                     <p class="mt-1 text-sm text-slate-600">Privacy-filtered preview of members you are allowed to see.</p>
                 </div>
-                <a href="{{ route('team.downlines', request()->query()) }}" class="rounded-lg border border-[#C8A24A] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]">Open All Downlines</a>
+                <a href="{{ route('team.downlines', request()->query()) }}" wire:navigate class="rounded-lg border border-[#C8A24A] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]">Open All Downlines</a>
             </div>
 
             <form method="GET" action="{{ route('team.index') }}" class="mt-5 space-y-3 rounded-lg border border-slate-300 bg-white/85 p-4">
@@ -113,7 +112,7 @@
                 <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                     <input name="joined_from" type="date" value="{{ request('joined_from') }}" class="h-10 rounded-lg border-slate-300 text-sm" aria-label="Joined from">
                     <input name="joined_to" type="date" value="{{ request('joined_to') }}" class="h-10 rounded-lg border-slate-300 text-sm" aria-label="Joined to">
-                    <a href="{{ route('team.index') }}" class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 xl:col-span-2">Reset Filters</a>
+                    <a href="{{ route('team.index') }}" wire:navigate class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 xl:col-span-2">Reset Filters</a>
                 </div>
             </form>
 

@@ -13,7 +13,7 @@
             <button type="submit" class="inline-flex h-10 items-center rounded-lg bg-[#0B1F3A] px-4 text-sm font-semibold text-white hover:bg-[#132B4B]">
                 Apply Filters
             </button>
-            <a href="{{ route($resetRoute) }}" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            <a href="{{ route($resetRoute) }}" wire:navigate class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                 Reset
             </a>
         </div>

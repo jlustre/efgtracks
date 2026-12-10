@@ -3,6 +3,7 @@
 namespace App\Services\CfmPortal;
 
 use App\Models\Booking;
+use App\Models\CfmTask;
 use App\Models\MentorAssignment;
 use App\Models\User;
 use App\Services\ChecklistService;
@@ -19,11 +20,12 @@ class CfmPortalDashboardService
     ) {}
 
     /**
+     * @param  Collection<int, array<string, mixed>>|null  $trainees
      * @return array<string, mixed>
      */
-    public function summaryFor(User $cfm): array
+    public function summaryFor(User $cfm, ?Collection $trainees = null): array
     {
-        $trainees = $this->traineesFor($cfm);
+        $trainees ??= $this->traineesFor($cfm);
 
         $active = $trainees->where('is_active', true);
         $atRisk = $trainees->where('is_at_risk', true);
@@ -72,20 +74,46 @@ class CfmPortalDashboardService
             ->orderBy('name')
             ->get();
 
+        $traineeIds = $traineeUsers->pluck('id');
+
         $assignments = MentorAssignment::query()
             ->where('mentor_id', $cfm->id)
-            ->whereIn('apprentice_id', $traineeUsers->pluck('id'))
+            ->whereIn('apprentice_id', $traineeIds)
             ->where('status', 'active')
             ->latest('id')
             ->get()
             ->unique('apprentice_id')
             ->keyBy('apprentice_id');
 
-        return $traineeUsers->map(function (User $trainee) use ($cfm, $fapIds, $licensingIds, $onboardingIds, $assignments): array {
+        $taskCounts = CfmTask::query()
+            ->where('cfm_id', $cfm->id)
+            ->whereIn('trainee_id', $traineeIds)
+            ->whereIn('status', ['open', 'in_progress'])
+            ->selectRaw('trainee_id, COUNT(*) as open_count')
+            ->selectRaw('SUM(CASE WHEN due_date < ? THEN 1 ELSE 0 END) as overdue_count', [now()->toDateString()])
+            ->groupBy('trainee_id')
+            ->get()
+            ->keyBy('trainee_id');
+
+        $nextMeetings = Booking::query()
+            ->where('cfm_id', $cfm->id)
+            ->whereIn('trainee_id', $traineeIds)
+            ->whereIn('status', ['confirmed', 'pending_approval'])
+            ->where('starts_at', '>=', now())
+            ->whereNull('cancelled_at')
+            ->with('eventType:id,title')
+            ->orderBy('starts_at')
+            ->get(['id', 'trainee_id', 'starts_at', 'booking_event_type_id'])
+            ->unique('trainee_id')
+            ->keyBy('trainee_id');
+
+        return $traineeUsers->map(function (User $trainee) use ($fapIds, $licensingIds, $onboardingIds, $assignments, $taskCounts, $nextMeetings): array {
             $fapPercent = $this->checklists->checklistPercent($fapIds, $trainee->id);
             $licensingPercent = $this->checklists->checklistPercent($licensingIds, $trainee->id);
             $onboardingPercent = $this->checklists->checklistPercent($onboardingIds, $trainee->id);
             $assignment = $assignments->get($trainee->id);
+            $tasks = $taskCounts->get($trainee->id);
+            $nextMeeting = $nextMeetings->get($trainee->id);
 
             $joinedAt = $trainee->joined_at ?? $trainee->created_at;
             $isNew = $joinedAt && Carbon::parse($joinedAt)->gte(now()->subDays(30));
@@ -122,13 +150,16 @@ class CfmPortalDashboardService
                 'assignment_id' => $assignment?->id,
                 'name' => MemberDisplayName::for($trainee),
                 'email' => $trainee->email,
+                'phone' => $trainee->profile?->phone,
                 'rank' => $trainee->rank?->code ?? 'FA',
                 'rank_name' => $trainee->rank?->name ?? 'Field Associate',
                 'photo_url' => $trainee->profilePhotoUrl(),
                 'initials' => $trainee->initials(),
+                'sponsor_name' => $trainee->sponsor ? MemberDisplayName::for($trainee->sponsor) : '—',
                 'fap_percent' => $fapPercent,
                 'licensing_percent' => $licensingPercent,
                 'onboarding_percent' => $onboardingPercent,
+                'overall_percent' => (int) round(($fapPercent + $licensingPercent + $onboardingPercent) / 3),
                 'status' => $status,
                 'status_label' => $this->statusLabel($status),
                 'is_active' => (bool) $trainee->is_active,
@@ -136,7 +167,14 @@ class CfmPortalDashboardService
                 'is_at_risk' => $isAtRisk,
                 'is_promotion_ready' => $isPromotionReady,
                 'joined_at' => $joinedAt?->format('M j, Y') ?? '—',
+                'joined_raw' => $joinedAt?->toDateString(),
                 'province' => $trainee->profile?->province ?? '—',
+                'location' => collect([$trainee->profile?->city, $trainee->profile?->province])->filter()->implode(', ') ?: '—',
+                'days_idle' => $daysSinceActivity,
+                'open_tasks' => (int) ($tasks->open_count ?? 0),
+                'overdue_tasks' => (int) ($tasks->overdue_count ?? 0),
+                'next_meeting_at' => $nextMeeting?->starts_at?->format('M j, g:ia'),
+                'next_meeting_title' => $nextMeeting?->eventType?->title,
                 'needs_first_contact' => $assignment && ! $assignment->first_contact_sent_at,
             ];
         })->values();

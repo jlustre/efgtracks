@@ -3,7 +3,7 @@
         <div class="mx-auto max-w-4xl">
             <header class="mb-8 text-center">
                 <a href="/" class="inline-block text-2xl font-extrabold tracking-tight text-white">
-                    EFG<span class="text-[#C8A24A]">Track</span>
+                    EFG<span class="text-[#C8A24A]">Tracks</span>
                 </a>
                 <p class="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#C8A24A]">Secure Client FNA Portal</p>
                 @if (! empty($title))

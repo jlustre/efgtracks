@@ -224,13 +224,13 @@
                             </span>
                             <div>
                                 <h3 class="text-sm font-semibold text-[#0B1F3A]">Attendees</h3>
-                                <p class="text-xs text-slate-500">Invite EFGTrack users or add one outside guest/prospect.</p>
+                                <p class="text-xs text-slate-500">Invite EFGTracks users or add one outside guest/prospect.</p>
                             </div>
                         </div>
 
                         <div class="mt-5 grid gap-4 md:grid-cols-2">
                             <div class="md:col-span-2">
-                                <label for="event-attendees" class="block text-sm font-semibold text-[#0B1F3A]">EFGTrack Attendees</label>
+                                <label for="event-attendees" class="block text-sm font-semibold text-[#0B1F3A]">EFGTracks Attendees</label>
                                 <select id="event-attendees" wire:model="eventForm.attendee_user_ids" multiple size="6" class="mt-2 block w-full rounded-lg border-[#516070]/40 bg-white text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                                     @foreach ($attendeeUsers as $attendee)
                                         <option value="{{ $attendee->id }}">{{ $attendee->name }} - {{ $attendee->email }}</option>

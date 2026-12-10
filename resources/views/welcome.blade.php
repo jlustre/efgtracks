@@ -5,10 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>EFGTrack.com | Elite Financial Growth Leadership Platform</title>
+        <title>EFGTracks.com | Elite Financial Growth Leadership Platform</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+        <noscript><link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet"></noscript>
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
@@ -48,7 +49,7 @@
                     'image' => $heroSlideImage(3),
                     'eyebrow' => 'The Rank Path Is Visible',
                     'headline' => 'Turn Advancement Into A Guided Journey.',
-                    'body' => 'From FA to EP, EFGTrack makes milestones, requirements, training, and leadership readiness clear.',
+                    'body' => 'From FA to EP, EFGTracks makes milestones, requirements, training, and leadership readiness clear.',
                     'align' => 'items-center justify-start text-left',
                     'panel' => 'max-w-xl md:ml-0',
                     'object' => 'object-center',
@@ -116,7 +117,7 @@
         <nav class="fixed left-0 top-0 z-50 w-full transition-all duration-300" :class="scrolled ? 'border-b border-[#d4af37]/30 bg-black/95 shadow-2xl' : 'bg-black/45 backdrop-blur-sm'">
             <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-1.5 md:px-8 md:py-2">
                 <a href="#home" class="text-2xl font-extrabold leading-none tracking-normal md:text-3xl">
-                    <span class="gold-text-gradient">EFGTrack</span><span class="text-white">.com</span>
+                    <span class="gold-text-gradient">EFGTracks</span><span class="text-white">.com</span>
                     <span class="mt-0 block text-[0.6rem] font-bold uppercase leading-none tracking-[0.2em] text-[#d4af37]/80">Elite Financial Growth</span>
                 </a>
 
@@ -176,7 +177,7 @@
                                     </p>
                                     <div class="mt-8 flex flex-wrap gap-4">
                                         <a href="{{ $primaryUrl }}" class="gold-bg-gradient rounded-full px-7 py-3 text-base font-extrabold text-black shadow-xl transition hover:scale-105">{{ $primaryLabel }}</a>
-                                        <a href="#contact" class="rounded-full border border-[#d4af37] px-7 py-3 text-base font-semibold text-[#d4af37] transition hover:bg-[#d4af37]/10">Request Invitation</a>
+                                        <a href="{{ route('invitation-requests.create') }}" class="rounded-full border border-[#d4af37] px-7 py-3 text-base font-semibold text-[#d4af37] transition hover:bg-[#d4af37]/10">Request Invitation</a>
                                     </div>
                                     @if ($index === 0)
                                         <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -227,7 +228,7 @@
                 <div class="mt-16 grid items-center gap-12 md:grid-cols-2">
                     <div>
                         <p class="text-lg leading-8 text-gray-300">
-                            EFGTrack brings the Elite Financial Growth standard into one private operating system: new recruits see what to complete next, mentors see who needs attention, and leaders can spot progress across the team without digging through scattered messages.
+                            EFGTracks brings the Elite Financial Growth standard into one private operating system: new recruits see what to complete next, mentors see who needs attention, and leaders can spot progress across the team without digging through scattered messages.
                         </p>
                         <div class="mt-8 space-y-4">
                             @foreach (['New recruits move from invitation to onboarding with sponsor accountability.', 'Field Associates track licensing, training, and apprenticeship milestones.', 'Leaders get visibility into rank progress and team momentum.'] as $point)
@@ -355,7 +356,7 @@
                     </div>
                     <div class="grid gap-6 md:grid-cols-3">
                         @foreach ([
-                            ['Executive Director', 'EFGTrack gives leaders one executive view of who needs support and who is ready for the next step.'],
+                            ['Executive Director', 'EFGTracks gives leaders one executive view of who needs support and who is ready for the next step.'],
                             ['Certified Field Mentor', 'The apprenticeship structure keeps coaching consistent without losing the human touch.'],
                             ['Agency Owner', 'Invitation tracking, roles, rank, and team placement make growth easier to manage.'],
                         ] as $quote)
@@ -378,10 +379,10 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-[#d4af37]/10 via-transparent to-[#d4af37]/10"></div>
                 <div class="relative z-10 mx-auto max-w-3xl px-6">
                     <h2 class="text-4xl font-bold md:text-5xl">Ready To Build <span class="gold-text-gradient">Elite Financial Growth?</span></h2>
-                    <p class="mt-4 text-lg text-gray-300">Developing Leaders. Building Legacies. EFGTrack is a private portal, so ask your sponsor for an invitation link or sign in if you already have access.</p>
+                    <p class="mt-4 text-lg text-gray-300">Developing Leaders. Building Legacies. EFGTracks is a private portal, so ask your sponsor for an invitation link or sign in if you already have access.</p>
                     <div class="mt-10 flex flex-wrap justify-center gap-5">
                         <a href="{{ $primaryUrl }}" class="gold-bg-gradient rounded-full px-8 py-3 text-lg font-bold text-black transition hover:scale-105">{{ $primaryLabel }}</a>
-                        <a href="#contact" class="rounded-full border border-[#d4af37] px-8 py-3 font-semibold text-[#d4af37] hover:bg-white/5">Invitation Required</a>
+                        <a href="{{ route('invitation-requests.create') }}" class="rounded-full border border-[#d4af37] px-8 py-3 font-semibold text-[#d4af37] hover:bg-white/5">Invitation Required</a>
                     </div>
                 </div>
             </section>
@@ -390,7 +391,7 @@
         <footer id="contact" class="border-t border-[#d4af37]/20 bg-black/90 px-6 py-12">
             <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-4">
                 <div>
-                    <div class="gold-text-gradient text-2xl font-bold">EFGTrack.com</div>
+                    <div class="gold-text-gradient text-2xl font-bold">EFGTracks.com</div>
                     <p class="mt-2 text-sm font-semibold text-[#d4af37]">Elite Financial Growth</p>
                     <p class="mt-2 text-sm leading-6 text-gray-500">Developing Leaders. Building Legacies.</p>
                 </div>
@@ -417,7 +418,7 @@
                     <a href="{{ $loginUrl }}" class="mt-4 inline-flex rounded-full border border-[#d4af37] px-5 py-2 text-sm font-bold text-[#d4af37] hover:bg-[#d4af37]/10">Sign In</a>
                 </div>
             </div>
-            <div class="mx-auto mt-10 max-w-7xl border-t border-[#d4af37]/20 pt-6 text-center text-sm text-gray-500">&copy; 2026 EFGTrack.com. All rights reserved.</div>
+            <div class="mx-auto mt-10 max-w-7xl border-t border-[#d4af37]/20 pt-6 text-center text-sm text-gray-500">&copy; 2026 EFGTracks.com. All rights reserved.</div>
         </footer>
 
         <div x-data="{ show: false }" x-init="window.addEventListener('scroll', () => { show = window.scrollY > 500 })" x-show="show" x-transition x-cloak class="fixed bottom-8 right-6 z-50">

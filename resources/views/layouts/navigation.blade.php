@@ -107,8 +107,9 @@
         ],
         [
             'label' => 'My Progress',
-            'active' => ['onboarding.*', 'apprenticeship.*', 'licensing.*', 'compliance.*', 'assessments.*', 'rank-advancement.*', 'cfm-training.*', 'goals.*', 'team.production'],
+            'active' => ['progress.index', 'onboarding.*', 'apprenticeship.*', 'licensing.*', 'compliance.*', 'assessments.*', 'rank-advancement.*', 'cfm-training.*', 'goals.*', 'team.production'],
             'items' => [
+                ['label' => 'Progress Dashboard', 'route' => 'progress.index', 'active' => ['progress.index']],
                 ['label' => 'My Onboarding', 'route' => 'onboarding.index', 'active' => ['onboarding.*']],
                 ['label' => 'Field Apprenticeship', 'route' => 'apprenticeship.index', 'active' => ['apprenticeship.*']],
                 ['label' => 'Licensing Tracker', 'route' => 'licensing.index', 'active' => ['licensing.*']],
@@ -169,14 +170,14 @@
         ],
         [
             'label' => 'My Team',
-            'active' => ['team.index', 'team.tree', 'team.hierarchy', 'team.org-chart', 'team.directs', 'team.downlines'],
+            'active' => ['team.index', 'team.tree', 'team.hierarchy', 'team.directs', 'team.downlines', 'reports.leadership*'],
             'items' => [
                 ['label' => 'Downline Dashboard', 'route' => 'team.index', 'permissions' => ['view own team'], 'active' => ['team.index']],
                 ['label' => 'My Directs', 'route' => 'team.directs', 'permissions' => ['view own team'], 'active' => ['team.directs']],
                 ['label' => 'All Downlines', 'route' => 'team.downlines', 'permissions' => ['view team table'], 'active' => ['team.downlines']],
                 ['label' => 'Genealogy Tree', 'route' => 'team.tree', 'permissions' => ['view team tree'], 'active' => ['team.tree']],
                 ['label' => 'Hierarchy Table', 'route' => 'team.hierarchy', 'permissions' => ['view team tree'], 'active' => ['team.hierarchy']],
-                ['label' => 'Org Chart', 'route' => 'team.org-chart', 'permissions' => ['view org chart'], 'active' => ['team.org-chart']],
+                ['label' => 'Leadership Reports', 'route' => 'reports.leadership', 'permissions' => ['view leadership reports'], 'active' => ['reports.leadership*']],
             ],
         ],
         [
@@ -210,6 +211,7 @@
                 ['label' => 'Admin Dashboard', 'route' => 'admin.index', 'active' => ['admin.index'], 'roles' => ['super-admin', 'admin', 'agency-owner', 'team-leader', 'certified-field-mentor', 'trainer']],
                 ['label' => 'CRM Pipelines & Stages', 'route' => 'admin.crm.pipelines', 'permissions' => ['manage crm funnels'], 'active' => ['admin.crm.*']],
                 ['label' => 'Support Queue', 'route' => 'admin.support.index', 'permissions' => ['view all support tickets'], 'active' => ['admin.support.*']],
+                ['label' => 'Invitation Requests', 'route' => 'admin.invitation-requests.index', 'permissions' => ['view invitation requests'], 'active' => ['admin.invitation-requests.*']],
                 ['label' => 'User Management', 'route' => 'admin.users.index', 'active' => ['admin.users.*'], 'roles' => ['super-admin', 'admin', 'agency-owner']],
                 ['label' => 'Roles & Permissions', 'route' => 'admin.roles.index', 'permissions' => ['manage roles']],
                 ['label' => 'Teams', 'route' => 'admin.management.resource.index', 'params' => ['teams'], 'active_resource' => 'teams', 'roles' => ['super-admin', 'admin']],
@@ -245,82 +247,75 @@
     })['label'] ?? null;
 
     $activeGroupKey = $activeGroup ? (string) str($activeGroup)->slug() : null;
+
+    $visibleGroups = collect($groups)
+        ->map(function ($group) use ($canSee) {
+            $group['items'] = collect($group['items'])->filter(fn ($item) => $canSee($item))->values();
+
+            return $group;
+        })
+        ->filter(fn ($group) => $group['items']->isNotEmpty())
+        ->values();
+
+    $selectedGroupKey = $activeGroupKey ?? ($visibleGroups->isNotEmpty() ? (string) str($visibleGroups->first()['label'])->slug() : null);
 @endphp
 
 <nav
     id="efg-sidebar-navigation"
     class="space-y-2 px-3 py-5"
-    data-server-active-group="{{ $activeGroupKey }}"
+    data-server-active-group="{{ $selectedGroupKey }}"
 >
     <style>
         .efg-sidebar-group-panel[hidden] { display: none; }
-        .efg-sidebar-group-button[data-open="true"] { background: rgb(255 255 255 / .1); color: #C8A24A; }
-        .efg-sidebar-group-button[data-open="true"] .efg-sidebar-group-icon { background: rgb(200 162 74 / .2); color: #C8A24A; }
-        .efg-sidebar-group-button[data-open="true"] svg { transform: rotate(180deg); }
+        #efg-sidebar-group-select option { background-color: #ffffff; color: #0B1F3A; }
     </style>
 
-    @foreach ($groups as $group)
+    <div class="px-1 pb-2">
+        <label for="efg-sidebar-group-select" class="sr-only">Menu section</label>
+        <select
+            id="efg-sidebar-group-select"
+            data-sidebar-group-select
+            class="w-full cursor-pointer rounded-md border border-[#C8A24A] bg-[#C8A24A] px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#0B1F3A] transition hover:bg-[#d4b164] focus:outline-none focus:ring-2 focus:ring-white/60"
+        >
+            @foreach ($visibleGroups as $group)
+                @php $groupKey = (string) str($group['label'])->slug(); @endphp
+                <option value="{{ $groupKey }}" @selected($groupKey === $selectedGroupKey)>{{ $group['label'] }}</option>
+            @endforeach
+        </select>
+    </div>
+
+    @foreach ($visibleGroups as $group)
         @php
-            $visibleItems = collect($group['items'])->filter(fn ($item) => $canSee($item))->values();
-            $groupActive = collect($group['active'] ?? [])->contains(fn ($pattern) => request()->routeIs($pattern))
-                || $visibleItems->contains(fn ($item) => $isActive($item));
+            $visibleItems = $group['items'];
+            $groupKey = (string) str($group['label'])->slug();
         @endphp
 
-        @if ($visibleItems->isNotEmpty())
-            @php
-                $groupKey = (string) str($group['label'])->slug();
-                $groupId = 'sidebar-group-'.$groupKey;
-            @endphp
+        <div
+            id="sidebar-group-{{ $groupKey }}-panel"
+            class="efg-sidebar-group-panel space-y-1"
+            data-sidebar-group-panel
+            data-sidebar-group="{{ $groupKey }}"
+            @if ($groupKey !== $selectedGroupKey) hidden @endif
+        >
+            @foreach ($visibleItems as $item)
+                @php
+                    $itemKey = $groupKey.'-'.str($item['label'])->slug();
+                @endphp
 
-            <div class="rounded-md">
-                <button
-                    type="button"
-                    id="{{ $groupId }}"
-                    class="efg-sidebar-group-button group flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs font-bold uppercase tracking-wide text-slate-400 transition hover:bg-white/10 hover:text-white"
-                    data-sidebar-group-button
+                <a
+                    href="{{ route($item['route'], $item['params'] ?? []) }}"
+                    wire:navigate
+                    class="{{ $childLinkClass($isActive($item)) }}"
+                    data-sidebar-link
                     data-sidebar-group="{{ $groupKey }}"
-                    data-open="{{ $groupActive ? 'true' : 'false' }}"
-                    aria-expanded="{{ $groupActive ? 'true' : 'false' }}"
-                    aria-controls="{{ $groupId }}-panel"
+                    data-sidebar-item="{{ $itemKey }}"
+                    data-active-strict="{{ $activeIsStrict($item) ? 'true' : 'false' }}"
+                    @if ($isActive($item)) data-server-active-item="{{ $itemKey }}" @endif
                 >
-                    <span>{{ $group['label'] }}</span>
-                    <span
-                        class="efg-sidebar-group-icon flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-slate-300 transition group-hover:bg-white/15 group-hover:text-white"
-                    >
-                        <svg class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
-                        </svg>
-                    </span>
-                </button>
-
-                <div
-                    id="{{ $groupId }}-panel"
-                    class="efg-sidebar-group-panel mt-1 space-y-1 border-l border-white/10 pl-3"
-                    data-sidebar-group-panel
-                    data-sidebar-group="{{ $groupKey }}"
-                    @if (! $groupActive) hidden @endif
-                >
-                    @foreach ($visibleItems as $item)
-                        @php
-                            $itemKey = $groupKey.'-'.str($item['label'])->slug();
-                        @endphp
-
-                        <a
-                            href="{{ route($item['route'], $item['params'] ?? []) }}"
-                            wire:navigate
-                            class="{{ $childLinkClass($isActive($item)) }}"
-                            data-sidebar-link
-                            data-sidebar-group="{{ $groupKey }}"
-                            data-sidebar-item="{{ $itemKey }}"
-                            data-active-strict="{{ $activeIsStrict($item) ? 'true' : 'false' }}"
-                            @if ($isActive($item)) data-server-active-item="{{ $itemKey }}" @endif
-                        >
-                            {{ $item['label'] }}
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-        @endif
+                    {{ $item['label'] }}
+                </a>
+            @endforeach
+        </div>
     @endforeach
 
     @auth

@@ -4,7 +4,6 @@ import { rebuildProvinceSelectOptions } from './location-province-select';
 import taskManagement from './task-management';
 import cfmManagement from './cfm-management';
 import profileTableFilter from './profile-table-filter';
-import orgChartBoard from './org-chart-board';
 import downlineHierarchyTable from './downline-hierarchy-table';
 import profilePhotoUpload from './profile-photo-upload';
 import prospectActivitiesModal from './prospect-activities-modal';
@@ -25,7 +24,6 @@ document.addEventListener('alpine:init', () => {
     window.Alpine.data('taskManagement', taskManagement);
     window.Alpine.data('cfmManagement', cfmManagement);
     window.Alpine.data('profileTableFilter', profileTableFilter);
-    window.Alpine.data('orgChartBoard', orgChartBoard);
     window.Alpine.data('downlineHierarchyTable', downlineHierarchyTable);
     window.Alpine.data('profilePhotoUpload', profilePhotoUpload);
     window.Alpine.data('prospectActivitiesModal', prospectActivitiesModal);

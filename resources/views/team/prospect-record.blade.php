@@ -18,6 +18,10 @@
                     @can('convert', $prospect)
                         <button type="button" onclick="Livewire.dispatch('open-prospect-convert-modal', { prospectId: '{{ $prospect->id }}' })" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Convert</button>
                     @endcan
+                    @can('update', $prospect)
+                        <livewire:prospects.prospect-opportunity-manager :prospect="$prospect" />
+                    @endcan
+
                     @can('share', $prospect)
                         <button type="button" onclick="Livewire.dispatch('open-prospect-share-modal', { prospectId: '{{ $prospect->id }}' })" class="rounded-lg border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Share</button>
                     @endcan

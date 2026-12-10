@@ -2,7 +2,7 @@
 
 return [
     'brand' => [
-        'name' => 'EFGTrack Academy',
+        'name' => 'EFGTracks Academy',
         'tagline' => 'Learn, certify, lead, and grow your financial services career.',
     ],
 

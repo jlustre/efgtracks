@@ -5,10 +5,10 @@ declare(strict_types=1);
 return [
     'modules' => [
         [
-            'module' => 'EFGTrack Application',
+            'module' => 'EFGTracks Application',
             'summary' => 'Complete application overview — navigation, menus, workflows, and links to module guides.',
             'slug' => 'application',
-            'file' => 'EFGTRACK_APPLICATION_USER_GUIDE.md',
+            'file' => 'EFGTRACKS_APPLICATION_USER_GUIDE.md',
             'app_route' => 'dashboard',
             'app_label' => 'Open Dashboard',
         ],

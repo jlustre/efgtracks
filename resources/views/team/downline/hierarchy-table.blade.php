@@ -26,11 +26,11 @@
                     <div class="grid grid-cols-2 gap-1.5">
                         <button type="button" x-on:click="expandAll()" class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">Expand All</button>
                         <button type="button" x-on:click="collapseAll()" class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">Collapse All</button>
-                        <a href="{{ route('team.tree') }}" class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">Tree View</a>
-                        <a href="{{ route('team.downlines') }}" class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-2.5 py-1.5 text-center text-xs font-semibold text-[#0B1F3A] xl:text-sm">All Downlines</a>
+                        <a href="{{ route('team.tree') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">Tree View</a>
+                        <a href="{{ route('team.downlines') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-2.5 py-1.5 text-center text-xs font-semibold text-[#0B1F3A] xl:text-sm">All Downlines</a>
                     </div>
                     @if ($isBranchView)
-                        <a href="{{ route('team.hierarchy') }}" class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">My Hierarchy</a>
+                        <a href="{{ route('team.hierarchy') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-center text-xs font-semibold text-white hover:bg-white/20 xl:text-sm">My Hierarchy</a>
                     @endif
                 </div>
             </div>

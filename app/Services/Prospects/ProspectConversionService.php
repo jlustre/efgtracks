@@ -45,6 +45,8 @@ class ProspectConversionService
                 $prospect->update(['converted_to' => 'pending']);
             }
 
+            $this->funnelService->syncRelationships($prospect);
+
             $conversion = $this->upsertAssociateConversion($prospect, $actor, $notes);
 
             $this->shareService->logAccess($prospect, $actor, 'conversion_associate_initiated', [
@@ -113,6 +115,8 @@ class ProspectConversionService
                 $this->funnelService->moveStage($prospect, $owner, $stageId, 'conversion');
             }
 
+            $this->funnelService->syncRelationships($prospect);
+
             $this->funnelService->logActivity($prospect, $owner, [
                 'activity_type' => 'recruitment_meeting',
                 'outcome' => 'registered',
@@ -159,6 +163,8 @@ class ProspectConversionService
                 'notes' => $notes,
             ]);
 
+            $this->funnelService->syncRelationships($prospect);
+
             $this->shareService->logAccess($prospect, $actor, 'conversion_client', [
                 'conversion_id' => $conversion->id,
                 'policy_reference' => $policyReference,
@@ -179,6 +185,8 @@ class ProspectConversionService
                 'status' => 'inactive',
                 'lost_reason' => $reason,
             ]);
+
+            $this->funnelService->syncRelationships($prospect);
 
             $this->shareService->logAccess($prospect, $actor, 'conversion_inactive', [
                 'reason' => $reason,

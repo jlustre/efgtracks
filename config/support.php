@@ -28,7 +28,6 @@ return [
         'profile' => 'My Profile',
         'team_hierarchy' => 'Team hierarchy',
         'downline_tree' => 'Downline tree',
-        'org_chart' => 'Org chart',
         'cfm' => 'CFM portal',
         'fap' => 'Field Apprenticeship (FAP)',
         'training' => 'Training academy',
@@ -104,7 +103,7 @@ return [
         'trainee' => 'My trainee(s)',
         'team' => 'My team',
         'agency' => 'Whole agency',
-        'all' => 'Everyone on EFGTrack',
+        'all' => 'Everyone on EFGTracks',
         'unknown' => 'Not sure',
     ],
 

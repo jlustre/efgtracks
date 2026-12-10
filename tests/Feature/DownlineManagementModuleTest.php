@@ -132,19 +132,6 @@ class DownlineManagementModuleTest extends TestCase
         }
 
         $this->actingAs($owner)
-            ->get(route('team.org-chart'))
-            ->assertOk()
-            ->assertSee('Executive Team Structure')
-            ->assertSee('Expand All', false)
-            ->assertSee('Collapse All', false)
-            ->assertSee('Clear filters', false)
-            ->assertSee('Search by name, email, rank, role, country', false)
-            ->assertSee('orgChartBoard', false)
-            ->assertSee('View Profile', false)
-            ->assertSee('profileModalOpen', false)
-            ->assertSee($member->name, false);
-
-        $this->actingAs($owner)
             ->get(route('team.downlines', ['search' => $member->name]))
             ->assertOk()
             ->assertSee('All Downlines')

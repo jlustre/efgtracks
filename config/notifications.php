@@ -65,7 +65,7 @@ return [
     'sms' => [
         'enabled' => env('NOTIFICATIONS_SMS_ENABLED', env('APP_ENV') === 'local'),
         'driver' => env('NOTIFICATIONS_SMS_DRIVER', 'log'),
-        'from' => env('NOTIFICATIONS_SMS_FROM', 'EFGTrack'),
+        'from' => env('NOTIFICATIONS_SMS_FROM', 'EFGTracks'),
         'max_length' => 160,
         'twilio' => [
             'sid' => env('TWILIO_ACCOUNT_SID'),

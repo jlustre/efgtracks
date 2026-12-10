@@ -9,13 +9,33 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" x-on:click="compact = ! compact" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-3 py-2 text-sm font-semibold text-[#0B1F3A]">Compact</button>
-                    <a href="{{ route('team.hierarchy') }}" class="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">Hierarchy Table</a>
-                    <a href="{{ route('team.downlines') }}" class="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">All Downlines</a>
+                    <a href="{{ route('team.hierarchy') }}" wire:navigate class="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">Hierarchy Table</a>
+                    <a href="{{ route('team.downlines') }}" wire:navigate class="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">All Downlines</a>
                 </div>
             </div>
         </div>
 
-        <div class="grid gap-3 rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-4 shadow-sm lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+            <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
+                @foreach ([
+                    ['label' => 'Total Members', 'value' => $branchSummary['total_team'], 'theme' => 'navy', 'subtitle' => 'Across this branch'],
+                    ['label' => 'Direct Recruits', 'value' => $branchSummary['direct_recruits'], 'theme' => 'cyan', 'subtitle' => 'First-level recruits'],
+                    ['label' => 'Active Members', 'value' => $branchSummary['active_associates'], 'theme' => 'emerald', 'subtitle' => 'Currently active'],
+                    ['label' => 'Licensed', 'value' => $branchSummary['licensed_associates'], 'theme' => 'gold', 'subtitle' => 'Licensed associates'],
+                    ['label' => 'New This Month', 'value' => $branchSummary['new_this_month'], 'theme' => 'violet', 'subtitle' => 'Recent additions'],
+                    ['label' => 'Training Avg', 'value' => $branchSummary['training_average'].'%', 'theme' => 'slate', 'subtitle' => 'Team training completion'],
+                ] as $card)
+                    <x-tracker-stat-card
+                        :label="$card['label']"
+                        :value="$card['value']"
+                        :subtitle="$card['subtitle']"
+                        :theme="$card['theme']"
+                    />
+                @endforeach
+            </div>
+        </div>
+
+        <div class="space-y-3 rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-4 shadow-sm">
             <div
                 class="relative"
                 x-on:keydown.escape.window="closeMemberSearch()"
@@ -64,7 +84,7 @@
                 </p>
             </div>
 
-            <form method="GET" class="contents">
+            <form method="GET" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 <select name="rank_id" class="h-10 rounded-lg border-slate-300 text-sm">
                     <option value="">All Ranks</option>
                     @foreach ($filters['ranks'] as $rank)
@@ -76,6 +96,17 @@
                     @foreach ($filters['countries'] as $country)
                         <option value="{{ $country }}" @selected(request('country') === $country)>{{ $country }}</option>
                     @endforeach
+                </select>
+                <select name="role" class="h-10 rounded-lg border-slate-300 text-sm">
+                    <option value="">All Roles</option>
+                    @foreach ($filters['roles'] as $role)
+                        <option value="{{ $role->name }}" @selected(request('role') === $role->name)>{{ str($role->name)->replace('-', ' ')->title() }}</option>
+                    @endforeach
+                </select>
+                <select name="status" class="h-10 rounded-lg border-slate-300 text-sm">
+                    <option value="">Any Status</option>
+                    <option value="active" @selected(request('status') === 'active')>Active</option>
+                    <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
                 </select>
                 <button class="h-10 rounded-lg bg-[#0B1F3A] px-4 text-sm font-semibold text-white">Apply Filters</button>
             </form>
@@ -143,11 +174,11 @@
                                             Branch Actions
                                         </button>
                                         <div x-show="expanded" x-transition class="mt-2 grid gap-2 rounded-lg border border-[#C8A24A]/40 bg-[#F8FAFC] p-3 text-sm font-semibold text-[#0B1F3A] shadow-lg">
-                                            <a href="{{ route('team.member', $child['id']) }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Profile</a>
-                                            <a href="{{ route('team.member.tree', $child['id']) }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Direct Recruits</a>
-                                            <a href="{{ route('licensing.index') }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Licensing Progress</a>
-                                            <a href="{{ route('training.index') }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Training Progress</a>
-                                            <a href="{{ route('team.downlines', ['search' => $child['name']]) }}" class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">Open In All Downlines</a>
+                                            <a href="{{ route('team.member', $child['id']) }}" wire:navigate class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Profile</a>
+                                            <a href="{{ route('team.member.tree', $child['id']) }}" wire:navigate class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Direct Recruits</a>
+                                            <a href="{{ route('licensing.index') }}" wire:navigate class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Licensing Progress</a>
+                                            <a href="{{ route('training.index') }}" wire:navigate class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">View Training Progress</a>
+                                            <a href="{{ route('team.downlines', ['search' => $child['name']]) }}" wire:navigate class="rounded-md px-2 py-1 transition hover:bg-[#FFF4CF] hover:text-[#8A6A1F]">Open In All Downlines</a>
                                         </div>
                                     </div>
                                 </div>

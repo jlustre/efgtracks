@@ -764,7 +764,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join EFGTracks',
                 'message' => "Please register here:\n".$invitation->invitationUrl(),
             ]);
 
@@ -796,7 +796,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join EFGTracks',
                 'message' => $htmlMessage,
             ]);
 
@@ -823,7 +823,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join EFGTracks',
                 'message' => "Please register here:\n".$invitation->invitationUrl(),
             ]);
 
@@ -843,7 +843,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join EFGTracks',
                 'message' => 'Please register soon.',
             ]);
 

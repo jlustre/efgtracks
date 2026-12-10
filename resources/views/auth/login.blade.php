@@ -6,7 +6,7 @@
                     <aside class="border-b border-[#D4AF37]/25 bg-gradient-to-br from-black to-[#101012] p-6 sm:p-8 lg:border-b-0 lg:border-r">
                         <div>
                             <a href="/" class="inline-block bg-gradient-to-br from-[#F5E7B2] via-[#D4AF37] to-[#B8860B] bg-clip-text text-3xl font-extrabold tracking-normal text-transparent">
-                                EFG<span class="font-black">Track</span>.com
+                                EFG<span class="font-black">Tracks</span>.com
                             </a>
                             <div class="mt-2 border-l-2 border-[#D4AF37] pl-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37]">
                                 Financial Intelligence &middot; Insurance Team Portal
@@ -16,7 +16,7 @@
                         <div class="mt-8 overflow-hidden rounded-3xl border border-[#D4AF37]/20 bg-[#070707] shadow-[0_18px_34px_-24px_rgba(212,175,55,0.55)]">
                             <img
                                 src="{{ asset('images/authimage.jpg') }}"
-                                alt="EFGTrack portal access"
+                                alt="EFGTracks portal access"
                                 class="h-64 w-full object-cover object-top sm:h-80 lg:h-[22rem]"
                                 style="-webkit-mask-image: linear-gradient(to bottom, black 0%, black 62%, rgba(0,0,0,0.3) 100%); mask-image: linear-gradient(to bottom, black 0%, black 62%, rgba(0,0,0,0.3) 100%);"
                             >

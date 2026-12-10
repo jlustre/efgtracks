@@ -15,7 +15,7 @@ class EmailTemplateTokenSeeder extends Seeder
             'key' => 'app_name',
             'name' => 'App Name',
             'description' => 'The application name from system configuration.',
-            'sample_value' => 'EFGTrack',
+            'sample_value' => 'EFGTracks',
             'sort_order' => 10,
             'is_active' => true,
           ],

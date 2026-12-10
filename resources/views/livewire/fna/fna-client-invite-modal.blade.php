@@ -6,7 +6,7 @@
                     <div>
                         <h2 class="text-lg font-semibold text-[#0B1F3A]">Send FNA Client Portal Link</h2>
                         @if ($recipientMember)
-                            <p class="mt-1 text-sm text-slate-600">To EFGTrack member: {{ $recipientMember->name }}</p>
+                            <p class="mt-1 text-sm text-slate-600">To EFGTracks member: {{ $recipientMember->name }}</p>
                         @elseif ($prospect)
                             <p class="mt-1 text-sm text-slate-600">To prospect: {{ $prospect->displayName() }}</p>
                         @endif

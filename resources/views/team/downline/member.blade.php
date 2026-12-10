@@ -12,10 +12,9 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <a href="{{ route('team.member.tree', $member) }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Genealogy</a>
-                        <a href="{{ route('team.member.hierarchy', $member) }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Hierarchy</a>
-                        <a href="{{ route('team.member.org-chart', $member) }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Org Branch</a>
-                        <a href="{{ route('team.downlines') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Back To All Downlines</a>
+                        <a href="{{ route('team.member.tree', $member) }}" wire:navigate class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Genealogy</a>
+                        <a href="{{ route('team.member.hierarchy', $member) }}" wire:navigate class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Hierarchy</a>
+                        <a href="{{ route('team.downlines') }}" wire:navigate class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Back To All Downlines</a>
                     </div>
                 </div>
             </div>

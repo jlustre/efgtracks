@@ -14,7 +14,7 @@
                 <div class="min-w-0">
                     <p class="text-[10px] font-semibold uppercase tracking-wide text-[#C8A24A]">Checklist Details</p>
                     <h3 id="checklist-detail-title" class="mt-0.5 text-base font-semibold text-[#0B1F3A]" x-text="activeSummary?.name ?? 'Checklist'"></h3>
-                    <p class="mt-0.5 text-xs text-slate-600" x-show="activeSummary" x-text="`${activeSummary.completed} of ${activeSummary.total} complete (${activeSummary.percent}%)`"></p>
+                    <p class="mt-0.5 text-xs text-slate-600" x-show="activeSummary" x-text="activeSummary ? `${activeSummary.completed} of ${activeSummary.total} complete (${activeSummary.percent}%)` : ''"></p>
                 </div>
                 <button type="button" class="shrink-0 rounded-md p-1 text-slate-500 hover:bg-slate-100" x-on:click="closeChecklist()" aria-label="Close">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

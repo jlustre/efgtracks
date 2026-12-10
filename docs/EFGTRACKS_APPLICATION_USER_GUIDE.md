@@ -1,8 +1,8 @@
-# EFGTrack — Application User Guide
+# EFGTracks — Application User Guide
 
 **Version:** 1.0  
 **Last updated:** June 2026  
-**Audience:** All EFGTrack users — associates, trainees, CFMs, team leaders, agency owners, and administrators
+**Audience:** All EFGTracks users — associates, trainees, CFMs, team leaders, agency owners, and administrators
 
 ---
 
@@ -41,13 +41,13 @@
 
 # 1. Getting started
 
-## What is EFGTrack?
+## What is EFGTracks?
 
-EFGTrack is your agency operating system. It connects the work you do every day — prospecting, FNAs, licensing, training, mentoring, and production — into one place so you, your CFM, and your leadership can see progress and take action.
+EFGTracks is your agency operating system. It connects the work you do every day — prospecting, FNAs, licensing, training, mentoring, and production — into one place so you, your CFM, and your leadership can see progress and take action.
 
 ## Signing in
 
-1. Open your agency’s EFGTrack URL (for example `https://your-agency.efgtrack.com`).
+1. Open your agency’s EFGTracks URL (for example `https://your-agency.efgtrack.com`).
 2. Sign in with the email and password provided at registration.
 3. Complete email verification if prompted.
 4. On first login, you may see a **profile completion** prompt. Fill in required fields so your team can support you.
@@ -195,7 +195,7 @@ Everything below matches the **left sidebar**. Items you do not see are hidden b
 | **Compliance & Renewals** | `/compliance` | Ongoing licenses, E&O, AML, CE, carrier appointments |
 | **Field Apprenticeship** | `/field-apprenticeship` | FAP program checklist (trainees) |
 | **CFM Training** | `/cfm-training` | CFM certification checklist |
-| **Training Center** | `/training` | EFGTrack Academy — courses, paths, certifications |
+| **Training Center** | `/training` | EFGTracks Academy — courses, paths, certifications |
 | **Production Dashboard** | `/team/production` | Posted production, trends; agency rollups for leaders |
 | **Goals & Performance** | `/goals` | SMART goals, planner, scorecard, team visibility |
 | **Assessments** | `/assessments` | Knowledge checks linked to training |
@@ -207,7 +207,6 @@ Everything below matches the **left sidebar**. Items you do not see are hidden b
 | **Downline Dashboard** | `/team` | Team command center — stats, alerts, quick links |
 | **Genealogy Tree** | `/team/tree` | Visual sponsor tree |
 | **Hierarchy Table** | `/team/hierarchy` | Tabular downline with depth and rank |
-| **Org Chart** | `/team/org-chart` | Organization chart view |
 | **Team Table** | `/team/table` | Flat searchable member list |
 | **My Directs** | `/team/directs` | First-level recruits only |
 | **My Trainees** | `/team/trainees` | Members you mentor in FAP |
@@ -338,7 +337,7 @@ Checklist for associates pursuing **Certified Field Mentor** certification. Sepa
 
 ## Training Center (`/training`)
 
-The **EFGTrack Academy** — self-paced learning.
+The **EFGTracks Academy** — self-paced learning.
 
 | Area | URL | Purpose |
 |---|---|---|
@@ -413,7 +412,6 @@ Take knowledge assessments assigned through the academy. View results and retake
 |---|---|
 | **Genealogy Tree** | Seeing sponsor relationships visually |
 | **Hierarchy Table** | Depth, rank, and contact info in a table |
-| **Org Chart** | Presentation-style structure |
 | **Team Table** | Searching and exporting the flat member list |
 | **My Directs** | First-level team only |
 | **My Trainees** | FAP apprentices you are responsible for |

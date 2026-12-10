@@ -52,7 +52,7 @@
                                     @endif
                                 </div>
                                 <div class="min-w-0">
-                                    <a href="{{ route('team.member.profile', $member) }}" class="truncate font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">
+                                    <a href="{{ route('team.member.profile', $member) }}" wire:navigate class="truncate font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">
                                         {{ $member->name }}
                                     </a>
                                     <div class="truncate text-xs text-slate-500">{{ $member->email }}</div>

@@ -5,48 +5,31 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'EFGTrack') }}</title>
+        <title>{{ config('app.name', 'EFGTracks') }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+        <noscript><link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet"></noscript>
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
     </head>
     <body class="min-h-screen bg-[#F5F7FA] font-sans text-[#172033] antialiased">
         @include('layouts.partials.page-chrome')
-        <div
-            x-data="{
-                sidebarOpen: false,
-                sidebarCollapsed: false,
-                isDesktop: window.matchMedia('(min-width: 1024px)').matches,
-                updateViewport() {
-                    this.isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-
-                    if (this.isDesktop) {
-                        this.sidebarOpen = false;
-                    }
-                },
-            }"
-            x-init="updateViewport(); window.addEventListener('resize', () => updateViewport())"
-            class="min-h-screen lg:flex"
-        >
+        <div class="min-h-screen lg:flex">
             <div
-                x-show="sidebarOpen && ! isDesktop"
-                x-transition.opacity
-                x-on:click="sidebarOpen = false"
+                id="sidebar-backdrop"
                 class="fixed inset-0 z-30 bg-slate-900/50"
                 style="display: none;"
             ></div>
 
             <aside
+                id="main-sidebar"
                 class="fixed inset-y-0 left-0 z-40 w-72 -translate-x-full overflow-hidden bg-[#0B1F3A] text-white transition-all duration-300 lg:static lg:translate-x-0"
-                x-bind:style="sidebarCollapsed && isDesktop ? 'width: 0px;' : 'width: 18rem;'"
-                :class="{ 'translate-x-0': sidebarOpen }"
             >
                 <div class="flex h-16 items-center border-b border-white/10 px-6">
                     <a href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}">
-                        <div class="text-lg font-semibold tracking-wide">EFGTrack</div>
+                        <div class="text-lg font-semibold tracking-wide">EFGTracks</div>
                         <div class="text-xs uppercase text-[#C8A24A]">Experior Team Portal</div>
                     </a>
                 </div>
@@ -71,9 +54,10 @@
                     <div class="flex flex-wrap items-center gap-3">
                         <button
                             type="button"
+                            id="sidebar-toggle"
                             class="rounded-md p-2 text-[#0B1F3A] hover:bg-slate-100"
-                            x-on:click="isDesktop ? (sidebarCollapsed = ! sidebarCollapsed) : (sidebarOpen = ! sidebarOpen)"
-                            :aria-expanded="isDesktop ? ! sidebarCollapsed : sidebarOpen"
+                            aria-controls="main-sidebar"
+                            aria-expanded="false"
                         >
                             <span class="sr-only">Toggle navigation</span>
                             <span class="block h-0.5 w-5 bg-current"></span>
@@ -89,7 +73,7 @@
                                 x-data="globalSearch()"
                                 x-on:keydown.escape.window="open = false"
                             >
-                                <label for="topbar-search" class="sr-only">Search EFGTrack</label>
+                                <label for="topbar-search" class="sr-only">Search EFGTracks</label>
                                 <div class="relative">
                                     <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -150,7 +134,7 @@
                             </form>
                         @else
                             <form method="GET" action="{{ route('search.index') }}" class="order-3 w-full sm:order-none sm:min-w-72 sm:max-w-md sm:flex-1 lg:max-w-xl">
-                                <label for="topbar-search" class="sr-only">Search EFGTrack</label>
+                                <label for="topbar-search" class="sr-only">Search EFGTracks</label>
                                 <div class="relative">
                                     <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -286,7 +270,7 @@
                                     </x-slot>
                                 </x-dropdown>
                             @else
-                                <a href="{{ route('login') }}" class="efg-button-primary">Login</a>
+                                <a href="{{ route('login') }}" wire:navigate class="efg-button-primary">Login</a>
                             @endauth
                         </div>
                     </div>
@@ -311,6 +295,65 @@
                 </main>
             </div>
         </div>
+
+        <script data-sidebar-toggle-controller>
+            (function () {
+                if (window.efgSidebarToggleInitialized) {
+                    return;
+                }
+
+                window.efgSidebarToggleInitialized = true;
+                var desktopCollapsed = false;
+                var mobileOpen = false;
+                var desktop = window.matchMedia('(min-width: 1024px)');
+
+                function renderSidebar() {
+                    var sidebar = document.getElementById('main-sidebar');
+                    var toggle = document.getElementById('sidebar-toggle');
+                    var backdrop = document.getElementById('sidebar-backdrop');
+
+                    if (! sidebar || ! toggle || ! backdrop) {
+                        return;
+                    }
+
+                    sidebar.style.width = desktop.matches && desktopCollapsed ? '0px' : '';
+                    sidebar.classList.toggle('translate-x-0', ! desktop.matches && mobileOpen);
+                    backdrop.style.display = ! desktop.matches && mobileOpen ? 'block' : 'none';
+                    toggle.setAttribute('aria-expanded', desktop.matches ? String(! desktopCollapsed) : String(mobileOpen));
+                }
+
+                document.addEventListener('click', function (event) {
+                    if (event.target.closest('#sidebar-toggle')) {
+                        if (desktop.matches) {
+                            desktopCollapsed = ! desktopCollapsed;
+                        } else {
+                            mobileOpen = ! mobileOpen;
+                        }
+
+                        renderSidebar();
+                    } else if (event.target.closest('#sidebar-backdrop')) {
+                        mobileOpen = false;
+                        renderSidebar();
+                    }
+                });
+
+                window.addEventListener('resize', function () {
+                    if (desktop.matches) {
+                        mobileOpen = false;
+                    }
+
+                    renderSidebar();
+                });
+
+                document.addEventListener('livewire:navigated', function () {
+                    desktopCollapsed = false;
+                    mobileOpen = false;
+                    renderSidebar();
+                });
+
+                renderSidebar();
+            })();
+        </script>
 
         @livewireScripts
 

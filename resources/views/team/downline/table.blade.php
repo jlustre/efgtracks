@@ -8,11 +8,10 @@
                     <p class="mt-2 text-sm text-slate-300">Search, filter, and review every member in your visible downline.</p>
                 </div>
                 <div class="flex gap-2">
-                    <a href="{{ route('team.tree') }}" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Tree</a>
-                    <a href="{{ route('team.hierarchy') }}" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Hierarchy</a>
-                    <a href="{{ route('team.org-chart') }}" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Org Chart</a>
+                    <a href="{{ route('team.tree') }}" wire:navigate class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Tree</a>
+                    <a href="{{ route('team.hierarchy') }}" wire:navigate class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Hierarchy</a>
                     @if (auth()->user()->hasAnyPermission(['export team data', 'view all teams']))
-                        <a href="{{ route('team.export', request()->query()) }}" class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Export CSV</a>
+                        <a href="{{ route('team.export', request()->query()) }}" wire:navigate class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Export CSV</a>
                     @endif
                 </div>
             </div>
@@ -63,21 +62,36 @@
             <div class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 <input name="joined_from" type="date" value="{{ request('joined_from') }}" class="h-10 rounded-lg border-slate-300 text-sm">
                 <input name="joined_to" type="date" value="{{ request('joined_to') }}" class="h-10 rounded-lg border-slate-300 text-sm">
-                <a href="{{ route('team.downlines') }}" class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
+                <a href="{{ route('team.downlines') }}" wire:navigate class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
             </div>
         </form>
 
-        <div class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-5 shadow-sm">
+        <div
+            class="rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-5 shadow-sm"
+            x-data="{
+                selected: [],
+                allIds: [{{ $members->pluck('id')->implode(',') }}],
+                toggleAll(event) {
+                    this.selected = event.target.checked ? [...this.allIds] : [];
+                },
+            }"
+        >
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="text-lg font-semibold text-[#0B1F3A]">Members</h2>
                     <p class="text-sm text-slate-600">{{ $members->total() }} visible records</p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-bold">
-                    <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600">Assign CFM</button>
-                    <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600">Send Announcement</button>
-                    <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600">Invite To Training</button>
-                    <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600">Create Follow-Up</button>
+                    @if (auth()->user()->canAccessCfmManagement())
+                        <button type="button" :disabled="selected.length === 0" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600 disabled:cursor-not-allowed disabled:opacity-40" x-on:click="window.Livewire.dispatch('open-bulk-cfm-modal', { memberIds: selected.map(Number) })">Assign CFM</button>
+                    @endif
+                    @can('send broadcast')
+                        <button type="button" :disabled="selected.length === 0" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600 disabled:cursor-not-allowed disabled:opacity-40" x-on:click="window.Livewire.dispatch('open-bulk-announcement-modal', { memberIds: selected.map(Number) })">Send Announcement</button>
+                    @endcan
+                    @can('manage training')
+                        <button type="button" :disabled="selected.length === 0" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600 disabled:cursor-not-allowed disabled:opacity-40" x-on:click="window.Livewire.dispatch('open-bulk-training-modal', { memberIds: selected.map(Number) })">Invite To Training</button>
+                    @endcan
+                    <button type="button" :disabled="selected.length === 0" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600 disabled:cursor-not-allowed disabled:opacity-40" x-on:click="window.Livewire.dispatch('open-bulk-follow-up-modal', { memberIds: selected.map(Number) })">Create Follow-Up</button>
                 </div>
             </div>
 
@@ -85,7 +99,7 @@
                 <table class="min-w-full divide-y divide-slate-200 text-sm">
                     <thead class="sticky top-0 bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500">
                         <tr>
-                            <th class="px-4 py-3"><input type="checkbox" class="rounded border-slate-400"></th>
+                            <th class="px-4 py-3"><input type="checkbox" class="rounded border-slate-400" x-on:change="toggleAll($event)" :checked="selected.length > 0 && selected.length === allIds.length"></th>
                             <th class="px-4 py-3">Name</th>
                             <th class="px-4 py-3">Rank</th>
                             <th class="px-4 py-3">Sponsor</th>
@@ -108,9 +122,9 @@
                             @php($metrics = $hierarchy->memberMetrics($member))
                             @php($progress = $hierarchy->progressSummary($member))
                             <tr>
-                                <td class="px-4 py-3"><input type="checkbox" class="rounded border-slate-400"></td>
+                                <td class="px-4 py-3"><input type="checkbox" class="rounded border-slate-400" value="{{ $member->id }}" x-model.number="selected"></td>
                                 <td class="px-4 py-3">
-                                    <a href="{{ route('team.member', $member) }}" class="font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">{{ $member->name }}</a>
+                                    <a href="{{ route('team.member', $member) }}" wire:navigate class="font-semibold text-[#0B1F3A] hover:text-[#8A6A1F]">{{ $member->name }}</a>
                                     <div class="text-xs text-slate-500">{{ $member->email }}</div>
                                 </td>
                                 <td class="px-4 py-3">@include('team.downline.partials.member-badge', ['member' => $member])</td>
@@ -127,9 +141,8 @@
                                 <td class="px-4 py-3 text-slate-600">{{ $member->last_login_at?->diffForHumans() ?? 'No activity' }}</td>
                                 <td class="px-4 py-3">
                                     <div class="flex justify-end gap-2">
-                                        <a href="{{ route('team.member.profile', $member) }}" title="View member profile" class="efg-icon-btn"><span class="sr-only">View member profile</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
-                                        <a href="{{ route('team.member.tree', $member) }}" title="View genealogy" class="efg-icon-btn"><span class="sr-only">View genealogy</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"></path><path d="M5 8h14"></path><path d="M5 16h14"></path></svg></a>
-                                        <a href="{{ route('team.member.org-chart', $member) }}" title="View org branch" class="efg-icon-btn"><span class="sr-only">View org branch</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6V3"></path><path d="M6 21v-3"></path><path d="M18 21v-3"></path><path d="M6 18h12"></path><path d="M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg></a>
+                                        <a href="{{ route('team.member.profile', $member) }}" wire:navigate title="View member profile" class="efg-icon-btn"><span class="sr-only">View member profile</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+                                        <a href="{{ route('team.member.tree', $member) }}" wire:navigate title="View genealogy" class="efg-icon-btn"><span class="sr-only">View genealogy</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"></path><path d="M5 8h14"></path><path d="M5 16h14"></path></svg></a>
                                     </div>
                                 </td>
                             </tr>
@@ -140,5 +153,16 @@
 
             <div class="mt-5">{{ $members->links() }}</div>
         </div>
+
+        @if (auth()->user()->canAccessCfmManagement())
+            <livewire:downline-bulk-cfm-modal />
+        @endif
+        @can('send broadcast')
+            <livewire:downline-bulk-announcement-modal />
+        @endcan
+        @can('manage training')
+            <livewire:downline-bulk-training-modal />
+        @endcan
+        <livewire:downline-bulk-follow-up-modal />
     </section>
 </x-app-layout>

@@ -8,7 +8,7 @@
         />
         <div class="min-w-0 flex-1">
             <div>
-                <a href="{{ route('team.member', $node['id']) }}" class="block text-sm font-semibold leading-snug text-white hover:text-[#C8A24A]">{{ $node['name'] }}</a>
+                <a href="{{ route('team.member', $node['id']) }}" wire:navigate class="block text-sm font-semibold leading-snug text-white hover:text-[#C8A24A]">{{ $node['name'] }}</a>
             </div>
             <div class="mt-1 flex items-center gap-2">
                 @include('team.downline.partials.member-badge', ['member' => $node])
@@ -16,10 +16,10 @@
                     <a
                         href="{{ route('team.member.tree', $node['id']) }}"
                         title="Make this member the top card"
-                        class="efg-icon-btn-dark"
+                        class="efg-icon-btn-promote"
                     >
                         <span class="sr-only">Make this member the top card</span>
-                        <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" d="M10 3.25a.75.75 0 0 1 .53.22l4.25 4.25a.75.75 0 0 1-1.06 1.06L10.75 5.81V16a.75.75 0 0 1-1.5 0V5.81L6.28 8.78a.75.75 0 0 1-1.06-1.06l4.25-4.25a.75.75 0 0 1 .53-.22Z" clip-rule="evenodd" />
                         </svg>
                     </a>
@@ -27,10 +27,10 @@
                     <a
                         href="{{ $node['upline_tree_url'] }}"
                         title="Show direct upline"
-                        class="efg-icon-btn-dark"
+                        class="efg-icon-btn-promote"
                     >
                         <span class="sr-only">Show direct upline</span>
-                        <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" d="M10 3.25a.75.75 0 0 1 .53.22l4.25 4.25a.75.75 0 0 1-1.06 1.06L10.75 5.81V16a.75.75 0 0 1-1.5 0V5.81L6.28 8.78a.75.75 0 0 1-1.06-1.06l4.25-4.25a.75.75 0 0 1 .53-.22Z" clip-rule="evenodd" />
                         </svg>
                     </a>

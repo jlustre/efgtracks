@@ -74,6 +74,7 @@ return [
         Database\Seeders\TaskScenarioSeeder::class,
         Database\Seeders\TaskManagementSeeder::class,
         Database\Seeders\DownlineManagementSeeder::class,
+        Database\Seeders\SuperAdminDownlineSeeder::class,
         Database\Seeders\CfmManagementSeeder::class,
         Database\Seeders\ProspectDemoSeeder::class,
         Database\Seeders\CrmDemoSeeder::class,
