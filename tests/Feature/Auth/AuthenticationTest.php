@@ -23,7 +23,12 @@ class AuthenticationTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response->assertStatus(200)
+            ->assertSee('EFG<span class="font-black">Tracks</span>.com', false);
+
+        $this->get('/forgot-password')
+            ->assertOk()
+            ->assertSee('EFG<span class="font-black">Tracks</span>.com', false);
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void

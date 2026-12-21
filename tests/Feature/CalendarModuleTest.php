@@ -3,11 +3,12 @@
 namespace Tests\Feature;
 
 use App\Livewire\Calendar\CalendarPage;
-use App\Models\CalendarEvent;
 use App\Models\CalendarCategory;
+use App\Models\CalendarEvent;
 use App\Models\User;
 use App\Models\UserCalendarPreference;
 use App\Services\CalendarEventDisplayService;
+use App\Services\CalendarSpanLayoutService;
 use Carbon\CarbonImmutable;
 use Database\Seeders\CalendarModuleSeeder;
 use Database\Seeders\RankSeeder;
@@ -31,7 +32,7 @@ class CalendarModuleTest extends TestCase
             $this->actingAs($user)
                 ->get(route($route))
                 ->assertOk()
-                ->assertSee('EFGTrack Calendar')
+                ->assertSee('EFGTracks Calendar')
                 ->assertSeeText('Calendar & Events');
         }
     }
@@ -486,7 +487,7 @@ class CalendarModuleTest extends TestCase
             $friday->endOfWeek(),
         );
 
-        $rows = app(\App\Services\CalendarSpanLayoutService::class)->spanningRows(
+        $rows = app(CalendarSpanLayoutService::class)->spanningRows(
             collect([$friday, $friday->addDay(), $friday->addDays(2)]),
             [],
             [],
@@ -517,7 +518,7 @@ class CalendarModuleTest extends TestCase
             ->assertNotSet('date', $today)
             ->call('setView', 'day')
             ->assertSet('viewMode', 'day')
-            ->assertSee('EFGTrack Calendar');
+            ->assertSee('EFGTracks Calendar');
     }
 
     public function test_calendar_page_toggles_selected_calendars_inline(): void

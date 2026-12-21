@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'EFGTrack') }}</title>
+        <title>{{ config('app.name', 'EFGTracks') }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
@@ -15,38 +15,24 @@
     </head>
     <body class="min-h-screen bg-[#F5F7FA] font-sans text-[#172033] antialiased">
         @include('layouts.partials.page-chrome')
-        <div
-            x-data="{
-                sidebarOpen: false,
-                sidebarCollapsed: false,
-                isDesktop: window.matchMedia('(min-width: 1024px)').matches,
-                updateViewport() {
-                    this.isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-
-                    if (this.isDesktop) {
-                        this.sidebarOpen = false;
-                    }
-                },
-            }"
-            x-init="updateViewport(); window.addEventListener('resize', () => updateViewport())"
-            class="min-h-screen lg:flex"
-        >
+        <div x-data class="min-h-screen lg:flex">
             <div
-                x-show="sidebarOpen && ! isDesktop"
+                x-show="$store.appShell.sidebarOpen && ! $store.appShell.isDesktop"
                 x-transition.opacity
-                x-on:click="sidebarOpen = false"
+                x-on:click="$store.appShell.sidebarOpen = false"
                 class="fixed inset-0 z-30 bg-slate-900/50"
                 style="display: none;"
             ></div>
 
             <aside
+                x-persist="efg-sidebar-{{ auth()->id() ?? 'guest' }}"
                 class="fixed inset-y-0 left-0 z-40 w-72 -translate-x-full overflow-x-hidden overflow-y-auto bg-[#0B1F3A] text-white transition-all duration-300 lg:static lg:translate-x-0"
-                x-bind:style="sidebarCollapsed && isDesktop ? 'width: 0px;' : 'width: 18rem;'"
-                :class="{ 'translate-x-0': sidebarOpen }"
+                x-bind:style="$store.appShell.sidebarCollapsed && $store.appShell.isDesktop ? 'width: 0px;' : 'width: 18rem;'"
+                :class="{ 'translate-x-0': $store.appShell.sidebarOpen }"
             >
                 <div class="flex h-16 items-center border-b border-white/10 px-6">
-                    <a href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}">
-                        <div class="text-lg font-semibold tracking-wide">EFGTrack</div>
+                    <a href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}" wire:navigate>
+                        <div class="text-lg font-semibold tracking-wide">EFGTracks</div>
                         <div class="text-xs uppercase text-[#C8A24A]">Experior Team Portal</div>
                     </a>
                 </div>
@@ -55,7 +41,7 @@
             </aside>
 
             <div class="flex min-w-0 flex-1 flex-col">
-                <header class="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 shadow-sm lg:px-8">
+                <header x-persist="efg-topbar-{{ auth()->id() ?? 'guest' }}" class="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 shadow-sm lg:px-8">
                     @php
                         $user = auth()->user();
                         $openTaskCount = $user ? app(\App\Http\Controllers\TaskController::class)->openTaskCountFor($user) : 0;
@@ -66,14 +52,34 @@
                         $canInviteMembers = $user
                             ? app(\App\Services\Members\MemberInvitationService::class)->canCreateInvitation($user)
                             : false;
+                        $shellAccessKey = $user
+                            ? hash('sha256', $user->getRoleNames()->sort()->implode('|').'|'.$user->getAllPermissions()->pluck('name')->sort()->implode('|').'|'.(int) $canInviteMembers)
+                            : 'guest';
                     @endphp
+
+                    @push('shell-state')
+                        <div id="efg-topbar-state" hidden
+                            data-access-key="{{ $shellAccessKey }}"
+                            data-task-title="{{ $openTaskCount > 0 ? $openTaskCount.' open tasks' : 'My Tasks' }}"
+                            @auth
+                                data-user-name="{{ $user->name }}"
+                                data-user-email="{{ $user->email }}"
+                                data-user-rank-role="{{ $user->topbarRankRoleLabel() }}"
+                            @endauth
+                        >
+                            @auth
+                                <template data-topbar-avatar><x-user-avatar :user="$user" size="sm" class="!h-8 !w-8" /></template>
+                                <template data-topbar-agenda>@include('layouts.partials.todays-agenda-button', ['todaysAgendaSummary' => $todaysAgendaSummary])</template>
+                            @endauth
+                        </div>
+                    @endpush
 
                     <div class="flex flex-wrap items-center gap-3">
                         <button
                             type="button"
                             class="rounded-md p-2 text-[#0B1F3A] hover:bg-slate-100"
-                            x-on:click="isDesktop ? (sidebarCollapsed = ! sidebarCollapsed) : (sidebarOpen = ! sidebarOpen)"
-                            :aria-expanded="isDesktop ? ! sidebarCollapsed : sidebarOpen"
+                            x-on:click="$store.appShell.isDesktop ? ($store.appShell.sidebarCollapsed = ! $store.appShell.sidebarCollapsed) : ($store.appShell.sidebarOpen = ! $store.appShell.sidebarOpen)"
+                            :aria-expanded="$store.appShell.isDesktop ? ! $store.appShell.sidebarCollapsed : $store.appShell.sidebarOpen"
                         >
                             <span class="sr-only">Toggle navigation</span>
                             <span class="block h-0.5 w-5 bg-current"></span>
@@ -89,7 +95,7 @@
                                 x-data="globalSearch()"
                                 x-on:keydown.escape.window="open = false"
                             >
-                                <label for="topbar-search" class="sr-only">Search EFGTrack</label>
+                                <label for="topbar-search" class="sr-only">Search EFGTracks</label>
                                 <div class="relative">
                                     <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -128,6 +134,7 @@
                                                 <li>
                                                     <a
                                                         :href="result.url"
+                                                        wire:navigate
                                                         class="block px-4 py-3 transition hover:bg-[#FFF9EA]"
                                                     >
                                                         <p class="text-sm font-semibold text-[#0B1F3A]" x-text="result.title"></p>
@@ -150,7 +157,7 @@
                             </form>
                         @else
                             <form method="GET" action="{{ route('search.index') }}" class="order-3 w-full sm:order-none sm:min-w-72 sm:max-w-md sm:flex-1 lg:max-w-xl">
-                                <label for="topbar-search" class="sr-only">Search EFGTrack</label>
+                                <label for="topbar-search" class="sr-only">Search EFGTracks</label>
                                 <div class="relative">
                                     <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -218,13 +225,14 @@
                                 </button>
 
                                 @if ($todaysAgendaSummary)
-                                    @include('layouts.partials.todays-agenda-button', ['todaysAgendaSummary' => $todaysAgendaSummary])
+                                    <span data-topbar-agenda>@include('layouts.partials.todays-agenda-button', ['todaysAgendaSummary' => $todaysAgendaSummary])</span>
                                 @endif
 
                                 <button
                                     type="button"
                                     onclick="Livewire.dispatch('open-my-tasks-modal')"
                                     class="efg-icon-btn-lg relative"
+                                    data-topbar-tasks
                                     title="{{ $openTaskCount > 0 ? $openTaskCount.' open tasks' : 'My Tasks' }}"
                                 >
                                     <span class="sr-only">Open my tasks</span>
@@ -242,10 +250,10 @@
                                 <x-dropdown align="right" width="64" contentClasses="bg-white p-0">
                                     <x-slot name="trigger">
                                         <button type="button" class="flex items-center gap-2 rounded-full border border-slate-200 py-1 pl-1 pr-2 transition hover:border-[#C8A24A] hover:bg-slate-50 sm:pr-3">
-                                            <x-user-avatar :user="$user" size="sm" class="!h-8 !w-8" />
+                                            <span data-topbar-avatar><x-user-avatar :user="$user" size="sm" class="!h-8 !w-8" /></span>
                                             <span class="hidden text-left sm:block">
-                                                <span class="block max-w-32 truncate text-sm font-semibold text-[#0B1F3A]">{{ $user->name }}</span>
-                                                <span class="block max-w-32 truncate text-xs text-slate-500">{{ $user->topbarRankRoleLabel() }}</span>
+                                                <span data-topbar-name class="block max-w-32 truncate text-sm font-semibold text-[#0B1F3A]">{{ $user->name }}</span>
+                                                <span data-topbar-rank-role class="block max-w-32 truncate text-xs text-slate-500">{{ $user->topbarRankRoleLabel() }}</span>
                                             </span>
                                             <svg class="hidden h-4 w-4 text-slate-400 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                 <path d="m6 9 6 6 6-6"></path>
@@ -256,23 +264,23 @@
                                     <x-slot name="content">
                                         <div class="w-64 max-w-[calc(100vw-2rem)]">
                                             <div class="border-b border-slate-100 px-4 py-3">
-                                                <div class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $user->name }}</div>
-                                                <div class="truncate text-xs text-slate-500">{{ $user->email }}</div>
+                                                <div data-topbar-name class="truncate text-sm font-semibold text-[#0B1F3A]">{{ $user->name }}</div>
+                                                <div data-topbar-email class="truncate text-xs text-slate-500">{{ $user->email }}</div>
                                             </div>
 
                                             <div class="py-1">
-                                                <x-dropdown-link :href="route('dashboard')">Dashboard</x-dropdown-link>
-                                                <x-dropdown-link :href="route('profile.edit')">My Profile</x-dropdown-link>
+                                                <x-dropdown-link :href="route('dashboard')" wire:navigate>Dashboard</x-dropdown-link>
+                                                <x-dropdown-link :href="route('profile.edit')" wire:navigate>My Profile</x-dropdown-link>
                                                 @if ($canInviteMembers)
-                                                    <x-dropdown-link :href="route('invites.index')">My Invites</x-dropdown-link>
+                                                    <x-dropdown-link :href="route('invites.index')" wire:navigate>My Invites</x-dropdown-link>
                                                 @endif
                                                 @can('view team')
-                                                    <x-dropdown-link :href="route('team.directs')">My Team</x-dropdown-link>
+                                                    <x-dropdown-link :href="route('team.directs')" wire:navigate>My Team</x-dropdown-link>
                                                 @endcan
-                                                <x-dropdown-link :href="route('resources.index')">Resources</x-dropdown-link>
+                                                <x-dropdown-link :href="route('resources.index')" wire:navigate>Resources</x-dropdown-link>
 
                                                 @if ($user->hasAnyRole(['super-admin', 'admin', 'agency-owner', 'team-leader', 'certified-field-mentor', 'trainer']))
-                                                    <x-dropdown-link :href="route('admin.index')">Admin Management</x-dropdown-link>
+                                                    <x-dropdown-link :href="route('admin.index')" wire:navigate>Admin Management</x-dropdown-link>
                                                 @endif
                                             </div>
 
@@ -291,6 +299,8 @@
                         </div>
                     </div>
                 </header>
+
+                @stack('shell-state')
 
                 @auth
                     <livewire:notifications.critical-alert-banner />

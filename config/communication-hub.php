@@ -39,7 +39,7 @@ return [
             'label' => 'New Recruit',
             'badge_slug' => 'new-recruit',
             'title' => 'Welcome {{honoree_name}} to the team!',
-            'summary' => 'Join us in welcoming a new recruit to EFGTrack.',
+            'summary' => 'Join us in welcoming a new recruit to EFGTracks.',
             'body' => "Please join us in welcoming {{honoree_name}} to the organization.\n\nTheir energy and commitment are already making an impact. Reach out, introduce yourself, and help them succeed in onboarding and licensing.\n\nCongratulations, {{honoree_name}} — we are glad you are here.",
         ],
         'new_license' => [
@@ -161,12 +161,12 @@ return [
             'event_summary' => [
                 'title' => 'Event: {{topic}}',
                 'summary' => 'Details for an upcoming agency event.',
-                'body' => "Join us for {{topic}}. Review the event announcement in the Communication Hub and RSVP if registration is required.",
+                'body' => 'Join us for {{topic}}. Review the event announcement in the Communication Hub and RSVP if registration is required.',
             ],
             'campaign_update' => [
                 'title' => 'Campaign update: {{topic}}',
                 'summary' => 'Progress update for an active campaign.',
-                'body' => "The {{topic}} campaign continues. Visit the Campaign Center for standings, rules, and next steps.",
+                'body' => 'The {{topic}} campaign continues. Visit the Campaign Center for standings, rules, and next steps.',
             ],
             'newsletter_intro' => [
                 'title' => 'Newsletter intro',

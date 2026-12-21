@@ -15,7 +15,27 @@
             </div>
         </div>
 
-        <div class="grid gap-3 rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-4 shadow-sm lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+            <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
+                @foreach ([
+                    ['label' => 'Total Members', 'value' => $branchSummary['total_team'], 'theme' => 'navy', 'subtitle' => 'Across this branch'],
+                    ['label' => 'Direct Recruits', 'value' => $branchSummary['direct_recruits'], 'theme' => 'cyan', 'subtitle' => 'First-level recruits'],
+                    ['label' => 'Active Members', 'value' => $branchSummary['active_associates'], 'theme' => 'emerald', 'subtitle' => 'Currently active'],
+                    ['label' => 'Licensed', 'value' => $branchSummary['licensed_associates'], 'theme' => 'gold', 'subtitle' => 'Licensed associates'],
+                    ['label' => 'New This Month', 'value' => $branchSummary['new_this_month'], 'theme' => 'violet', 'subtitle' => 'Recent additions'],
+                    ['label' => 'Training Avg', 'value' => $branchSummary['training_average'].'%', 'theme' => 'slate', 'subtitle' => 'Team training completion'],
+                ] as $card)
+                    <x-tracker-stat-card
+                        :label="$card['label']"
+                        :value="$card['value']"
+                        :subtitle="$card['subtitle']"
+                        :theme="$card['theme']"
+                    />
+                @endforeach
+            </div>
+        </div>
+
+        <div class="grid gap-3 rounded-lg border border-slate-400 bg-gradient-to-br from-white via-[#F8FAFC] to-[#FFF9EA] p-4 shadow-sm md:grid-cols-2 2xl:grid-cols-[minmax(14rem,2fr)_repeat(5,minmax(0,1fr))]">
             <div
                 class="relative"
                 x-on:keydown.escape.window="closeMemberSearch()"
@@ -65,20 +85,36 @@
             </div>
 
             <form method="GET" class="contents">
-                <select name="rank_id" class="h-10 rounded-lg border-slate-300 text-sm">
+                <label for="genealogy-rank" class="sr-only">Rank</label>
+                <select id="genealogy-rank" name="rank_id" class="h-10 rounded-lg border-slate-300 text-sm">
                     <option value="">All Ranks</option>
                     @foreach ($filters['ranks'] as $rank)
                         <option value="{{ $rank->id }}" @selected((string) request('rank_id') === (string) $rank->id)>{{ $rank->code }} - {{ $rank->name }}</option>
                     @endforeach
                 </select>
-                <select name="country" class="h-10 rounded-lg border-slate-300 text-sm">
+                <label for="genealogy-country" class="sr-only">Country</label>
+                <select id="genealogy-country" name="country" class="h-10 rounded-lg border-slate-300 text-sm">
                     <option value="">All Countries</option>
                     @foreach ($filters['countries'] as $country)
                         <option value="{{ $country }}" @selected(request('country') === $country)>{{ $country }}</option>
                     @endforeach
                 </select>
+                <label for="genealogy-role" class="sr-only">Role</label>
+                <select id="genealogy-role" name="role" class="h-10 rounded-lg border-slate-300 text-sm">
+                    <option value="">All Roles</option>
+                    @foreach ($roles as $role)
+                        <option value="{{ $role->name }}" @selected(request('role') === $role->name)>{{ str($role->name)->replace('-', ' ')->title() }}</option>
+                    @endforeach
+                </select>
+                <label for="genealogy-status" class="sr-only">Status</label>
+                <select id="genealogy-status" name="status" class="h-10 rounded-lg border-slate-300 text-sm">
+                    <option value="">Any Status</option>
+                    <option value="active" @selected(request('status') === 'active')>Active</option>
+                    <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
+                </select>
                 <button class="h-10 rounded-lg bg-[#0B1F3A] px-4 text-sm font-semibold text-white">Apply Filters</button>
             </form>
+            <p class="text-xs text-slate-600 md:col-span-2 2xl:col-span-6">Filters apply to direct recruits. Summary cards show the entire branch.</p>
         </div>
 
         <div class="relative min-h-[calc(100vh-21rem)] overflow-hidden rounded-lg border border-slate-400 bg-[#05070B] shadow-sm">
@@ -154,7 +190,9 @@
                             @endforeach
                         </div>
                     @else
-                        <p class="mt-8 rounded-lg border border-white/10 bg-white/5 px-6 py-4 text-center text-slate-300">No direct recruits under this root yet.</p>
+                        <p class="mt-8 rounded-lg border border-white/10 bg-white/5 px-6 py-4 text-center text-slate-300">
+                            {{ request()->anyFilled(['rank_id', 'country', 'role', 'status']) ? 'No direct recruits match the selected filters.' : 'No direct recruits under this root yet.' }}
+                        </p>
                     @endif
                 </div>
             </div>

@@ -15,7 +15,6 @@
                         <a href="{{ route('team.recruiting.index') }}" class="rounded-lg border border-emerald-400 bg-emerald-400 px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Recruiting</a>
                         <a href="{{ route('team.tree') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Tree View</a>
                         <a href="{{ route('team.hierarchy') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Hierarchy Table</a>
-                        <a href="{{ route('team.org-chart') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Org Chart</a>
                         <a href="{{ route('team.downlines') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">All Downlines</a>
                     </div>
                 </div>

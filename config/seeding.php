@@ -1,5 +1,51 @@
 <?php
 
+use Database\Seeders\BookingSchedulingSeeder;
+use Database\Seeders\CalendarModuleSeeder;
+use Database\Seeders\CfmEffectivenessSeeder;
+use Database\Seeders\CfmManagementSeeder;
+use Database\Seeders\ChecklistInstructionSeeder;
+use Database\Seeders\ChecklistSeeder;
+use Database\Seeders\ChecklistTypeSeeder;
+use Database\Seeders\ComplianceLifecycleSeeder;
+use Database\Seeders\CountrySeeder;
+use Database\Seeders\CrmDemoSeeder;
+use Database\Seeders\CrmFunnelSeeder;
+use Database\Seeders\DailyQuoteSeeder;
+use Database\Seeders\DownlineManagementSeeder;
+use Database\Seeders\EmailTemplateSeeder;
+use Database\Seeders\EmailTemplateTokenSeeder;
+use Database\Seeders\FinanceCategorySeeder;
+use Database\Seeders\GoalBadgeSeeder;
+use Database\Seeders\GoalCategorySeeder;
+use Database\Seeders\GoalTemplateSeeder;
+use Database\Seeders\MessagingModuleSeeder;
+use Database\Seeders\NotificationConfigSeeder;
+use Database\Seeders\NotificationsSeeder;
+use Database\Seeders\ProfileCompletionFieldSeeder;
+use Database\Seeders\ProspectDemoSeeder;
+use Database\Seeders\ProspectFunnelSeeder;
+use Database\Seeders\ProspectLookupSeeder;
+use Database\Seeders\PublicHolidayCalendarSeeder;
+use Database\Seeders\RankRequirementSeeder;
+use Database\Seeders\RankSeeder;
+use Database\Seeders\RecognitionBadgeSeeder;
+use Database\Seeders\ResourceDocumentSeeder;
+use Database\Seeders\ResourceVideoSeeder;
+use Database\Seeders\RolePermissionSeeder;
+use Database\Seeders\StateProvinceSeeder;
+use Database\Seeders\SupportModuleSeeder;
+use Database\Seeders\SystemTaskAssignorSeeder;
+use Database\Seeders\TaskCategorySeeder;
+use Database\Seeders\TaskManagementSeeder;
+use Database\Seeders\TaskScenarioSeeder;
+use Database\Seeders\TaskSeeder;
+use Database\Seeders\TeamSeeder;
+use Database\Seeders\TimezoneSeeder;
+use Database\Seeders\TrainingAcademySeeder;
+use Database\Seeders\UserCalendarPreferenceSeeder;
+use Database\Seeders\UsersSeeder;
+
 return [
 
     /*
@@ -26,39 +72,40 @@ return [
     */
 
     'structural' => [
-        Database\Seeders\RankSeeder::class,
-        Database\Seeders\RankRequirementSeeder::class,
-        Database\Seeders\RolePermissionSeeder::class,
-        Database\Seeders\EmailTemplateSeeder::class,
-        Database\Seeders\EmailTemplateTokenSeeder::class,
-        Database\Seeders\CountrySeeder::class,
-        Database\Seeders\StateProvinceSeeder::class,
-        Database\Seeders\TimezoneSeeder::class,
-        Database\Seeders\TeamSeeder::class,
-        Database\Seeders\ChecklistTypeSeeder::class,
-        Database\Seeders\ChecklistInstructionSeeder::class,
-        Database\Seeders\ChecklistSeeder::class,
-        Database\Seeders\ProspectLookupSeeder::class,
-        Database\Seeders\ProspectFunnelSeeder::class,
-        Database\Seeders\CrmFunnelSeeder::class,
-        Database\Seeders\UsersSeeder::class,
-        Database\Seeders\SystemTaskAssignorSeeder::class,
-        Database\Seeders\PublicHolidayCalendarSeeder::class,
-        Database\Seeders\ProfileCompletionFieldSeeder::class,
-        Database\Seeders\GoalCategorySeeder::class,
-        Database\Seeders\TaskCategorySeeder::class,
-        Database\Seeders\TaskSeeder::class,
-        Database\Seeders\GoalTemplateSeeder::class,
-        Database\Seeders\GoalBadgeSeeder::class,
-        Database\Seeders\CfmEffectivenessSeeder::class,
-        Database\Seeders\ComplianceLifecycleSeeder::class,
-        Database\Seeders\SupportModuleSeeder::class,
-        Database\Seeders\NotificationConfigSeeder::class,
-        Database\Seeders\RecognitionBadgeSeeder::class,
-        Database\Seeders\ResourceDocumentSeeder::class,
-        Database\Seeders\ResourceVideoSeeder::class,
-        Database\Seeders\TrainingAcademySeeder::class,
-        Database\Seeders\DailyQuoteSeeder::class,
+        RankSeeder::class,
+        RankRequirementSeeder::class,
+        RolePermissionSeeder::class,
+        FinanceCategorySeeder::class,
+        EmailTemplateSeeder::class,
+        EmailTemplateTokenSeeder::class,
+        CountrySeeder::class,
+        StateProvinceSeeder::class,
+        TimezoneSeeder::class,
+        TeamSeeder::class,
+        ChecklistTypeSeeder::class,
+        ChecklistInstructionSeeder::class,
+        ChecklistSeeder::class,
+        ProspectLookupSeeder::class,
+        ProspectFunnelSeeder::class,
+        CrmFunnelSeeder::class,
+        UsersSeeder::class,
+        SystemTaskAssignorSeeder::class,
+        PublicHolidayCalendarSeeder::class,
+        ProfileCompletionFieldSeeder::class,
+        GoalCategorySeeder::class,
+        TaskCategorySeeder::class,
+        TaskSeeder::class,
+        GoalTemplateSeeder::class,
+        GoalBadgeSeeder::class,
+        CfmEffectivenessSeeder::class,
+        ComplianceLifecycleSeeder::class,
+        SupportModuleSeeder::class,
+        NotificationConfigSeeder::class,
+        RecognitionBadgeSeeder::class,
+        ResourceDocumentSeeder::class,
+        ResourceVideoSeeder::class,
+        TrainingAcademySeeder::class,
+        DailyQuoteSeeder::class,
     ],
 
     /*
@@ -71,17 +118,17 @@ return [
     */
 
     'transactional' => [
-        Database\Seeders\TaskScenarioSeeder::class,
-        Database\Seeders\TaskManagementSeeder::class,
-        Database\Seeders\DownlineManagementSeeder::class,
-        Database\Seeders\CfmManagementSeeder::class,
-        Database\Seeders\ProspectDemoSeeder::class,
-        Database\Seeders\CrmDemoSeeder::class,
-        Database\Seeders\CalendarModuleSeeder::class,
-        Database\Seeders\MessagingModuleSeeder::class,
-        Database\Seeders\UserCalendarPreferenceSeeder::class,
-        Database\Seeders\BookingSchedulingSeeder::class,
-        Database\Seeders\NotificationsSeeder::class,
+        TaskScenarioSeeder::class,
+        TaskManagementSeeder::class,
+        DownlineManagementSeeder::class,
+        CfmManagementSeeder::class,
+        ProspectDemoSeeder::class,
+        CrmDemoSeeder::class,
+        CalendarModuleSeeder::class,
+        MessagingModuleSeeder::class,
+        UserCalendarPreferenceSeeder::class,
+        BookingSchedulingSeeder::class,
+        NotificationsSeeder::class,
         // Database\Seeders\CommunicationHubDemoSeeder::class,
     ],
 

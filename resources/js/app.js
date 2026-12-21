@@ -15,6 +15,7 @@ import prospectKanbanBoard from './prospect-kanban-board';
 import globalSearch from './global-search';
 import notificationPush from './notification-push';
 import { initSidebarNavigation, refreshSidebarNavigation } from './sidebar-navigation';
+import { bindMenuDestinationLinks, closeMobileSidebar, syncTopbar } from './shell-navigation';
 
 window.rebuildProvinceSelectOptions = rebuildProvinceSelectOptions;
 window.prospectActivitiesModal = prospectActivitiesModal;
@@ -22,6 +23,20 @@ window.pipelineStageProspectsModal = pipelineStageProspectsModal;
 
 // Register Alpine data on Livewire's Alpine instance (started by @livewireScripts).
 document.addEventListener('alpine:init', () => {
+    window.Alpine.store('appShell', {
+        sidebarOpen: false,
+        sidebarCollapsed: false,
+        isDesktop: window.matchMedia('(min-width: 1024px)').matches,
+        init() {
+            window.addEventListener('resize', () => {
+                this.isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+
+                if (this.isDesktop) {
+                    this.sidebarOpen = false;
+                }
+            });
+        },
+    });
     window.Alpine.data('taskManagement', taskManagement);
     window.Alpine.data('cfmManagement', cfmManagement);
     window.Alpine.data('profileTableFilter', profileTableFilter);
@@ -37,8 +52,16 @@ document.addEventListener('alpine:init', () => {
     window.Alpine.data('notificationPush', notificationPush);
 });
 
-document.addEventListener('DOMContentLoaded', () => initSidebarNavigation());
-document.addEventListener('livewire:navigated', () => refreshSidebarNavigation());
+document.addEventListener('DOMContentLoaded', () => {
+    initSidebarNavigation();
+    syncTopbar();
+    bindMenuDestinationLinks();
+});
+document.addEventListener('livewire:navigate', closeMobileSidebar);
+document.addEventListener('livewire:navigated', () => {
+    refreshSidebarNavigation();
+    syncTopbar();
+});
 
 // Guest/auth pages load Vite but not @livewireScripts, so Alpine never booted there.
 if (document.querySelector('script[src*="livewire"]') === null) {

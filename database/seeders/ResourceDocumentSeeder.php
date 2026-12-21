@@ -12,110 +12,102 @@ class ResourceDocumentSeeder extends Seeder
     {
         $creatorId = User::query()->value('id');
 
-        $documents =         [
-          0 => 
-          [
-            'title' => 'EFGTrack Application User Guide',
-            'description' => 'Complete application overview — navigation, menus, workflows, and links to module guides.',
-            'category' => 'guides',
-            'sort_order' => 1,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'support/documentation/application',
-            'file_format' => 'GUIDE',
-          ],
-          1 => 
-          [
-            'title' => 'Goals & Performance User Guide',
-            'description' => 'Goal planning, scorecards, coaching workflows, and performance reports.',
-            'category' => 'guides',
-            'sort_order' => 2,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'support/documentation/goals-and-performance',
-            'file_format' => 'GUIDE',
-          ],
-          2 => 
-          [
-            'title' => 'Prospects & Sales Funnel User Guide',
-            'description' => 'Prospect CRM, funnel board, follow-ups, and conversion tracking.',
-            'category' => 'guides',
-            'sort_order' => 3,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'support/documentation/prospect-sales-funnel',
-            'file_format' => 'GUIDE',
-          ],
-          3 => 
-          [
-            'title' => 'FNA Management User Guide',
-            'description' => 'Financial needs analysis records, client invites, and CFM review.',
-            'category' => 'guides',
-            'sort_order' => 4,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'support/documentation/fna-management',
-            'file_format' => 'GUIDE',
-          ],
-          4 => 
-          [
-            'title' => 'Training Academy User Guide',
-            'description' => 'Courses, learning paths, certifications, assignments, and achievements.',
-            'category' => 'guides',
-            'sort_order' => 5,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'support/documentation/training-academy',
-            'file_format' => 'GUIDE',
-          ],
-          5 => 
-          [
-            'title' => 'AML Training Acknowledgement',
-            'description' => 'Anti-money laundering acknowledgement and annual refresher reference.',
-            'category' => 'compliance',
-            'sort_order' => 10,
-            'type' => 'document',
-            'is_featured' => false,
-            'is_published' => true,
-            'url' => 'https://example.com/resources/aml-acknowledgement.pdf',
-            'file_format' => 'PDF',
-          ],
-          6 => 
-          [
-            'title' => 'Associate Participation Agreement',
-            'description' => 'Complete and sign the associate participation agreement online. Your profile details are pre-filled automatically.',
-            'category' => 'forms',
-            'sort_order' => 10,
-            'type' => 'document',
-            'is_featured' => false,
-            'is_published' => true,
-            'url' => 'resources/forms/associate-participation-agreement',
-            'file_format' => 'FORM',
-          ],
-          7 => 
-          [
-            'title' => 'Associate Welcome Packet',
-            'description' => 'Overview of your first 30 days, key contacts, and portal navigation.',
-            'category' => 'onboarding',
-            'sort_order' => 10,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'content' => '<div class="packet">
+        $documents = [
+            0 => [
+                'title' => 'EFGTracks Application User Guide',
+                'description' => 'Complete application overview — navigation, menus, workflows, and links to module guides.',
+                'category' => 'guides',
+                'sort_order' => 1,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'support/documentation/application',
+                'file_format' => 'GUIDE',
+            ],
+            1 => [
+                'title' => 'Goals & Performance User Guide',
+                'description' => 'Goal planning, scorecards, coaching workflows, and performance reports.',
+                'category' => 'guides',
+                'sort_order' => 2,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'support/documentation/goals-and-performance',
+                'file_format' => 'GUIDE',
+            ],
+            2 => [
+                'title' => 'Prospects & Sales Funnel User Guide',
+                'description' => 'Prospect CRM, funnel board, follow-ups, and conversion tracking.',
+                'category' => 'guides',
+                'sort_order' => 3,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'support/documentation/prospect-sales-funnel',
+                'file_format' => 'GUIDE',
+            ],
+            3 => [
+                'title' => 'FNA Management User Guide',
+                'description' => 'Financial needs analysis records, client invites, and CFM review.',
+                'category' => 'guides',
+                'sort_order' => 4,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'support/documentation/fna-management',
+                'file_format' => 'GUIDE',
+            ],
+            4 => [
+                'title' => 'Training Academy User Guide',
+                'description' => 'Courses, learning paths, certifications, assignments, and achievements.',
+                'category' => 'guides',
+                'sort_order' => 5,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'support/documentation/training-academy',
+                'file_format' => 'GUIDE',
+            ],
+            5 => [
+                'title' => 'AML Training Acknowledgement',
+                'description' => 'Anti-money laundering acknowledgement and annual refresher reference.',
+                'category' => 'compliance',
+                'sort_order' => 10,
+                'type' => 'document',
+                'is_featured' => false,
+                'is_published' => true,
+                'url' => 'https://example.com/resources/aml-acknowledgement.pdf',
+                'file_format' => 'PDF',
+            ],
+            6 => [
+                'title' => 'Associate Participation Agreement',
+                'description' => 'Complete and sign the associate participation agreement online. Your profile details are pre-filled automatically.',
+                'category' => 'forms',
+                'sort_order' => 10,
+                'type' => 'document',
+                'is_featured' => false,
+                'is_published' => true,
+                'url' => 'resources/forms/associate-participation-agreement',
+                'file_format' => 'FORM',
+            ],
+            7 => [
+                'title' => 'Associate Welcome Packet',
+                'description' => 'Overview of your first 30 days, key contacts, and portal navigation.',
+                'category' => 'onboarding',
+                'sort_order' => 10,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'content' => '<div class="packet">
                         <h2>🎉 Welcome to the Team</h2>
                         <p><strong>Congratulations and welcome!</strong> You are now part of a community committed to your growth, leadership, and long-term success.</p>
-                        <p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>EFGTrack</strong> portal to build a strong foundation.</p>
+                        <p>As a new associate, you have access to <strong>training, mentorship</strong>, and the <strong>EFGTracks</strong> portal to build a strong foundation.</p>
                         <h2>🌟 Our Mission</h2>
                         <p>Help families make informed financial decisions while providing associates with <strong>growth, leadership, and business success</strong> through learning, consistency, and mentorship.</p>
                         <h2>📅 Your First 30 Days</h2>
                         <h3>✅ Week 1: Getting Started</h3>
                         <ul>
-                        <li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn EFGTrack</li>
+                        <li><strong>Objectives:</strong> Account setup, meet sponsor &amp; CFM, learn EFGTracks</li>
                         <li><strong>Actions:</strong> Complete profile, upload docs, attend orientation, schedule mentoring</li>
                         </ul>
                         <div class="tip"><strong>💡 Tip:</strong> Focus on learning, not perfection.</div>
@@ -146,7 +138,7 @@ class ResourceDocumentSeeder extends Seeder
                         <div class="support-card"><strong>Agency Owner</strong> Mentorship &amp; leadership oversight</div>
                         <div class="support-card"><strong>Support Team</strong> Admin, compliance, licensing, training</div>
                         </div>
-                        <h2>💻 EFGTrack Portal &ndash; Quick Guide</h2>
+                        <h2>💻 EFGTracks Portal &ndash; Quick Guide</h2>
                         <table>
                         <tbody>
                         <tr>
@@ -197,7 +189,7 @@ class ResourceDocumentSeeder extends Seeder
                         </ul>
                         <h2>📌 Daily Habits for Success</h2>
                         <ul>
-                        <li>Log into <strong>EFGTrack</strong> daily</li>
+                        <li>Log into <strong>EFGTracks</strong> daily</li>
                         <li>Complete assigned tasks</li>
                         <li>Attend training &amp; communicate with mentors</li>
                         <li>Review goals &amp; track progress</li>
@@ -215,96 +207,89 @@ class ResourceDocumentSeeder extends Seeder
                         </div>
                         <h2>💪 Welcome Again</h2>
                         <p><strong>Your journey starts today.</strong> Stay committed, stay coachable.</p>
-                        <div class="footer"><strong>EFGTrack.com</strong></div>
+                        <div class="footer"><strong>EFGTracks.com</strong></div>
                         <div class="footer">Training, Mentorship &amp; Performance Tracking</div>
                         </div>',
-            'url' => 'resources/welcome-packet.pdf',
-            'file_format' => 'PDF',
-          ],
-          8 => 
-          [
-            'title' => 'Business Card & Profile Setup Guide',
-            'description' => 'How to complete your public business profile and contact materials.',
-            'category' => 'general',
-            'sort_order' => 10,
-            'type' => 'document',
-            'is_featured' => false,
-            'is_published' => true,
-            'url' => 'https://example.com/resources/profile-setup.pdf',
-            'file_format' => 'PDF',
-          ],
-          9 => 
-          [
-            'title' => 'How To Invite',
-            'description' => 'A Practical Guide to Introducing Your Business Opportunity and
+                'url' => 'resources/welcome-packet.pdf',
+                'file_format' => 'PDF',
+            ],
+            8 => [
+                'title' => 'Business Card & Profile Setup Guide',
+                'description' => 'How to complete your public business profile and contact materials.',
+                'category' => 'general',
+                'sort_order' => 10,
+                'type' => 'document',
+                'is_featured' => false,
+                'is_published' => true,
+                'url' => 'https://example.com/resources/profile-setup.pdf',
+                'file_format' => 'PDF',
+            ],
+            9 => [
+                'title' => 'How To Invite',
+                'description' => 'A Practical Guide to Introducing Your Business Opportunity and
                         Services to Warm Contacts Using Proven Relationship-Marketing and Posture Architecture',
-            'category' => 'guides',
-            'sort_order' => 10,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'storage/resources/documents/how-to-invite-6.pdf',
-            'file_format' => 'PDF',
-          ],
-          10 => 
-          [
-            'title' => 'Prospecting Weekly Activity Guide',
-            'description' => 'Weekly prospecting targets, tracking tips, and follow-up cadence.',
-            'category' => 'guides',
-            'sort_order' => 10,
-            'type' => 'document',
-            'is_featured' => false,
-            'is_published' => true,
-            'url' => 'https://example.com/resources/prospecting-guide.pdf',
-            'file_format' => 'PDF',
-          ],
-          11 => 
-          [
-            'title' => 'Building Your Prospects List',
-            'description' => 'A Complete Guide to Developing, Expanding, and Managing Your
+                'category' => 'guides',
+                'sort_order' => 10,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'storage/resources/documents/how-to-invite-6.pdf',
+                'file_format' => 'PDF',
+            ],
+            10 => [
+                'title' => 'Prospecting Weekly Activity Guide',
+                'description' => 'Weekly prospecting targets, tracking tips, and follow-up cadence.',
+                'category' => 'guides',
+                'sort_order' => 10,
+                'type' => 'document',
+                'is_featured' => false,
+                'is_published' => true,
+                'url' => 'https://example.com/resources/prospecting-guide.pdf',
+                'file_format' => 'PDF',
+            ],
+            11 => [
+                'title' => 'Building Your Prospects List',
+                'description' => 'A Complete Guide to Developing, Expanding, and Managing Your
                         Prospect Pipeline to Ensure Sustainable Financial Advisory and Agency Expansion Velocity',
-            'category' => 'guides',
-            'sort_order' => 20,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'storage/resources/documents/building-your-prospects-list-20.pdf',
-            'file_format' => 'PDF',
-          ],
-          12 => 
-          [
-            'title' => 'Client Fact Finder Worksheet',
-            'description' => 'Printable fact finder used during initial client meetings.',
-            'category' => 'forms',
-            'sort_order' => 20,
-            'type' => 'document',
-            'is_featured' => false,
-            'is_published' => true,
-            'url' => 'https://example.com/resources/fact-finder.pdf',
-            'file_format' => 'PDF',
-          ],
-          13 => 
-          [
-            'title' => 'Code of Conduct Summary',
-            'description' => 'High-level summary of conduct, privacy, and regulatory expectations.',
-            'category' => 'compliance',
-            'sort_order' => 20,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'https://example.com/resources/code-of-conduct.pdf',
-            'file_format' => 'PDF',
-          ],
-          14 => 
-          [
-            'title' => 'Field Apprenticeship Program Overview',
-            'description' => 'Explains FAP phases, mentor expectations, and completion requirements.',
-            'category' => 'onboarding',
-            'sort_order' => 20,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'content' => '<div class="packet">
+                'category' => 'guides',
+                'sort_order' => 20,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'storage/resources/documents/building-your-prospects-list-20.pdf',
+                'file_format' => 'PDF',
+            ],
+            12 => [
+                'title' => 'Client Fact Finder Worksheet',
+                'description' => 'Printable fact finder used during initial client meetings.',
+                'category' => 'forms',
+                'sort_order' => 20,
+                'type' => 'document',
+                'is_featured' => false,
+                'is_published' => true,
+                'url' => 'https://example.com/resources/fact-finder.pdf',
+                'file_format' => 'PDF',
+            ],
+            13 => [
+                'title' => 'Code of Conduct Summary',
+                'description' => 'High-level summary of conduct, privacy, and regulatory expectations.',
+                'category' => 'compliance',
+                'sort_order' => 20,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'https://example.com/resources/code-of-conduct.pdf',
+                'file_format' => 'PDF',
+            ],
+            14 => [
+                'title' => 'Field Apprenticeship Program Overview',
+                'description' => 'Explains FAP phases, mentor expectations, and completion requirements.',
+                'category' => 'onboarding',
+                'sort_order' => 20,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'content' => '<div class="packet">
                                 <h1>Field Apprenticeship Program Overview</h1>
                                 <p>The Field Apprenticeship Program (FAP) pairs you with a Certified Field Mentor who guides licensing progress, field activity, and milestone completion.</p>
                                 <h2>Program Phases</h2>
@@ -321,19 +306,18 @@ class ResourceDocumentSeeder extends Seeder
                                 <li><a href="https://example.com/book/mentor">Mentor Scheduling Page</a> &mdash; Book structured one-on-one mentor time.</li>
                                 </ul>
                                 </div>',
-            'url' => 'https://example.com/resources/fap-overview.pdf',
-            'file_format' => 'PDF',
-          ],
-          15 => 
-          [
-            'title' => 'Licensing Exam Prep Checklist',
-            'description' => 'Step-by-step checklist from enrollment through license issuance.',
-            'category' => 'guides',
-            'sort_order' => 20,
-            'type' => 'document',
-            'is_featured' => false,
-            'is_published' => true,
-            'content' => '<div class="packet">
+                'url' => 'https://example.com/resources/fap-overview.pdf',
+                'file_format' => 'PDF',
+            ],
+            15 => [
+                'title' => 'Licensing Exam Prep Checklist',
+                'description' => 'Step-by-step checklist from enrollment through license issuance.',
+                'category' => 'guides',
+                'sort_order' => 20,
+                'type' => 'document',
+                'is_featured' => false,
+                'is_published' => true,
+                'content' => '<div class="packet">
                                 <h1>Licensing Exam Prep Checklist</h1>
                                 <p>Use this checklist from enrollment through license issuance.</p>
                                 <ol>
@@ -341,7 +325,7 @@ class ResourceDocumentSeeder extends Seeder
                                 <li>Complete pre-licensing coursework on schedule.</li>
                                 <li>Schedule and pass the licensing exam.</li>
                                 <li>Submit appointment paperwork and background materials.</li>
-                                <li>Track approval status in EFGTrack.</li>
+                                <li>Track approval status in EFGTracks.</li>
                                 </ol>
                                 <h2>Helpful Sessions</h2>
                                 <ul>
@@ -349,103 +333,95 @@ class ResourceDocumentSeeder extends Seeder
                                 <li><a href="https://zoom.us/j/10000000007">Compliance Refresher Session</a> &mdash; Regulatory expectations after licensing.</li>
                                 </ul>
                                 </div>',
-            'url' => 'https://example.com/resources/licensing-checklist.pdf',
-            'file_format' => 'PDF',
-          ],
-          16 => 
-          [
-            'title' => 'Needs Analysis Presentation Outline',
-            'description' => 'Structured outline for conducting a needs analysis presentation.',
-            'category' => 'scripts',
-            'sort_order' => 20,
-            'type' => 'document',
-            'is_featured' => false,
-            'is_published' => true,
-            'url' => 'https://example.com/resources/needs-analysis-outline.pdf',
-            'file_format' => 'PDF',
-          ],
-          17 => 
-          [
-            'title' => 'The Professional Presentation System',
-            'description' => 'A Step-by-Step Guide to Presenting Financial Services, Insurance Solutions, and Business Opportunities with Confidence',
-            'category' => 'guides',
-            'sort_order' => 20,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'storage/resources/documents/the-professional-presentation-system-21.pdf',
-            'file_format' => 'PDF',
-          ],
-          18 => 
-          [
-            'title' => 'The Follow-Up System',
-            'description' => 'A Complete Guide to Following Up with Prospects Professionally, Consistently, and Effectively to Maximize Capital Expansion and Recruiting Pipelines',
-            'category' => 'guides',
-            'sort_order' => 30,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'storage/resources/documents/the-follow-up-system-22.pdf',
-            'file_format' => 'PDF',
-          ],
-          19 => 
-          [
-            'title' => 'Helping Prospects Become Clients',
-            'description' => 'A Professional Guide to Understanding Needs, Solving Problems, and Creating Value-Based Client Relationships.',
-            'category' => 'guides',
-            'sort_order' => 40,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'storage/resources/documents/helping-prospects-become-clients-23.pdf',
-            'file_format' => 'PDF',
-          ],
-          20 => 
-          [
-            'title' => 'Helping Clients Become  EFG Associates',
-            'description' => 'A Professional Guide to Identifying, Developing, and Transitioning Happy Clients into Successful Team Members',
-            'category' => 'guides',
-            'sort_order' => 50,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'storage/resources/documents/helping-clients-become-efg-associates-24.pdf',
-            'file_format' => 'PDF',
-          ],
-          21 => 
-          [
-            'title' => 'Mastering Objection  Handling',
-            'description' => 'A Complete Guide to Understanding, Preventing, and Responding to Objections Throughout the Prospect-to-Client-to-Associate Journey',
-            'category' => 'onboarding',
-            'sort_order' => 70,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'storage/resources/documents/mastering-objection-handling-25.pdf',
-            'file_format' => 'PDF',
-          ],
-          22 => 
-          [
-            'title' => 'GOAL SETTING FOR  SUCCESS',
-            'description' => 'A Complete Guide to Achieving Personal, Professional, Financial, and Leadership Success Through Strategic Goal Setting',
-            'category' => 'onboarding',
-            'sort_order' => 80,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-          ],
-          23 => 
-          [
-            'title' => 'Goal Setting For Success',
-            'description' => 'A Complete Guide to Achieving Personal, Professional, Financial, and Leadership Success Through Strategic Goal Setting',
-            'category' => 'guides',
-            'sort_order' => 80,
-            'type' => 'document',
-            'is_featured' => true,
-            'is_published' => true,
-            'url' => 'storage/resources/documents/goal-setting-for-success-19.pdf',
-            'file_format' => 'PDF',
-          ],
+                'url' => 'https://example.com/resources/licensing-checklist.pdf',
+                'file_format' => 'PDF',
+            ],
+            16 => [
+                'title' => 'Needs Analysis Presentation Outline',
+                'description' => 'Structured outline for conducting a needs analysis presentation.',
+                'category' => 'scripts',
+                'sort_order' => 20,
+                'type' => 'document',
+                'is_featured' => false,
+                'is_published' => true,
+                'url' => 'https://example.com/resources/needs-analysis-outline.pdf',
+                'file_format' => 'PDF',
+            ],
+            17 => [
+                'title' => 'The Professional Presentation System',
+                'description' => 'A Step-by-Step Guide to Presenting Financial Services, Insurance Solutions, and Business Opportunities with Confidence',
+                'category' => 'guides',
+                'sort_order' => 20,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'storage/resources/documents/the-professional-presentation-system-21.pdf',
+                'file_format' => 'PDF',
+            ],
+            18 => [
+                'title' => 'The Follow-Up System',
+                'description' => 'A Complete Guide to Following Up with Prospects Professionally, Consistently, and Effectively to Maximize Capital Expansion and Recruiting Pipelines',
+                'category' => 'guides',
+                'sort_order' => 30,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'storage/resources/documents/the-follow-up-system-22.pdf',
+                'file_format' => 'PDF',
+            ],
+            19 => [
+                'title' => 'Helping Prospects Become Clients',
+                'description' => 'A Professional Guide to Understanding Needs, Solving Problems, and Creating Value-Based Client Relationships.',
+                'category' => 'guides',
+                'sort_order' => 40,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'storage/resources/documents/helping-prospects-become-clients-23.pdf',
+                'file_format' => 'PDF',
+            ],
+            20 => [
+                'title' => 'Helping Clients Become  EFG Associates',
+                'description' => 'A Professional Guide to Identifying, Developing, and Transitioning Happy Clients into Successful Team Members',
+                'category' => 'guides',
+                'sort_order' => 50,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'storage/resources/documents/helping-clients-become-efg-associates-24.pdf',
+                'file_format' => 'PDF',
+            ],
+            21 => [
+                'title' => 'Mastering Objection  Handling',
+                'description' => 'A Complete Guide to Understanding, Preventing, and Responding to Objections Throughout the Prospect-to-Client-to-Associate Journey',
+                'category' => 'onboarding',
+                'sort_order' => 70,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'storage/resources/documents/mastering-objection-handling-25.pdf',
+                'file_format' => 'PDF',
+            ],
+            22 => [
+                'title' => 'GOAL SETTING FOR  SUCCESS',
+                'description' => 'A Complete Guide to Achieving Personal, Professional, Financial, and Leadership Success Through Strategic Goal Setting',
+                'category' => 'onboarding',
+                'sort_order' => 80,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+            ],
+            23 => [
+                'title' => 'Goal Setting For Success',
+                'description' => 'A Complete Guide to Achieving Personal, Professional, Financial, and Leadership Success Through Strategic Goal Setting',
+                'category' => 'guides',
+                'sort_order' => 80,
+                'type' => 'document',
+                'is_featured' => true,
+                'is_published' => true,
+                'url' => 'storage/resources/documents/goal-setting-for-success-19.pdf',
+                'file_format' => 'PDF',
+            ],
         ];
 
         foreach ($documents as $document) {

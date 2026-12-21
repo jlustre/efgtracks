@@ -10,8 +10,8 @@ use App\Services\CfmManagementService;
 use App\Services\DownlineHierarchyService;
 use App\Services\MemberProductionService;
 use App\Services\MemberProfileTabsService;
-use App\Services\MemberUplineService;
 use App\Services\Members\MemberInvitationService;
+use App\Services\MemberUplineService;
 use App\Services\NewMemberValidatedTaskService;
 use App\Services\ProfileCompletionService;
 use App\Services\ProfilePhotoService;
@@ -755,15 +755,15 @@ class ProfilePage extends Component
             ->first();
 
         $tokens = EmailTemplateTokens::merge([
-            'app_name' => config('app.name', 'EFGTrack'),
-            'sponsor_name' => $invitation->sponsor?->name ?? 'An EFGTrack member',
+            'app_name' => config('app.name', 'EFGTracks'),
+            'sponsor_name' => $invitation->sponsor?->name ?? 'An EFGTracks member',
             'registration_link' => $invitation->invitationUrl(),
             'registration_code' => $invitation->code,
             'expires_at' => $invitation->expires_at?->format('F j, Y') ?? 'the expiration date',
         ], EmailTemplateTokens::pathFromUrl($invitation->invitationUrl()));
 
         return [
-            'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'EFGTrack'),
+            'subject' => $template?->renderSubject($tokens) ?? 'You are invited to join '.config('app.name', 'EFGTracks'),
             'body' => $template?->renderBody($tokens) ?? $invitation->invitationUrl(),
         ];
     }

@@ -34,7 +34,7 @@ class ResourceVideosPageTest extends TestCase
             ->get(route('resources.videos'))
             ->assertOk()
             ->assertSee('Video library', false)
-            ->assertSee('Welcome to EFGTrack', false)
+            ->assertSee('Welcome to EFGTracks', false)
             ->assertSee('Prospecting Fundamentals', false)
             ->assertDontSee('Video library coming soon', false);
     }
@@ -44,12 +44,12 @@ class ResourceVideosPageTest extends TestCase
         $user = User::factory()->create();
         $user->assignRole('member');
 
-        $video = PortalResource::query()->where('type', 'video')->where('title', 'Welcome to EFGTrack')->firstOrFail();
+        $video = PortalResource::query()->where('type', 'video')->where('title', 'Welcome to EFGTracks')->firstOrFail();
 
         $this->actingAs($user)
             ->getJson(route('resources.videos.preview', $video))
             ->assertOk()
-            ->assertJsonPath('title', 'Welcome to EFGTrack')
+            ->assertJsonPath('title', 'Welcome to EFGTracks')
             ->assertJsonPath('provider', 'youtube')
             ->assertJsonStructure(['embed_url', 'thumbnail_url']);
     }

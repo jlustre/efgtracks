@@ -2,12 +2,11 @@
 
 namespace App\Services;
 
-use App\Mail\TemplatedMail;use App\Models\EmailTemplate;
+use App\Mail\TemplatedMail;
+use App\Models\EmailTemplate;
 use App\Models\MentorAssignment;
 use App\Models\User;
 use App\Services\CfmEffectiveness\CfmMilestoneReviewTriggerService;
-use App\Services\CfmAssignmentConfirmationTaskService;
-use App\Services\NewMemberValidatedTaskService;
 use App\Services\Notifications\NotificationOrchestrator;
 use App\Support\EmailTemplateTokens;
 use Illuminate\Support\Facades\DB;
@@ -259,13 +258,13 @@ class CfmAssignmentWorkflowService
         return EmailTemplateTokens::merge(array_merge(
             EmailTemplateTokens::forMember($member),
             [
-            'app_name' => config('app.name', 'EFGTrack'),
-            'cfm_name' => $cfm->name,
-            'cfm_email' => $cfm->email,
-            'sponsor_name' => $sponsor?->name ?? 'the sponsor',
-            'agency_owner_name' => $agencyOwner?->name ?? $this->memberUpline->agencyOwnerName($member),
-            'assigned_by_name' => $assignment->assignedBy?->name ?? 'Agency leadership',
-        ], $extra));
+                'app_name' => config('app.name', 'EFGTracks'),
+                'cfm_name' => $cfm->name,
+                'cfm_email' => $cfm->email,
+                'sponsor_name' => $sponsor?->name ?? 'the sponsor',
+                'agency_owner_name' => $agencyOwner?->name ?? $this->memberUpline->agencyOwnerName($member),
+                'assigned_by_name' => $assignment->assignedBy?->name ?? 'Agency leadership',
+            ], $extra));
     }
 
     private function sendTemplatedEmail(string $templateKey, string $recipientEmail, array $tokens): void

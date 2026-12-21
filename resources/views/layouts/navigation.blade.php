@@ -106,6 +106,28 @@
             ],
         ],
         [
+            'label' => 'Business Finance',
+            'active' => ['finance.*'],
+            'items' => [
+                ['label' => 'Overview', 'route' => 'finance.dashboard', 'permissions' => ['finance.dashboard.view'], 'active' => ['finance.dashboard'], 'full_reload' => true],
+                ['label' => 'All Expenses', 'route' => 'finance.expenses.index', 'permissions' => ['finance.expenses.view'], 'active' => ['finance.expenses.*'], 'full_reload' => true],
+                ['label' => 'Transactions & Reconciliation', 'route' => 'finance.transactions.index', 'permissions' => ['finance.transactions.import'], 'active' => ['finance.transactions.*'], 'full_reload' => true],
+                ['label' => 'Receipts & Documents', 'route' => 'finance.receipts.index', 'permissions' => ['finance.receipts.manage'], 'active' => ['finance.receipts.*'], 'full_reload' => true],
+                ['label' => 'Vendors', 'route' => 'finance.vendors.index', 'permissions' => ['finance.expenses.view'], 'active' => ['finance.vendors.*'], 'full_reload' => true],
+                ['label' => 'Payment Accounts', 'route' => 'finance.accounts.index', 'permissions' => ['finance.accounts.manage'], 'active' => ['finance.accounts.*'], 'full_reload' => true],
+                ['label' => 'Expense Categories', 'route' => 'finance.categories.index', 'permissions' => ['finance.settings.manage'], 'active' => ['finance.categories.*'], 'full_reload' => true],
+                ['label' => 'Mileage Tracker', 'route' => 'finance.mileage.index', 'permissions' => ['finance.expenses.create'], 'active' => ['finance.mileage.*'], 'full_reload' => true],
+                ['label' => 'Recurring Expenses', 'route' => 'finance.recurring.index', 'permissions' => ['finance.expenses.create'], 'active' => ['finance.recurring.*'], 'full_reload' => true],
+                ['label' => 'Bills & Payments', 'route' => 'finance.bills.index', 'permissions' => ['finance.expenses.create'], 'active' => ['finance.bills.*'], 'full_reload' => true],
+                ['label' => 'Reimbursements', 'route' => 'finance.reimbursements.index', 'permissions' => ['finance.expenses.view'], 'active' => ['finance.reimbursements.*'], 'full_reload' => true],
+                ['label' => 'Income & Profitability', 'route' => 'finance.income.index', 'permissions' => ['finance.income.manage'], 'active' => ['finance.income.*'], 'full_reload' => true],
+                ['label' => 'Tax Center', 'route' => 'finance.tax.index', 'permissions' => ['finance.tax.review'], 'active' => ['finance.tax.*'], 'full_reload' => true],
+                ['label' => 'Reports & Analytics', 'route' => 'finance.reports.index', 'permissions' => ['finance.reports.view'], 'active' => ['finance.reports.*'], 'full_reload' => true],
+                ['label' => 'Budgets', 'route' => 'finance.budgets.index', 'permissions' => ['finance.budgets.manage'], 'active' => ['finance.budgets.*'], 'full_reload' => true],
+                ['label' => 'Settings', 'route' => 'finance.settings', 'permissions' => ['finance.settings.manage'], 'active' => ['finance.settings'], 'full_reload' => true],
+            ],
+        ],
+        [
             'label' => 'My Progress',
             'active' => ['onboarding.*', 'apprenticeship.*', 'licensing.*', 'compliance.*', 'assessments.*', 'rank-advancement.*', 'cfm-training.*', 'goals.*', 'team.production'],
             'items' => [
@@ -169,14 +191,13 @@
         ],
         [
             'label' => 'My Team',
-            'active' => ['team.index', 'team.tree', 'team.hierarchy', 'team.org-chart', 'team.directs', 'team.downlines'],
+            'active' => ['team.index', 'team.tree', 'team.hierarchy', 'team.directs', 'team.downlines'],
             'items' => [
                 ['label' => 'Downline Dashboard', 'route' => 'team.index', 'permissions' => ['view own team'], 'active' => ['team.index']],
                 ['label' => 'My Directs', 'route' => 'team.directs', 'permissions' => ['view own team'], 'active' => ['team.directs']],
                 ['label' => 'All Downlines', 'route' => 'team.downlines', 'permissions' => ['view team table'], 'active' => ['team.downlines']],
                 ['label' => 'Genealogy Tree', 'route' => 'team.tree', 'permissions' => ['view team tree'], 'active' => ['team.tree']],
                 ['label' => 'Hierarchy Table', 'route' => 'team.hierarchy', 'permissions' => ['view team tree'], 'active' => ['team.hierarchy']],
-                ['label' => 'Org Chart', 'route' => 'team.org-chart', 'permissions' => ['view org chart'], 'active' => ['team.org-chart']],
             ],
         ],
         [
@@ -247,7 +268,22 @@
         ?? $visibleGroups->first(fn ($group) => collect($group['active'] ?? [])->contains(fn ($pattern) => request()->routeIs($pattern)))
         ?? $visibleGroups->first();
     $activeGroupKey = $activeGroup ? (string) str($activeGroup['label'])->slug() : null;
+    $activeGroupKeys = $visibleGroups->filter(fn ($group) => collect($group['active'] ?? [])->contains(fn ($pattern) => request()->routeIs($pattern))
+        || $group['items']->contains(fn ($item) => $isActive($item)))
+        ->map(fn ($group) => (string) str($group['label'])->slug())->values();
+    $activeItemKeys = $visibleGroups->flatMap(fn ($group) => $group['items']
+        ->filter(fn ($item) => $isActive($item))
+        ->map(fn ($item) => str($group['label'])->slug().'-'.str($item['label'])->slug()))->values();
 @endphp
+
+@push('shell-state')
+    <div id="efg-sidebar-state" hidden
+        data-active-group="{{ $activeGroupKey }}"
+        data-active-groups="{{ $activeGroupKeys->toJson() }}"
+        data-active-items="{{ $activeItemKeys->toJson() }}"
+        data-menu-signature="{{ hash('sha256', $visibleGroups->toJson()) }}"
+    ></div>
+@endpush
 
 <nav
     id="efg-sidebar-navigation"
@@ -294,7 +330,7 @@
 
                 <a
                     href="{{ route($item['route'], $item['params'] ?? []) }}"
-                    wire:navigate
+                    @if (($item['full_reload'] ?? false) !== true) wire:navigate @endif
                     class="{{ $childLinkClass($isActive($item)) }}"
                     data-sidebar-link
                     data-sidebar-group="{{ $groupKey }}"

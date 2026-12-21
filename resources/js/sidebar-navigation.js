@@ -5,6 +5,7 @@ const CHILD_INACTIVE = ['text-slate-300', 'hover:bg-white/10', 'hover:text-white
 
 let documentListenersBound = false;
 let selectedGroup = null;
+let menuSignature = null;
 
 function getNav() {
     return document.getElementById('efg-sidebar-navigation');
@@ -94,7 +95,14 @@ function bindDocumentListeners() {
         const firstLink = panel?.querySelector('[data-sidebar-link]');
 
         if (firstLink) {
-            if (window.Livewire?.navigate) {
+            const usesSpaNavigation = typeof firstLink.hasAttribute === 'function'
+                && firstLink.hasAttribute('wire:navigate');
+
+            if (usesSpaNavigation && window.Livewire?.navigate) {
+                window.Livewire.navigate(firstLink.href);
+            } else if (typeof firstLink.hasAttribute === 'function') {
+                window.location.assign(firstLink.href);
+            } else if (window.Livewire?.navigate) {
                 window.Livewire.navigate(firstLink.href);
             } else {
                 window.location.assign(firstLink.href);
@@ -130,10 +138,34 @@ export function initSidebarNavigation() {
         return;
     }
 
+    const state = document.getElementById('efg-sidebar-state');
+
+    if (state) {
+        if (menuSignature !== null && menuSignature !== state.dataset.menuSignature) {
+            window.location.reload();
+
+            return;
+        }
+
+        menuSignature = state.dataset.menuSignature;
+        const activeGroups = JSON.parse(state.dataset.activeGroups);
+        const activeItems = JSON.parse(state.dataset.activeItems);
+
+        nav.querySelectorAll('[data-sidebar-group-panel]').forEach((panel) => {
+            panel.dataset.groupActive = activeGroups.includes(panel.dataset.sidebarGroup) ? 'true' : 'false';
+        });
+        nav.querySelectorAll('[data-sidebar-link]').forEach((link) => {
+            applyLinkActiveState(link, activeItems.includes(link.dataset.sidebarItem));
+        });
+    }
+
     const selectedPanel = [...nav.querySelectorAll('[data-sidebar-group-panel]')]
         .find((panel) => panel.dataset.sidebarGroup === selectedGroup && panel.dataset.groupActive === 'true');
-    selectGroup(nav, selectedPanel?.dataset.sidebarGroup || nav.dataset.serverActiveGroup);
-    syncActiveLinkFromUrl(nav);
+    selectGroup(nav, selectedPanel?.dataset.sidebarGroup || state?.dataset.activeGroup || nav.dataset.serverActiveGroup);
+
+    if (! state) {
+        syncActiveLinkFromUrl(nav);
+    }
 }
 
 export function refreshSidebarNavigation() {

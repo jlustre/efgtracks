@@ -27,7 +27,6 @@ This hybrid adjacency plus closure-table strategy gives simple sponsor updates a
 
 - `/team`: Downline dashboard.
 - `/team/tree`: genealogy tree view.
-- `/team/org-chart`: executive org chart.
 - `/team/table`: CRM-style table view.
 - `/team/member/{user}`: member profile.
 - `/team/member/{user}/tree`: tree rooted at a member.

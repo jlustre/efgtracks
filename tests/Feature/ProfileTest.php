@@ -11,6 +11,7 @@ use App\Support\LocationOptions;
 use Database\Seeders\ChecklistSeeder;
 use Database\Seeders\ChecklistTypeSeeder;
 use Database\Seeders\CountrySeeder;
+use Database\Seeders\ProfileCompletionFieldSeeder;
 use Database\Seeders\RankSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\StateProvinceSeeder;
@@ -89,7 +90,7 @@ class ProfileTest extends TestCase
             CountrySeeder::class,
             StateProvinceSeeder::class,
             TimezoneSeeder::class,
-            \Database\Seeders\ProfileCompletionFieldSeeder::class,
+            ProfileCompletionFieldSeeder::class,
         ]);
 
         $user = User::factory()->create([
@@ -764,7 +765,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join EFGTracks',
                 'message' => "Please register here:\n".$invitation->invitationUrl(),
             ]);
 
@@ -796,7 +797,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join EFGTracks',
                 'message' => $htmlMessage,
             ]);
 
@@ -823,7 +824,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join EFGTracks',
                 'message' => "Please register here:\n".$invitation->invitationUrl(),
             ]);
 
@@ -843,7 +844,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->post(route('profile.invitations.send', $invitation), [
                 'recipient_email' => 'invitee@example.com',
-                'subject' => 'Join EFGTrack',
+                'subject' => 'Join EFGTracks',
                 'message' => 'Please register soon.',
             ]);
 

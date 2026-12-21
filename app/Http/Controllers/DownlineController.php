@@ -12,6 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class DownlineController extends Controller
 {
@@ -41,10 +42,18 @@ class DownlineController extends Controller
         $root = $user ?? $viewer;
         abort_unless($this->hierarchy->canViewMember($viewer, $root), 403);
 
-        $children = $this->hierarchy->directRecruitsQuery($root)
-            ->with(['profile', 'rank', 'sponsor', 'mentor'])
-            ->withCount(['sponsoredMembers as direct_recruits_count', 'prospects'])
-            ->orderBy('name')
+        $request->validate([
+            'rank_id' => ['nullable', 'integer'],
+            'country' => ['nullable', 'string'],
+            'role' => ['nullable', 'string'],
+            'status' => ['nullable', 'in:active,inactive'],
+        ]);
+
+        $children = $this->filteredMembers($request, $this->hierarchy->directRecruitsQuery($root))
+            ->when($request->filled('role'), fn (Builder $query) => $query->whereHas(
+                'roles',
+                fn (Builder $roles) => $roles->where('name', $request->string('role')->toString())->where('guard_name', 'web')
+            ))
             ->get()
             ->map(fn (User $member) => $this->memberCard($member, $viewer));
 
@@ -52,6 +61,8 @@ class DownlineController extends Controller
             'root' => $this->memberCard($root->loadMissing(['profile', 'rank', 'sponsor', 'mentor']), $viewer),
             'children' => $children,
             'filters' => $this->filterOptions($viewer),
+            'roles' => Role::query()->where('guard_name', 'web')->orderBy('name')->get(),
+            'branchSummary' => $this->stats($root),
         ]);
     }
 
@@ -116,7 +127,6 @@ class DownlineController extends Controller
         return view('team.downline.org-chart', [
             'root' => $this->orgChartProfilePayload($root, $viewer),
             'leaders' => $leaders,
-            'branchSummary' => $this->stats($root),
         ]);
     }
 
@@ -305,9 +315,9 @@ class DownlineController extends Controller
             ->when($request->filled('rank_id'), fn (Builder $query) => $query->where('users.rank_id', $request->integer('rank_id')))
             ->when($request->filled('country'), fn (Builder $query) => $query->whereHas(
                 'profile.countryRecord',
-                fn (Builder $query) => $query->where('name', $request->string('country'))
+                fn (Builder $query) => $query->where('name', $request->string('country')->toString())
             ))
-            ->when($request->filled('status'), fn (Builder $query) => $query->where('users.is_active', $request->string('status') === 'active'))
+            ->when($request->filled('status'), fn (Builder $query) => $query->where('users.is_active', $request->string('status')->toString() === 'active'))
             ->when($request->filled('joined_from'), fn (Builder $query) => $query->whereDate('users.joined_at', '>=', $request->date('joined_from')))
             ->when($request->filled('joined_to'), fn (Builder $query) => $query->whereDate('users.joined_at', '<=', $request->date('joined_to')))
             ->when($request->filled('mentor'), function (Builder $query) use ($request): void {

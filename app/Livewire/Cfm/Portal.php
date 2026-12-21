@@ -2,7 +2,10 @@
 
 namespace App\Livewire\Cfm;
 
+use App\Models\CfmCoachingSession;
 use App\Models\CfmMeeting;
+use App\Models\CfmProgressReport;
+use App\Models\CfmPromotion;
 use App\Models\CfmTask;
 use App\Models\Checklist;
 use App\Models\MentorAssignment;
@@ -23,6 +26,7 @@ use App\Services\CfmTraineeChecklistService;
 use App\Services\ChecklistService;
 use App\Services\Messaging\MessagingService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -289,7 +293,7 @@ class Portal extends Component
 
         session()->flash('profile_feedback', [
             'type' => 'success',
-            'message' => 'Message sent to '.$trainee->name.' via EFGTrack messaging.',
+            'message' => 'Message sent to '.$trainee->name.' via EFGTracks messaging.',
         ]);
     }
 
@@ -425,7 +429,7 @@ class Portal extends Component
     {
         $this->validate([
             'meetingTitle' => ['required', 'string', 'max:255'],
-            'meetingType' => ['required', 'in:'.implode(',', \App\Models\CfmMeeting::TYPES)],
+            'meetingType' => ['required', 'in:'.implode(',', CfmMeeting::TYPES)],
             'meetingStartsAt' => ['required', 'date'],
             'meetingEndsAt' => ['nullable', 'date', 'after:meetingStartsAt'],
         ]);
@@ -547,8 +551,8 @@ class Portal extends Component
         CfmNotificationService $notifications,
     ): void {
         $this->validate([
-            'reportType' => ['required', 'in:'.implode(',', \App\Models\CfmProgressReport::TYPES)],
-            'reportAudience' => ['required', 'in:'.implode(',', \App\Models\CfmProgressReport::AUDIENCES)],
+            'reportType' => ['required', 'in:'.implode(',', CfmProgressReport::TYPES)],
+            'reportAudience' => ['required', 'in:'.implode(',', CfmProgressReport::AUDIENCES)],
         ]);
 
         $cfm = $this->resolvedCfmUser();
@@ -649,7 +653,7 @@ class Portal extends Component
     public function updatePromotionStatus(CfmPromotionReadinessService $promotion): void
     {
         $this->validate([
-            'promotionStatus' => ['required', 'in:'.implode(',', \App\Models\CfmPromotion::STATUSES)],
+            'promotionStatus' => ['required', 'in:'.implode(',', CfmPromotion::STATUSES)],
         ]);
 
         $cfm = $this->resolvedCfmUser();
@@ -671,7 +675,7 @@ class Portal extends Component
     public function generateCoachingBrief(CfmCoachingAssistantService $assistant): void
     {
         $this->validate([
-            'aiFocusArea' => ['required', 'in:'.implode(',', \App\Models\CfmCoachingSession::FOCUS_AREAS)],
+            'aiFocusArea' => ['required', 'in:'.implode(',', CfmCoachingSession::FOCUS_AREAS)],
         ]);
 
         $cfm = $this->resolvedCfmUser();
@@ -891,8 +895,8 @@ class Portal extends Component
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, array<string, mixed>>  $trainees
-     * @return \Illuminate\Support\Collection<int, array<string, mixed>>
+     * @param  Collection<int, array<string, mixed>>  $trainees
+     * @return Collection<int, array<string, mixed>>
      */
     private function filteredTrainees($trainees)
     {

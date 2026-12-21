@@ -30,7 +30,7 @@ class CfmEffectivenessSeeder extends Seeder
             ['key' => 'responded_when_needed', 'question' => 'Responded when I needed help', 'sort_order' => 20],
             ['key' => 'followed_up_consistently', 'question' => 'Followed up consistently', 'sort_order' => 30],
             ['key' => 'useful_coaching', 'question' => 'Provided useful coaching', 'sort_order' => 40],
-            ['key' => 'understood_efgtrack', 'question' => 'Helped me understand EFGTrack', 'sort_order' => 50],
+            ['key' => 'understood_efgtrack', 'question' => 'Helped me understand EFGTracks', 'sort_order' => 50],
             ['key' => 'helped_fap', 'question' => 'Helped me complete FAP', 'sort_order' => 60],
             ['key' => 'encouraged_progress', 'question' => 'Encouraged my progress', 'sort_order' => 70],
             ['key' => 'held_accountable', 'question' => 'Held me accountable professionally', 'sort_order' => 80],

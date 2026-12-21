@@ -2,11 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\PortalResource;
 use App\Models\Prospect;
+use App\Models\TaskUser;
 use App\Models\TrainingModule;
 use App\Models\User;
-use App\Models\TaskUser;
 use App\Support\TaskUserAttributes;
 use Database\Seeders\ProspectFunnelSeeder;
 use Database\Seeders\ProspectLookupSeeder;
@@ -78,7 +77,7 @@ class GlobalSearchTest extends TestCase
         $this->actingAs($user)
             ->get(route('search.index', ['q' => 'Searchable']))
             ->assertOk()
-            ->assertSee('Search EFGTrack', false)
+            ->assertSee('Search EFGTracks', false)
             ->assertSee('Searchable Prospect', false)
             ->assertSee('Searchable follow-up task', false);
     }
@@ -117,6 +116,6 @@ class GlobalSearchTest extends TestCase
         $this->actingAs($user)
             ->get(route('search.index', ['q' => 'Welcome', 'type' => 'videos']))
             ->assertOk()
-            ->assertSee('Welcome to EFGTrack', false);
+            ->assertSee('Welcome to EFGTracks', false);
     }
 }

@@ -17,6 +17,7 @@ use App\Http\Controllers\CfmTraineeChecklistController;
 use App\Http\Controllers\ChecklistTypeStartController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DownlineController;
+use App\Http\Controllers\Finance\ReceiptDownloadController;
 use App\Http\Controllers\FnaManagementController;
 use App\Http\Controllers\GlobalSearchController;
 use App\Http\Controllers\GoalReportController;
@@ -42,11 +43,14 @@ use App\Http\Controllers\TrainingPathController;
 use App\Http\Controllers\TrainingPlanController;
 use App\Http\Controllers\TrainingReportController;
 use App\Http\Controllers\TrainingSessionController;
+use App\Livewire\Activities\DailyActivitiesPage;
 use App\Livewire\Admin\Backups\BackupDashboard;
 use App\Livewire\Admin\Backups\BackupHistory;
 use App\Livewire\Admin\Backups\CreateBackup;
 use App\Livewire\Admin\Backups\RestoreBackup;
 use App\Livewire\Admin\Backups\RestoreHistory;
+use App\Livewire\Admin\Crm\PipelineManager;
+use App\Livewire\Booking\BookingsHub;
 use App\Livewire\Cfm\Portal;
 use App\Livewire\Communication\AnnouncementArchive;
 use App\Livewire\Communication\AnnouncementBookmarks;
@@ -60,22 +64,36 @@ use App\Livewire\Communication\EventAnnouncementComposer;
 use App\Livewire\Communication\LeadershipDesk;
 use App\Livewire\Communication\RecognitionCenter;
 use App\Livewire\Communication\RecognitionComposer;
-use App\Livewire\Fna\Client\FnaClientPortalGate;
-use App\Livewire\Fna\Client\FnaClientPortalReturn;
-use App\Livewire\Fna\Client\FnaClientPortalWizard;
-use App\Livewire\Activities\DailyActivitiesPage;
-use App\Livewire\Admin\Crm\PipelineManager;
-use App\Livewire\Booking\BookingsHub;
 use App\Livewire\ComplianceLifecycleHub;
-use App\Livewire\Trackers\TrackerChecklistPage;
 use App\Livewire\Crm\ConsultantTracker;
 use App\Livewire\Crm\FunnelBoard;
 use App\Livewire\Crm\FunnelDashboard;
 use App\Livewire\Crm\PipelineComparison;
+use App\Livewire\Finance\Accounts as FinanceAccounts;
+use App\Livewire\Finance\Bills as FinanceBills;
+use App\Livewire\Finance\Budgets as FinanceBudgets;
+use App\Livewire\Finance\Categories as FinanceCategories;
+use App\Livewire\Finance\Dashboard as FinanceDashboard;
+use App\Livewire\Finance\Expenses as FinanceExpenses;
+use App\Livewire\Finance\Income as FinanceIncome;
+use App\Livewire\Finance\Mileage as FinanceMileage;
+use App\Livewire\Finance\Receipts as FinanceReceipts;
+use App\Livewire\Finance\RecurringExpenses as FinanceRecurringExpenses;
+use App\Livewire\Finance\Reimbursements as FinanceReimbursements;
+use App\Livewire\Finance\Reports as FinanceReports;
+use App\Livewire\Finance\Setup as FinanceSetup;
+use App\Livewire\Finance\TaxCenter as FinanceTaxCenter;
+use App\Livewire\Finance\Transactions as FinanceTransactions;
+use App\Livewire\Finance\Vendors as FinanceVendors;
+use App\Livewire\Fna\Client\FnaClientPortalGate;
+use App\Livewire\Fna\Client\FnaClientPortalReturn;
+use App\Livewire\Fna\Client\FnaClientPortalWizard;
+use App\Livewire\Goals\GoalsHub;
 use App\Livewire\Members\MyInvitesPage;
 use App\Livewire\Messaging\MessageCenter;
 use App\Livewire\Notifications\NotificationCenter;
 use App\Livewire\Notifications\NotificationPreferences;
+use App\Livewire\Trackers\TrackerChecklistPage;
 use App\Models\CfmEffectiveness\CfmReview;
 use App\Models\GoalBlueprint;
 use App\Models\SupportTicket;
@@ -196,7 +214,7 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::get('/training/reports', [TrainingReportController::class, 'index'])->name('training.reports.index');
     Route::get('/training/reports/download', [TrainingReportController::class, 'download'])->name('training.reports.download');
     Route::post('/training/reports/email', [TrainingReportController::class, 'email'])->name('training.reports.email');
-    Route::get('/goals', \App\Livewire\Goals\GoalsHub::class)->middleware('permission:manage goals')->name('goals.index');
+    Route::get('/goals', GoalsHub::class)->middleware('permission:manage goals')->name('goals.index');
     Route::get('/goals/plan', fn () => redirect()->route('goals.index', ['tab' => 'plan']))->middleware('permission:manage goals')->name('goals.plan');
     Route::get('/goals/create', fn () => redirect()->route('goals.index', array_filter(['tab' => 'create', 'template' => request('template')])))->middleware('permission:manage goals')->name('goals.create');
     Route::get('/goals/blueprint/{blueprint}', fn (GoalBlueprint $blueprint) => view('goals.blueprint.show', compact('blueprint')))->middleware('permission:manage goals')->name('goals.blueprint.show');
@@ -217,7 +235,6 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::get('/team', [DownlineController::class, 'index'])->middleware('permission:view own team')->name('team.index');
     Route::get('/team/tree', [DownlineController::class, 'tree'])->middleware('permission:view team tree')->name('team.tree');
     Route::get('/team/tree/search', [DownlineController::class, 'treeSearch'])->middleware('permission:view team tree')->name('team.tree.search');
-    Route::get('/team/org-chart', [DownlineController::class, 'orgChart'])->middleware('permission:view org chart')->name('team.org-chart');
     Route::get('/team/downlines', [DownlineController::class, 'table'])->middleware('permission:view team table')->name('team.downlines');
     Route::permanentRedirect('/team/table', '/team/downlines');
     Route::get('/team/hierarchy', [DownlineController::class, 'hierarchyTable'])->middleware('permission:view team tree')->name('team.hierarchy');
@@ -490,6 +507,65 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
                         ->name('newsletters');
                 });
         });
+    Route::prefix('business-finance')->name('finance.')->middleware('finance.profile')->group(function (): void {
+        Route::get('/setup', FinanceSetup::class)
+            ->middleware('permission:finance.settings.manage')
+            ->name('setup');
+        Route::get('/settings', FinanceSetup::class)
+            ->middleware('permission:finance.settings.manage')
+            ->name('settings');
+        Route::get('/', FinanceDashboard::class)
+            ->middleware('permission:finance.dashboard.view')
+            ->name('dashboard');
+        Route::get('/expenses', FinanceExpenses::class)
+            ->middleware('permission:finance.expenses.view')
+            ->name('expenses.index');
+        Route::get('/receipts', FinanceReceipts::class)
+            ->middleware('permission:finance.receipts.manage')
+            ->name('receipts.index');
+        Route::get('/receipts/inbox/{receipt}/download', [ReceiptDownloadController::class, 'inbox'])
+            ->middleware('permission:finance.receipts.manage')
+            ->name('receipts.inbox.download');
+        Route::get('/receipts/attachments/{attachment}/download', [ReceiptDownloadController::class, 'attachment'])
+            ->middleware('permission:finance.receipts.manage')
+            ->name('receipts.attachment.download');
+        Route::get('/vendors', FinanceVendors::class)
+            ->middleware('permission:finance.expenses.view')
+            ->name('vendors.index');
+        Route::get('/payment-accounts', FinanceAccounts::class)
+            ->middleware('permission:finance.accounts.manage')
+            ->name('accounts.index');
+        Route::get('/expense-categories', FinanceCategories::class)
+            ->middleware('permission:finance.settings.manage')
+            ->name('categories.index');
+        Route::get('/budgets', FinanceBudgets::class)
+            ->middleware('permission:finance.budgets.manage')
+            ->name('budgets.index');
+        Route::get('/mileage', FinanceMileage::class)
+            ->middleware('permission:finance.expenses.create')
+            ->name('mileage.index');
+        Route::get('/recurring-expenses', FinanceRecurringExpenses::class)
+            ->middleware('permission:finance.expenses.create')
+            ->name('recurring.index');
+        Route::get('/bills', FinanceBills::class)
+            ->middleware('permission:finance.expenses.create')
+            ->name('bills.index');
+        Route::get('/reimbursements', FinanceReimbursements::class)
+            ->middleware('permission:finance.expenses.view')
+            ->name('reimbursements.index');
+        Route::get('/income', FinanceIncome::class)
+            ->middleware('permission:finance.income.manage')
+            ->name('income.index');
+        Route::get('/tax-center', FinanceTaxCenter::class)
+            ->middleware('permission:finance.tax.review')
+            ->name('tax.index');
+        Route::get('/reports', FinanceReports::class)
+            ->middleware('permission:finance.reports.view')
+            ->name('reports.index');
+        Route::get('/transactions', FinanceTransactions::class)
+            ->middleware('permission:finance.transactions.import')
+            ->name('transactions.index');
+    });
 });
 
 require __DIR__.'/auth.php';

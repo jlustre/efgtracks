@@ -19,26 +19,6 @@
             </div>
         </div>
 
-        <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
-            <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
-                @foreach ([
-                    ['label' => 'Total Members', 'value' => $branchSummary['total_team'], 'theme' => 'navy', 'subtitle' => 'Across this branch'],
-                    ['label' => 'Direct Recruits', 'value' => $branchSummary['direct_recruits'], 'theme' => 'cyan', 'subtitle' => 'First-level recruits'],
-                    ['label' => 'Active Members', 'value' => $branchSummary['active_associates'], 'theme' => 'emerald', 'subtitle' => 'Currently active'],
-                    ['label' => 'Licensed', 'value' => $branchSummary['licensed_associates'], 'theme' => 'gold', 'subtitle' => 'Licensed associates'],
-                    ['label' => 'New This Month', 'value' => $branchSummary['new_this_month'], 'theme' => 'violet', 'subtitle' => 'Recent additions'],
-                    ['label' => 'Training Avg', 'value' => $branchSummary['training_average'].'%', 'theme' => 'slate', 'subtitle' => 'Team training completion'],
-                ] as $card)
-                    <x-tracker-stat-card
-                        :label="$card['label']"
-                        :value="$card['value']"
-                        :subtitle="$card['subtitle']"
-                        :theme="$card['theme']"
-                    />
-                @endforeach
-            </div>
-        </div>
-
         <div
             class="overflow-x-auto rounded-lg border border-slate-400 bg-white p-6 shadow-sm"
             x-data="orgChartBoard(@js($leaders), @js($leaderExpandedDefaults), @js($root))"

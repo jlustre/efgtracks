@@ -6,12 +6,13 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
-        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+        app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         $permissions = [
             'view dashboard',
@@ -122,10 +123,10 @@ class RolePermissionSeeder extends Seeder
             'view communication analytics',
             'archive conversations',
             'restore conversations',
-                'view notifications',
-                'manage own notification preferences',
-                'view announcements',
-                'send announcement',
+            'view notifications',
+            'manage own notification preferences',
+            'view announcements',
+            'send announcement',
             'send broadcast',
             'manage notification templates',
             'manage notification settings',
@@ -149,6 +150,24 @@ class RolePermissionSeeder extends Seeder
             'restore backups',
             'manage backup schedules',
             'manage backups',
+            'finance.dashboard.view',
+            'finance.expenses.view',
+            'finance.expenses.create',
+            'finance.expenses.update',
+            'finance.expenses.void',
+            'finance.receipts.manage',
+            'finance.accounts.manage',
+            'finance.transactions.import',
+            'finance.transactions.reconcile',
+            'finance.budgets.manage',
+            'finance.reimbursements.approve',
+            'finance.income.manage',
+            'finance.reports.view',
+            'finance.reports.export',
+            'finance.tax.review',
+            'finance.periods.lock',
+            'finance.settings.manage',
+            'finance.audit.view',
         ];
 
         foreach ($permissions as $permission) {
@@ -260,9 +279,9 @@ class RolePermissionSeeder extends Seeder
                 'edit announcements',
                 'publish announcements',
                 'manage recognition posts',
-            'manage campaigns',
-            'manage newsletters',
-            'view communication analytics',
+                'manage campaigns',
+                'manage newsletters',
+                'view communication analytics',
                 'manage prospects',
                 'view shared prospects',
                 'share prospects',
@@ -534,6 +553,28 @@ class RolePermissionSeeder extends Seeder
             ])));
 
             Role::findOrCreate($roleName)->syncPermissions($rolePermissions);
+        }
+
+        $memberFinancePermissions = [
+            'finance.dashboard.view',
+            'finance.expenses.view',
+            'finance.expenses.create',
+            'finance.expenses.update',
+            'finance.expenses.void',
+            'finance.receipts.manage',
+            'finance.accounts.manage',
+            'finance.budgets.manage',
+            'finance.reports.view',
+            'finance.reports.export',
+            'finance.settings.manage',
+            'finance.income.manage',
+            'finance.tax.review',
+            'finance.transactions.import',
+            'finance.transactions.reconcile',
+        ];
+
+        foreach (['member', 'associate', 'new-recruit'] as $roleName) {
+            Role::findOrCreate($roleName)->givePermissionTo($memberFinancePermissions);
         }
     }
 }

@@ -16,6 +16,7 @@ use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\StateProvinceSeeder;
 use Database\Seeders\TimezoneSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
@@ -68,12 +69,13 @@ class RegistrationTest extends TestCase
 
         $response
             ->assertStatus(200)
+            ->assertSee('EFG<span class="font-black">Tracks</span>.com', false)
             ->assertSee($invitation->code)
             ->assertSee($invitation->sponsor->name)
             ->assertSee('Important Before Registering')
-            ->assertSee('You must already be registered with Experior Financial Group before completing EFGTrack registration.')
+            ->assertSee('You must already be registered with Experior Financial Group before completing EFGTracks registration.')
             ->assertSee('If you have not finished your Experior enrollment, ask your sponsor how to proceed.')
-            ->assertSee('Your Experior sponsor must be the same person as your EFGTrack sponsor')
+            ->assertSee('Your Experior sponsor must be the same person as your EFGTracks sponsor')
             ->assertSee('If this is not the person who invited you, stop here and ask the correct sponsor to send their invitation link.')
             ->assertDontSee('Verified Sponsor')
             ->assertSee('State / Province')
@@ -149,7 +151,7 @@ class RegistrationTest extends TestCase
         $this->assertSame('Canada', $newUser->profile->country);
         $this->assertNotNull($newUser->profile->country_id);
         $this->assertNotNull($newUser->profile->state_province_id);
-        $this->assertSame('Canada|British Columbia', \App\Support\LocationOptions::jurisdictionKey(
+        $this->assertSame('Canada|British Columbia', LocationOptions::jurisdictionKey(
             $newUser->profile->country,
             $newUser->profile->province,
         ));
@@ -173,7 +175,7 @@ class RegistrationTest extends TestCase
             ->assertSessionHasErrors('email')
             ->assertRedirect(route('verification.resend', ['email' => 'test@example.com'], false));
 
-        $verificationUrl = \Illuminate\Support\Facades\URL::temporarySignedRoute(
+        $verificationUrl = URL::temporarySignedRoute(
             'verification.verify',
             now()->addHour(),
             ['id' => $newUser->id, 'hash' => sha1($newUser->email)]

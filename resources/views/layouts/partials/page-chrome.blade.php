@@ -1,6 +1,6 @@
 <div
     id="efg-page-loading"
-    class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-[#F5F7FA]/90 backdrop-blur-sm"
+    class="fixed inset-0 z-[100] flex hidden flex-col items-center justify-center gap-4 bg-[#F5F7FA]/90 backdrop-blur-sm"
     role="status"
     aria-live="polite"
     aria-label="Loading page"
@@ -9,7 +9,7 @@
     <p class="text-sm font-semibold text-[#0B1F3A]">Loading…</p>
 </div>
 
-<script>
+<script data-navigate-once>
     (function () {
         function showPageLoader() {
             var el = document.getElementById('efg-page-loading');
@@ -27,6 +27,16 @@
             var link = event.target.closest('a[href]');
 
             if (! link || link.target === '_blank' || link.hasAttribute('download')) {
+                return;
+            }
+
+            if (window.efgIsMenuDestinationLink && window.efgIsMenuDestinationLink(link)) {
+                return;
+            }
+
+            if (Array.prototype.some.call(link.attributes, function (attribute) {
+                return attribute.name === 'wire:navigate' || attribute.name.indexOf('wire:navigate.') === 0;
+            })) {
                 return;
             }
 
@@ -98,6 +108,7 @@
 
 <button
     id="efg-go-to-top"
+    x-persist="efg-go-to-top"
     type="button"
     class="efg-go-to-top"
     aria-label="Back to top"

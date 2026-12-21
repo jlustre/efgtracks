@@ -5,9 +5,8 @@ namespace App\Http\Controllers\Auth;
 use App\Events\NewMemberRegistered;
 use App\Http\Controllers\Controller;
 use App\Models\Country;
-use App\Models\RegistrationInvitation;
-use App\Models\Profile;
 use App\Models\Rank;
+use App\Models\RegistrationInvitation;
 use App\Models\User;
 use App\Services\Prospects\ProspectConversionService;
 use App\Support\LocationOptions;
@@ -34,7 +33,7 @@ class RegisteredUserController extends Controller
      */
     public function create(?string $code = null): View
     {
-        abort_if($code === null, 403, 'Registration requires an invitation link from a current EFGTrack member.');
+        abort_if($code === null, 403, 'Registration requires an invitation link from a current EFGTracks member.');
 
         $invitation = RegistrationInvitation::query()
             ->with('sponsor')
@@ -120,7 +119,7 @@ class RegisteredUserController extends Controller
 
             if (User::where('email', $email)->exists()) {
                 throw ValidationException::withMessages([
-                    'email' => 'This email is already registered as an EFGTrack member.',
+                    'email' => 'This email is already registered as an EFGTracks member.',
                 ]);
             }
 

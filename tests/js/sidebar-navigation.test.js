@@ -6,7 +6,7 @@ test('selecting a group shows only its links and opens its first page', () => {
     const listeners = {};
     const navigated = [];
     const makeLink = (group, path) => ({
-        dataset: { sidebarGroup: group, activeStrict: 'true' },
+        dataset: { sidebarGroup: group, sidebarItem: `${group}-link`, activeStrict: 'true' },
         href: `http://localhost${path}`,
         classList: { add() {}, remove() {} },
         toggleAttribute() {},
@@ -28,8 +28,9 @@ test('selecting a group shows only its links and opens its first page', () => {
         querySelectorAll: (selector) => selector === '[data-sidebar-group-panel]' ? panels : [workspaceLink, progressLink],
     };
 
+    let state = null;
     globalThis.document = {
-        getElementById: () => nav,
+        getElementById: (id) => id === 'efg-sidebar-navigation' ? nav : state,
         addEventListener: (event, listener) => { listeners[event] = listener; },
     };
     globalThis.window = {
@@ -61,4 +62,17 @@ test('selecting a group shows only its links and opens its first page', () => {
 
     assert.equal(select.value, 'workspace');
     assert.deepEqual(panels.map((panel) => panel.hidden), [false, true]);
+
+    state = {
+        dataset: {
+            menuSignature: 'same-menu',
+            activeGroups: '["progress"]',
+            activeItems: '["progress-link"]',
+            activeGroup: 'progress',
+        },
+    };
+    refreshSidebarNavigation();
+
+    assert.equal(select.value, 'progress');
+    assert.deepEqual(panels.map((panel) => panel.hidden), [true, false]);
 });

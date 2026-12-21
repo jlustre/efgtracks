@@ -6,9 +6,9 @@ use App\Events\NewMemberRegistered;
 use App\Mail\TemplatedMail;
 use App\Models\EmailTemplate;
 use App\Models\User;
+use App\Services\Notifications\NotificationOrchestrator;
 use App\Support\EmailTemplateTokens;
 use App\Support\EmailVerificationUrl;
-use App\Services\Notifications\NotificationOrchestrator;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
@@ -151,12 +151,12 @@ class NewMemberRegistrationService
         return EmailTemplateTokens::merge(array_merge(
             EmailTemplateTokens::forMember($member),
             [
-            'app_name' => config('app.name', 'EFGTrack'),
-            'sponsor_name' => $sponsor?->name ?? 'your sponsor',
-            'agency_owner_name' => $agencyOwner?->name ?? $this->memberUpline->agencyOwnerName($member),
-            'dashboard_url' => route('dashboard'),
-            'profile_url' => route('profile.edit'),
-            'trigger' => NewMemberRegistered::TRIGGER,
-        ]), route('dashboard', [], false));
+                'app_name' => config('app.name', 'EFGTracks'),
+                'sponsor_name' => $sponsor?->name ?? 'your sponsor',
+                'agency_owner_name' => $agencyOwner?->name ?? $this->memberUpline->agencyOwnerName($member),
+                'dashboard_url' => route('dashboard'),
+                'profile_url' => route('profile.edit'),
+                'trigger' => NewMemberRegistered::TRIGGER,
+            ]), route('dashboard', [], false));
     }
 }

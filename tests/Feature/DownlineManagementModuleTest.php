@@ -2,9 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\Country;
+use App\Models\Profile;
+use App\Models\Rank;
 use App\Models\User;
 use App\Services\DownlineHierarchyService;
 use App\Support\MemberDisplayName;
+use Database\Seeders\CountrySeeder;
 use Database\Seeders\DownlineManagementSeeder;
 use Database\Seeders\RankSeeder;
 use Database\Seeders\RolePermissionSeeder;
@@ -16,6 +20,143 @@ use Tests\TestCase;
 class DownlineManagementModuleTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_main_org_chart_route_and_links_are_removed_but_branch_charts_remain(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $owner = User::factory()->create();
+        $owner->assignRole('member');
+        $direct = User::factory()->create(['sponsor_id' => $owner->id]);
+        app(DownlineHierarchyService::class)->rebuild();
+
+        $this->actingAs($owner)->get('/team/org-chart')->assertNotFound();
+
+        foreach (['team.index', 'team.tree', 'team.downlines'] as $route) {
+            $this->actingAs($owner)
+                ->get(route($route))
+                ->assertOk()
+                ->assertDontSee('href="'.url('/team/org-chart').'"', false)
+                ->assertDontSee('data-sidebar-item="my-team-org-chart"', false);
+        }
+
+        $this->actingAs($owner)
+            ->get(route('team.member.org-chart', $direct))
+            ->assertOk()
+            ->assertSee('Executive Team Structure');
+    }
+
+    public function test_tree_filters_direct_recruits_by_role_status_rank_and_country(): void
+    {
+        $this->seed([RolePermissionSeeder::class, RankSeeder::class, CountrySeeder::class]);
+
+        $owner = User::factory()->create(['name' => 'Root Owner']);
+        $owner->assignRole('member');
+        $rank = Rank::where('code', 'SM')->firstOrFail();
+        $canada = Country::where('name', 'Canada')->firstOrFail();
+        $active = User::factory()->create(['name' => 'Active Leader', 'sponsor_id' => $owner->id, 'rank_id' => $rank->id]);
+        $active->assignRole(['member', 'team-leader']);
+        Profile::query()->create(['user_id' => $active->id, 'country_id' => $canada->id]);
+        $inactive = User::factory()->create(['name' => 'Inactive Leader', 'sponsor_id' => $owner->id, 'is_active' => false]);
+        $inactive->assignRole('team-leader');
+        $member = User::factory()->create(['name' => 'Active Member', 'sponsor_id' => $owner->id]);
+        $member->assignRole('member');
+        $grandchild = User::factory()->create(['name' => 'Branch Member', 'sponsor_id' => $active->id]);
+        $grandchild->assignRole('member');
+        app(DownlineHierarchyService::class)->rebuild();
+
+        $this->actingAs($owner)
+            ->get(route('team.tree', ['status' => 'active']))
+            ->assertOk()
+            ->assertViewHas('children', fn ($children) => $children->pluck('id')->all() === [$active->id, $member->id]);
+
+        $this->actingAs($owner)
+            ->get(route('team.tree', ['rank_id' => $rank->id]))
+            ->assertOk()
+            ->assertViewHas('children', fn ($children) => $children->pluck('id')->all() === [$active->id]);
+
+        $this->actingAs($owner)
+            ->get(route('team.tree', ['country' => 'Canada']))
+            ->assertOk()
+            ->assertViewHas('children', fn ($children) => $children->pluck('id')->all() === [$active->id]);
+
+        $this->actingAs($owner)
+            ->get(route('team.tree', ['role' => 'team-leader']))
+            ->assertOk()
+            ->assertViewHas('children', fn ($children) => $children->pluck('id')->all() === [$active->id, $inactive->id]);
+
+        $this->actingAs($owner)
+            ->get(route('team.tree', ['role' => 'team-leader', 'status' => 'active', 'rank_id' => $rank->id, 'country' => 'Canada']))
+            ->assertOk()
+            ->assertSee('value="team-leader" selected', false)
+            ->assertSee('value="active" selected', false)
+            ->assertViewHas('children', fn ($children) => $children->pluck('id')->all() === [$active->id])
+            ->assertViewHas('root', fn (array $root) => $root['id'] === $owner->id)
+            ->assertViewHas('branchSummary', fn (array $summary) => $summary['total_team'] === 4);
+
+        $this->actingAs($owner)
+            ->get(route('team.tree', ['role' => 'team-leader', 'status' => 'inactive']))
+            ->assertOk()
+            ->assertViewHas('children', fn ($children) => $children->pluck('id')->all() === [$inactive->id]);
+
+        $this->actingAs($owner)
+            ->get(route('team.member.tree', ['user' => $active->id, 'role' => 'member', 'status' => 'active']))
+            ->assertOk()
+            ->assertViewHas('children', fn ($children) => $children->pluck('id')->all() === [$grandchild->id]);
+
+        $this->actingAs($owner)
+            ->get(route('team.tree', ['role' => 'trainer']))
+            ->assertOk()
+            ->assertSee('No direct recruits match the selected filters.')
+            ->assertViewHas('children', fn ($children) => $children->isEmpty());
+    }
+
+    public function test_branch_summary_cards_are_shown_on_the_tree_for_the_current_root(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $owner = User::factory()->create();
+        $owner->assignRole('member');
+        $direct = User::factory()->create(['sponsor_id' => $owner->id]);
+        $indirect = User::factory()->create([
+            'sponsor_id' => $direct->id,
+            'is_active' => false,
+            'joined_at' => now()->subMonthNoOverflow(),
+        ]);
+        User::factory()->create();
+        Profile::query()->create(['user_id' => $direct->id, 'license_number' => 'TEST-123']);
+        app(DownlineHierarchyService::class)->rebuild();
+
+        $this->actingAs($owner)
+            ->get(route('team.tree'))
+            ->assertOk()
+            ->assertSeeInOrder(['Total Members', 'Direct Recruits', 'Active Members', 'Licensed', 'New This Month', 'Training Avg'])
+            ->assertViewHas('branchSummary', fn (array $summary) => $summary['total_team'] === 2
+                && $summary['direct_recruits'] === 1
+                && $summary['active_associates'] === 1
+                && $summary['licensed_associates'] === 1
+                && $summary['new_this_month'] === 1
+                && $summary['training_average'] == 0);
+
+        $this->actingAs($owner)
+            ->get(route('team.member.tree', $direct))
+            ->assertOk()
+            ->assertViewHas('branchSummary', fn (array $summary) => $summary['total_team'] === 1
+                && $summary['direct_recruits'] === 1
+                && $summary['active_associates'] === 0
+                && $summary['licensed_associates'] === 0
+                && $summary['new_this_month'] === 0);
+
+        $this->actingAs($owner)
+            ->get(route('team.member.tree', $indirect))
+            ->assertOk()
+            ->assertViewHas('branchSummary', fn (array $summary) => $summary['total_team'] === 0
+                && $summary['training_average'] === 0);
+
+        $this->actingAs($owner)
+            ->get(route('team.member.org-chart', $direct))
+            ->assertOk()
+            ->assertDontSee('Across this branch');
+    }
 
     public function test_downline_dashboard_member_search_filters_visible_team_members(): void
     {
@@ -132,7 +273,7 @@ class DownlineManagementModuleTest extends TestCase
         }
 
         $this->actingAs($owner)
-            ->get(route('team.org-chart'))
+            ->get(route('team.member.org-chart', $owner))
             ->assertOk()
             ->assertSee('Executive Team Structure')
             ->assertSee('Expand All', false)

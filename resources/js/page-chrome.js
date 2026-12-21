@@ -33,6 +33,11 @@ function shouldHandleLink(anchor) {
         return false;
     }
 
+    if (window.efgIsMenuDestinationLink?.(anchor)
+        || [...anchor.attributes].some((attribute) => attribute.name === 'wire:navigate' || attribute.name.startsWith('wire:navigate.'))) {
+        return false;
+    }
+
     const href = anchor.getAttribute('href');
 
     if (! href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) {

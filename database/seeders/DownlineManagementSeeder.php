@@ -71,7 +71,7 @@ class DownlineManagementSeeder extends Seeder
 
         $this->team = Team::firstOrCreate(
             ['name' => 'Wealth Legacy Alliance'],
-            ['description' => 'Default downline team for EFGTrack demo hierarchy.', 'is_active' => true]
+            ['description' => 'Default downline team for EFGTracks demo hierarchy.', 'is_active' => true]
         );
 
         $this->rankIds = Rank::query()->pluck('id', 'code')->all();
@@ -276,7 +276,7 @@ class DownlineManagementSeeder extends Seeder
             return $min;
         }
 
-        $this->randomSeed = (1103515245 * $this->randomSeed + 12345) & 0x7fffffff;
+        $this->randomSeed = (1103515245 * $this->randomSeed + 12345) & 0x7FFFFFFF;
 
         return $min + ($this->randomSeed % ($max - $min + 1));
     }

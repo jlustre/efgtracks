@@ -17,6 +17,25 @@ class SidebarNavigationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_navigation_shell_is_persistent_and_active_state_is_rendered_outside_it(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $user = User::factory()->create();
+        $user->assignRole('member');
+        Profile::query()->create(['user_id' => $user->id]);
+
+        $response = $this->actingAs($user)->get(route('messages.index'))->assertOk();
+        $document = new DOMDocument;
+        @$document->loadHTML($response->getContent());
+        $xpath = new DOMXPath($document);
+
+        $this->assertSame(1, $xpath->query('//*[@x-persist="efg-sidebar-'.$user->id.'"]')->length);
+        $this->assertSame(1, $xpath->query('//*[@x-persist="efg-topbar-'.$user->id.'"]')->length);
+        $this->assertSame(1, $xpath->query('//*[@id="efg-sidebar-state" and not(ancestor::*[@x-persist])]')->length);
+        $this->assertSame(1, $xpath->query('//*[@id="efg-topbar-state" and not(ancestor::*[@x-persist])]')->length);
+        $this->assertContains('my-workspace-my-messages', json_decode($xpath->query('//*[@id="efg-sidebar-state"]')->item(0)->getAttribute('data-active-items'), true));
+    }
+
     public function test_group_selector_only_lists_accessible_groups_and_shows_the_active_group(): void
     {
         $this->seed(RolePermissionSeeder::class);
