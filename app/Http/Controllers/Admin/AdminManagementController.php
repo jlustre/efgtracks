@@ -39,7 +39,7 @@ class AdminManagementController extends Controller
         $page = max(1, $request->integer('page', 1));
         $perPage = 12;
 
-        $items = collect($this->resources())
+        $availableResources = collect($this->resources())
             ->map(function (array $config, string $key): array {
                 $counts = $this->resourceCounts($config, $key);
 
@@ -54,6 +54,16 @@ class AdminManagementController extends Controller
                 ];
             })
             ->filter(fn (array $resource): bool => $this->canViewResource($resource['key']))
+            ->values();
+
+        $summary = [
+            'tables' => $availableResources->count(),
+            'records' => $availableResources->sum('record_count'),
+            'archived' => $availableResources->sum('archived_count'),
+            'categories' => $availableResources->pluck('category')->unique()->count(),
+        ];
+
+        $items = $availableResources
             ->when($search !== '', function ($collection) use ($search) {
                 $needle = Str::lower($search);
 
@@ -90,6 +100,7 @@ class AdminManagementController extends Controller
                 'category' => $category,
             ],
             'categories' => $this->resourceCategories(),
+            'summary' => $summary,
         ]);
     }
 
@@ -213,6 +224,14 @@ class AdminManagementController extends Controller
             'taskCategories' => $taskCategories,
             'libraryTasks' => $libraryTasks,
             'memberUsers' => $memberUsers,
+            'resourceSummary' => in_array($resource, ['daily-quotes', 'email-template-tokens'], true)
+                ? $this->resourceSummary($config)
+                : null,
+            'pageTitle' => match ($resource) {
+                'daily-quotes' => 'Daily Quote Management',
+                'email-template-tokens' => 'Email Template Tokens',
+                default => $config['label'],
+            },
         ]);
     }
 
@@ -1025,6 +1044,30 @@ class AdminManagementController extends Controller
         }
 
         return $this->canManageResource($resource);
+    }
+
+    private function resourceSummary(array $config): array
+    {
+        $table = $config['table'];
+        $hasSoftDeletes = $this->hasColumn($table, 'deleted_at');
+        $hasActive = $this->hasColumn($table, 'is_active');
+
+        $base = DB::table($table);
+        $current = (clone $base)->when($hasSoftDeletes, fn ($query) => $query->whereNull('deleted_at'));
+
+        return [
+            'total' => (clone $current)->count(),
+            'active' => $hasActive
+                ? (clone $current)->where('is_active', true)->count()
+                : 0,
+            'inactive' => $hasActive
+                ? (clone $current)->where('is_active', false)->count()
+                : 0,
+            'archived' => $hasSoftDeletes
+                ? (clone $base)->whereNotNull('deleted_at')->count()
+                : 0,
+            'has_active' => $hasActive,
+        ];
     }
 
     private function hasColumn(string $table, string $column): bool

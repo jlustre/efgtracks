@@ -1,6 +1,6 @@
 <x-app-layout>
     <section
-        class="space-y-6"
+        class="mx-auto max-w-7xl space-y-6"
         x-data="{
             manageOpen: false,
             manageLabel: '',
@@ -19,38 +19,36 @@
         }"
         x-on:keydown.escape.window="closeManage()"
     >
-        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
-            <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">Operations Table Management</h1>
-            <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
-                Manage the key setup tables that power onboarding, licensing, training, recognition, communication, events, teams, and rank advancement.
-            </p>
+        <x-admin-page-header
+            title="All Setup Tables"
+            description="Manage the key setup tables that power onboarding, licensing, training, recognition, communication, events, teams, and rank advancement."
+        />
+
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+            <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
+                <x-tracker-stat-card label="Setup tables" :value="number_format($summary['tables'])" subtitle="Available configuration tables" theme="navy" />
+                <x-tracker-stat-card label="Records" :value="number_format($summary['records'])" subtitle="Live rows across every table" theme="emerald" />
+                <x-tracker-stat-card label="Archived" :value="number_format($summary['archived'])" subtitle="Removed from the live tables" theme="slate" />
+                <x-tracker-stat-card label="Categories" :value="number_format($summary['categories'])" subtitle="Setup groups in this list" theme="gold" />
+            </div>
         </div>
 
-        <form method="GET" action="{{ route('admin.management.index') }}" class="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_auto_auto_auto]">
-            <div>
-                <label for="search" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Search</label>
-                <input
-                    id="search"
-                    name="search"
-                    value="{{ $filters['search'] }}"
-                    placeholder="Search table name, description, or key"
-                    class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
-                >
-            </div>
-            <div>
-                <label for="category" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Category</label>
-                <select id="category" name="category" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
-                    <option value="">All categories</option>
-                    @foreach ($categories as $value => $label)
-                        <option value="{{ $value }}" @selected($filters['category'] === $value)>{{ $label }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="flex items-end gap-2 md:col-span-2">
-                <button type="submit" class="rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#13345f]">Filter</button>
-                <a href="{{ route('admin.management.index') }}" class="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Reset</a>
-            </div>
+        <form method="GET" action="{{ route('admin.management.index') }}" class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm lg:flex-nowrap">
+            <input
+                id="search"
+                name="search"
+                value="{{ $filters['search'] }}"
+                placeholder="Search table name, description, or key"
+                class="min-w-[10rem] flex-1 basis-48 rounded-md border-slate-300 py-1.5 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]"
+            >
+            <select id="category" name="category" class="shrink-0 rounded-md border-slate-300 py-1.5 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
+                <option value="">All categories</option>
+                @foreach ($categories as $value => $label)
+                    <option value="{{ $value }}" @selected($filters['category'] === $value)>{{ $label }}</option>
+                @endforeach
+            </select>
+            <button type="submit" class="shrink-0 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-[#13345f]">Filter</button>
+            <a href="{{ route('admin.management.index') }}" wire:navigate class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Reset</a>
         </form>
 
         <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
@@ -61,7 +59,7 @@
                             <th class="px-4 py-3">Table</th>
                             <th class="px-4 py-3">Description</th>
                             <th class="px-4 py-3">Category</th>
-                            <th class="px-4 py-3">Active Records</th>
+                            <th class="px-4 py-3">Records</th>
                             <th class="px-4 py-3">Archived</th>
                             <th class="px-4 py-3 text-right">Actions</th>
                         </tr>
