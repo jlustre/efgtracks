@@ -87,7 +87,12 @@ class ChecklistTypeManagementTest extends TestCase
             ->get(route('admin.checklists.index'))
             ->assertOk()
             ->assertSee('Checklist Types')
-            ->assertSee(route('admin.management.resource.index', 'checklist-types'), false);
+            ->assertSee('Checklist Instructions')
+            ->assertSee('Checklist Items')
+            ->assertSee('Checklist types')
+            ->assertSee(route('admin.management.resource.index', 'checklist-types'), false)
+            ->assertSee(route('admin.management.resource.index', 'checklist-instructions'), false)
+            ->assertSee(route('admin.management.resource.index', 'checklists'), false);
     }
 
     public function test_admin_can_update_checklist_type_seeder_from_list(): void

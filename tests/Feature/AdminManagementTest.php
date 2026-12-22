@@ -29,7 +29,9 @@ class AdminManagementTest extends TestCase
             ->assertSee('Operations Table Management')
             ->assertSee('Search table name, description, or key')
             ->assertSee('All categories')
-            ->assertSee('Manage');
+            ->assertSee('Manage')
+            ->assertSee('Setup tables')
+            ->assertSee('Reset');
 
         $this->actingAs($admin)
             ->get(route('admin.management.index'))
@@ -388,7 +390,36 @@ class AdminManagementTest extends TestCase
             ->assertSee('Available merge tokens')
             ->assertSee('Manage tokens')
             ->assertSee('{{ member_name }}')
-            ->assertSee('Member Name');
+            ->assertSee('Member Name')
+            ->assertSee('Reset')
+            ->assertSee('Records');
+    }
+
+    public function test_admin_can_open_redesigned_task_calendar_and_booking_pages(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+
+        foreach ([
+            'tasks' => 'Tasks',
+            'task-users' => 'Task Assignments',
+            'calendar-categories' => 'Calendar Categories',
+            'calendar-event-types' => 'Calendar Event Types',
+            'booking-event-types' => 'Booking Event Types',
+            'booking-links' => 'Booking Links',
+            'bookings' => 'Bookings',
+        ] as $resource => $label) {
+            $this->actingAs($admin)
+                ->get(route('admin.management.resource.index', $resource))
+                ->assertOk()
+                ->assertSee($label)
+                ->assertSee('Add Record')
+                ->assertSee('Reset')
+                ->assertSee('Records')
+                ->assertSee('Archived');
+        }
     }
 
     public function test_admin_can_update_email_template_seeder_from_list(): void
@@ -534,7 +565,9 @@ class AdminManagementTest extends TestCase
             ->get(route('admin.management.resource.index', 'email-template-tokens'))
             ->assertOk()
             ->assertSee('Email Template Tokens')
-            ->assertSee('member_name');
+            ->assertSee('member_name')
+            ->assertSee('Reset')
+            ->assertSee('Records');
 
         $this->actingAs($admin)
             ->post(route('admin.management.store', 'email-template-tokens'), [
@@ -653,7 +686,9 @@ class AdminManagementTest extends TestCase
             ->assertSee('Update Seeder', false)
             ->assertSee('Search daily quotes', false)
             ->assertSee('All statuses', false)
-            ->assertSee('Leadership is not about being in charge', false);
+            ->assertSee('Leadership is not about being in charge', false)
+            ->assertSee('Reset')
+            ->assertSee('Records');
 
         $this->actingAs($admin)
             ->get(route('admin.management.resource.index', [

@@ -2,44 +2,91 @@
     'space-y-6' => ! ($embedded ?? false),
     'flex min-h-full flex-1 flex-col gap-4 p-4' => ($embedded ?? false),
 ])>
-        <div @class([
-            'flex flex-col gap-4 rounded-lg border border-slate-200 bg-white shadow-sm lg:flex-row lg:items-center lg:justify-between',
-            'shrink-0 p-4' => ($embedded ?? false),
-            'p-6' => ! ($embedded ?? false),
-        ])>
-            <div @class(['min-w-0' => ($embedded ?? false)])>
-                @unless ($embedded ?? false)
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
-                @endunless
-                @if ($embedded ?? false)
-                    <h1 class="sr-only">{{ $config['label'] }}</h1>
-                @else
-                    <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $config['label'] }}</h1>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">{{ $config['description'] }}</p>
+        @php($redesignedResource = $redesignedResource ?? (! ($embedded ?? false) && in_array($resource, ['teams', 'ranks', 'profile-completion-fields', 'task-categories', 'tasks', 'task-users', 'calendar-categories', 'calendar-event-types', 'booking-event-types', 'booking-links', 'bookings', 'email-templates', 'email-template-tokens', 'daily-quotes'], true)))
+        @php($peopleNames = $peopleNames ?? collect())
+        @php($calendarCategoryNames = $calendarCategoryNames ?? collect())
+        @php($bookingEventTypeTitles = $bookingEventTypeTitles ?? collect())
+
+        @if ($redesignedResource)
+            <x-admin-page-header :title="$config['label']" :description="$config['description']">
+                @if ($canManage)
+                    <x-slot:actions>
+                        <a href="{{ route('admin.management.create', $resource) }}" class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                            Add Record
+                        </a>
+                        @if ($canUpdateSeeder)
+                            <form method="POST" action="{{ route('admin.management.update-seeder', array_filter([
+                                $resource,
+                                'search' => $filters['search'] ?? null,
+                                'trashed' => $filters['trashed'] ?? null,
+                                'checklist_type' => $filters['checklist_type'] ?? null,
+                                'active' => $filters['active'] ?? null,
+                            ])) }}">
+                                @csrf
+                                <button class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
+                                    Update Seeder
+                                </button>
+                            </form>
+                        @endif
+                    </x-slot:actions>
                 @endif
-            </div>
-            @if ($canManage)
-                <div class="flex shrink-0 flex-nowrap items-center gap-2">
-                    <a href="{{ route('admin.management.create', $resource) }}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
-                        {{ ($canUpdateSeeder && $resource === 'checklists') ? 'Add Item' : 'Add Record' }}
-                    </a>
-                    @if ($canUpdateSeeder)
-                        <form method="POST" class="inline-flex" action="{{ route('admin.management.update-seeder', array_filter([
-                            $resource,
-                            'search' => $filters['search'] ?? null,
-                            'trashed' => $filters['trashed'] ?? null,
-                            'checklist_type' => $filters['checklist_type'] ?? null,
-                            'active' => $filters['active'] ?? null,
-                        ])) }}">
-                            @csrf
-                            <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md border border-[#C8A24A] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#C8A24A]/10">
-                                Update Seeder
-                            </button>
-                        </form>
-                    @endif
+            </x-admin-page-header>
+
+            @if ($resourceSummary)
+                <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+                    <div @class([
+                        'grid gap-3 p-4 sm:grid-cols-2',
+                        'xl:grid-cols-4' => $resourceSummary['has_active'],
+                    ])>
+                        <x-tracker-stat-card label="Records" :value="number_format($resourceSummary['total'])" subtitle="Current {{ strtolower($config['label']) }}" theme="navy" />
+                        @if ($resourceSummary['has_active'])
+                            <x-tracker-stat-card label="Active" :value="number_format($resourceSummary['active'])" subtitle="Available for use" theme="emerald" />
+                            <x-tracker-stat-card label="Inactive" :value="number_format($resourceSummary['inactive'])" subtitle="Hidden from active lists" theme="amber" />
+                        @endif
+                        <x-tracker-stat-card label="Archived" :value="number_format($resourceSummary['archived'])" subtitle="Removed from the live table" theme="slate" />
+                    </div>
                 </div>
             @endif
-        </div>
+        @else
+            <div @class([
+                'flex flex-col gap-4 rounded-lg border border-slate-200 bg-white shadow-sm lg:flex-row lg:items-center lg:justify-between',
+                'shrink-0 p-4' => ($embedded ?? false),
+                'p-6' => ! ($embedded ?? false),
+            ])>
+                <div @class(['min-w-0' => ($embedded ?? false)])>
+                    @unless ($embedded ?? false)
+                        <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
+                    @endunless
+                    @if ($embedded ?? false)
+                        <h1 class="sr-only">{{ $config['label'] }}</h1>
+                    @else
+                        <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $config['label'] }}</h1>
+                        <p class="mt-2 text-sm leading-6 text-slate-600">{{ $config['description'] }}</p>
+                    @endif
+                </div>
+                @if ($canManage)
+                    <div class="flex shrink-0 flex-nowrap items-center gap-2">
+                        <a href="{{ route('admin.management.create', $resource) }}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                            {{ ($canUpdateSeeder && $resource === 'checklists') ? 'Add Item' : 'Add Record' }}
+                        </a>
+                        @if ($canUpdateSeeder)
+                            <form method="POST" class="inline-flex" action="{{ route('admin.management.update-seeder', array_filter([
+                                $resource,
+                                'search' => $filters['search'] ?? null,
+                                'trashed' => $filters['trashed'] ?? null,
+                                'checklist_type' => $filters['checklist_type'] ?? null,
+                                'active' => $filters['active'] ?? null,
+                            ])) }}">
+                                @csrf
+                                <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md border border-[#C8A24A] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#C8A24A]/10">
+                                    Update Seeder
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                @endif
+            </div>
+        @endif
 
         @if (session('status'))
             <div @class([
@@ -103,7 +150,18 @@
                 <select name="sort" class="shrink-0 rounded-md border-slate-300 py-1.5 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                     @foreach (($config['sort_columns'] ?? ['sort_order', 'name']) as $sortColumn)
                         <option value="{{ $sortColumn }}" @selected(($filters['sort'] ?: ($config['order_by'] ?? 'sort_order')) === $sortColumn)>
-                            Sort by {{ str($sortColumn)->replace('_', ' ')->title() }}
+                            Sort by {{ match ($sortColumn) {
+                                'task_category_id', 'calendar_category_id' => 'Category',
+                                'default_priority' => 'Priority',
+                                'sort_order' => 'Order',
+                                'booking_event_type_id' => 'Event type',
+                                'assignee_id' => 'Assignee',
+                                'assignor_id' => 'Assignor',
+                                'task_id' => 'Task',
+                                'starts_at' => 'Starts',
+                                'due_date' => 'Due',
+                                default => str($sortColumn)->replace('_', ' ')->title(),
+                            } }}
                         </option>
                     @endforeach
                 </select>
@@ -118,6 +176,9 @@
                 <option value="only" @selected($filters['trashed'] === 'only')>Archived only</option>
             </select>
             <button class="shrink-0 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-[#13345f]">Filter</button>
+            @if ($redesignedResource)
+                <a href="{{ route('admin.management.resource.index', $resource) }}" class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Reset</a>
+            @endif
         </form>
 
         @if ($resource === 'checklists')
@@ -224,9 +285,37 @@
                     <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                         <tr>
                             @foreach ($config['columns'] as $column)
-                                <th class="px-4 py-3">{{ $column === 'prerequisites_label' ? 'Prerequisites' : str($column)->replace('_', ' ')->title() }}</th>
+                                @continue($redesignedResource && $column === 'is_active')
+                                <th class="px-4 py-3">{{ match ($column) {
+                                    'prerequisites_label' => 'Prerequisites',
+                                    'owner_id' => 'Owner',
+                                    'leader_id' => 'Leader',
+                                    'field_key' => 'Field',
+                                    'sort_order' => 'Order',
+                                    'is_active' => 'Active',
+                                    'action_route' => 'Action route',
+                                    'action_label' => 'Action label',
+                                    'task_category_id', 'calendar_category_id' => 'Category',
+                                    'default_priority', 'priority' => 'Priority',
+                                    'duration_minutes' => 'Duration',
+                                    'approval_required' => 'Approval',
+                                    'link_type' => 'Link type',
+                                    'booking_event_type_id' => 'Event type',
+                                    'cfm_id' => 'CFM',
+                                    'trainee_id' => 'Trainee',
+                                    'starts_at' => 'Starts',
+                                    'due_date' => 'Due',
+                                    'assignee_id' => 'Assignee',
+                                    'assignor_id' => 'Assignor',
+                                    'task_id' => 'Task',
+                                    'key' => $resource === 'email-template-tokens' ? 'Token key' : 'Key',
+                                    'sample_value' => 'Sample value',
+                                    'quote' => 'Quote',
+                                    'author' => 'Author',
+                                    default => str($column)->replace('_', ' ')->title(),
+                                } }}</th>
                             @endforeach
-                            <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3">{{ in_array('status', $config['columns'], true) ? 'Record' : 'Status' }}</th>
                             <th class="px-2 py-3 text-right">Actions</th>
                         </tr>
                     </thead>
@@ -236,6 +325,7 @@
                             @php($isRecordActive = (int) ($record->is_active ?? 0) === 1)
                             <tr @if ($useInlineModals) x-data="{ viewOpen: false, editOpen: false }" @endif>
                                 @foreach ($config['columns'] as $column)
+                                    @continue($redesignedResource && $column === 'is_active')
                                     @php($value = data_get($record, $column))
                                     <td class="max-w-xs px-4 py-3 text-slate-700">
                                         @if (in_array($column, $booleanColumns, true))
@@ -259,6 +349,35 @@
                                         @elseif (in_array($column, ['assignee_id', 'assignor_id'], true) && $resource === 'task-users')
                                             @php($member = $memberUsers->firstWhere('id', $value))
                                             <span class="line-clamp-2">{{ $member ? $member->name.' ('.$member->email.')' : 'N/A' }}</span>
+                                        @elseif (in_array($column, ['owner_id', 'leader_id'], true) && $resource === 'teams')
+                                            <span class="line-clamp-2">{{ $teamPeople[$value] ?? 'N/A' }}</span>
+                                        @elseif ($column === 'source' && $resource === 'profile-completion-fields')
+                                            <span class="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">
+                                                {{ $value === 'user' ? 'User account' : ($value === 'profile' ? 'Member profile' : ($value ?: 'N/A')) }}
+                                            </span>
+                                        @elseif ($column === 'code' && $resource === 'ranks')
+                                            <span class="rounded-full bg-[#0B1F3A] px-2 py-1 text-xs font-semibold text-white">{{ $value ?: 'N/A' }}</span>
+                                        @elseif ($column === 'action_label' && $resource === 'task-categories')
+                                            <span class="rounded-full bg-[#FFF9EA] px-2 py-1 text-xs font-semibold text-[#8A6A1F]">{{ $value ?: 'N/A' }}</span>
+                                        @elseif (in_array($column, ['owner_id', 'cfm_id', 'trainee_id'], true) && in_array($resource, ['booking-event-types', 'booking-links', 'bookings'], true))
+                                            <span class="line-clamp-2">{{ filled($value) ? ($peopleNames[$value] ?? 'N/A') : 'N/A' }}</span>
+                                        @elseif ($column === 'calendar_category_id' && $resource === 'calendar-event-types')
+                                            <span class="line-clamp-2">{{ filled($value) ? ($calendarCategoryNames[$value] ?? 'N/A') : 'N/A' }}</span>
+                                        @elseif ($column === 'booking_event_type_id' && $resource === 'bookings')
+                                            <span class="line-clamp-2">{{ filled($value) ? ($bookingEventTypeTitles[$value] ?? 'N/A') : 'N/A' }}</span>
+                                        @elseif ($column === 'color' && filled($value))
+                                            <span class="inline-flex items-center gap-2">
+                                                <span class="h-3 w-3 rounded-full border border-slate-200" style="background-color: {{ $value }}"></span>
+                                                <span>{{ $value }}</span>
+                                            </span>
+                                        @elseif (in_array($column, ['default_priority', 'priority', 'status', 'link_type', 'visibility'], true) && filled($value))
+                                            <span class="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">{{ str($value)->replace('_', ' ')->title() }}</span>
+                                        @elseif ($column === 'duration_minutes' && filled($value))
+                                            <span>{{ $value }} min</span>
+                                        @elseif ($column === 'key' && $resource === 'email-template-tokens' && filled($value))
+                                            <code class="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-[#0B1F3A]">{{ '{'.'{ '.$value.' }'.'}' }}</code>
+                                        @elseif (in_array($column, ['starts_at', 'due_date'], true) && filled($value))
+                                            <span>{{ \Illuminate\Support\Carbon::parse($value)->format($column === 'due_date' ? 'M j, Y' : 'M j, Y g:i A') }}</span>
                                         @elseif ($column === 'prerequisites_label')
                                             <span class="line-clamp-2">{{ $value ?: '—' }}</span>
                                         @elseif ($column === 'title' && filled(data_get($record, 'description')))

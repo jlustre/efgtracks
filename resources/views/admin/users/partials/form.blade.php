@@ -140,7 +140,13 @@
             </div>
 
             <div>
-                <label for="joined_at" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Joined Date</label>
+                <div class="flex items-center gap-1.5">
+                    <label for="joined_at" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Joined Date</label>
+                    <x-checklist-description-help
+                        text="When this member's EFGTrack account started. It drives portal tenure, onboarding timelines, and new-member counts. Leave it blank to use today. This is not the Experior recruitment date."
+                        aria-label="What joined date means"
+                    />
+                </div>
                 <input id="joined_at" name="joined_at" type="date" value="{{ old('joined_at', $managedUser?->joined_at?->format('Y-m-d')) }}" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <x-input-error :messages="$errors->get('joined_at')" class="mt-2" />
             </div>
@@ -218,7 +224,13 @@
             </div>
 
             <div>
-                <label for="recruited_at" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Recruited Date</label>
+                <div class="flex items-center gap-1.5">
+                    <label for="recruited_at" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Recruited Date</label>
+                    <x-checklist-description-help
+                        text="When this person was recruited into Experior. It can be earlier than the joined date if they were recruited before their EFGTrack account was created."
+                        aria-label="What recruited date means"
+                    />
+                </div>
                 <input id="recruited_at" name="recruited_at" type="date" value="{{ old('recruited_at', $profile?->recruited_at?->format('Y-m-d')) }}" class="mt-1 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-[#C8A24A] focus:ring-[#C8A24A]">
                 <x-input-error :messages="$errors->get('recruited_at')" class="mt-2" />
             </div>
