@@ -220,4 +220,28 @@ class SidebarNavigationTest extends TestCase
             ->assertOk()
             ->assertSee('data-server-active-item="prospect-management-sales-pipeline"', false);
     }
+
+    public function test_checklists_hub_marks_the_checklists_sidebar_item_active(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+
+        $user = User::factory()->create();
+        $user->assignRole('super-admin');
+
+        $this->actingAs($user)
+            ->get(route('admin.checklists.index'))
+            ->assertOk()
+            ->assertSee('data-server-active-item="admin-management-checklists"', false);
+
+        $this->actingAs($user)
+            ->get(route('admin.management.resource.index', 'checklists'))
+            ->assertOk()
+            ->assertSee('data-server-active-item="admin-management-checklists"', false);
+
+        $this->actingAs($user)
+            ->get(route('admin.management.resource.index', 'tasks'))
+            ->assertOk()
+            ->assertSee('data-server-active-item="admin-management-tasks"', false)
+            ->assertDontSee('data-server-active-item="admin-management-checklists"', false);
+    }
 }

@@ -40,8 +40,10 @@
     };
 
     $isActive = function (array $item): bool {
-        if (isset($item['active_resources'])) {
-            return request()->routeIs('admin.management.*') && in_array(request()->route('resource'), $item['active_resources'], true);
+        if (isset($item['active_resources'])
+            && request()->routeIs('admin.management.*')
+            && in_array(request()->route('resource'), $item['active_resources'], true)) {
+            return true;
         }
 
         if (isset($item['active_resource'])) {
