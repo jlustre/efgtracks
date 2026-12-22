@@ -66,7 +66,7 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-slate-700">
-                @foreach ($tickets as $ticket)
+                @forelse ($tickets as $ticket)
                     <tr wire:click="openTicket({{ $ticket->id }})" class="cursor-pointer transition hover:bg-[#FFF9EA]/60">
                         <td class="px-4 py-3 font-mono font-semibold text-[#8A6A1F]">{{ $ticket->ticket_number }}</td>
                         <td class="px-4 py-3 text-[#0B1F3A]">{{ $ticket->subject }}</td>
@@ -83,7 +83,11 @@
                         </td>
                         <td class="px-4 py-3">{{ $ticket->status?->name }}</td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-slate-500">No tickets match these filters.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
         <div class="border-t border-slate-200 p-4">{{ $tickets->links() }}</div>
