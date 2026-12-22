@@ -85,10 +85,19 @@ class ConsultantTracker extends Component
             ->get()
             ->keyBy('key');
 
+        $pipelineRows = collect($overview['pipelines'] ?? []);
+
         return view('livewire.crm.consultant-tracker', [
             'members' => $members,
             'overview' => $overview,
             'pipelineStages' => $pipelineStages,
+            'summary' => [
+                'members' => $members->count(),
+                'pipelines' => $pipelineStages->count(),
+                'active' => $overview['active_count'] ?? null,
+                'completed' => $overview['completed_count'] ?? null,
+                'not_started' => $overview ? $pipelineRows->where('enrolled', false)->count() : null,
+            ],
         ])->layout('layouts.app');
     }
 }

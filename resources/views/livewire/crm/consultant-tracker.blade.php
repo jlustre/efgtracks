@@ -9,21 +9,36 @@
     ];
 @endphp
 
-<div class="space-y-6">
-    <section class="rounded-lg border border-slate-200 bg-[#0B1F3A] px-6 py-6 text-white shadow-sm">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">CRM Funnel System</p>
-                <h1 class="mt-2 text-2xl font-semibold">Consultant Pipeline Tracker</h1>
-                <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
-                    Select a member consultant to see where they are on every independent pipeline at once.
-                </p>
-            </div>
-            <a href="{{ route('crm.index') }}" class="rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/15">
+<div class="mx-auto max-w-7xl space-y-6">
+    <x-crm-page-header
+        title="Consultant Tracker"
+        description="Select a member consultant to see where they are on every independent pipeline at once."
+    >
+        <x-slot:actions>
+            <a href="{{ route('crm.index') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
                 Back to CRM Dashboard
             </a>
+        </x-slot:actions>
+    </x-crm-page-header>
+
+    <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+        <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
+            <x-tracker-stat-card label="Members shown" :value="number_format($summary['members'])" subtitle="Consultants in the current list" theme="navy" />
+            <x-tracker-stat-card label="Pipelines" :value="number_format($summary['pipelines'])" subtitle="Active independent funnels" theme="gold" />
+            <x-tracker-stat-card
+                label="Active"
+                :value="$summary['active'] === null ? '—' : number_format($summary['active'])"
+                :subtitle="$overview ? 'Pipelines this member is working now' : 'Select a member to see active pipelines'"
+                theme="emerald"
+            />
+            <x-tracker-stat-card
+                label="Completed"
+                :value="$summary['completed'] === null ? '—' : number_format($summary['completed'])"
+                :subtitle="$overview ? 'Finished or closed participations' : 'Select a member to see completed pipelines'"
+                theme="cyan"
+            />
         </div>
-    </section>
+    </div>
 
     <div class="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
         <aside class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
@@ -65,9 +80,10 @@
                             <h2 class="text-xl font-semibold text-[#0B1F3A]">{{ $overview['member']->name }}</h2>
                             <p class="mt-1 text-sm text-slate-600">{{ $overview['member']->email }}</p>
                         </div>
-                        <div class="flex gap-2 text-xs font-semibold">
+                        <div class="flex flex-wrap gap-2 text-xs font-semibold">
                             <span class="rounded-full bg-sky-100 px-3 py-1 text-sky-800">{{ $overview['active_count'] }} active</span>
                             <span class="rounded-full bg-emerald-100 px-3 py-1 text-emerald-800">{{ $overview['completed_count'] }} completed</span>
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-700">{{ $summary['not_started'] }} not started</span>
                         </div>
                     </div>
                 </div>
@@ -122,7 +138,7 @@
                                 </div>
                             @endcan
 
-                            <a href="{{ route('crm.funnels.show', $row['key']) }}" class="mt-3 inline-flex text-xs font-semibold text-[#8A6A1F] hover:underline">
+                            <a href="{{ route('crm.funnels.show', $row['key']) }}" wire:navigate class="mt-3 inline-flex text-xs font-semibold text-[#8A6A1F] hover:underline">
                                 Open {{ $row['short_name'] }} board →
                             </a>
                         </div>
