@@ -2,7 +2,7 @@
     'space-y-6' => ! ($embedded ?? false),
     'flex min-h-full flex-1 flex-col gap-4 p-4' => ($embedded ?? false),
 ])>
-        @php($redesignedResource = ! ($embedded ?? false) && in_array($resource, ['daily-quotes', 'email-template-tokens', 'teams', 'ranks'], true))
+        @php($redesignedResource = ! ($embedded ?? false) && in_array($resource, ['daily-quotes', 'email-template-tokens', 'teams', 'ranks', 'profile-completion-fields', 'task-categories', 'tasks', 'task-users'], true))
         @php($pageTitle = $pageTitle ?? $config['label'])
 
         @if ($redesignedResource)
