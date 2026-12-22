@@ -1,11 +1,13 @@
 <div class="mx-auto max-w-7xl space-y-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-[#C8A24A]">Backup operations</p>
-            <h1 class="mt-1 text-2xl font-semibold text-[#0B1F3A]">Restore backup</h1>
-        </div>
-        <a href="{{ route('admin.backups.restores') }}" class="rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]">Restore history</a>
-    </div>
+    <x-admin-page-header
+        title="Backup Operations"
+        description="Validate a backup archive, choose tables and restore mode, then queue the restore."
+    >
+        <x-slot:actions>
+            <a href="{{ route('admin.backups.index') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Backup dashboard</a>
+            <a href="{{ route('admin.backups.restores') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">Restore history</a>
+        </x-slot:actions>
+    </x-admin-page-header>
 
     @if (session('restore_status'))
         <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ session('restore_status') }}</div>

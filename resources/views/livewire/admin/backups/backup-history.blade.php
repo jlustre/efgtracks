@@ -1,14 +1,13 @@
 <div class="mx-auto max-w-7xl space-y-6" wire:poll.10s>
-    <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-[#C8A24A]">Backup operations</p>
-            <h1 class="mt-1 text-2xl font-semibold text-[#0B1F3A]">Backup history</h1>
-        </div>
-        <div class="flex gap-2">
-            <a href="{{ route('admin.backups.create') }}" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#132a4d]">Create backup</a>
-            <a href="{{ route('admin.backups.restore') }}" class="rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-4 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">Restore</a>
-        </div>
-    </div>
+    <x-admin-page-header
+        title="Backup Operations"
+        description="Search completed and failed backups, review metadata, download archives, or start a restore."
+    >
+        <x-slot:actions>
+            <a href="{{ route('admin.backups.create') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">Create backup</a>
+            <a href="{{ route('admin.backups.restore') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Restore</a>
+        </x-slot:actions>
+    </x-admin-page-header>
 
     @if (session('backup_status'))
         <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ session('backup_status') }}</div>
@@ -57,7 +56,7 @@
                                 @endif
                             </td>
                             <td class="px-3 py-3 capitalize">{{ str_replace('_', ' ', $backup->backup_type) }}</td>
-                            <td class="px-3 py-3">{{ number_format($backup->file_size / 1048576, 2) }} MB</td>
+                            <td class="px-3 py-3">{{ (int) $backup->file_size >= 1048576 ? number_format($backup->file_size / 1048576, 2).' MB' : number_format(((int) $backup->file_size) / 1024, 1).' KB' }}</td>
                             <td class="px-3 py-3">{{ ucfirst($backup->status) }}</td>
                             <td class="px-3 py-3">{{ $backup->creator?->name ?? 'System' }}</td>
                             <td class="px-3 py-3">

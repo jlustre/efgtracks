@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminCfmCertificationController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminManagementController;
+use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminTrainingController;
 use App\Http\Controllers\Admin\BackupDownloadController;
 use App\Http\Controllers\Admin\UserManagementController;
@@ -431,7 +433,7 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
         ->middleware('role:super-admin|admin|agency-owner|team-leader|certified-field-mentor|trainer')
         ->group(function () {
             Route::get('/', AdminDashboardController::class)->name('index');
-            Route::view('/settings', 'admin.settings')->middleware('role:super-admin|admin|agency-owner')->name('settings');
+            Route::get('/settings', AdminSettingsController::class)->middleware('role:super-admin|admin|agency-owner')->name('settings');
             Route::get('/crm/pipelines', PipelineManager::class)
                 ->middleware('permission:manage crm funnels')
                 ->name('crm.pipelines');
@@ -482,7 +484,7 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
             Route::get('/training/courses/{module}', [AdminTrainingController::class, 'course'])->middleware('permission:manage training')->name('training.courses.show');
             Route::get('/training/paths', [AdminTrainingController::class, 'paths'])->middleware('permission:manage training')->name('training.paths.index');
             Route::get('/training/paths/{path}', [AdminTrainingController::class, 'path'])->middleware('permission:manage training')->name('training.paths.show');
-            Route::view('/cfm-certification', 'admin.cfm.index')->middleware('permission:manage CFM certification')->name('cfm.index');
+            Route::get('/cfm-certification', [AdminCfmCertificationController::class, 'index'])->middleware('permission:manage CFM certification')->name('cfm.index');
             Route::prefix('notifications')
                 ->name('notifications.')
                 ->middleware('permission:view notification logs')

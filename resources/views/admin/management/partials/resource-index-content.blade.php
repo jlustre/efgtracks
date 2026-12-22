@@ -2,44 +2,89 @@
     'space-y-6' => ! ($embedded ?? false),
     'flex min-h-full flex-1 flex-col gap-4 p-4' => ($embedded ?? false),
 ])>
-        <div @class([
-            'flex flex-col gap-4 rounded-lg border border-slate-200 bg-white shadow-sm lg:flex-row lg:items-center lg:justify-between',
-            'shrink-0 p-4' => ($embedded ?? false),
-            'p-6' => ! ($embedded ?? false),
-        ])>
-            <div @class(['min-w-0' => ($embedded ?? false)])>
-                @unless ($embedded ?? false)
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
-                @endunless
-                @if ($embedded ?? false)
-                    <h1 class="sr-only">{{ $config['label'] }}</h1>
-                @else
-                    <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $config['label'] }}</h1>
-                    <p class="mt-2 text-sm leading-6 text-slate-600">{{ $config['description'] }}</p>
+        @php($redesignedResource = ! ($embedded ?? false) && in_array($resource, ['daily-quotes', 'email-template-tokens'], true))
+        @php($pageTitle = $pageTitle ?? $config['label'])
+
+        @if ($redesignedResource)
+            <x-admin-page-header :title="$pageTitle" :description="$config['description']">
+                @if ($canManage)
+                    <x-slot:actions>
+                        <a href="{{ route('admin.management.create', $resource) }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                            Add Record
+                        </a>
+                        @if ($canUpdateSeeder)
+                            <form method="POST" action="{{ route('admin.management.update-seeder', array_filter([
+                                $resource,
+                                'search' => $filters['search'] ?? null,
+                                'trashed' => $filters['trashed'] ?? null,
+                                'checklist_type' => $filters['checklist_type'] ?? null,
+                                'active' => $filters['active'] ?? null,
+                            ])) }}">
+                                @csrf
+                                <button class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
+                                    Update Seeder
+                                </button>
+                            </form>
+                        @endif
+                    </x-slot:actions>
                 @endif
-            </div>
-            @if ($canManage)
-                <div class="flex shrink-0 flex-nowrap items-center gap-2">
-                    <a href="{{ route('admin.management.create', $resource) }}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
-                        {{ ($canUpdateSeeder && $resource === 'checklists') ? 'Add Item' : 'Add Record' }}
-                    </a>
-                    @if ($canUpdateSeeder)
-                        <form method="POST" class="inline-flex" action="{{ route('admin.management.update-seeder', array_filter([
-                            $resource,
-                            'search' => $filters['search'] ?? null,
-                            'trashed' => $filters['trashed'] ?? null,
-                            'checklist_type' => $filters['checklist_type'] ?? null,
-                            'active' => $filters['active'] ?? null,
-                        ])) }}">
-                            @csrf
-                            <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md border border-[#C8A24A] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#C8A24A]/10">
-                                Update Seeder
-                            </button>
-                        </form>
-                    @endif
+            </x-admin-page-header>
+
+            @if ($resourceSummary)
+                <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+                    <div @class([
+                        'grid gap-3 p-4 sm:grid-cols-2',
+                        'xl:grid-cols-4' => $resourceSummary['has_active'],
+                    ])>
+                        <x-tracker-stat-card label="Records" :value="number_format($resourceSummary['total'])" :subtitle="'Current '.strtolower($config['label'])" theme="navy" />
+                        @if ($resourceSummary['has_active'])
+                            <x-tracker-stat-card label="Active" :value="number_format($resourceSummary['active'])" subtitle="Available for use" theme="emerald" />
+                            <x-tracker-stat-card label="Inactive" :value="number_format($resourceSummary['inactive'])" subtitle="Hidden from active lists" theme="amber" />
+                        @endif
+                        <x-tracker-stat-card label="Archived" :value="number_format($resourceSummary['archived'])" subtitle="Removed from the live table" theme="slate" />
+                    </div>
                 </div>
             @endif
-        </div>
+        @else
+            <div @class([
+                'flex flex-col gap-4 rounded-lg border border-slate-200 bg-white shadow-sm lg:flex-row lg:items-center lg:justify-between',
+                'shrink-0 p-4' => ($embedded ?? false),
+                'p-6' => ! ($embedded ?? false),
+            ])>
+                <div @class(['min-w-0' => ($embedded ?? false)])>
+                    @unless ($embedded ?? false)
+                        <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
+                    @endunless
+                    @if ($embedded ?? false)
+                        <h1 class="sr-only">{{ $config['label'] }}</h1>
+                    @else
+                        <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $config['label'] }}</h1>
+                        <p class="mt-2 text-sm leading-6 text-slate-600">{{ $config['description'] }}</p>
+                    @endif
+                </div>
+                @if ($canManage)
+                    <div class="flex shrink-0 flex-nowrap items-center gap-2">
+                        <a href="{{ route('admin.management.create', $resource) }}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                            {{ ($canUpdateSeeder && $resource === 'checklists') ? 'Add Item' : 'Add Record' }}
+                        </a>
+                        @if ($canUpdateSeeder)
+                            <form method="POST" class="inline-flex" action="{{ route('admin.management.update-seeder', array_filter([
+                                $resource,
+                                'search' => $filters['search'] ?? null,
+                                'trashed' => $filters['trashed'] ?? null,
+                                'checklist_type' => $filters['checklist_type'] ?? null,
+                                'active' => $filters['active'] ?? null,
+                            ])) }}">
+                                @csrf
+                                <button class="inline-flex items-center justify-center whitespace-nowrap rounded-md border border-[#C8A24A] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#C8A24A]/10">
+                                    Update Seeder
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                @endif
+            </div>
+        @endif
 
         @if (session('status'))
             <div @class([
@@ -118,6 +163,9 @@
                 <option value="only" @selected($filters['trashed'] === 'only')>Archived only</option>
             </select>
             <button class="shrink-0 rounded-md bg-[#0B1F3A] px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-[#13345f]">Filter</button>
+            @if ($redesignedResource)
+                <a href="{{ route('admin.management.resource.index', $resource) }}" wire:navigate class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Reset</a>
+            @endif
         </form>
 
         @if ($resource === 'checklists')
@@ -259,6 +307,8 @@
                                         @elseif (in_array($column, ['assignee_id', 'assignor_id'], true) && $resource === 'task-users')
                                             @php($member = $memberUsers->firstWhere('id', $value))
                                             <span class="line-clamp-2">{{ $member ? $member->name.' ('.$member->email.')' : 'N/A' }}</span>
+                                        @elseif ($column === 'key' && $resource === 'email-template-tokens' && filled($value))
+                                            <code class="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-[#0B1F3A]">{{ '{'.'{ '.$value.' }'.'}' }}</code>
                                         @elseif ($column === 'prerequisites_label')
                                             <span class="line-clamp-2">{{ $value ?: '—' }}</span>
                                         @elseif ($column === 'title' && filled(data_get($record, 'description')))
