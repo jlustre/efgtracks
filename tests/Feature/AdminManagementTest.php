@@ -26,7 +26,7 @@ class AdminManagementTest extends TestCase
         $this->actingAs($superAdmin)
             ->get(route('admin.management.index'))
             ->assertOk()
-            ->assertSee('Operations Table Management')
+            ->assertSee('All Setup Tables')
             ->assertSee('Search table name, description, or key')
             ->assertSee('All categories')
             ->assertSee('Manage')
@@ -36,7 +36,7 @@ class AdminManagementTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.management.index'))
             ->assertOk()
-            ->assertSee('Operations Table Management')
+            ->assertSee('All Setup Tables')
             ->assertSee('Ranks')
             ->assertSee('Teams');
     }
@@ -65,7 +65,7 @@ class AdminManagementTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.management.index', ['page' => 2]))
             ->assertOk()
-            ->assertSee('Operations Table Management');
+            ->assertSee('All Setup Tables');
     }
 
     public function test_admin_management_resource_index_can_render_embedded_panel(): void
@@ -682,7 +682,7 @@ class AdminManagementTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.management.resource.index', 'daily-quotes'))
             ->assertOk()
-            ->assertSee('Daily Quotes', false)
+            ->assertSee('Daily Quote Management', false)
             ->assertSee('Update Seeder', false)
             ->assertSee('Search daily quotes', false)
             ->assertSee('All statuses', false)

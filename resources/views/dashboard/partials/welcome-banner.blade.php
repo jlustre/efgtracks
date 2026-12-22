@@ -11,7 +11,7 @@
 
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Welcome Message</p>
-                    <h1 class="mt-1 text-2xl font-semibold lg:text-3xl">{{ $welcome['headline'] ?? 'Welcome back.' }}</h1>
+                    <p class="mt-1 text-2xl font-semibold lg:text-3xl">{{ $welcome['headline'] ?? 'Welcome back.' }}</p>
                     <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-200">{{ $welcome['message'] ?? '' }}</p>
 
                     <div class="mt-4 flex flex-wrap gap-2">

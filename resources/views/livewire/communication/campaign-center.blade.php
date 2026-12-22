@@ -1,18 +1,13 @@
 <div class="space-y-6">
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-            <a href="{{ route('communications.index') }}" class="text-sm font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">← Communication Hub</a>
-            <p class="mt-4 text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Campaign Center</p>
-            <h1 class="text-2xl font-semibold text-[#0B1F3A]">Agency challenges</h1>
-            <p class="mt-2 text-sm text-slate-600">Recruiting, production, licensing, and training campaigns with live leaderboards.</p>
-        </div>
-        @if ($canManage)
-            <div class="flex flex-wrap gap-2">
-                <a href="{{ route('communications.campaigns.create') }}" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A]">Create campaign</a>
-                <a href="{{ route('communications.events.create') }}" class="rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]">Event announcement</a>
-            </div>
-        @endif
-    </div>
+    <x-page-header description="Recruiting, production, licensing, and training campaigns with live leaderboards.">
+        <x-slot:actions>
+            <a href="{{ route('communications.index') }}" class="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">Communication Hub</a>
+            @if ($canManage)
+                <a href="{{ route('communications.campaigns.create') }}" class="rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Create campaign</a>
+                <a href="{{ route('communications.events.create') }}" class="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">Event announcement</a>
+            @endif
+        </x-slot:actions>
+    </x-page-header>
 
     <div class="grid gap-4 md:grid-cols-2">
         @forelse ($campaigns as $campaign)

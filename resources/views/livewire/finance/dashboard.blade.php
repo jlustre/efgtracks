@@ -1,14 +1,9 @@
 <div class="space-y-6">
-    <section class="rounded-lg bg-[#0B1F3A] px-6 py-5 text-white">
-        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">EFGTrack Business Finance</p>
-                <h1 class="mt-2 text-2xl font-semibold">Business Expenses</h1>
-                <p class="mt-1 text-sm text-slate-200">{{ $profile->business_name }}</p>
-            </div>
+    <x-page-header :description="$profile->business_name">
+        <x-slot:actions>
             <a href="{{ route('finance.expenses.index') }}" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Add expense</a>
-        </div>
-    </section>
+        </x-slot:actions>
+    </x-page-header>
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         @foreach ([

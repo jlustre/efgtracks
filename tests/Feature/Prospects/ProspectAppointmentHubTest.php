@@ -52,7 +52,7 @@ class ProspectAppointmentHubTest extends TestCase
         $this->actingAs($this->owner)
             ->get(route('team.prospects.appointments'))
             ->assertOk()
-            ->assertSee('Appointment Calendar')
+            ->assertSee('Appointments')
             ->assertSeeLivewire(ProspectAppointmentHub::class);
     }
 

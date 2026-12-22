@@ -5,8 +5,8 @@
     >
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">CRM Funnel System</p>
-                <h1 class="mt-2 text-2xl font-semibold text-white">Pipelines &amp; Stages</h1>
+                <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">CRM Funnel System</p>
+                <h1 data-page-header-title class="mt-2 text-2xl font-semibold text-white">Pipelines & Stages</h1>
                 <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
                     Compare funnel stages side by side. Each column is one pipeline — pick another pipeline in any column to change the comparison.
                 </p>

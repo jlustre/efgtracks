@@ -7,8 +7,8 @@
 <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
     <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white lg:flex-row lg:items-end lg:justify-between">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ $eyebrow }}</p>
-            <h1 class="mt-2 text-2xl font-semibold">{{ $title }}</h1>
+            <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ \App\Support\SidebarNavigation::current()['group'] ?? 'Prospect Management' }}</p>
+            <h1 data-page-header-title class="mt-2 text-2xl font-semibold">{{ (\App\Support\SidebarNavigation::current()['landing'] ?? false) ? \App\Support\SidebarNavigation::current()['item'] : $title }}</h1>
             @if ($description)
                 <p class="mt-2 max-w-4xl text-sm leading-6 text-slate-200">{{ $description }}</p>
             @endif

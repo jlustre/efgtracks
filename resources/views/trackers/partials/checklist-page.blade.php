@@ -3,8 +3,8 @@
         <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-6 text-white">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ $tracker['eyebrow'] }}</p>
-                    <h1 class="mt-2 text-2xl font-semibold">{{ $tracker['title'] }}</h1>
+                    <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ \App\Support\SidebarNavigation::current()['group'] ?? 'My Progress' }}</p>
+                    <h1 data-page-header-title class="mt-2 text-2xl font-semibold">{{ \App\Support\SidebarNavigation::current()['item'] ?? $tracker['eyebrow'] }}</h1>
                     <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">{{ $tracker['description'] }}</p>
                 </div>
                 <div class="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">

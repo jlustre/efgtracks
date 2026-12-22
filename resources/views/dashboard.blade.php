@@ -92,6 +92,8 @@
 
     <div class="space-y-6">
 
+        <x-page-header :description="$home['welcome']['message'] ?? 'Your workspace overview, schedule, and next actions.'" />
+
         @include('dashboard.partials.welcome-banner', ['home' => $home ?? [], 'user' => $user])
 
 

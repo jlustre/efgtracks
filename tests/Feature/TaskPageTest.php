@@ -80,7 +80,7 @@ class TaskPageTest extends TestCase
         $this->actingAs($agencyOwner)
             ->get(route('tasks.index'))
             ->assertOk()
-            ->assertSee('Organize team priorities')
+            ->assertSee('My Tasks')
             ->assertSee('Complete Member Profile')
             ->assertSee('Add confirmation notes')
             ->assertSee('Reject')

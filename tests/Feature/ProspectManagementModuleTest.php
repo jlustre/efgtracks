@@ -52,7 +52,6 @@ class ProspectManagementModuleTest extends TestCase
             ->get(route('team.prospects'))
             ->assertOk()
             ->assertSee('Prospect Management', false)
-            ->assertSee('Private CRM workspace', false)
             ->assertSee('Sales Pipeline', false)
             ->assertSee('Privacy Rules', false);
     }
@@ -239,7 +238,7 @@ class ProspectManagementModuleTest extends TestCase
         $this->actingAs($owner)
             ->get(route('team.prospects.appointments'))
             ->assertOk()
-            ->assertSee('Appointment Calendar');
+            ->assertSee('Appointments');
 
         $this->actingAs($owner)
             ->get(route('team.prospects.shared-with-me'))

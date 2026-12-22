@@ -1,5 +1,7 @@
 <x-app-layout>
     <div class="space-y-6">
+        <x-page-header description="Report an issue, suggest an enhancement, or browse EFGTracks documentation." />
+
         @include('profile.partials.member-header', [
             'user' => $user,
             'badge' => 'Help & Support',

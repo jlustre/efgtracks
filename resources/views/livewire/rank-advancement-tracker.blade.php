@@ -3,8 +3,8 @@
         <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-6 text-white">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Career Progression</p>
-                    <h1 class="mt-2 text-2xl font-semibold">Rank Advancement</h1>
+                    <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Progress</p>
+                    <h1 data-page-header-title class="mt-2 text-2xl font-semibold">Rank Advancement</h1>
                     <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
                         @if ($tracker['is_self'])
                             Track your path from Field Associate through Executive Partner. Complete each requirement and submit evidence for leadership review.

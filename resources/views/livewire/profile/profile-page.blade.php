@@ -14,6 +14,10 @@
     @endif
 >
     <div class="space-y-6">
+        @if ($isOwnProfile)
+            <x-page-header description="Review your member profile, licensing details, and account settings." />
+        @endif
+
         @if (! $isOwnProfile)
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm">
                 <div>

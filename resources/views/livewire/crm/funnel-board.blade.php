@@ -1,16 +1,10 @@
 <div class="space-y-6">
-    <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-                <a href="{{ route('crm.index') }}" class="text-sm font-semibold text-[#8A6A1F] hover:underline">← CRM Funnels</a>
-                <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $pipeline->name }}</h1>
-                <p class="mt-1 text-sm text-slate-600">{{ $pipeline->description }}</p>
-            </div>
-            <a href="{{ route('crm.consultants') }}" class="rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">
-                Open Consultant Tracker
-            </a>
-        </div>
-    </section>
+    <x-page-header :description="$pipeline->description">
+        <x-slot:actions>
+            <a href="{{ route('crm.index') }}" class="rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">CRM Dashboard</a>
+            <a href="{{ route('crm.consultants') }}" class="rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Consultant Tracker</a>
+        </x-slot:actions>
+    </x-page-header>
 
     <div class="flex gap-4 overflow-x-auto pb-4">
         @foreach ($columns as $column)

@@ -6,8 +6,8 @@
         <div class="rounded-lg border border-slate-700 bg-gradient-to-br from-[#05070B] via-[#07111F] to-[#1B2433] p-6 text-white shadow-sm">
             <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Hierarchy Table</p>
-                    <h1 class="mt-2 text-2xl font-semibold">Sponsor Hierarchy</h1>
+                    <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Team</p>
+                    <h1 data-page-header-title class="mt-2 text-2xl font-semibold">Hierarchy Table</h1>
                     <p class="mt-2 text-sm font-medium leading-6 text-slate-100">
                         @if ($isBranchView)
                             Branch rooted at

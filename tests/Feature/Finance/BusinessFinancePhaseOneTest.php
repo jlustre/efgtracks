@@ -66,7 +66,7 @@ class BusinessFinancePhaseOneTest extends TestCase
         $this->actingAs($user)
             ->get(route('finance.dashboard'))
             ->assertOk()
-            ->assertSee('Business Expenses');
+            ->assertSee('Overview');
     }
 
     public function test_expense_service_calculates_business_and_personal_allocations(): void
@@ -403,7 +403,7 @@ class BusinessFinancePhaseOneTest extends TestCase
         ]);
 
         $routes = [
-            'finance.dashboard' => 'Business Expenses',
+            'finance.dashboard' => 'Overview',
             'finance.expenses.index' => 'All Expenses',
             'finance.transactions.index' => 'Transactions &amp; Reconciliation',
             'finance.receipts.index' => 'Receipts &amp; Documents',
@@ -418,7 +418,7 @@ class BusinessFinancePhaseOneTest extends TestCase
             'finance.tax.index' => 'Tax Center',
             'finance.reports.index' => 'Reports &amp; Analytics',
             'finance.budgets.index' => 'Budgets',
-            'finance.settings' => 'Business Finance Settings',
+            'finance.settings' => 'Settings',
         ];
 
         foreach ($routes as $routeName => $heading) {

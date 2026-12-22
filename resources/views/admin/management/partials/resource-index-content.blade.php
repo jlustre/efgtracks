@@ -48,23 +48,43 @@
                 </div>
             @endif
         @else
+            @unless ($embedded ?? false)
+                <x-admin-page-header :title="$config['label']" :description="$config['description']">
+                    @if ($canManage)
+                        <x-slot:actions>
+                            <a href="{{ route('admin.management.create', $resource) }}" class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                                {{ ($canUpdateSeeder && $resource === 'checklists') ? 'Add Item' : 'Add Record' }}
+                            </a>
+                            @if ($canUpdateSeeder)
+                                <form method="POST" action="{{ route('admin.management.update-seeder', array_filter([
+                                    $resource,
+                                    'search' => $filters['search'] ?? null,
+                                    'trashed' => $filters['trashed'] ?? null,
+                                    'checklist_type' => $filters['checklist_type'] ?? null,
+                                    'active' => $filters['active'] ?? null,
+                                ])) }}">
+                                    @csrf
+                                    <button class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
+                                        Update Seeder
+                                    </button>
+                                </form>
+                            @endif
+                        </x-slot:actions>
+                    @endif
+                </x-admin-page-header>
+            @endunless
             <div @class([
                 'flex flex-col gap-4 rounded-lg border border-slate-200 bg-white shadow-sm lg:flex-row lg:items-center lg:justify-between',
                 'shrink-0 p-4' => ($embedded ?? false),
                 'p-6' => ! ($embedded ?? false),
+                'hidden' => ! ($embedded ?? false),
             ])>
                 <div @class(['min-w-0' => ($embedded ?? false)])>
-                    @unless ($embedded ?? false)
-                        <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
-                    @endunless
                     @if ($embedded ?? false)
                         <h1 class="sr-only">{{ $config['label'] }}</h1>
-                    @else
-                        <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $config['label'] }}</h1>
-                        <p class="mt-2 text-sm leading-6 text-slate-600">{{ $config['description'] }}</p>
                     @endif
                 </div>
-                @if ($canManage)
+                @if (($embedded ?? false) && $canManage)
                     <div class="flex shrink-0 flex-nowrap items-center gap-2">
                         <a href="{{ route('admin.management.create', $resource) }}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
                             {{ ($canUpdateSeeder && $resource === 'checklists') ? 'Add Item' : 'Add Record' }}

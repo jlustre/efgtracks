@@ -1,8 +1,8 @@
 <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
     <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white lg:flex-row lg:items-end lg:justify-between">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Resource Library</p>
-            <h1 class="mt-2 text-2xl font-semibold">Your field development toolkit</h1>
+            <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Learning & Resources</p>
+            <h1 data-page-header-title class="mt-2 text-2xl font-semibold">Library Home</h1>
             <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
                 Documents, links, forms, and training assets to support onboarding, prospecting, compliance, and daily field work.
             </p>

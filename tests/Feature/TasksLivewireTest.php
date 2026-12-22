@@ -24,8 +24,8 @@ class TasksLivewireTest extends TestCase
             ->get(route('tasks.index'))
             ->assertOk()
             ->assertSeeLivewire(TasksPage::class)
-            ->assertSee('Organize team priorities', false)
-            ->assertSee('Task Management', false);
+            ->assertSee('My Tasks', false)
+            ->assertSee('My Workspace', false);
     }
 
     public function test_livewire_can_sync_filters_without_redirect(): void

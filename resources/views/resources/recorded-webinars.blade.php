@@ -4,9 +4,8 @@
 
         <div class="overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
             <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-8 text-white">
-                <a href="{{ route('resources.index') }}" class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A] hover:text-white">← Resource Library</a>
-                <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-slate-300">Recorded Webinars</p>
-                <h1 class="mt-1 text-2xl font-semibold">Webinar replays</h1>
+                <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Learning & Resources</p>
+                <h1 data-page-header-title class="mt-2 text-2xl font-semibold">Recorded Webinars</h1>
                 <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-200">
                     Team calls, field trainings, and replay links will be organized here for on-demand review.
                 </p>

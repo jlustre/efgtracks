@@ -1,8 +1,8 @@
 <div class="bg-[#0B1F3A] px-6 py-6 text-white">
     <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div class="min-w-0">
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Task Management</p>
-            <h1 class="mt-2 text-2xl font-semibold">Organize team priorities</h1>
+            <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ \App\Support\SidebarNavigation::current()['group'] ?? 'My Workspace' }}</p>
+            <h1 data-page-header-title class="mt-2 text-2xl font-semibold">{{ \App\Support\SidebarNavigation::current()['item'] ?? 'My Tasks' }}</h1>
             <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-200">
                 Follow-ups, training actions, mentorship tasks, and rank advancement priorities in one place.
             </p>
