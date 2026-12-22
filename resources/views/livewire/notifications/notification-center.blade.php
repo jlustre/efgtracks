@@ -1,17 +1,10 @@
 <div class="space-y-6">
-    <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Notification Center</p>
-            <h1 class="text-2xl font-semibold text-[#0B1F3A]">All notifications</h1>
-            <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-                Mentorship, training, licensing, tasks, prospects, goals, messages, and system alerts — all in one place.
-            </p>
-        </div>
-
+    <x-page-header description="Mentorship, training, licensing, tasks, prospects, goals, messages, and system alerts — all in one place.">
+        <x-slot:actions>
         <div class="flex flex-wrap gap-2">
             <a
                 href="{{ route('notifications.preferences') }}"
-                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#C8A24A] hover:bg-[#FFF9EA]"
+                class="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15"
             >
                 Preferences
             </a>
@@ -19,7 +12,7 @@
                 type="button"
                 wire:click="markAllRead"
                 @disabled($stats['unread'] === 0)
-                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#C8A24A] hover:bg-[#FFF9EA] disabled:opacity-50"
+                class="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15 disabled:opacity-50"
             >
                 Mark All Read
             </button>
@@ -28,13 +21,14 @@
                 wire:click="toggleArchived"
                 @class([
                     'rounded-lg px-4 py-2 text-sm font-semibold transition',
-                    $showArchived ? 'bg-[#0B1F3A] text-[#C8A24A]' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+                    $showArchived ? 'bg-[#C8A24A] text-[#0B1F3A]' : 'border border-white/20 bg-white/10 text-white hover:bg-white/15',
                 ])
             >
                 {{ $showArchived ? 'Back to Inbox' : 'Archived' }}
             </button>
         </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
         <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">

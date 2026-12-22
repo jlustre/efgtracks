@@ -1,24 +1,13 @@
 <div class="space-y-6">
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-            <a href="{{ route('communications.index') }}" class="text-sm font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">← Communication Hub</a>
-            <p class="mt-4 text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Leadership Desk</p>
-            <h1 class="text-2xl font-semibold text-[#0B1F3A]">Messages from leadership</h1>
-            <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-                Weekly leadership messages, vision updates, culture posts, and strategic initiatives from agency leadership.
-            </p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-            <a href="{{ route('communications.recognition') }}" class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]">
-                Recognition Center
-            </a>
+    <x-page-header description="Weekly leadership messages, vision updates, culture posts, and strategic initiatives from agency leadership.">
+        <x-slot:actions>
+            <a href="{{ route('communications.index') }}" class="inline-flex items-center rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">Communication Hub</a>
+            <a href="{{ route('communications.recognition') }}" class="inline-flex items-center rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">Recognition</a>
             @if ($canCreate)
-                <a href="{{ route('communications.create') }}" class="inline-flex items-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] transition hover:bg-[#132a4d]">
-                    New leadership message
-                </a>
+                <a href="{{ route('communications.create') }}" class="inline-flex items-center rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">New leadership message</a>
             @endif
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     @if ($featured)
         <section class="overflow-hidden rounded-2xl border border-[#0B1F3A]/10 bg-white shadow-lg">

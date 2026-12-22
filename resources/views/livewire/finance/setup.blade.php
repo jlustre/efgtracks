@@ -1,7 +1,7 @@
 <div class="mx-auto max-w-4xl space-y-6">
     <section class="rounded-lg border border-slate-200 bg-[#0B1F3A] px-6 py-6 text-white shadow-sm">
-        <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">EFGTrack Business Finance</p>
-        <h1 class="mt-2 text-2xl font-semibold">{{ $settingsMode ? 'Business Finance Settings' : 'Set up your business finances' }}</h1>
+        <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Business Finance</p>
+        <h1 data-page-header-title class="mt-2 text-2xl font-semibold">{{ $settingsMode ? 'Settings' : 'Set up your business finances' }}</h1>
         <p class="mt-2 text-sm text-slate-200">A private workspace for expenses, receipts, mileage and tax preparation.</p>
     </section>
 

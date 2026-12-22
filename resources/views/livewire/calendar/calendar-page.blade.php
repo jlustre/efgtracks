@@ -53,8 +53,8 @@
         <section class="rounded-xl border border-[#516070] bg-gradient-to-r from-[#0B1F3A] via-[#132B4B] to-[#0B1F3A] p-5 text-white shadow-sm">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Calendar & Events</p>
-                    <h1 class="mt-1 text-2xl font-semibold">EFGTracks Calendar</h1>
+                    <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">{{ \App\Support\SidebarNavigation::current()['group'] ?? 'My Workspace' }}</p>
+                    <h1 data-page-header-title class="mt-2 text-2xl font-semibold">{{ \App\Support\SidebarNavigation::current()['item'] ?? 'My Calendar' }}</h1>
                     <p class="mt-1 max-w-3xl text-sm text-slate-200">
                         Coordinate team trainings, mentor sessions, prospect appointments, rank reviews, licensing deadlines, and organization-wide events.
                     </p>

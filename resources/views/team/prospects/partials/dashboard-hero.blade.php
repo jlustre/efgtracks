@@ -1,8 +1,8 @@
 <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
     <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white lg:flex-row lg:items-end lg:justify-between">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
-            <h1 class="mt-2 text-2xl font-semibold">Private CRM workspace</h1>
+            <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
+            <h1 data-page-header-title class="mt-2 text-2xl font-semibold">Summary</h1>
             <p class="mt-2 max-w-4xl text-sm leading-6 text-slate-200">
                 Manage prospects, follow-ups, appointments, pipeline stages, and controlled sharing with mentors or leaders.
             </p>

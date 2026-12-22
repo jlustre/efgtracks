@@ -25,8 +25,8 @@
         <div class="bg-[#0B1F3A] px-6 py-6 text-white">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div class="min-w-0">
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Communication Center</p>
-                    <h1 class="mt-2 text-2xl font-semibold">Messages & Collaboration</h1>
+                    <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Workspace</p>
+                    <h1 data-page-header-title class="mt-2 text-2xl font-semibold">My Messages</h1>
                     <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-200">Direct messages, group conversations, mentoring threads, and team collaboration.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">

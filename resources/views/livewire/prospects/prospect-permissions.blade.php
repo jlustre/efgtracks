@@ -2,8 +2,8 @@
     <div class="overflow-hidden rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-50 to-[#FFF9EA] shadow-sm">
         <div class="flex flex-col gap-4 bg-[#0B1F3A] px-6 py-6 text-white md:flex-row md:items-end md:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
-                <h1 class="mt-2 text-2xl font-semibold">Access Manager</h1>
+                <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
+                <h1 data-page-header-title class="mt-2 text-2xl font-semibold">Access Manager</h1>
                 <p class="mt-2 text-sm text-slate-200">Grant, expire, revoke, and audit prospect sharing permissions.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3">

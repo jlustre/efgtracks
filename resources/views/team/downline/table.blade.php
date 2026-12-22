@@ -3,8 +3,8 @@
         <div class="rounded-lg border border-slate-400 bg-gradient-to-br from-[#05070B] via-[#111827] to-[#2A2110] p-6 text-white shadow-sm">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Team</p>
-                    <h1 class="mt-2 text-2xl font-semibold">All Downlines</h1>
+                    <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Team</p>
+                    <h1 data-page-header-title class="mt-2 text-2xl font-semibold">All Downlines</h1>
                     <p class="mt-2 text-sm text-slate-300">Search, filter, and review every member in your visible downline.</p>
                 </div>
                 <div class="flex gap-2">

@@ -2,11 +2,10 @@
     <div class="px-5 py-5 text-white sm:px-6">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div class="min-w-0">
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A]">CFM Portal</p>
-                <p class="mt-1 text-sm font-semibold uppercase tracking-wide text-slate-300">Certified Field Mentor</p>
-                <h1 class="mt-2 text-2xl font-semibold sm:text-3xl">{{ $profile['name'] }}</h1>
+                <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Mentoring & CFM</p>
+                <h1 data-page-header-title class="mt-2 text-2xl font-semibold">CFM Portal</h1>
                 <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
-                    {{ $profile['rank'] }} · {{ $profile['rankName'] }} — command center for trainee coaching, FAP progress, licensing, and mentor operations.
+                    {{ $profile['name'] }} · {{ $profile['rank'] }} · {{ $profile['rankName'] }} — command center for trainee coaching, FAP progress, licensing, and mentor operations.
                 </p>
                 <p class="mt-3 text-xs text-slate-400">
                     {{ $todayLabel }} · {{ $profile['certificationStatus'] }} · {{ $profile['workloadStatus'] }}

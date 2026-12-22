@@ -1,5 +1,9 @@
 <div class="space-y-6">
-    <section class="flex items-center justify-between rounded-lg bg-[#0B1F3A] px-6 py-5 text-white"><div><p class="text-xs font-semibold uppercase text-[#C8A24A]">Business Finance</p><h1 class="mt-1 text-2xl font-semibold">Expense Categories</h1></div><button type="button" wire:click="openCreate" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Add category</button></section>
+    <x-page-header>
+        <x-slot:actions>
+            <button type="button" wire:click="openCreate" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Add category</button>
+        </x-slot:actions>
+    </x-page-header>
     @if ($showForm)
         <section class="rounded-lg border border-slate-200 bg-white p-5"><h2 class="font-semibold text-[#0B1F3A]">{{ $editingId ? 'Edit category' : 'Add category' }}</h2><div class="mt-4 grid gap-4 md:grid-cols-2">
             <label class="text-sm font-medium">Name<input wire:model="name" class="mt-1 w-full rounded-md border-slate-300"></label>

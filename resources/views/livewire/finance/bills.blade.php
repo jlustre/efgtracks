@@ -1,5 +1,9 @@
 <div class="space-y-6">
-    <section class="flex items-center justify-between rounded-lg bg-[#0B1F3A] px-6 py-5 text-white"><div><p class="text-xs font-semibold uppercase text-[#C8A24A]">Business Finance</p><h1 class="mt-1 text-2xl font-semibold">Bills & Payments</h1></div><button type="button" wire:click="openCreate" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Add bill</button></section>
+    <x-page-header>
+        <x-slot:actions>
+            <button type="button" wire:click="openCreate" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Add bill</button>
+        </x-slot:actions>
+    </x-page-header>
     @if ($showForm)
         <section class="rounded-lg border border-slate-200 bg-white p-5"><h2 class="font-semibold text-[#0B1F3A]">Add bill</h2><div class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <label class="text-sm font-medium">Vendor<select wire:model="vendorId" class="mt-1 w-full rounded-md border-slate-300"><option value="">None</option>@foreach ($vendors as $vendor)<option value="{{ $vendor->id }}">{{ $vendor->name }}</option>@endforeach</select></label>

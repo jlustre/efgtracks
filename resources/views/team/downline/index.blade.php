@@ -2,10 +2,10 @@
     <section class="space-y-6">
         <div class="overflow-hidden rounded-lg border border-slate-400 bg-[#05070B] shadow-sm">
             <div class="bg-gradient-to-br from-[#05070B] via-[#111827] to-[#2A2110] px-6 py-7 text-white">
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Downline Management</p>
+                <p data-page-header-group class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">My Team</p>
                 <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <h1 class="text-2xl font-semibold">Team Command Center</h1>
+                        <h1 data-page-header-title class="text-2xl font-semibold">Downline Dashboard</h1>
                         <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
                             View hierarchy, leadership depth, rank movement, licensing readiness, mentorship coverage, and team growth from one protected workspace.
                         </p>

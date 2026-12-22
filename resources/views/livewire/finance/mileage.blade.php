@@ -1,8 +1,10 @@
 <div class="space-y-6">
-    <section class="flex items-center justify-between rounded-lg bg-[#0B1F3A] px-6 py-5 text-white">
-        <div><p class="text-xs font-semibold uppercase text-[#C8A24A]">Business Finance</p><h1 class="mt-1 text-2xl font-semibold">Mileage Tracker</h1></div>
-        <div class="flex gap-2"><button type="button" wire:click="$set('showVehicleForm', true)" class="rounded-md border border-white/20 px-3 py-2 text-sm">Add vehicle</button><button type="button" wire:click="$set('showTripForm', true)" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Record trip</button></div>
-    </section>
+    <x-page-header>
+        <x-slot:actions>
+            <button type="button" wire:click="$set('showVehicleForm', true)" class="rounded-md border border-white/20 px-3 py-2 text-sm text-white">Add vehicle</button>
+            <button type="button" wire:click="$set('showTripForm', true)" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Record trip</button>
+        </x-slot:actions>
+    </x-page-header>
 
     @if ($showVehicleForm)
         <section class="rounded-lg border border-slate-200 bg-white p-5"><h2 class="font-semibold text-[#0B1F3A]">Add vehicle</h2><div class="mt-4 max-w-md"><label class="text-sm font-medium">Vehicle name<input wire:model="vehicleName" class="mt-1 w-full rounded-md border-slate-300" placeholder="Personal vehicle"></label></div><div class="mt-4 flex justify-end gap-2"><button type="button" wire:click="$set('showVehicleForm', false)" class="rounded-md border px-4 py-2 text-sm">Cancel</button><button type="button" wire:click="saveVehicle" class="rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">Save vehicle</button></div></section>

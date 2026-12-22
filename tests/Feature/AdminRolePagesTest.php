@@ -21,7 +21,7 @@ class AdminRolePagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('admin.index'))
             ->assertOk()
-            ->assertSee('Super Admin Control Center')
+            ->assertSee('Admin Dashboard')
             ->assertSee('User Management')
             ->assertSee('People and access')
             ->assertSee('Add User');
@@ -50,7 +50,7 @@ class AdminRolePagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('admin.index'))
             ->assertOk()
-            ->assertSee('Super Admin Control Center');
+            ->assertSee('Admin Dashboard');
 
         $this->actingAs($user)
             ->get(route('admin.users.index'))
@@ -73,7 +73,7 @@ class AdminRolePagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('admin.index'))
             ->assertOk()
-            ->assertSee('Team Leader Workspace');
+            ->assertSee('Admin Dashboard');
 
         $this->actingAs($user)
             ->get(route('admin.users.index'))
@@ -93,12 +93,12 @@ class AdminRolePagesTest extends TestCase
         $this->actingAs($cfm)
             ->get(route('admin.index'))
             ->assertOk()
-            ->assertSee('Certified Field Mentor Workspace');
+            ->assertSee('Admin Dashboard');
 
         $this->actingAs($trainer)
             ->get(route('admin.index'))
             ->assertOk()
-            ->assertSee('Trainer Workspace');
+            ->assertSee('Admin Dashboard');
     }
 
     public function test_member_cannot_access_admin_center(): void

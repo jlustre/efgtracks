@@ -1,5 +1,9 @@
 <div class="space-y-6">
-    <section class="flex items-center justify-between rounded-lg bg-[#0B1F3A] px-6 py-5 text-white"><div><p class="text-xs font-semibold uppercase text-[#C8A24A]">Business Finance</p><h1 class="mt-1 text-2xl font-semibold">Reimbursements</h1></div><button type="button" wire:click="openCreate" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Create request</button></section>
+    <x-page-header>
+        <x-slot:actions>
+            <button type="button" wire:click="openCreate" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Create request</button>
+        </x-slot:actions>
+    </x-page-header>
     @if ($showForm)
         <section class="rounded-lg border border-slate-200 bg-white p-5"><h2 class="font-semibold text-[#0B1F3A]">Create reimbursement request</h2><label class="mt-4 block max-w-sm text-sm font-medium">Reimbursement type<select wire:model="reimbursementType" class="mt-1 w-full rounded-md border-slate-300"><option value="agency">Agency</option><option value="company">Company</option><option value="client">Client-related</option><option value="travel">Travel</option><option value="employee">Employee</option><option value="contractor">Contractor</option></select></label>
             @include('livewire.finance.partials.validation-errors')

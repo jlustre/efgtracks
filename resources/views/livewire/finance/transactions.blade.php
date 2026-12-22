@@ -1,13 +1,12 @@
 <div class="space-y-6">
-    <section class="flex items-center justify-between rounded-lg bg-[#0B1F3A] px-6 py-5 text-white">
-        <div><p class="text-xs font-semibold uppercase text-[#C8A24A]">Business Finance</p><h1 class="mt-1 text-2xl font-semibold">Transactions & Reconciliation</h1></div>
-        <div class="flex gap-2">
+    <x-page-header>
+        <x-slot:actions>
             @can('finance.transactions.reconcile')
                 <button type="button" wire:click="$set('showReconciliationForm', true)" class="rounded-md border border-white/20 px-3 py-2 text-sm">Reconcile account</button>
             @endcan
             <button type="button" wire:click="openCreate" class="rounded-md bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A]">Add transaction</button>
-        </div>
-    </section>
+        </x-slot:actions>
+    </x-page-header>
 
     @if ($showForm)
         <section class="rounded-lg border border-slate-200 bg-white p-5">
