@@ -10,7 +10,7 @@ class ProspectFunnelSeeder extends Seeder
 {
     public function run(): void
     {
-        $catalog = config('crm-funnels.funnels', []);
+        $catalog = config('prospect-funnels.funnels', []);
 
         foreach ($catalog as $key => $funnel) {
             $this->seedPipelineStages($funnel['stages'] ?? []);

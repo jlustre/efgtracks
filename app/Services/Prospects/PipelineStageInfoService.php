@@ -44,7 +44,7 @@ class PipelineStageInfoService
 
     private function phaseLabel(string $funnelKey, string $slug): ?string
     {
-        foreach (config("crm-funnels.pipeline_summary_groups.{$funnelKey}", []) as $group) {
+        foreach (config("prospect-funnels.pipeline_summary_groups.{$funnelKey}", []) as $group) {
             if (in_array($slug, $group['slugs'] ?? [], true)) {
                 return (string) ($group['label'] ?? null);
             }

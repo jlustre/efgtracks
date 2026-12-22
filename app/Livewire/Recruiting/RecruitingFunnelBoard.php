@@ -3,7 +3,6 @@
 namespace App\Livewire\Recruiting;
 
 use App\Models\Prospect;
-use App\Models\ProspectFunnel;
 use App\Models\ProspectFunnelStage;
 use App\Services\Prospects\PipelineStageInfoService;
 use App\Services\Prospects\ProspectFunnelService;
@@ -63,11 +62,7 @@ class RecruitingFunnelBoard extends Component
 
     public function render(ProspectFunnelService $funnels): View
     {
-        $funnel = ProspectFunnel::query()
-            ->whereNull('user_id')
-            ->where('key', config('recruiting-pipeline.funnel_key', 'recruiting'))
-            ->where('is_active', true)
-            ->firstOrFail();
+        $funnel = $funnels->resolveFunnel(config('recruiting-pipeline.funnel_key', 'recruiting'));
 
         $stages = $funnels->stagesForFunnel($funnel->id);
         $stageIds = $stages->pluck('pipeline_stage_id')->filter()->all();

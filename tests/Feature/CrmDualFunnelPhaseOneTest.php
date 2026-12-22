@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Livewire\Prospects\ProspectFunnelBoard;
+use App\Livewire\Recruiting\RecruitingFunnelBoard;
 use App\Models\Prospect;
 use App\Models\User;
 use Database\Seeders\ProspectFunnelSeeder;
@@ -99,16 +100,21 @@ class CrmDualFunnelPhaseOneTest extends TestCase
         ]);
 
         Livewire::actingAs($this->owner)
-            ->withQueryParams(['funnel' => 'insurance'])
             ->test(ProspectFunnelBoard::class)
             ->assertSee('Sales Only', false)
             ->assertDontSee('Recruiting Only', false);
 
         Livewire::actingAs($this->owner)
-            ->withQueryParams(['funnel' => 'recruiting'])
-            ->test(ProspectFunnelBoard::class)
+            ->test(RecruitingFunnelBoard::class)
             ->assertSee('Recruiting Only', false)
             ->assertDontSee('Sales Only', false);
+
+        $this->actingAs($this->owner)
+            ->get(route('team.recruiting.index'))
+            ->assertOk()
+            ->assertSee('Prospect Management', false)
+            ->assertSee('Recruiting Pipeline', false)
+            ->assertSee('Recruiting Only', false);
     }
 
     public function test_stage_movement_records_history_for_expanded_sales_funnel(): void
