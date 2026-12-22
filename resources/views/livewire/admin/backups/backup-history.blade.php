@@ -56,7 +56,7 @@
                                 @endif
                             </td>
                             <td class="px-3 py-3 capitalize">{{ str_replace('_', ' ', $backup->backup_type) }}</td>
-                            <td class="px-3 py-3">{{ number_format($backup->file_size / 1048576, 2) }} MB</td>
+                            <td class="px-3 py-3">{{ $backup->file_size >= 1048576 ? number_format($backup->file_size / 1048576, 2).' MB' : number_format($backup->file_size / 1024, 1).' KB' }}</td>
                             <td class="px-3 py-3">{{ ucfirst($backup->status) }}</td>
                             <td class="px-3 py-3">{{ $backup->creator?->name ?? 'System' }}</td>
                             <td class="px-3 py-3">

@@ -1,3 +1,10 @@
+@php
+    $storageBytes = (int) $metrics['storage_used'];
+    $storageUsed = $storageBytes >= 1048576
+        ? number_format($storageBytes / 1048576, 1).' MB'
+        : number_format($storageBytes / 1024, 1).' KB';
+@endphp
+
 <div class="mx-auto max-w-7xl space-y-6" wire:poll.10s>
     <x-admin-page-header
         title="Backup operations"
@@ -14,7 +21,7 @@
             <x-tracker-stat-card label="Total backups" :value="number_format($metrics['total_backups'])" subtitle="Recorded backup jobs" theme="navy" />
             <x-tracker-stat-card label="Last successful" :value="$metrics['last_successful_backup']?->completed_at?->diffForHumans() ?? 'None'" subtitle="Most recent completed backup" theme="cyan" />
             <x-tracker-stat-card label="Failed backups" :value="number_format($metrics['failed_backups'])" subtitle="Jobs that did not complete" theme="red" />
-            <x-tracker-stat-card label="Storage used" :value="number_format($metrics['storage_used'] / 1048576, 1).' MB'" subtitle="Completed backup files" theme="gold" />
+            <x-tracker-stat-card label="Storage used" :value="$storageUsed" subtitle="Completed backup files" theme="gold" />
             <x-tracker-stat-card label="Next scheduled" :value="$metrics['next_scheduled_backup']?->next_run_at?->diffForHumans() ?? 'Not set'" subtitle="Upcoming automatic run" theme="navy" />
         </div>
     </div>
