@@ -1,34 +1,47 @@
 <x-app-layout>
-    <section class="space-y-6">
-        <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
-            <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">Super Admin Control Center</h1>
-            <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
-                Full platform oversight for users, roles, ranks, teams, training, CFM certification, and system settings.
-            </p>
+    <div class="mx-auto max-w-7xl space-y-6">
+        <x-admin-page-header
+            title="Admin Dashboard"
+            description="Full platform oversight for users, roles, ranks, teams, training, CFM certification, and system settings."
+        />
+
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+            <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
+                <x-tracker-stat-card label="Active users" :value="number_format($metrics['active_users'])" subtitle="Portal accounts in use" theme="navy" />
+                <x-tracker-stat-card label="Active teams" :value="number_format($metrics['teams'])" subtitle="Teams currently active" theme="gold" />
+                <x-tracker-stat-card label="Active ranks" :value="number_format($metrics['ranks'])" subtitle="Ranks on the advancement path" theme="cyan" />
+                @if (! is_null($metrics['open_tickets']))
+                    <x-tracker-stat-card label="Open tickets" :value="number_format($metrics['open_tickets'])" subtitle="Support queue still open" theme="amber" />
+                @endif
+            </div>
         </div>
 
-        <div class="grid gap-4 md:grid-cols-3">
-            <a href="{{ route('admin.management.index') }}" class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#C8A24A]">
-                <div class="text-sm font-semibold text-[#0B1F3A]">Admin Management</div>
-                <p class="mt-2 text-sm text-slate-600">CRUD access for ranks, teams, onboarding, licensing, content, events, badges, and templates.</p>
-            </a>
-            <a href="{{ route('admin.users.index') }}" class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#C8A24A]">
-                <div class="text-sm font-semibold text-[#0B1F3A]">User Management</div>
-                <p class="mt-2 text-sm text-slate-600">Change roles, rank, team, status, and sponsorship details.</p>
-            </a>
-            <a href="{{ route('admin.roles.index') }}" class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#C8A24A]">
-                <div class="text-sm font-semibold text-[#0B1F3A]">Roles & Permissions</div>
-                <p class="mt-2 text-sm text-slate-600">Manage role-based access across the portal.</p>
-            </a>
-            <a href="{{ route('admin.ranks.index') }}" class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#C8A24A]">
-                <div class="text-sm font-semibold text-[#0B1F3A]">Ranks & Teams</div>
-                <p class="mt-2 text-sm text-slate-600">Adjust FA defaults, rank paths, and team placement.</p>
-            </a>
-            <a href="{{ route('admin.management.resource.index', 'email-templates') }}" class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#C8A24A]">
-                <div class="text-sm font-semibold text-[#0B1F3A]">Email Templates</div>
-                <p class="mt-2 text-sm text-slate-600">Edit transactional email copy, subjects, and activation status.</p>
-            </a>
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            @include('admin.dashboards.partials.destination-card', [
+                'href' => route('admin.management.index'),
+                'title' => 'Admin Management',
+                'description' => 'CRUD access for ranks, teams, onboarding, licensing, content, events, badges, and templates.',
+            ])
+            @include('admin.dashboards.partials.destination-card', [
+                'href' => route('admin.users.index'),
+                'title' => 'User Management',
+                'description' => 'Change roles, rank, team, status, and sponsorship details.',
+            ])
+            @include('admin.dashboards.partials.destination-card', [
+                'href' => route('admin.roles.index'),
+                'title' => 'Roles & Permissions',
+                'description' => 'Manage role-based access across the portal.',
+            ])
+            @include('admin.dashboards.partials.destination-card', [
+                'href' => route('admin.ranks.index'),
+                'title' => 'Ranks & Teams',
+                'description' => 'Adjust FA defaults, rank paths, and team placement.',
+            ])
+            @include('admin.dashboards.partials.destination-card', [
+                'href' => route('admin.management.resource.index', 'email-templates'),
+                'title' => 'Email Templates',
+                'description' => 'Edit transactional email copy, subjects, and activation status.',
+            ])
         </div>
-    </section>
+    </div>
 </x-app-layout>

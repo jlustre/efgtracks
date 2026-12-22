@@ -21,7 +21,9 @@ class AdminRolePagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('admin.index'))
             ->assertOk()
-            ->assertSee('Super Admin Control Center');
+            ->assertSee('Admin Dashboard')
+            ->assertSee('data-page-header-group', false)
+            ->assertDontSee('Super Admin Control Center');
     }
 
     public function test_agency_owner_can_access_user_management(): void
@@ -47,7 +49,9 @@ class AdminRolePagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('admin.index'))
             ->assertOk()
-            ->assertSee('Super Admin Control Center');
+            ->assertSee('Admin Dashboard')
+            ->assertSee('data-page-header-group', false)
+            ->assertDontSee('Super Admin Control Center');
 
         $this->actingAs($user)
             ->get(route('admin.users.index'))
