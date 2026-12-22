@@ -46,10 +46,13 @@ class RecruitingPipelineTest extends TestCase
         $this->actingAs($this->owner)
             ->get(route('team.recruiting.index'))
             ->assertOk()
+            ->assertSee('Prospect Management', false)
             ->assertSee('Recruiting Pipeline', false)
+            ->assertDontSee('Team Building', false)
             ->assertSee('Pipeline Candidate', false)
             ->assertSee('Candidate queue', false)
-            ->assertSee('Active recruit journey', false);
+            ->assertSee('Active recruit journey', false)
+            ->assertSee('wire:navigate', false);
 
         Livewire::actingAs($this->owner)
             ->test(RecruitingPipelineHub::class)
@@ -179,9 +182,28 @@ class RecruitingPipelineTest extends TestCase
             ->assertSet('funnel_type', 'recruiting');
     }
 
+    public function test_recruiting_pipeline_loads_when_system_funnels_are_missing(): void
+    {
+        DB::table('prospect_funnel_stages')->delete();
+        DB::table('prospect_funnels')->delete();
+
+        $this->actingAs($this->owner)
+            ->get(route('team.recruiting.index'))
+            ->assertOk()
+            ->assertSee('Prospect Management', false)
+            ->assertSee('Recruiting Pipeline', false)
+            ->assertSee('Recruiting kanban', false);
+
+        $this->assertDatabaseHas('prospect_funnels', [
+            'key' => 'recruiting',
+            'is_active' => true,
+        ]);
+    }
+
     public function test_user_without_permission_cannot_access_recruiting_pipeline(): void
     {
         $user = User::factory()->create();
+        $user->syncRoles([]);
 
         $this->actingAs($user)
             ->get(route('team.recruiting.index'))

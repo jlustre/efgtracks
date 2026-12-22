@@ -399,7 +399,7 @@ class ProspectFunnelService
         $funnelId = $funnelId ?? $this->primaryFunnelIdFor($user);
         $funnelKey = ProspectFunnel::query()->whereKey($funnelId)->value('key') ?? 'insurance';
         $summary = $this->pipelineSummaryFor($user, $funnelId);
-        $groupDefinitions = config("crm-funnels.pipeline_summary_groups.{$funnelKey}", []);
+        $groupDefinitions = config("prospect-funnels.pipeline_summary_groups.{$funnelKey}", []);
 
         $slugToGroupKey = [];
         foreach ($groupDefinitions as $definition) {
@@ -461,11 +461,45 @@ class ProspectFunnelService
             default => 'insurance',
         };
 
+        $funnel = $this->systemFunnel($key);
+
+        if (! $funnel) {
+            $this->ensureSystemFunnels();
+            $funnel = $this->systemFunnel($key);
+        }
+
+        return $funnel ?? abort(404);
+    }
+
+    public function ensureSystemFunnels(): void
+    {
+        $required = array_keys(config('prospect-funnels.funnels', []));
+
+        if ($required === []) {
+            return;
+        }
+
+        $existing = ProspectFunnel::query()
+            ->whereNull('user_id')
+            ->whereIn('key', $required)
+            ->where('is_active', true)
+            ->pluck('key')
+            ->all();
+
+        if (array_diff($required, $existing) === []) {
+            return;
+        }
+
+        app(\Database\Seeders\ProspectFunnelSeeder::class)->run();
+    }
+
+    private function systemFunnel(string $key): ?ProspectFunnel
+    {
         return ProspectFunnel::query()
             ->whereNull('user_id')
             ->where('key', $key)
             ->where('is_active', true)
-            ->firstOrFail();
+            ->first();
     }
 
     private function defaultStageIdForFunnel(ProspectFunnel $funnel): ?int

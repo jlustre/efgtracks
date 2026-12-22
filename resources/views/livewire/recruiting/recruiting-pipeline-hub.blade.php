@@ -1,28 +1,31 @@
 <div class="space-y-6">
-    <div class="overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-emerald-50/40 shadow-sm">
-        <div class="border-b border-slate-100 bg-[#0B1F3A] px-6 py-6 text-white">
-            <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                <div>
-                    <p class="text-sm font-semibold uppercase tracking-wide text-emerald-400">Team Building</p>
-                    <h1 class="mt-2 text-2xl font-semibold">Recruiting Pipeline</h1>
-                    <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
-                        A dedicated workspace for associate recruiting — candidate pipeline, registration invitations, and your direct recruits' onboarding journey. Separate from insurance sales CRM.
-                    </p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <a href="{{ $pipeline['urls']['add_candidate'] }}" class="rounded-lg border border-emerald-400 bg-emerald-400 px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-emerald-300">
-                        + Add recruit candidate
-                    </a>
-                    <a href="{{ $pipeline['urls']['goals'] }}" class="rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">
-                        Recruiting goals
-                    </a>
-                    <a href="{{ $pipeline['urls']['sales_crm'] }}" class="rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">
-                        Sales CRM
-                    </a>
-                </div>
+    <section
+        class="overflow-hidden rounded-xl border border-[#C8A24A]/30 px-6 py-6 text-white shadow-lg"
+        style="background-color: #0B1F3A; background-image: linear-gradient(to bottom right, #0B1F3A, #132F55, #0B1F3A);"
+    >
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Prospect Management</p>
+                <h1 class="mt-2 text-2xl font-semibold text-white">Recruiting Pipeline</h1>
+                <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
+                    A dedicated workspace for associate recruiting — candidate pipeline, registration invitations, and your direct recruits' onboarding journey. Separate from insurance sales CRM.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="{{ $pipeline['urls']['add_candidate'] }}" wire:navigate class="rounded-lg border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#D8B75F]">
+                    + Add recruit candidate
+                </a>
+                <a href="{{ $pipeline['urls']['goals'] }}" wire:navigate class="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">
+                    Recruiting goals
+                </a>
+                <a href="{{ $pipeline['urls']['sales_crm'] }}" wire:navigate class="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20">
+                    Sales CRM
+                </a>
             </div>
         </div>
+    </section>
 
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-emerald-50/40 shadow-sm">
         <div class="grid gap-4 p-6 md:grid-cols-2 xl:grid-cols-4">
             @foreach ([
                 ['label' => 'Active candidates', 'value' => $pipeline['stats']['active_candidates'], 'theme' => 'navy'],
@@ -48,7 +51,7 @@
             <h2 class="text-sm font-semibold uppercase tracking-wide text-amber-900">Hot candidates</h2>
             <div class="mt-3 flex flex-wrap gap-2">
                 @foreach ($pipeline['hot_candidates'] as $candidate)
-                    <a href="{{ $candidate['profile_url'] }}" class="rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-amber-100">
+                    <a href="{{ $candidate['profile_url'] }}" wire:navigate class="rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-amber-100">
                         {{ $candidate['name'] }}
                         <span class="ml-1 text-xs font-normal text-slate-500">· {{ $candidate['stage'] }}</span>
                     </a>
@@ -63,7 +66,7 @@
                 <h2 class="text-lg font-semibold text-[#0B1F3A]">Recruiting kanban</h2>
                 <p class="mt-1 text-sm text-slate-500">{{ $pipeline['funnel']['description'] ?? 'Drag candidates through your recruiting funnel.' }}</p>
             </div>
-            <a href="{{ $pipeline['urls']['add_candidate'] }}" class="text-sm font-semibold text-emerald-700 hover:underline">Add candidate</a>
+            <a href="{{ $pipeline['urls']['add_candidate'] }}" wire:navigate class="text-sm font-semibold text-emerald-700 hover:underline">Add candidate</a>
         </div>
         <livewire:recruiting.recruiting-funnel-board />
     </div>
@@ -87,7 +90,7 @@
                         @forelse ($pipeline['candidates'] as $candidate)
                             <tr class="hover:bg-slate-50">
                                 <td class="px-3 py-3 font-semibold">
-                                    <a href="{{ $candidate['profile_url'] }}" class="text-[#0B1F3A] hover:underline">{{ $candidate['name'] }}</a>
+                                    <a href="{{ $candidate['profile_url'] }}" wire:navigate class="text-[#0B1F3A] hover:underline">{{ $candidate['name'] }}</a>
                                 </td>
                                 <td class="px-3 py-3">
                                     <span @class([
@@ -119,7 +122,7 @@
                     <div class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
                         <p class="font-semibold text-[#0B1F3A]">
                             @if ($invitation['prospect_url'])
-                                <a href="{{ $invitation['prospect_url'] }}" class="hover:underline">{{ $invitation['prospect_name'] }}</a>
+                                <a href="{{ $invitation['prospect_url'] }}" wire:navigate class="hover:underline">{{ $invitation['prospect_name'] }}</a>
                             @else
                                 {{ $invitation['prospect_name'] }}
                             @endif
@@ -139,7 +142,7 @@
                 <h2 class="text-lg font-semibold text-[#0B1F3A]">Active recruit journey</h2>
                 <p class="mt-1 text-sm text-slate-500">Direct recruits progressing through onboarding, licensing, and field apprenticeship.</p>
             </div>
-            <a href="{{ $pipeline['urls']['directs'] }}" class="text-sm font-semibold text-emerald-700 hover:underline">View all directs</a>
+            <a href="{{ $pipeline['urls']['directs'] }}" wire:navigate class="text-sm font-semibold text-emerald-700 hover:underline">View all directs</a>
         </div>
         <div class="mt-4 overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
@@ -158,7 +161,7 @@
                     @forelse ($pipeline['active_recruits'] as $recruit)
                         <tr class="hover:bg-slate-50">
                             <td class="px-3 py-3 font-semibold">
-                                <a href="{{ $recruit['profile_url'] }}" class="text-[#0B1F3A] hover:underline">{{ $recruit['name'] }}</a>
+                                <a href="{{ $recruit['profile_url'] }}" wire:navigate class="text-[#0B1F3A] hover:underline">{{ $recruit['name'] }}</a>
                             </td>
                             <td class="px-3 py-3 text-slate-600">{{ $recruit['rank'] ?? '—' }}</td>
                             <td class="px-3 py-3 text-slate-600">{{ $recruit['joined_at'] }}</td>

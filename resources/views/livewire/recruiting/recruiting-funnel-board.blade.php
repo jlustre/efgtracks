@@ -48,6 +48,7 @@
                                 <div class="flex items-start justify-between gap-1.5">
                                     <a
                                         href="{{ route('team.prospects.records.show', $prospect) }}"
+                                        wire:navigate
                                         draggable="false"
                                         class="min-w-0 truncate text-sm font-semibold leading-tight text-[#0B1F3A] hover:text-emerald-700"
                                     >
