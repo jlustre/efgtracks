@@ -34,10 +34,35 @@ class FunnelBoard extends Component
     public function render(CrmFunnelService $funnels): View
     {
         $board = $funnels->boardFor($this->pipelineKey);
+        $columns = collect($board['columns']);
+        $members = $columns->sum(fn (array $column): int => $column['participations']->count());
+        $occupied = $columns->filter(fn (array $column): bool => $column['participations']->isNotEmpty())->count();
 
         return view('livewire.crm.funnel-board', [
             'pipeline' => $board['pipeline'],
             'columns' => $board['columns'],
+            'menuTitle' => $this->menuTitle($this->pipelineKey, $board['pipeline']->name),
+            'summary' => [
+                'stages' => $columns->count(),
+                'members' => $members,
+                'occupied' => $occupied,
+                'empty' => max(0, $columns->count() - $occupied),
+            ],
         ])->layout('layouts.app');
+    }
+
+    private function menuTitle(string $pipelineKey, string $fallback): string
+    {
+        return match ($pipelineKey) {
+            'lead-prospect' => 'Leads & Prospects',
+            'sales' => 'Sales Funnel',
+            'recruiting' => 'Recruiting Funnel',
+            'onboarding' => 'Onboarding Funnel',
+            'fap' => 'FAP Funnel',
+            'licensing' => 'Licensing Funnel',
+            'compliance' => 'Compliance Pipeline',
+            'contracting' => 'Contracting Pipeline',
+            default => $fallback,
+        };
     }
 }
