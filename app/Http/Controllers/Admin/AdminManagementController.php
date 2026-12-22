@@ -39,7 +39,7 @@ class AdminManagementController extends Controller
         $page = max(1, $request->integer('page', 1));
         $perPage = 12;
 
-        $items = collect($this->resources())
+        $availableResources = collect($this->resources())
             ->map(function (array $config, string $key): array {
                 $counts = $this->resourceCounts($config, $key);
 
@@ -54,6 +54,16 @@ class AdminManagementController extends Controller
                 ];
             })
             ->filter(fn (array $resource): bool => $this->canViewResource($resource['key']))
+            ->values();
+
+        $summary = [
+            'tables' => $availableResources->count(),
+            'records' => $availableResources->sum('record_count'),
+            'archived' => $availableResources->sum('archived_count'),
+            'categories' => $availableResources->pluck('category')->unique()->count(),
+        ];
+
+        $items = $availableResources
             ->when($search !== '', function ($collection) use ($search) {
                 $needle = Str::lower($search);
 
@@ -90,6 +100,7 @@ class AdminManagementController extends Controller
                 'category' => $category,
             ],
             'categories' => $this->resourceCategories(),
+            'summary' => $summary,
         ]);
     }
 
@@ -172,6 +183,42 @@ class AdminManagementController extends Controller
             ? DB::table('users')->whereNull('deleted_at')->orderBy('name')->get(['id', 'name', 'email'])
             : collect();
 
+        $teamPeople = $resource === 'teams'
+            ? DB::table('users')->whereNull('deleted_at')->pluck('name', 'id')
+            : collect();
+
+        $peopleNames = in_array($resource, ['booking-event-types', 'booking-links', 'bookings'], true)
+            ? DB::table('users')->whereNull('deleted_at')->pluck('name', 'id')
+            : collect();
+
+        $calendarCategoryNames = $resource === 'calendar-event-types'
+            ? DB::table('calendar_categories')->whereNull('deleted_at')->pluck('name', 'id')
+            : collect();
+
+        $bookingEventTypeTitles = $resource === 'bookings'
+            ? DB::table('booking_event_types')->whereNull('deleted_at')->pluck('title', 'id')
+            : collect();
+
+        $redesignedResources = [
+            'teams',
+            'ranks',
+            'profile-completion-fields',
+            'task-categories',
+            'tasks',
+            'task-users',
+            'calendar-categories',
+            'calendar-event-types',
+            'booking-event-types',
+            'booking-links',
+            'bookings',
+            'email-templates',
+            'email-template-tokens',
+            'daily-quotes',
+        ];
+        $resourceSummary = in_array($resource, $redesignedResources, true)
+            ? $this->resourceSummary($config)
+            : null;
+
         if ($resource === 'resources') {
             $favoriteResourceIds = $request->user()
                 ->favoritePortalResources()
@@ -213,6 +260,12 @@ class AdminManagementController extends Controller
             'taskCategories' => $taskCategories,
             'libraryTasks' => $libraryTasks,
             'memberUsers' => $memberUsers,
+            'teamPeople' => $teamPeople,
+            'peopleNames' => $peopleNames,
+            'calendarCategoryNames' => $calendarCategoryNames,
+            'bookingEventTypeTitles' => $bookingEventTypeTitles,
+            'resourceSummary' => $resourceSummary,
+            'redesignedResource' => ! $request->boolean('embedded') && in_array($resource, $redesignedResources, true),
         ]);
     }
 
@@ -1025,6 +1078,34 @@ class AdminManagementController extends Controller
         }
 
         return $this->canManageResource($resource);
+    }
+
+    /**
+     * @param  array<string, mixed>  $config
+     * @return array{total: int, active: int, inactive: int, archived: int, has_active: bool}
+     */
+    private function resourceSummary(array $config): array
+    {
+        $table = $config['table'];
+        $hasSoftDeletes = $this->hasColumn($table, 'deleted_at');
+        $hasActive = $this->hasColumn($table, 'is_active');
+
+        $base = DB::table($table);
+        $current = (clone $base)->when($hasSoftDeletes, fn ($query) => $query->whereNull('deleted_at'));
+
+        return [
+            'total' => (clone $current)->count(),
+            'active' => $hasActive
+                ? (clone $current)->where('is_active', true)->count()
+                : 0,
+            'inactive' => $hasActive
+                ? (clone $current)->where('is_active', false)->count()
+                : 0,
+            'archived' => $hasSoftDeletes
+                ? (clone $base)->whereNotNull('deleted_at')->count()
+                : 0,
+            'has_active' => $hasActive,
+        ];
     }
 
     private function hasColumn(string $table, string $column): bool

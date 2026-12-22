@@ -21,7 +21,10 @@ class AdminRolePagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('admin.index'))
             ->assertOk()
-            ->assertSee('Super Admin Control Center');
+            ->assertSee('Super Admin Control Center')
+            ->assertSee('User Management')
+            ->assertSee('People and access')
+            ->assertSee('Add User');
     }
 
     public function test_agency_owner_can_access_user_management(): void

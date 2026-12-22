@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminCfmCertificationController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminManagementController;
 use App\Http\Controllers\Admin\AdminTrainingController;
 use App\Http\Controllers\Admin\BackupDownloadController;
+use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\AssociateParticipationAgreementController;
@@ -431,7 +434,7 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
         ->middleware('role:super-admin|admin|agency-owner|team-leader|certified-field-mentor|trainer')
         ->group(function () {
             Route::get('/', AdminDashboardController::class)->name('index');
-            Route::view('/settings', 'admin.settings')->middleware('role:super-admin|admin|agency-owner')->name('settings');
+            Route::get('/settings', AdminSettingsController::class)->middleware('role:super-admin|admin|agency-owner')->name('settings');
             Route::get('/crm/pipelines', PipelineManager::class)
                 ->middleware('permission:manage crm funnels')
                 ->name('crm.pipelines');
@@ -463,7 +466,8 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
                 Route::post('/resources/{record}/favorite', [AdminManagementController::class, 'toggleResourceFavorite'])->name('resources.favorite');
                 Route::post('/resources/{record}/generate-pdf', [AdminManagementController::class, 'generateResourcePdf'])->name('resources.generate-pdf');
             });
-            Route::view('/roles', 'admin.roles.index')->middleware('permission:manage roles')->name('roles.index');
+            Route::get('/roles', [RolePermissionController::class, 'index'])->middleware('permission:manage roles')->name('roles.index');
+            Route::put('/roles/{role}', [RolePermissionController::class, 'update'])->middleware('permission:manage roles')->name('roles.update');
             Route::view('/ranks', 'admin.ranks.index')->middleware('role:super-admin|admin|agency-owner')->name('ranks.index');
             Route::view('/checklists', 'admin.checklists.index')->middleware('role:super-admin|admin|agency-owner|team-leader|certified-field-mentor|trainer')->name('checklists.index');
             Route::prefix('backups')
@@ -482,7 +486,7 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
             Route::get('/training/courses/{module}', [AdminTrainingController::class, 'course'])->middleware('permission:manage training')->name('training.courses.show');
             Route::get('/training/paths', [AdminTrainingController::class, 'paths'])->middleware('permission:manage training')->name('training.paths.index');
             Route::get('/training/paths/{path}', [AdminTrainingController::class, 'path'])->middleware('permission:manage training')->name('training.paths.show');
-            Route::view('/cfm-certification', 'admin.cfm.index')->middleware('permission:manage CFM certification')->name('cfm.index');
+            Route::get('/cfm-certification', [AdminCfmCertificationController::class, 'index'])->middleware('permission:manage CFM certification')->name('cfm.index');
             Route::prefix('notifications')
                 ->name('notifications.')
                 ->middleware('permission:view notification logs')

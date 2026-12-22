@@ -85,6 +85,22 @@ class AdminUserManagementTest extends TestCase
         $this->assertSame('2026-05-31', $managedUser->joined_at->format('Y-m-d'));
     }
 
+    public function test_create_user_form_explains_joined_and_recruited_dates(): void
+    {
+        $this->seed([RankSeeder::class, RolePermissionSeeder::class]);
+
+        $admin = User::factory()->create();
+        $admin->assignRole('super-admin');
+
+        $this->actingAs($admin)
+            ->get(route('admin.users.create'))
+            ->assertOk()
+            ->assertSee('When this member\'s EFGTrack account started.')
+            ->assertSee('When this person was recruited into Experior.')
+            ->assertSee('What joined date means', false)
+            ->assertSee('What recruited date means', false);
+    }
+
     public function test_agency_owner_can_update_user_role_rank_team_status_and_sponsor(): void
     {
         $this->seed([RankSeeder::class, RolePermissionSeeder::class]);

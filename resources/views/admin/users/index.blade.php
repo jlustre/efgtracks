@@ -1,18 +1,15 @@
 <x-app-layout>
-    <div class="space-y-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Admin Management</p>
-                <h1 class="text-2xl font-semibold text-[#0B1F3A]">User Management</h1>
-                <p class="mt-2 max-w-3xl text-sm text-slate-600">
-                    Manage member role, rank, team, sponsor, status, and lifecycle access.
-                </p>
-            </div>
-
-            <a href="{{ route('admin.users.create') }}" class="inline-flex items-center justify-center rounded-md bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#12345f]">
-                Add User
-            </a>
-        </div>
+    <div class="mx-auto max-w-7xl space-y-6">
+        <x-admin-page-header
+            title="User Management"
+            description="Manage member role, rank, team, sponsor, status, and lifecycle access."
+        >
+            <x-slot:actions>
+                <a href="{{ route('admin.users.create') }}" class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                    Add User
+                </a>
+            </x-slot:actions>
+        </x-admin-page-header>
 
         @if (session('status'))
             <div class="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">

@@ -102,7 +102,9 @@ class TaskManagementAdminTest extends TestCase
             ->get(route('admin.management.resource.index', 'tasks'))
             ->assertOk()
             ->assertSee('Update Seeder', false)
-            ->assertSee('Follow up with a prospect', false);
+            ->assertSee('Follow up with a prospect', false)
+            ->assertSee('Reset')
+            ->assertSee('Records');
     }
 
     public function test_admin_can_create_update_and_archive_task_assignment(): void

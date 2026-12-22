@@ -44,7 +44,8 @@ class TrainingAdminBuilderTest extends TestCase
         Livewire::actingAs($this->trainer)
             ->test(AdminTrainingHub::class)
             ->assertSee('Published courses')
-            ->assertSee('Course Builder');
+            ->assertSee('Course Builder')
+            ->assertSee('Learning Path Builder');
     }
 
     public function test_trainer_can_create_course_and_add_lesson(): void
