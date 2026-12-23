@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class AdminSupportUsersTeamsRanksRedesignTest extends TestCase
@@ -58,12 +59,24 @@ class AdminSupportUsersTeamsRanksRedesignTest extends TestCase
             ->assertOk()
             ->assertSee('No records found.');
 
+        DB::table('ranks')->insert([
+            'code' => 'FA',
+            'name' => 'Field Associate',
+            'sort_order' => 1,
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
         $this->actingAs($admin)
             ->get(route('admin.management.resource.index', 'ranks'))
             ->assertOk()
             ->assertSee('data-page-header-group', false)
             ->assertSee('Ranks')
             ->assertSee('Add Record')
+            ->assertSee('Field Associate')
+            ->assertSee('x-on:click.prevent="viewOpen = true"', false)
+            ->assertSee('if (event.defaultPrevented)', false)
             ->assertSee('data-active-items="[&quot;admin-management-ranks&quot;]"', false);
 
         $this->actingAs($admin)

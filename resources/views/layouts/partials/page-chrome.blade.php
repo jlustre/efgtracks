@@ -24,6 +24,10 @@
         }
 
         document.addEventListener('click', function (event) {
+            if (event.defaultPrevented) {
+                return;
+            }
+
             var link = event.target.closest('a[href]');
 
             if (! link || link.target === '_blank' || link.hasAttribute('download')) {
@@ -57,7 +61,7 @@
             } catch (error) {
                 return;
             }
-        }, true);
+        });
 
         document.addEventListener('submit', function (event) {
             var form = event.target;
