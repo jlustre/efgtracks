@@ -49,8 +49,11 @@ class CommunicationHubPhaseOneTest extends TestCase
         $this->actingAs($member)
             ->get(route('communications.index'))
             ->assertOk()
+            ->assertSee('data-page-header', false)
+            ->assertSee('Communications', false)
             ->assertSee('Communication Hub')
-            ->assertSee('Portal maintenance tonight');
+            ->assertSee('Portal maintenance tonight')
+            ->assertSee('wire:navigate', false);
     }
 
     public function test_publish_dispatches_announcement_published_notification(): void

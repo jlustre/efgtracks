@@ -1,18 +1,17 @@
 <div class="space-y-6">
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-            <a href="{{ route('communications.index') }}" class="text-sm font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">← Communication Hub</a>
-            <p class="mt-4 text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Campaign Center</p>
-            <h1 class="text-2xl font-semibold text-[#0B1F3A]">Agency challenges</h1>
-            <p class="mt-2 text-sm text-slate-600">Recruiting, production, licensing, and training campaigns with live leaderboards.</p>
-        </div>
-        @if ($canManage)
-            <div class="flex flex-wrap gap-2">
-                <a href="{{ route('communications.campaigns.create') }}" class="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A]">Create campaign</a>
-                <a href="{{ route('communications.events.create') }}" class="rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:bg-[#FFF9EA]">Event announcement</a>
-            </div>
-        @endif
-    </div>
+    <x-admin-page-header
+        eyebrow="Communications"
+        title="Campaigns"
+        description="Recruiting, production, licensing, and training campaigns with live leaderboards."
+    >
+        <x-slot:actions>
+            <a href="{{ route('communications.index') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Communication Hub</a>
+            @if ($canManage)
+                <a href="{{ route('communications.campaigns.create') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">Create campaign</a>
+                <a href="{{ route('communications.events.create') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Event announcement</a>
+            @endif
+        </x-slot:actions>
+    </x-admin-page-header>
 
     <div class="grid gap-4 md:grid-cols-2">
         @forelse ($campaigns as $campaign)
@@ -35,7 +34,7 @@
                         @endif
                         <span>· Metric: {{ $typeMeta['unit'] ?? $campaign->leaderboard_metric }}</span>
                     </div>
-                    <a href="{{ route('communications.campaigns.show', $campaign) }}" class="inline-flex rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-2 text-sm font-semibold text-[#8A6A1F]">
+                    <a href="{{ route('communications.campaigns.show', $campaign) }}" wire:navigate class="inline-flex rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-2 text-sm font-semibold text-[#8A6A1F]">
                         View leaderboard
                     </a>
                 </div>

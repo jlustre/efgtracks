@@ -1,24 +1,17 @@
 <div class="space-y-6">
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-            <a href="{{ route('communications.index') }}" class="text-sm font-semibold text-[#8A6A1F] hover:text-[#0B1F3A]">← Communication Hub</a>
-            <p class="mt-4 text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Leadership Desk</p>
-            <h1 class="text-2xl font-semibold text-[#0B1F3A]">Messages from leadership</h1>
-            <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-                Weekly leadership messages, vision updates, culture posts, and strategic initiatives from agency leadership.
-            </p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-            <a href="{{ route('communications.recognition') }}" class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]">
-                Recognition Center
-            </a>
+    <x-admin-page-header
+        eyebrow="Communications"
+        title="Leadership Desk"
+        description="Weekly leadership messages, vision updates, culture posts, and strategic initiatives from agency leadership."
+    >
+        <x-slot:actions>
+            <a href="{{ route('communications.index') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Communication Hub</a>
+            <a href="{{ route('communications.recognition') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Recognition</a>
             @if ($canCreate)
-                <a href="{{ route('communications.create') }}" class="inline-flex items-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] transition hover:bg-[#132a4d]">
-                    New leadership message
-                </a>
+                <a href="{{ route('communications.create') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">New leadership message</a>
             @endif
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-admin-page-header>
 
     @if ($featured)
         <section class="overflow-hidden rounded-2xl border border-[#0B1F3A]/10 bg-white shadow-lg">
@@ -33,7 +26,7 @@
                     <span>·</span>
                     <span>{{ $featured->published_at?->format('M j, Y') }}</span>
                 </div>
-                <a href="{{ route('communications.show', $featured) }}" class="mt-6 inline-flex rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B85F]">
+                <a href="{{ route('communications.show', $featured) }}" wire:navigate class="mt-6 inline-flex rounded-lg bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B85F]">
                     Read full message
                 </a>
             </div>
@@ -56,7 +49,7 @@
                     <div class="min-w-0 flex-1">
                         <p class="text-xs font-semibold uppercase tracking-wide text-[#C8A24A]">Leadership Message</p>
                         <h2 class="mt-2 text-xl font-semibold text-[#0B1F3A]">
-                            <a href="{{ route('communications.show', $message) }}" class="hover:text-[#8A6A1F]">{{ $message->title }}</a>
+                            <a href="{{ route('communications.show', $message) }}" wire:navigate class="hover:text-[#8A6A1F]">{{ $message->title }}</a>
                         </h2>
                         @if ($message->summary)
                             <blockquote class="mt-4 border-l-4 border-[#C8A24A] pl-4 text-base italic leading-7 text-slate-700">
@@ -69,7 +62,7 @@
                         </p>
                         <p class="mt-2 text-sm font-semibold text-[#8A6A1F]">{{ config('communication-hub.leadership_desk.signature_prefix') }}</p>
                     </div>
-                    <a href="{{ route('communications.show', $message) }}" class="rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">
+                    <a href="{{ route('communications.show', $message) }}" wire:navigate class="rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20">
                         Read more
                     </a>
                 </div>

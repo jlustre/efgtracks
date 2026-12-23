@@ -1,81 +1,33 @@
 <div class="space-y-6">
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">Communication Hub</p>
-            <h1 class="text-2xl font-semibold text-[#0B1F3A]">Announcements & updates</h1>
-            <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-                Company news, leadership messages, training updates, recognition, and compliance notices from your organization.
-            </p>
-            @if ($unreadCount > 0)
-                <p class="mt-2 text-sm font-semibold text-[#8A6A1F]">{{ $unreadCount }} unread {{ Str::plural('announcement', $unreadCount) }}</p>
+    <x-admin-page-header
+        eyebrow="Communications"
+        title="Communication Hub"
+        description="Company news, leadership messages, training updates, recognition, and compliance notices from your organization."
+    >
+        <x-slot:actions>
+            <a href="{{ route('communications.leadership') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Leadership Desk</a>
+            <a href="{{ route('communications.recognition') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Recognition</a>
+            <a href="{{ route('communications.campaigns.index') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Campaigns</a>
+            <a href="{{ route('communications.archive') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Archive</a>
+            <a href="{{ route('communications.bookmarks') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Saved</a>
+            @if ($canCreate)
+                <a href="{{ route('communications.create') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">New announcement</a>
             @endif
-        </div>
+            @can('view communication analytics')
+                <a href="{{ route('admin.communications.index') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Analytics</a>
+            @endcan
+            @can('send broadcast')
+                <a href="{{ route('admin.communications.broadcasts') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Broadcast</a>
+            @endcan
+            @can('view communication analytics')
+                <a href="{{ route('admin.communications.acknowledgements') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Ack report</a>
+            @endcan
+        </x-slot:actions>
+    </x-admin-page-header>
 
-        <div class="flex flex-wrap items-center gap-2">
-            <a
-                href="{{ route('communications.leadership') }}"
-                class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
-            >
-                Leadership Desk
-            </a>
-            <a
-                href="{{ route('communications.recognition') }}"
-                class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
-            >
-                Recognition
-            </a>
-            <a
-                href="{{ route('communications.campaigns.index') }}"
-                class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
-            >
-                Campaigns
-            </a>
-            <a
-                href="{{ route('communications.archive') }}"
-                class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
-            >
-                Archive
-            </a>
-            <a
-                href="{{ route('communications.bookmarks') }}"
-                class="inline-flex items-center rounded-lg border border-[#C8A24A]/50 bg-white px-4 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#FFF9EA]"
-            >
-                Saved
-            </a>
-        @if ($canCreate)
-            <a
-                href="{{ route('communications.create') }}"
-                class="inline-flex items-center rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-[#C8A24A] transition hover:bg-[#132a4d]"
-            >
-                New announcement
-            </a>
-        @endif
-        @can('view communication analytics')
-            <a
-                href="{{ route('admin.communications.index') }}"
-                class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
-            >
-                Analytics
-            </a>
-        @endcan
-        @can('send broadcast')
-            <a
-                href="{{ route('admin.communications.broadcasts') }}"
-                class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
-            >
-                Broadcast
-            </a>
-        @endcan
-        @can('view communication analytics')
-            <a
-                href="{{ route('admin.communications.acknowledgements') }}"
-                class="inline-flex items-center rounded-lg border border-[#0B1F3A]/15 px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A]/50 hover:bg-[#FFF9EA]"
-            >
-                Ack report
-            </a>
-        @endcan
-        </div>
-    </div>
+    @if ($unreadCount > 0)
+        <p class="text-sm font-semibold text-[#8A6A1F]">{{ $unreadCount }} unread {{ Str::plural('announcement', $unreadCount) }}</p>
+    @endif
 
     @if (session('communication_status'))
         <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
@@ -96,6 +48,7 @@
                     @endphp
                     <a
                         href="{{ route('communications.show', $item) }}"
+                        wire:navigate
                         @class([
                             'group block border-white/10 p-5 transition hover:bg-white/5 md:border-r last:md:border-r-0',
                             'ring-2 ring-inset ring-[#C8A24A]/40' => $isUnread,
@@ -128,6 +81,7 @@
                 @foreach ($pinned as $item)
                     <a
                         href="{{ route('communications.show', $item) }}"
+                        wire:navigate
                         class="inline-flex items-center gap-2 rounded-full border border-[#C8A24A]/40 bg-white px-3 py-1.5 text-sm font-semibold text-[#0B1F3A] transition hover:border-[#C8A24A] hover:bg-[#FFF9EA]"
                     >
                         @if (! $readIds->contains($item->id))
@@ -222,7 +176,7 @@
                                 @endif
                             </div>
                             <h2 class="mt-3 text-lg font-semibold text-[#0B1F3A]">
-                                <a href="{{ route('communications.show', $announcement) }}" class="hover:text-[#8A6A1F]">
+                                <a href="{{ route('communications.show', $announcement) }}" wire:navigate class="hover:text-[#8A6A1F]">
                                     {{ $announcement->title }}
                                 </a>
                             </h2>
@@ -250,6 +204,7 @@
                         </div>
                         <a
                             href="{{ route('communications.show', $announcement) }}"
+                            wire:navigate
                             class="rounded-lg border border-[#C8A24A]/50 bg-[#FFF9EA] px-3 py-2 text-sm font-semibold text-[#8A6A1F] transition hover:bg-[#C8A24A]/20"
                         >
                             Read more

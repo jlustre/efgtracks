@@ -45,7 +45,10 @@ class NotificationCenterLivewireTest extends TestCase
         $this->actingAs($member)
             ->get(route('notifications.index'))
             ->assertOk()
-            ->assertSee('Notification Center', false)
+            ->assertSee('data-page-header', false)
+            ->assertSee('Communications', false)
+            ->assertSee('Notifications', false)
+            ->assertDontSee('All notifications', false)
             ->assertSee('Training assigned', false);
     }
 

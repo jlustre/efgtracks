@@ -50,29 +50,49 @@
         </div>
     </div>
 
-        <section class="rounded-xl border border-[#516070] bg-gradient-to-r from-[#0B1F3A] via-[#132B4B] to-[#0B1F3A] p-5 text-white shadow-sm">
-            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Calendar & Events</p>
-                    <h1 class="mt-1 text-2xl font-semibold">EFGTracks Calendar</h1>
-                    <p class="mt-1 max-w-3xl text-sm text-slate-200">
-                        Coordinate team trainings, mentor sessions, prospect appointments, rank reviews, licensing deadlines, and organization-wide events.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" wire:click="goToday" class="{{ $chip() }}">Today</button>
-                    <button type="button" wire:click="goPrevious" class="{{ $chip() }}" aria-label="Previous period">
+        @if ($communicationsEvents)
+            <x-admin-page-header
+                eyebrow="Communications"
+                title="Events"
+                description="Coordinate team trainings, mentor sessions, prospect appointments, rank reviews, licensing deadlines, and organization-wide events."
+            >
+                <x-slot:actions>
+                    <button type="button" wire:click="goToday" class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Today</button>
+                    <button type="button" wire:click="goPrevious" class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/15" aria-label="Previous period">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 0 1-.02 1.06L9.06 10l3.71 3.71a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06.02Z" clip-rule="evenodd" /></svg>
                     </button>
-                    <button type="button" wire:click="goNext" class="{{ $chip() }}" aria-label="Next period">
+                    <button type="button" wire:click="goNext" class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/15" aria-label="Next period">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-.02Z" clip-rule="evenodd" /></svg>
                     </button>
-                    <a href="{{ route('calendar.export', ['view' => $viewMode, 'date' => $currentDate->toDateString(), 'q' => $q, 'type' => $type]) }}" class="{{ $chip() }}">Export</a>
-                    <a href="{{ route('calendar.settings') }}" wire:navigate class="{{ $chip() }}">Availability</a>
+                    <a href="{{ route('calendar.export', ['view' => $viewMode, 'date' => $currentDate->toDateString(), 'q' => $q, 'type' => $type]) }}" class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">Export</a>
+                    <a href="{{ route('calendar.settings') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">Availability</a>
+                </x-slot:actions>
+            </x-admin-page-header>
+        @else
+            <section class="rounded-xl border border-[#516070] bg-gradient-to-r from-[#0B1F3A] via-[#132B4B] to-[#0B1F3A] p-5 text-white shadow-sm">
+                <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wide text-[#C8A24A]">Calendar & Events</p>
+                        <h1 class="mt-1 text-2xl font-semibold">EFGTracks Calendar</h1>
+                        <p class="mt-1 max-w-3xl text-sm text-slate-200">
+                            Coordinate team trainings, mentor sessions, prospect appointments, rank reviews, licensing deadlines, and organization-wide events.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" wire:click="goToday" class="{{ $chip() }}">Today</button>
+                        <button type="button" wire:click="goPrevious" class="{{ $chip() }}" aria-label="Previous period">
+                            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 0 1-.02 1.06L9.06 10l3.71 3.71a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06.02Z" clip-rule="evenodd" /></svg>
+                        </button>
+                        <button type="button" wire:click="goNext" class="{{ $chip() }}" aria-label="Next period">
+                            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-.02Z" clip-rule="evenodd" /></svg>
+                        </button>
+                        <a href="{{ route('calendar.export', ['view' => $viewMode, 'date' => $currentDate->toDateString(), 'q' => $q, 'type' => $type]) }}" class="{{ $chip() }}">Export</a>
+                        <a href="{{ route('calendar.settings') }}" wire:navigate class="{{ $chip() }}">Availability</a>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        @endif
 
         <section class="grid gap-4 xl:grid-cols-[17rem_minmax(0,1fr)] xl:items-stretch">
             <aside class="{{ $panel }} flex min-h-0 flex-col overflow-hidden">
