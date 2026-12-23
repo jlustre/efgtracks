@@ -418,7 +418,7 @@ class BusinessFinancePhaseOneTest extends TestCase
             'finance.tax.index' => 'Tax Center',
             'finance.reports.index' => 'Reports &amp; Analytics',
             'finance.budgets.index' => 'Budgets',
-            'finance.settings' => 'Business Finance Settings',
+            'finance.settings' => 'Settings',
         ];
 
         $dashboard = $this->actingAs($user)
@@ -433,10 +433,17 @@ class BusinessFinancePhaseOneTest extends TestCase
                 $routeName.' should use Livewire navigation.',
             );
 
-            $this->actingAs($user)
+            $response = $this->actingAs($user)
                 ->get($href)
                 ->assertOk()
                 ->assertSee($heading, false);
+
+            if ($routeName === 'finance.settings') {
+                $response
+                    ->assertSee('data-page-header-group', false)
+                    ->assertSee('Business Finance', false)
+                    ->assertSee('>Settings</h1>', false);
+            }
         }
     }
 
@@ -549,7 +556,14 @@ class BusinessFinancePhaseOneTest extends TestCase
         $this->actingAs($user)
             ->get(route('finance.settings'))
             ->assertOk()
-            ->assertSee('Save settings');
+            ->assertSee('data-page-header', false)
+            ->assertSee('Business Finance', false)
+            ->assertSee('Settings', false)
+            ->assertDontSee('Business Finance Settings', false)
+            ->assertSee('Save settings')
+            ->assertSee('wire:navigate', false)
+            ->assertSee('Test Agency', false)
+            ->assertSee('<div wire:snapshot=', false);
 
         Livewire::actingAs($user)
             ->test(Setup::class)
@@ -558,7 +572,9 @@ class BusinessFinancePhaseOneTest extends TestCase
             ->set('mileage_unit', 'kilometers')
             ->call('saveSettings')
             ->assertHasNoErrors()
-            ->assertNoRedirect();
+            ->assertNoRedirect()
+            ->assertSet('settingsSaved', true)
+            ->assertSee('Business finance settings saved.');
 
         $this->assertDatabaseHas('business_profiles', [
             'user_id' => $user->id,

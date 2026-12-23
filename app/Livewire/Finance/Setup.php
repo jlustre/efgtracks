@@ -39,6 +39,8 @@ class Setup extends Component
 
     public bool $settingsMode = false;
 
+    public bool $settingsSaved = false;
+
     public function mount(): void
     {
         abort_unless(auth()->user()?->can('finance.settings.manage'), 403);
@@ -89,6 +91,7 @@ class Setup extends Component
         $this->step = 1;
         $this->validateStep();
         $this->persistProfile();
+        $this->settingsSaved = true;
         $this->dispatch('notify', message: 'Business finance settings saved.');
     }
 
