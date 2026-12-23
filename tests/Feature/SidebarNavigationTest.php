@@ -54,7 +54,21 @@ class SidebarNavigationTest extends TestCase
         $this->assertStringContainsString('Experior Team Portal', $brand->textContent);
         $this->assertStringContainsString('sidebarCollapsed', $brand->getAttribute('x-show'));
         $this->assertStringContainsString('sidebarOpen', $brand->getAttribute('x-show'));
-        $this->assertSame(1, $xpath->query('//*[@x-persist="efg-sidebar-'.$user->id.'"]//*[contains(text(), "Experior Team Portal")]')->length);
+        $this->assertSame(url('/'), $brand->getAttribute('href'));
+        $this->assertTrue($brand->hasAttribute('wire:navigate'));
+
+        $sidebarBrand = $xpath->query('//*[@x-persist="efg-sidebar-'.$user->id.'"]//*[@data-sidebar-brand]')->item(0);
+        $this->assertNotNull($sidebarBrand);
+        $this->assertStringContainsString('Experior Team Portal', $sidebarBrand->textContent);
+        $this->assertSame(url('/'), $sidebarBrand->getAttribute('href'));
+        $this->assertTrue($sidebarBrand->hasAttribute('wire:navigate'));
+    }
+
+    public function test_landing_page_is_the_public_welcome_route(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('EFGTracks.com | Elite Financial Growth Leadership Platform', false);
     }
 
     public function test_group_selector_only_lists_accessible_groups_and_shows_the_active_group(): void

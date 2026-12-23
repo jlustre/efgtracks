@@ -31,7 +31,7 @@
                 :class="{ 'translate-x-0': $store.appShell.sidebarOpen }"
             >
                 <div class="flex h-16 items-center border-b border-white/10 px-6">
-                    <a href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}" wire:navigate>
+                    <a href="{{ url('/') }}" wire:navigate data-sidebar-brand>
                         <div class="text-lg font-semibold tracking-wide">EFGTracks</div>
                         <div class="text-xs uppercase text-[#C8A24A]">Experior Team Portal</div>
                     </a>
@@ -88,7 +88,7 @@
                         </button>
 
                         <a
-                            href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}"
+                            href="{{ url('/') }}"
                             wire:navigate
                             data-shell-brand
                             class="shrink-0 leading-tight"
