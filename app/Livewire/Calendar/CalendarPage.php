@@ -62,9 +62,13 @@ class CalendarPage extends Component
 
     public bool $editCategoryIsPublic = false;
 
-    public function mount(CalendarWorkspaceService $workspace, ?string $viewMode = null, ?string $date = null): void
+    public bool $communicationsEvents = false;
+
+    public function mount(CalendarWorkspaceService $workspace, ?string $viewMode = null, ?string $date = null, bool $communicationsEvents = false): void
     {
         abort_unless(auth()->user()?->hasAnyPermission(['view calendar', 'view shared calendar events', 'manage organization calendar']), 403);
+
+        $this->communicationsEvents = $communicationsEvents || request()->routeIs('events.*');
 
         if (filled($viewMode) && in_array($viewMode, ['month', 'week', 'work-week', 'day', 'agenda'], true)) {
             $this->viewMode = $viewMode;

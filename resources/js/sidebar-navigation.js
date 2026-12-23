@@ -6,6 +6,46 @@ const CHILD_INACTIVE = ['text-slate-300', 'hover:bg-white/10', 'hover:text-white
 let documentListenersBound = false;
 let selectedGroup = null;
 let menuSignature = null;
+let intendedNavigation = null;
+
+function normalizedPath(url) {
+    const parsed = new URL(url, window.location.href);
+
+    return parsed.pathname.replace(/\/$/, '') || '/';
+}
+
+function destinationReached(url) {
+    const current = new URL(window.location.href);
+    const target = new URL(url, window.location.href);
+
+    if (normalizedPath(current.href) !== normalizedPath(target.href)) {
+        return false;
+    }
+
+    return target.search === '' || current.search === target.search;
+}
+
+function rememberNavigation(url) {
+    intendedNavigation = url;
+}
+
+function clearNavigationIntent() {
+    intendedNavigation = null;
+}
+
+function restoreIntendedNavigation() {
+    if (! intendedNavigation || destinationReached(intendedNavigation)) {
+        return;
+    }
+
+    if (window.Livewire?.navigate) {
+        window.Livewire.navigate(intendedNavigation);
+
+        return;
+    }
+
+    window.location.assign(intendedNavigation);
+}
 
 function getNav() {
     return document.getElementById('efg-sidebar-navigation');
@@ -98,6 +138,8 @@ function bindDocumentListeners() {
             const usesSpaNavigation = typeof firstLink.hasAttribute === 'function'
                 && firstLink.hasAttribute('wire:navigate');
 
+            rememberNavigation(firstLink.href);
+
             if (usesSpaNavigation && window.Livewire?.navigate) {
                 window.Livewire.navigate(firstLink.href);
             } else if (typeof firstLink.hasAttribute === 'function') {
@@ -126,7 +168,28 @@ function bindDocumentListeners() {
         nav.querySelectorAll('[data-sidebar-link]').forEach((entry) => applyLinkActiveState(entry, entry === link));
 
         selectedGroup = link.dataset.sidebarGroup || null;
+        rememberNavigation(link.href);
     });
+
+    document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
+        const link = event.target.closest('a[href]');
+
+        if (! link || link.hasAttribute('data-sidebar-link') || link.target === '_blank' || link.hasAttribute('download')) {
+            return;
+        }
+
+        clearNavigationIntent();
+    });
+
+    document.addEventListener('livewire:navigated', restoreIntendedNavigation);
+
+    if (typeof window.addEventListener === 'function') {
+        window.addEventListener('popstate', clearNavigationIntent);
+    }
 }
 
 export function initSidebarNavigation() {
@@ -170,4 +233,11 @@ export function initSidebarNavigation() {
 
 export function refreshSidebarNavigation() {
     initSidebarNavigation();
+}
+
+export function resetSidebarNavigationState() {
+    documentListenersBound = false;
+    selectedGroup = null;
+    menuSignature = null;
+    intendedNavigation = null;
 }

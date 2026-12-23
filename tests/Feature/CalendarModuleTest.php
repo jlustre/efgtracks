@@ -28,13 +28,34 @@ class CalendarModuleTest extends TestCase
 
         $user = User::where('email', 'calendar-member@efgtrack.com')->firstOrFail();
 
-        foreach (['calendar.index', 'calendar.month', 'calendar.week', 'calendar.day', 'calendar.agenda', 'events.index'] as $route) {
+        foreach (['calendar.index', 'calendar.month', 'calendar.week', 'calendar.day', 'calendar.agenda'] as $route) {
             $this->actingAs($user)
                 ->get(route($route))
                 ->assertOk()
                 ->assertSee('EFGTracks Calendar')
                 ->assertSeeText('Calendar & Events');
         }
+
+        $this->actingAs($user)
+            ->get(route('events.index', ['view' => 'agenda']))
+            ->assertOk()
+            ->assertSee('data-page-header', false)
+            ->assertSee('Communications', false)
+            ->assertSee('Events', false)
+            ->assertSee('Agenda View', false)
+            ->assertDontSee('EFGTracks Calendar', false);
+
+        Livewire::actingAs($user)
+            ->test(CalendarPage::class, [
+                'viewMode' => 'agenda',
+                'communicationsEvents' => true,
+            ])
+            ->assertSee('data-page-header', false)
+            ->assertSee('Events')
+            ->call('goNext')
+            ->assertSee('data-page-header-title', false)
+            ->assertSee('Events')
+            ->assertDontSee('EFGTracks Calendar');
     }
 
     public function test_month_view_day_cells_open_day_schedule_popup(): void
