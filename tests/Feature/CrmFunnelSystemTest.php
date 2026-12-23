@@ -40,10 +40,54 @@ class CrmFunnelSystemTest extends TestCase
             ->get(route('crm.index'))
             ->assertOk()
             ->assertSeeLivewire(FunnelDashboard::class)
+            ->assertSee('data-page-header', false)
+            ->assertSee('CRM Funnel System', false)
+            ->assertSee('CRM Dashboard', false)
+            ->assertDontSee('Multi-Pipeline Dashboard', false)
+            ->assertSee('Active independent funnels', false)
             ->assertSee('Lead and Prospect Funnel', false)
             ->assertSee('Sales Funnel', false)
             ->assertSee('Recruiting Funnel', false)
-            ->assertSee('Licensing Funnel', false);
+            ->assertSee('Licensing Funnel', false)
+            ->assertSee('wire:navigate', false);
+
+        $this->actingAs($user)
+            ->get(route('crm.consultants'))
+            ->assertOk()
+            ->assertSeeLivewire(ConsultantTracker::class)
+            ->assertSee('data-page-header', false)
+            ->assertSee('CRM Funnel System', false)
+            ->assertSee('Consultant Tracker', false)
+            ->assertDontSee('Consultant Pipeline Tracker', false)
+            ->assertSee('Members shown', false)
+            ->assertSee('wire:navigate', false);
+
+        $funnelPages = [
+            'lead-prospect' => 'Leads &amp; Prospects',
+            'sales' => 'Sales Funnel',
+            'recruiting' => 'Recruiting Funnel',
+            'onboarding' => 'Onboarding Funnel',
+            'fap' => 'FAP Funnel',
+            'licensing' => 'Licensing Funnel',
+            'compliance' => 'Compliance Pipeline',
+            'contracting' => 'Contracting Pipeline',
+        ];
+
+        foreach ($funnelPages as $pipeline => $menuTitle) {
+            $this->actingAs($user)
+                ->get(route('crm.funnels.show', $pipeline))
+                ->assertOk()
+                ->assertSee('data-page-header', false)
+                ->assertSee('CRM Funnel System', false)
+                ->assertSee($menuTitle, false)
+                ->assertSee('On the board', false)
+                ->assertSee('wire:navigate', false);
+        }
+
+        $this->actingAs($user)
+            ->get(route('crm.funnels.show', 'lead-prospect'))
+            ->assertSee('Lead and Prospect Funnel', false)
+            ->assertDontSee('>Lead and Prospect Funnel</h1>', false);
     }
 
     public function test_pipelines_are_independent_for_same_member(): void
@@ -224,7 +268,11 @@ class CrmFunnelSystemTest extends TestCase
             ->get(route('crm.pipelines.compare'))
             ->assertOk()
             ->assertSeeLivewire(PipelineComparison::class)
+            ->assertSee('data-page-header', false)
+            ->assertSee('CRM Funnel System', false)
+            ->assertSee('Pipelines &amp; Stages', false)
             ->assertSee('Compare funnel stages side by side', false)
+            ->assertSee('Stages shown', false)
             ->assertDontSee('Add Stage', false);
 
         Livewire::actingAs($user)

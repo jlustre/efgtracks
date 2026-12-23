@@ -108,10 +108,20 @@ class PipelineComparison extends Component
             ];
         });
 
+        $maxStageRows = $columns->max(fn (array $column) => $column['stages']->count()) ?: 0;
+        $stagesShown = $columns->sum(fn (array $column): int => $column['stages']->count());
+        $terminalStages = $columns->sum(fn (array $column): int => $column['stages']->where('is_terminal', true)->count());
+
         return view('livewire.crm.pipeline-comparison', [
             'pipelines' => $pipelines,
             'columns' => $columns,
-            'maxStageRows' => $columns->max(fn (array $column) => $column['stages']->count()) ?: 0,
+            'maxStageRows' => $maxStageRows,
+            'summary' => [
+                'pipelines' => $pipelines->count(),
+                'columns' => $columns->count(),
+                'stages' => $stagesShown,
+                'terminal' => $terminalStages,
+            ],
         ])->layout('layouts.app');
     }
 }

@@ -1,14 +1,36 @@
-<div class="space-y-6">
-    <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-                <a href="{{ route('crm.index') }}" class="text-sm font-semibold text-[#8A6A1F] hover:underline">← CRM Funnels</a>
-                <h1 class="mt-2 text-2xl font-semibold text-[#0B1F3A]">{{ $pipeline->name }}</h1>
-                <p class="mt-1 text-sm text-slate-600">{{ $pipeline->description }}</p>
-            </div>
-            <a href="{{ route('crm.consultants') }}" class="rounded-md border border-[#0B1F3A] bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white">
-                Open Consultant Tracker
+<div class="mx-auto max-w-7xl space-y-6">
+    <x-admin-page-header
+        eyebrow="CRM Funnel System"
+        :title="$menuTitle"
+        :description="$pipeline->description"
+    >
+        <x-slot:actions>
+            <a href="{{ route('crm.index') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
+                CRM Dashboard
             </a>
+            <a href="{{ route('crm.consultants') }}" wire:navigate class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]">
+                Consultant Tracker
+            </a>
+        </x-slot:actions>
+    </x-admin-page-header>
+
+    <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+        <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
+            <x-tracker-stat-card label="Stages" :value="number_format($summary['stages'])" subtitle="Active stages on this funnel" theme="navy" />
+            <x-tracker-stat-card label="On the board" :value="number_format($summary['members'])" subtitle="Active or paused members" theme="gold" />
+            <x-tracker-stat-card label="Stages in use" :value="number_format($summary['occupied'])" subtitle="Stages with at least one member" theme="emerald" />
+            <x-tracker-stat-card label="Empty stages" :value="number_format($summary['empty'])" subtitle="Stages waiting for a member" theme="cyan" />
+        </div>
+    </div>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ $pipeline->short_name ?: $pipeline->name }}</p>
+                <h2 class="mt-1 text-xl font-semibold text-[#0B1F3A]">{{ $pipeline->name }}</h2>
+                <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{{ $pipeline->description }}</p>
+            </div>
+            <span class="mt-1 h-3 w-3 shrink-0 rounded-full" style="background: {{ $pipeline->color }}"></span>
         </div>
     </section>
 
