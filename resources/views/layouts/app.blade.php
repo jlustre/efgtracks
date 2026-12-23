@@ -87,6 +87,18 @@
                             <span class="mt-1 block h-0.5 w-5 bg-current"></span>
                         </button>
 
+                        <a
+                            href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}"
+                            wire:navigate
+                            data-shell-brand
+                            class="shrink-0 leading-tight"
+                            x-show="$store.appShell.isDesktop ? $store.appShell.sidebarCollapsed : ! $store.appShell.sidebarOpen"
+                            x-cloak
+                        >
+                            <span class="block text-sm font-semibold tracking-wide text-[#0B1F3A]">EFGTracks</span>
+                            <span class="block text-[10px] font-semibold uppercase tracking-wide text-[#C8A24A]">Experior Team Portal</span>
+                        </a>
+
                         @auth
                             <form
                                 method="GET"

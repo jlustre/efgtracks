@@ -36,6 +36,27 @@ class SidebarNavigationTest extends TestCase
         $this->assertContains('my-workspace-my-messages', json_decode($xpath->query('//*[@id="efg-sidebar-state"]')->item(0)->getAttribute('data-active-items'), true));
     }
 
+    public function test_topbar_keeps_the_brand_available_when_the_sidebar_is_hidden(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $user = User::factory()->create();
+        $user->assignRole('member');
+        Profile::query()->create(['user_id' => $user->id]);
+
+        $response = $this->actingAs($user)->get(route('dashboard'))->assertOk();
+        $document = new DOMDocument;
+        @$document->loadHTML($response->getContent());
+        $xpath = new DOMXPath($document);
+
+        $brand = $xpath->query('//*[@x-persist="efg-topbar-'.$user->id.'"]//*[@data-shell-brand]')->item(0);
+        $this->assertNotNull($brand);
+        $this->assertStringContainsString('EFGTracks', $brand->textContent);
+        $this->assertStringContainsString('Experior Team Portal', $brand->textContent);
+        $this->assertStringContainsString('sidebarCollapsed', $brand->getAttribute('x-show'));
+        $this->assertStringContainsString('sidebarOpen', $brand->getAttribute('x-show'));
+        $this->assertSame(1, $xpath->query('//*[@x-persist="efg-sidebar-'.$user->id.'"]//*[contains(text(), "Experior Team Portal")]')->length);
+    }
+
     public function test_group_selector_only_lists_accessible_groups_and_shows_the_active_group(): void
     {
         $this->seed(RolePermissionSeeder::class);
