@@ -91,6 +91,10 @@ class SidebarNavigationTest extends TestCase
             ->assertSee('My Appointments', false)
             ->assertSee('data-sidebar-group="my-workspace"', false)
             ->assertSee('My Messages', false)
+            ->assertSee('data-sidebar-icon="home"', false)
+            ->assertSee('data-sidebar-icon="user"', false)
+            ->assertSee('data-sidebar-icon="chat"', false)
+            ->assertDontSee('data-sidebar-icon="dot"', false)
             ->assertDontSee('Pre-employment', false);
     }
 
@@ -231,7 +235,9 @@ class SidebarNavigationTest extends TestCase
         $this->actingAs($user)
             ->get(route('admin.checklists.index'))
             ->assertOk()
-            ->assertSee('data-server-active-item="admin-management-checklists"', false);
+            ->assertSee('data-server-active-item="admin-management-checklists"', false)
+            ->assertSee('data-sidebar-icon="clipboard-check"', false)
+            ->assertDontSee('data-sidebar-icon="dot"', false);
 
         $this->actingAs($user)
             ->get(route('admin.management.resource.index', 'checklists'))
