@@ -224,7 +224,7 @@ class AdminManagementController extends Controller
             'taskCategories' => $taskCategories,
             'libraryTasks' => $libraryTasks,
             'memberUsers' => $memberUsers,
-            'resourceSummary' => in_array($resource, ['daily-quotes', 'email-template-tokens', 'teams', 'ranks', 'profile-completion-fields', 'task-categories', 'tasks', 'task-users'], true)
+            'resourceSummary' => in_array($resource, ['daily-quotes', 'email-template-tokens', 'teams', 'ranks', 'profile-completion-fields', 'task-categories', 'tasks', 'task-users', 'calendar-categories', 'calendar-event-types', 'calendar-events'], true)
                 ? $this->resourceSummary($config)
                 : null,
             'pageTitle' => match ($resource) {
