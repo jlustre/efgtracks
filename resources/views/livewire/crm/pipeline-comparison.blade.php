@@ -1,36 +1,38 @@
-<div class="space-y-6">
-    <section
-        class="overflow-hidden rounded-xl border border-[#C8A24A]/30 bg-gradient-to-br from-[#0B1F3A] via-[#132F55] to-[#0B1F3A] px-6 py-6 text-white shadow-lg"
-        style="background-color: #0B1F3A;"
+<div class="mx-auto max-w-7xl space-y-6">
+    <x-admin-page-header
+        eyebrow="CRM Funnel System"
+        title="Pipelines & Stages"
+        description="Compare funnel stages side by side. Each column is one pipeline — pick another pipeline in any column to change the comparison."
     >
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-[#C8A24A]">CRM Funnel System</p>
-                <h1 class="mt-2 text-2xl font-semibold text-white">Pipelines &amp; Stages</h1>
-                <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
-                    Compare funnel stages side by side. Each column is one pipeline — pick another pipeline in any column to change the comparison.
-                </p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    wire:click="addColumn"
-                    @disabled(count($columns) >= 4)
-                    class="rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-50"
+        <x-slot:actions>
+            <button
+                type="button"
+                wire:click="addColumn"
+                @disabled(count($columns) >= 4)
+                class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+                Add column
+            </button>
+            @can('manage crm funnels')
+                <a
+                    href="{{ route('admin.crm.pipelines') }}"
+                    wire:navigate
+                    class="inline-flex items-center justify-center rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
                 >
-                    Add column
-                </button>
-                @can('manage crm funnels')
-                    <a
-                        href="{{ route('admin.crm.pipelines') }}"
-                        class="rounded-md border border-[#C8A24A] bg-[#C8A24A] px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#D8B75F]"
-                    >
-                        Manage pipelines
-                    </a>
-                @endcan
-            </div>
+                    Manage pipelines
+                </a>
+            @endcan
+        </x-slot:actions>
+    </x-admin-page-header>
+
+    <div class="overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-[#F8F3E7] shadow-sm">
+        <div class="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
+            <x-tracker-stat-card label="Pipelines" :value="number_format($summary['pipelines'])" subtitle="Active funnels available to compare" theme="navy" />
+            <x-tracker-stat-card label="Columns" :value="number_format($summary['columns'])" subtitle="Pipelines shown side by side" theme="gold" />
+            <x-tracker-stat-card label="Stages shown" :value="number_format($summary['stages'])" subtitle="Active stages across the columns" theme="emerald" />
+            <x-tracker-stat-card label="Terminal stages" :value="number_format($summary['terminal'])" subtitle="Closing stages in the comparison" theme="cyan" />
         </div>
-    </section>
+    </div>
 
     @if ($pipelines->isEmpty())
         <div class="rounded-lg border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
