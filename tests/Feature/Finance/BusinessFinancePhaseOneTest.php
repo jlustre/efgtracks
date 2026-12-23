@@ -421,11 +421,61 @@ class BusinessFinancePhaseOneTest extends TestCase
             'finance.settings' => 'Business Finance Settings',
         ];
 
+        $dashboard = $this->actingAs($user)
+            ->get(route('finance.dashboard'))
+            ->assertOk();
+
         foreach ($routes as $routeName => $heading) {
+            $href = route($routeName);
+            $this->assertMatchesRegularExpression(
+                '/<a\s[^>]*href="'.preg_quote($href, '/').'"[^>]*wire:navigate/s',
+                $dashboard->getContent(),
+                $routeName.' should use Livewire navigation.',
+            );
+
             $this->actingAs($user)
-                ->get(route($routeName))
+                ->get($href)
                 ->assertOk()
                 ->assertSee($heading, false);
+        }
+    }
+
+    public function test_business_finance_sidebar_links_keep_their_own_destinations_before_setup(): void
+    {
+        $this->seed(RolePermissionSeeder::class);
+        $user = User::factory()->create();
+        $user->assignRole('member');
+
+        $html = $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->getContent();
+
+        foreach ([
+            'finance.dashboard',
+            'finance.expenses.index',
+            'finance.transactions.index',
+            'finance.receipts.index',
+            'finance.vendors.index',
+            'finance.accounts.index',
+            'finance.categories.index',
+            'finance.mileage.index',
+            'finance.recurring.index',
+            'finance.bills.index',
+            'finance.reimbursements.index',
+            'finance.income.index',
+            'finance.tax.index',
+            'finance.reports.index',
+            'finance.budgets.index',
+            'finance.settings',
+        ] as $routeName) {
+            $href = route($routeName);
+            $this->assertMatchesRegularExpression(
+                '/<a\s[^>]*href="'.preg_quote($href, '/').'"[^>]*wire:navigate/s',
+                $html,
+                $routeName.' should keep its own Livewire destination before setup.',
+            );
+            $this->assertStringNotContainsString('href="'.route('finance.setup').'"', $html);
         }
     }
 
