@@ -15,7 +15,7 @@ import prospectKanbanBoard from './prospect-kanban-board';
 import globalSearch from './global-search';
 import notificationPush from './notification-push';
 import { initSidebarNavigation, refreshSidebarNavigation } from './sidebar-navigation';
-import { bindMenuDestinationLinks, closeMobileSidebar, syncTopbar } from './shell-navigation';
+import { applyTopbarProfilePhoto, bindMenuDestinationLinks, closeMobileSidebar, syncTopbar } from './shell-navigation';
 
 window.rebuildProvinceSelectOptions = rebuildProvinceSelectOptions;
 window.prospectActivitiesModal = prospectActivitiesModal;
@@ -62,6 +62,12 @@ document.addEventListener('livewire:navigated', () => {
     refreshSidebarNavigation();
     syncTopbar();
 });
+const onProfilePhotoUpdated = (event) => {
+    const detail = Array.isArray(event.detail) ? event.detail[0] : event.detail;
+    applyTopbarProfilePhoto(detail?.url ?? null);
+};
+window.addEventListener('profile-photo-updated', onProfilePhotoUpdated);
+document.addEventListener('profile-photo-updated', onProfilePhotoUpdated);
 
 // Guest/auth pages load Vite but not @livewireScripts, so Alpine never booted there.
 if (document.querySelector('script[src*="livewire"]') === null) {

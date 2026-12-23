@@ -80,6 +80,42 @@ export function syncTopbar() {
     initialized = true;
 }
 
+export function applyTopbarProfilePhoto(photoUrl) {
+    const avatarRoots = [
+        document.querySelector('[x-persist^="efg-topbar-"] [data-topbar-avatar]'),
+        document.getElementById('efg-topbar-state')?.querySelector('template[data-topbar-avatar]')?.content,
+    ];
+
+    for (const root of avatarRoots) {
+        const frame = root?.querySelector?.('span') ?? root?.firstElementChild ?? root;
+
+        if (! frame) {
+            continue;
+        }
+
+        const image = frame.querySelector?.('img');
+        const fallback = frame.querySelector?.('[data-avatar-fallback]');
+
+        if (photoUrl) {
+            if (image) {
+                image.src = photoUrl;
+                image.classList.remove('hidden');
+            } else {
+                const nextImage = document.createElement('img');
+                nextImage.src = photoUrl;
+                nextImage.alt = 'profile photo';
+                nextImage.className = 'h-full w-full object-cover';
+                frame.insertBefore(nextImage, fallback ?? frame.firstChild);
+            }
+
+            fallback?.classList.add('hidden');
+        } else if (image) {
+            image.remove();
+            fallback?.classList.remove('hidden');
+        }
+    }
+}
+
 export function closeMobileSidebar() {
     const shell = window.Alpine?.store('appShell');
 

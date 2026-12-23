@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bindMenuDestinationLinks, isMenuDestinationLink, syncTopbar } from '../../resources/js/shell-navigation.js';
+import { applyTopbarProfilePhoto, bindMenuDestinationLinks, isMenuDestinationLink, syncTopbar } from '../../resources/js/shell-navigation.js';
 
 test('refreshes persistent topbar data and reloads if access changes', () => {
     const name = { textContent: '' };
@@ -82,4 +82,31 @@ test('navigates ordinary links to sidebar pages without intercepting downloads o
     });
     assert.equal(prevented, true);
     assert.deepEqual(navigated, ['http://localhost/tasks']);
+});
+
+test('replaces the persisted topbar photo without waiting for navigation', () => {
+    const image = { src: '/old.jpg', classList: { remove() {}, add() {} } };
+    const fallback = { hidden: false, classList: { add(name) { fallback.hidden = name === 'hidden'; }, remove() { fallback.hidden = false; } } };
+    const frame = {
+        querySelector: (selector) => selector === 'img' ? image : selector === '[data-avatar-fallback]' ? fallback : null,
+        insertBefore() {},
+        firstChild: image,
+    };
+    const templateFrame = {
+        querySelector: frame.querySelector,
+        insertBefore() {},
+        firstChild: image,
+    };
+    const avatar = { querySelector: () => frame, firstElementChild: frame };
+    const template = { content: { querySelector: () => templateFrame, firstElementChild: templateFrame } };
+
+    globalThis.document = {
+        getElementById: (id) => id === 'efg-topbar-state' ? { querySelector: () => template } : null,
+        querySelector: (selector) => selector.includes('data-topbar-avatar') ? avatar : null,
+    };
+
+    applyTopbarProfilePhoto('/new.jpg?v=2');
+
+    assert.equal(image.src, '/new.jpg?v=2');
+    assert.equal(fallback.hidden, true);
 });
