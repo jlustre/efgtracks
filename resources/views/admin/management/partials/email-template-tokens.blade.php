@@ -12,6 +12,7 @@
             @if (auth()->user()?->hasAnyRole(['super-admin', 'admin']))
                 <a
                     href="{{ route('admin.management.resource.index', 'email-template-tokens') }}"
+                    wire:navigate
                     class="inline-flex items-center rounded-md border border-[#C8A24A] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition hover:bg-[#C8A24A]/10"
                 >
                     Manage tokens
