@@ -46,7 +46,10 @@ class RecruitingPipelineTest extends TestCase
         $this->actingAs($this->owner)
             ->get(route('team.recruiting.index'))
             ->assertOk()
+            ->assertSee('Prospect Management', false)
             ->assertSee('Recruiting Pipeline', false)
+            ->assertDontSee('Team Building', false)
+            ->assertSee('text-[#C8A24A]', false)
             ->assertSee('Pipeline Candidate', false)
             ->assertSee('Candidate queue', false)
             ->assertSee('Active recruit journey', false);
