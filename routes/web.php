@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminManagementController;
 use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminTrainingController;
+use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\BackupDownloadController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\AssessmentController;
@@ -465,7 +466,8 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
                 Route::post('/resources/{record}/favorite', [AdminManagementController::class, 'toggleResourceFavorite'])->name('resources.favorite');
                 Route::post('/resources/{record}/generate-pdf', [AdminManagementController::class, 'generateResourcePdf'])->name('resources.generate-pdf');
             });
-            Route::view('/roles', 'admin.roles.index')->middleware('permission:manage roles')->name('roles.index');
+            Route::get('/roles', [RolePermissionController::class, 'index'])->middleware('permission:manage roles')->name('roles.index');
+            Route::put('/roles/{role}', [RolePermissionController::class, 'update'])->middleware('permission:manage roles')->name('roles.update');
             Route::view('/ranks', 'admin.ranks.index')->middleware('role:super-admin|admin|agency-owner')->name('ranks.index');
             Route::view('/checklists', 'admin.checklists.index')->middleware('role:super-admin|admin|agency-owner|team-leader|certified-field-mentor|trainer')->name('checklists.index');
             Route::prefix('backups')

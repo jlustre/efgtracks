@@ -11,7 +11,7 @@ class AdminRolesRedesignTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_roles_page_uses_the_menu_header_and_keeps_the_scaffold_copy(): void
+    public function test_roles_page_uses_the_menu_header_and_lists_roles_with_permissions(): void
     {
         $this->seed(RolePermissionSeeder::class);
 
@@ -24,8 +24,10 @@ class AdminRolesRedesignTest extends TestCase
             ->assertSee('data-page-header-group', false)
             ->assertSee('Admin Management')
             ->assertSee('Roles & Permissions')
-            ->assertSee('Spatie Permission management scaffold.')
-            ->assertDontSee('Phase 0 Scaffold')
+            ->assertDontSee('Spatie Permission management scaffold.')
+            ->assertSee('Member')
+            ->assertSee('view dashboard')
+            ->assertSee('wire:navigate', false)
             ->assertSee('data-active-items="[&quot;admin-management-roles-permissions&quot;]"', false);
     }
 
